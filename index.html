@@ -414,7 +414,7 @@
   }
   @keyframes floatUp { 0% { transform: translateY(6px) scale(0.9); opacity: 1; } 100% { transform: translateY(-28px) scale(1.1); opacity: 0; } }
 
-  /* ===== 🎮 6大多元互動益智舞台 ===== */
+  /* ===== 🎮 多元互動益智舞台 ===== */
   .puzzle-card {
     background: #fff; border: 3px solid #ffcc80; border-radius: 20px;
     padding: 16px 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); margin: auto 0;
@@ -432,6 +432,55 @@
   .puzzle-feedback {
     margin-top: 12px; font-size: 17px; font-weight: 900; text-align: center; min-height: 28px; line-height: 1.55;
   }
+
+  /* 👨‍👩‍👧 親子互動專區樣式 */
+  .kids-banner {
+    background: linear-gradient(135deg, #fef9c3, #fce7f3);
+    border: 2.5px dashed #ec4899;
+    border-radius: 16px;
+    padding: 13px 12px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .kids-badge {
+    display: inline-block;
+    background: #ec4899;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 7px;
+  }
+  .kids-q-txt {
+    font-size: 19px;
+    font-weight: 900;
+    color: #4a044e;
+    line-height: 1.5;
+  }
+  .kids-opts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .kids-opt-btn {
+    padding: 14px 8px;
+    border-radius: 15px;
+    border: 3px solid #f9a8d4;
+    background: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    color: #1e293b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 3px 0 #fbcfe8;
+  }
+  .kids-opt-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+  .kids-opt-btn .ke { font-size: 34px; line-height: 1.05; }
+  .kids-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; box-shadow: 0 3px 0 #86efac; }
+  .kids-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; box-shadow: none; }
 
   /* 🎁 置於題目正中央的超醒目大彈跳視窗 */
   .promo-popup-overlay {
@@ -572,7 +621,7 @@
   .basket-item-btn {
     background: #fff; border: 2.5px solid #cbd5e1; border-radius: 14px;
     padding: 11px 8px; display: flex; align-items: center; justify-content: center; gap: 8px;
-    font-size: 18px; font-weight: 900; color: #1e293b;
+    font-size: 17px; font-weight: 900; color: #1e293b;
   }
   .basket-item-btn.selected { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 3px 0 #86efac; }
   .basket-item-btn.hinted { border-color: #f59e0b; background: #fef3c7; }
@@ -589,7 +638,7 @@
     padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.05);
   }
   .receipt-row {
-    display: flex; justify-content: space-between; font-size: 19px; font-weight: 900;
+    display: flex; justify-content: space-between; font-size: 18px; font-weight: 900;
     padding: 6px 0; border-bottom: 1px dotted #d7ccc8; color: #3e2723;
   }
   .receipt-total {
@@ -604,19 +653,58 @@
   .receipt-act-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
   .receipt-act-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
 
-  /* 4. 買菜翻翻樂 */
+  /* 4. 買菜翻翻樂（升級多組合＋多格） */
   .flip-status { text-align: center; font-size: 17px; font-weight: 900; color: #e65100; margin-bottom: 10px; }
-  .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 8px; }
+  .flip-target-bar {
+    background: #fff8e1;
+    border: 2px dashed #f59e0b;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+  .flip-target-chip {
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 15px;
+    font-weight: 900;
+    color: #475569;
+  }
+  .flip-target-chip.done {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #166534;
+    text-decoration: line-through;
+  }
+  .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+  .flip-grid.cols-4 { grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .flip-card {
-    aspect-ratio: 1 / 1.08; border-radius: 14px; border: 3px solid #cbd5e1;
+    aspect-ratio: 1 / 1.08; border-radius: 13px; border: 3px solid #cbd5e1;
     background: linear-gradient(135deg, #fff3e0, #ffe0b2);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 32px; font-weight: 900; color: #bf360c; padding: 4px;
+    font-size: 32px; font-weight: 900; color: #bf360c; padding: 3px;
     transition: transform 0.14s, background 0.14s;
+    position: relative;
   }
+  .flip-grid.cols-4 .flip-card { font-size: 27px; aspect-ratio: 1 / 1.12; }
+  .flip-card.back-ing { background: linear-gradient(135deg, #fff7ed, #fed7aa); border-color: #fb923c; }
+  .flip-card.back-dish { background: linear-gradient(135deg, #eff6ff, #bfdbfe); border-color: #60a5fa; color: #1e40af; }
   .flip-card.open { background: #fff; border-color: #fb923c; }
   .flip-card.matched { background: #dcfce7; border-color: #22c55e; }
-  .flip-card .fn { font-size: 15px; color: #3e2723; margin-top: 3px; font-weight: 900; }
+  .flip-card.bad-hit { background: #fee2e2; border-color: #ef4444; }
+  .flip-card .fn { font-size: 14.5px; color: #3e2723; margin-top: 3px; font-weight: 900; line-height: 1.15; }
+  .flip-grid.cols-4 .flip-card .fn { font-size: 13px; }
+  .flip-role-tag {
+    font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 99px; margin-bottom: 2px;
+  }
+  .flip-role-tag.ing { background: #ffedd5; color: #c2410c; }
+  .flip-role-tag.dish { background: #dbeafe; color: #1d4ed8; }
+  .flip-role-tag.bad { background: #fecaca; color: #b91c1c; }
 
   /* 5. 挑菜小百科 ⭕❌ */
   .tf-box {
@@ -659,34 +747,76 @@
   .recipe-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
   .recipe-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
 
-  /* ===== 🀄 過年版：生鮮麻將小遊戲（40-70歲老花超大字＋真實排列數量） ===== */
+  /* ===== 🀄 過年版：生鮮麻將小遊戲 ===== */
   .mj-top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 8px;
+    gap: 5px;
+    margin-bottom: 7px;
+    flex-wrap: wrap;
   }
-  .mj-stat-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mj-stat-pills { display: flex; gap: 5px; flex-wrap: wrap; }
   .mj-pill {
     background: #ffebee;
     border: 1.5px solid #ef9a9a;
     color: #b71c1c;
     border-radius: 99px;
-    padding: 5px 11px;
+    padding: 5px 10px;
     font-size: 14px;
     font-weight: 900;
   }
+  .mj-top-btns { display: flex; gap: 5px; align-items: center; }
   .mj-dex-btn {
     background: #fff8e1;
     border: 2px solid #fbc02d;
     color: #8e0000;
     border-radius: 99px;
-    padding: 6px 11px;
-    font-size: 14px;
+    padding: 5px 9px;
+    font-size: 13.5px;
     font-weight: 900;
     white-space: nowrap;
   }
+
+  /* 🀄 玩家自選生鮮牌組列 */
+  .mj-deck-selector {
+    background: #fff8e1;
+    border: 2px solid #fbc02d;
+    border-radius: 14px;
+    padding: 8px;
+    margin-bottom: 8px;
+  }
+  .mj-deck-label {
+    font-size: 14px;
+    font-weight: 900;
+    color: #8e0000;
+    margin-bottom: 6px;
+    text-align: center;
+  }
+  .mj-deck-btns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .mj-deck-btn {
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 6px 2px;
+    font-size: 13px;
+    font-weight: 900;
+    color: #475569;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .mj-deck-btn .de { display: block; font-size: 17px; margin-bottom: 2px; }
+  .mj-deck-btn.active {
+    background: linear-gradient(180deg, #e53935, #b71c1c);
+    border-color: #ffd54f;
+    color: #ffd54f;
+    box-shadow: 0 2px 6px rgba(183, 28, 28, 0.25);
+  }
+
   .mj-dex-box {
     display: none;
     background: #fff;
@@ -719,11 +849,57 @@
     border: 4px solid #b71c1c;
     box-shadow: inset 0 0 18px rgba(0,0,0,0.28), 0 4px 14px rgba(183,28,28,0.16);
     border-radius: 18px;
-    padding: 10px 6px 12px;
+    padding: 9px 6px 12px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
+    position: relative;
+    overflow: hidden;
   }
+
+  /* 🛍️ 牌桌置入團購商城品牌徽章 */
+  .mj-mall-banner {
+    background: linear-gradient(90deg, rgba(183, 28, 28, 0.92), rgba(217, 119, 6, 0.92), rgba(183, 28, 28, 0.92));
+    border: 1.5px solid #fde047;
+    border-radius: 99px;
+    padding: 5px 10px;
+    text-align: center;
+    color: #fef08a;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  }
+
+  .mj-call-pop {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    background: linear-gradient(135deg, #b91c1c, #ea580c);
+    color: #fef08a;
+    border: 3px solid #fde047;
+    border-radius: 20px;
+    padding: 10px 24px;
+    font-size: 28px;
+    font-weight: 900;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0;
+    white-space: nowrap;
+  }
+  .mj-call-pop.show {
+    animation: mjCallZoom 1.15s ease-out forwards;
+  }
+  @keyframes mjCallZoom {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    18% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+    75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -62%) scale(0.95); }
+  }
+
   .mj-opp-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -756,7 +932,7 @@
     border-radius: 10px;
     padding: 6px 10px;
     color: #fef3c7;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 900;
   }
 
@@ -853,7 +1029,6 @@
     flex-wrap: nowrap;
   }
 
-  /* 🀄 麻將牌面本體（老花眼超大文字＋真實 1～5 排列數量＋防溢出） */
   .mj-tile {
     background: linear-gradient(180deg, #fffef9, #f5efe0);
     border: 1.5px solid #d6d3d1;
@@ -867,9 +1042,9 @@
     position: relative;
     box-shadow: 0 2px 4px rgba(0,0,0,0.24);
   }
-  .mj-tile.suit-orange { color: #c2410c; }
-  .mj-tile.suit-chicken { color: #15803d; }
-  .mj-tile.suit-fish { color: #0369a1; }
+  .mj-tile.suit-s1 { color: #c2410c; }
+  .mj-tile.suit-s2 { color: #15803d; }
+  .mj-tile.suit-s3 { color: #0369a1; }
   .mj-tile.suit-honor {
     color: #991b1b;
     background: linear-gradient(180deg, #fffbeb, #fef3c7);
@@ -896,8 +1071,6 @@
   }
   .mj-pips.pips-1 { display: flex; align-items: center; justify-content: center; }
   .mj-pips.pips-2 { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
-
-  /* 3 改用 1 欄 3 列做斜角錯位，避免 3 欄把窄牌面擠爆 */
   .mj-pips.pips-3 {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: repeat(3, minmax(0, 1fr));
@@ -906,14 +1079,10 @@
   .mj-pips.pips-3 span:nth-child(1) { grid-area: 1 / 1; justify-self: start; }
   .mj-pips.pips-3 span:nth-child(2) { grid-area: 2 / 1; justify-self: center; }
   .mj-pips.pips-3 span:nth-child(3) { grid-area: 3 / 1; justify-self: end; }
-
-  /* 4 改用 minmax(0, 1fr) 防止被內容撐開 */
   .mj-pips.pips-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
   }
-
-  /* 5 改用 2 欄 3 列（上2、中1置中、下2），每個圖案空間變寬不溢出 */
   .mj-pips.pips-5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, minmax(0, 1fr));
@@ -943,7 +1112,6 @@
   }
   .mj-honor-word { font-weight: 900; line-height: 1.05; letter-spacing: -0.5px; white-space: nowrap; }
 
-  /* 手牌自適應大張尺寸（在任何手機都不超寬不溢出） */
   .mj-tile.hand {
     flex: 1 1 0;
     min-width: 0;
@@ -970,7 +1138,6 @@
   .mj-tile.hand .mj-honor-emo { font-size: clamp(22px, 6vw, 28px); line-height: 1; }
   .mj-tile.hand .mj-honor-word { font-size: clamp(14px, 4vw, 17px); }
 
-  /* 棄牌海 & 吃碰區大張尺寸 */
   .mj-tile.mini {
     width: 48px;
     height: 68px;
@@ -992,7 +1159,6 @@
   .mj-tile.mini .mj-honor-emo { font-size: 23px; line-height: 1; }
   .mj-tile.mini .mj-honor-word { font-size: 15px; }
 
-  /* 圖鑑大格尺寸（5欄展示 1～5） */
   .mj-tile.dex {
     width: 100%;
     height: 86px;
@@ -1130,15 +1296,15 @@
     </div>
 
     <div class="hero-card">
-      <div id="heroEmoji" class="hero-emoji">🧠🥬🍳</div>
-      <h1 id="heroTitle">接急單・搶雙倍・6種趣味益智</h1>
-      <p id="heroDesc">接鄰居急單＋黃金雙倍時段，再玩「配菜猜料理／翻翻樂／抓包算錯錢／湊免運／超市優惠PK」，好玩又實用！</p>
+      <div id="heroEmoji" class="hero-emoji">🧠🥬👨‍👩‍👧</div>
+      <h1 id="heroTitle">五大市場攤位・親子同樂買菜王</h1>
+      <p id="heroDesc">五大攤位 30+ 商品輪番換，再玩「3種掀牌翻翻樂／親子互動猜謎／配菜猜料理／抓包算錯錢」，大人小孩一起玩！</p>
     </div>
 
     <div id="cnyMahjongHomeCard" class="cny-mj-home-card">
       <div class="cny-mj-home-txt">
         <b>🀄 過年版限定｜生鮮麻將開桌啦！</b>
-        <span>用橘子(筒)、雞(條)、魚(萬)排數製成的 72 張大字麻將牌，快來摸一圈！</span>
+        <span>4 款鮮果海味圍爐牌組任你挑！72 張大字麻將牌，快來摸一圈！</span>
       </div>
       <button class="cny-mj-go-btn" onclick="switchMode('mahjong')">🧧 馬上開打</button>
     </div>
@@ -1177,7 +1343,7 @@
   <section id="screenGame" class="screen">
     <div class="lvl-banner">
       <span id="gameLevelTitle">第 1 關｜早市搶青菜</span>
-      <span id="gameTargetGoal">目標：140 元</span>
+      <span id="gameTargetGoal">目標：150 元</span>
     </div>
 
     <div class="hud-row">
@@ -1204,7 +1370,7 @@
     <div id="stallGrid" class="stall-grid"></div>
   </section>
 
-  <!-- 3️⃣ 🎮 6大多元互動趣味益智關 -->
+  <!-- 3️⃣ 🎮 多元互動趣味益智關 -->
   <section id="screenMath" class="screen">
     <div class="puzzle-card">
       <div id="mathStepTag" class="puzzle-step">🎲 趣味益智第 1 / 2 關</div>
@@ -1215,7 +1381,7 @@
     </div>
   </section>
 
-  <!-- 4️⃣ 結算與官網導流頁 -->
+  <!-- 4️⃣ 結算與導流頁 -->
   <section id="screenResult" class="screen">
     <div class="result-card">
       <div id="resultBadge" class="title-badge">👑 菜市場比價女王</div>
@@ -1281,19 +1447,34 @@
         <div class="mj-pill">🏆 胡牌 <span id="mjWinCountTxt">0</span> 局</div>
         <div class="mj-pill">🧧 累計 <span id="mjTotalScoreTxt">0</span> 元</div>
       </div>
-      <button class="mj-dex-btn" onclick="toggleMahjongDex()">📖 生鮮牌組 (18種)</button>
+      <div class="mj-top-btns">
+        <button id="mjVoiceModeBtn" class="mj-dex-btn" onclick="toggleMjVoiceMode()">🗣️ 語音：清晰人聲</button>
+        <button class="mj-dex-btn" onclick="toggleMahjongDex()">📖 牌組</button>
+      </div>
+    </div>
+
+    <!-- 🀄 玩家自選不同組合生鮮牌組 -->
+    <div class="mj-deck-selector">
+      <div class="mj-deck-label">🎨 挑選你喜歡的生鮮牌組（點一下立即切換）：</div>
+      <div id="mjDeckBtns" class="mj-deck-btns"></div>
     </div>
 
     <div id="mjDexBox" class="mj-dex-box">
-      <div class="mj-dex-title">🀄 仿照真實麻將排列數量（72張）：🍊橘代筒、🐔雞代鳥(條)、🐟魚代萬</div>
+      <div id="mjDexTitle" class="mj-dex-title"></div>
       <div id="mjDexGrid" class="mj-dex-grid"></div>
     </div>
 
     <div class="mj-table">
+      <!-- 🛍️ 牌桌置入團購商城名稱 -->
+      <div class="mj-mall-banner" onclick="openShoppingSite()">
+        🏮 <span id="mjMallBrandName">生鮮美食團購商城</span>・賀歲麻將專區 🛍️
+      </div>
+
+      <div id="mjCallPop" class="mj-call-pop"></div>
       <div id="mjOppRow" class="mj-opp-row"></div>
 
       <div class="mj-center-meta">
-        <span>🀄 簡易 8 張生鮮麻將</span>
+        <span id="mjActiveDeckBadge">🀄 橘雞魚經典組（8張）</span>
         <span>牌山剩：<b id="mjWallLeftTxt">44</b> 張</span>
       </div>
 
@@ -1315,7 +1496,7 @@
     <div id="mjResultBox" class="mj-result-box">
       <div id="mjResTitle" class="mj-res-title">🎊 恭喜自摸胡牌！</div>
       <div id="mjResDetail" class="mj-res-detail"></div>
-      <button class="big-btn btn-line" style="margin-top:10px;padding:12px;font-size:18px;" onclick="openShoppingSite()">🛍️ 去「生鮮美食團購商城」買年菜</button>
+      <button id="mjResShopBtn" class="big-btn btn-line" style="margin-top:10px;padding:12px;font-size:18px;" onclick="openShoppingSite()">🛍️ 去「生鮮美食團購商城」買年菜</button>
     </div>
   </section>
 </div>
@@ -1339,7 +1520,7 @@
 <script>
 const SITE_CONFIG = {
   oaName: "生鮮美食團購",          // 官方帳號名稱
-  mallName: "生鮮美食團購商城",    // 導流與答對後才顯示的置入商城名稱
+  mallName: "生鮮美食團購商城",    // 導流、牌桌與答對彈窗顯示之商城名稱
   oaAddFriendUrl: "https://line.me/R/ti/p/@894yfisr",
   shoppingUrl: "https://line.me/R/ti/p/@894yfisr",
   liffId: "",                      // 留空即可直接上線
@@ -1373,74 +1554,128 @@ const STORAGE_KEYS = {
   unlockedLevel: "cx_mom_unlocked_level_v2",
   clearedLevels: "cx_mom_cleared_levels_v2",
   ledger: "cx_mom_grocery_ledger_v1",
-  mjStats: "cx_mom_mj_stats_v1"
+  mjStats: "cx_mom_mj_stats_v1",
+  mjVoiceMode: "cx_mom_mj_voice_mode_v1",
+  mjDeckKey: "cx_mom_mj_deck_key_v1"
 };
 
+// ===== 🛒 擴充至 32 種一般市集商品（五大攤位分類，輪番登場＋難度提升）=====
 const ITEMS_GOOD_NORMAL = [
-  { emoji: "🥬", name: "高麗菜", pts: 15, msg: "這顆高麗菜真清脆！" },
-  { emoji: "🍅", name: "牛番茄", pts: 15, msg: "紅通通煮蛋花湯剛好！" },
-  { emoji: "🥕", name: "紅蘿蔔", pts: 15, msg: "挑得好，又甜又飽滿！" },
-  { emoji: "🌽", name: "甜玉米", pts: 20, msg: "煮排骨湯最對味！" },
-  { emoji: "🐟", name: "現撈鮮魚", pts: 25, msg: "眼睛亮晶晶，有青喔！" },
-  { emoji: "🥩", name: "梅花肉", pts: 25, msg: "油花漂亮，賺到了！" },
-  { emoji: "🦐", name: "新鮮白蝦", pts: 30, msg: "活跳跳省超多！" }
+  // L1 早市蔬果
+  { cat: "veg", emoji: "🥬", name: "高麗菜", pts: 15, msg: "這顆高麗菜真清脆！" },
+  { cat: "veg", emoji: "🍅", name: "牛番茄", pts: 15, msg: "紅通通煮蛋花湯剛好！" },
+  { cat: "veg", emoji: "🥕", name: "紅蘿蔔", pts: 15, msg: "挑得好，又甜又飽滿！" },
+  { cat: "veg", emoji: "🌽", name: "甜玉米", pts: 20, msg: "煮排骨湯最對味！" },
+  { cat: "veg", emoji: "🥦", name: "青花菜", pts: 18, msg: "翠綠紮實超營養！" },
+  { cat: "veg", emoji: "🍆", name: "紫茄子", pts: 18, msg: "亮紫飽滿煮塔香茄子讚！" },
+  { cat: "veg", emoji: "🥒", name: "小黃瓜", pts: 15, msg: "脆口清甜涼拌最好吃！" },
+  { cat: "veg", emoji: "🫑", name: "翠玉甜椒", pts: 20, msg: "厚肉多汁沒農藥味！" },
+  { cat: "veg", emoji: "🧅", name: "洋蔥", pts: 15, msg: "炒蛋炒肉片百搭又省錢！" },
+  { cat: "veg", emoji: "🍎", name: "富士蘋果", pts: 22, msg: "又脆又甜整顆都是蜜！" },
+  { cat: "veg", emoji: "🍌", name: "北蕉", pts: 18, msg: "香甜Q彈飯後水果首選！" },
+  { cat: "veg", emoji: "🍍", name: "金鑽鳳梨", pts: 25, msg: "汁多甜美炒鳳梨蝦球最棒！" },
+
+  // L2 漁港鮮貨
+  { cat: "sea", emoji: "🐟", name: "現撈鮮魚", pts: 25, msg: "眼睛亮晶晶，有青喔！" },
+  { cat: "sea", emoji: "🦐", name: "新鮮白蝦", pts: 30, msg: "活跳跳省超多！" },
+  { cat: "sea", emoji: "🦀", name: "肥美花蟹", pts: 35, msg: "蟹膏滿滿買到賺到！" },
+  { cat: "sea", emoji: "🦑", name: "澎湖軟絲", pts: 28, msg: "厚實鮮甜川燙就好吃！" },
+  { cat: "sea", emoji: "🦪", name: "東石鮮蚵", pts: 25, msg: "顆顆飽滿煎蚵仔煎超讚！" },
+  { cat: "sea", emoji: "🐚", name: "雲林大蛤蜊", pts: 22, msg: "吐沙乾淨煮湯超鮮甜！" },
+  { cat: "sea", emoji: "🐙", name: "鮮燙小章魚", pts: 26, msg: "Q彈有嚼勁超下飯！" },
+  { cat: "sea", emoji: "🦞", name: "小龍蝦", pts: 38, msg: "搶到限時海味大便宜！" },
+
+  // L3 肉品蛋奶
+  { cat: "meat", emoji: "🥩", name: "梅花豬肉", pts: 25, msg: "油花漂亮，賺到了！" },
+  { cat: "meat", emoji: "🍗", name: "去骨雞腿", pts: 24, msg: "嫩滑多汁全家都愛吃！" },
+  { cat: "meat", emoji: "🥓", name: "五花肉片", pts: 22, msg: "肥瘦均勻煎起來好香！" },
+  { cat: "meat", emoji: "🥚", name: "放牧土雞蛋", pts: 18, msg: "蛋黃飽滿又新鮮！" },
+  { cat: "meat", emoji: "🥛", name: "牧場鮮奶", pts: 22, msg: "香濃純淨補鈣最划算！" },
+  { cat: "meat", emoji: "🧀", name: "起司片", pts: 20, msg: "早餐夾吐司小孩最愛！" },
+
+  // L4 團購乾貨熟食
+  { cat: "dry", emoji: "🍄", name: "新社香菇", pts: 24, msg: "肉厚香氣濃煮湯一絕！" },
+  { cat: "dry", emoji: "🥟", name: "手工水餃", pts: 25, msg: "皮Q餡滿懶人晚餐必備！" },
+  { cat: "dry", emoji: "🌰", name: "糖炒甘栗", pts: 22, msg: "綿密香甜追劇小點心！" },
+  { cat: "dry", emoji: "🍯", name: "百花蜂蜜", pts: 30, msg: "純正濃郁泡蜂蜜水好喝！" },
+  { cat: "dry", emoji: "🍠", name: "冰烤地瓜", pts: 18, msg: "綿密蜜汁營養又飽足！" },
+  { cat: "dry", emoji: "🍵", name: "高山烏龍茶", pts: 28, msg: "清香回甘待客最有面子！" }
 ];
 
+// ===== 🏮 擴充至 20 種過年採買商品 =====
 const ITEMS_GOOD_CNY = [
-  { emoji: "🥬", name: "長年菜", pts: 15, msg: "吃長年菜祝大家長命百歲！" },
-  { emoji: "🍊", name: "大吉柑", pts: 15, msg: "大吉大利好彩頭！" },
-  { emoji: "🥟", name: "金元寶", pts: 20, msg: "招財進寶財源滾滾來！" },
-  { emoji: "🍲", name: "佛跳牆", pts: 30, msg: "除夕圍爐必備團圓大菜！" },
-  { emoji: "🐟", name: "年年有餘", pts: 25, msg: "大魚現撈，年年有餘！" },
-  { emoji: "🍖", name: "香腸臘肉", pts: 25, msg: "過年加菜香噴噴！" },
-  { emoji: "🦐", name: "富貴明蝦", pts: 30, msg: "紅通通喜氣又省錢！" }
+  { cat: "veg", emoji: "🥬", name: "長年菜", pts: 15, msg: "吃長年菜祝大家長命百歲！" },
+  { cat: "veg", emoji: "🍊", name: "大吉柑", pts: 15, msg: "大吉大利好彩頭！" },
+  { cat: "veg", emoji: "🍍", name: "旺來鳳梨", pts: 22, msg: "好運旺旺來招財氣！" },
+  { cat: "veg", emoji: "🍎", name: "平平安安", pts: 20, msg: "紅蘋果祝全家平平安安！" },
+  { cat: "sea", emoji: "🐟", name: "年年有餘", pts: 25, msg: "大魚現撈，年年有餘！" },
+  { cat: "sea", emoji: "🦐", name: "富貴明蝦", pts: 30, msg: "紅通通喜氣又省錢！" },
+  { cat: "sea", emoji: "🦀", name: "紅蟳米糕", pts: 35, msg: "圍爐端出這道超澎湃！" },
+  { cat: "sea", emoji: "🦪", name: "日本干貝", pts: 34, msg: "團圓鍋裡放干貝鮮味爆表！" },
+  { cat: "sea", emoji: "🦞", name: "吉祥龍蝦", pts: 40, msg: "除夕大菜買到賺翻天！" },
+  { cat: "meat", emoji: "🥟", name: "金元寶", pts: 20, msg: "招財進寶財源滾滾來！" },
+  { cat: "meat", emoji: "🍲", name: "佛跳牆", pts: 30, msg: "除夕圍爐必備團圓大菜！" },
+  { cat: "meat", emoji: "🍖", name: "香腸臘肉", pts: 25, msg: "過年加菜香噴噴！" },
+  { cat: "meat", emoji: "🍗", name: "全雞起家", pts: 26, msg: "吃全雞代表全家起家興旺！" },
+  { cat: "dry", emoji: "🥮", name: "步步高升糕", pts: 22, msg: "蘿蔔糕煎得金黃財運高升！" },
+  { cat: "dry", emoji: "🍡", name: "紅豆年糕", pts: 20, msg: "甜甜黏黏感情更加分！" },
+  { cat: "dry", emoji: "🍄", name: "頂級花菇", pts: 25, msg: "送禮自用都體面大方！" },
+  { cat: "dry", emoji: "🥜", name: "花生好事", pts: 18, msg: "好事會發生喜氣滿堂！" },
+  { cat: "dry", emoji: "🍬", name: "牛軋糖", pts: 20, msg: "茶几必擺甜在心裡！" },
+  { cat: "dry", emoji: "🌰", name: "栗子燒雞料", pts: 24, msg: "大吉大利年夜飯好搭檔！" },
+  { cat: "dry", emoji: "🍵", name: "迎春好茶", pts: 26, msg: "親友拜年泡茶最體面！" }
 ];
 
+// ===== 💀 擴充至 7 種壞掉/過期地雷商品 =====
 const ITEMS_BAD = [
-  { emoji: "🥀", name: "枯黃菜葉", pts: -15, msg: "哎呀！這把放太久啦～" },
+  { emoji: "🥀", name: "枯黃菜葉", pts: -15, msg: "哎呀！這把放太久枯掉啦～" },
   { emoji: "🐛", name: "蟲蛀果實", pts: -20, msg: "小心！裡面有菜蟲喔～" },
-  { emoji: "🧊", name: "解凍不鮮", pts: -25, msg: "這盤退冰太久了，別買！" }
+  { emoji: "🧊", name: "解凍不鮮", pts: -25, msg: "這盤退冰太久了，別買！" },
+  { emoji: "🦴", name: "挑剩魚骨", pts: -25, msg: "這是剩菜啦！睜大眼睛看！" },
+  { emoji: "🧃", name: "過期飲品", pts: -30, msg: "哎呀過期了！快放回去！" },
+  { emoji: "🤢", name: "發霉食材", pts: -35, msg: "發霉不能吃，扣錢扣很大！" },
+  { emoji: "🕷️", name: "受潮乾貨", pts: -30, msg: "長蟲受潮了，千萬別買！" }
 ];
 
 const STAGES = [
   {
-    level: 1, short: "早市", cnyShort: "年菜",
-    title: "第 1 關｜🌅 早市搶青菜", cnyTitle: "第 1 關｜🧧 採買年菜暖身",
-    desc: "記 2 樣菜＋鄰居急單＋最後 8 秒雙倍加碼，再玩 2 種趣味益智！",
+    level: 1, short: "早市", cnyShort: "年菜", cats: ["veg"],
+    title: "第 1 關｜🌅 早市蔬果百匯", cnyTitle: "第 1 關｜🧧 採買年菜暖身",
+    desc: "早市 12 種鮮蔬水果輪番登場！記 2 樣菜＋親子猜謎＋翻翻樂！",
     memoCount: 2, memoSeconds: 4.5, roundSeconds: 22,
-    spawnMs: 880, stayMs: 2450, badRate: 0.14, flashRate: 0.10, bonusRate: 0.12, magicRate: 0.08,
+    spawnMs: 880, stayMs: 2400, badRate: 0.16, flashRate: 0.10, bonusRate: 0.12, magicRate: 0.08,
     mathCount: 2, targetScore: 150
   },
   {
-    level: 2, short: "漁港", cnyShort: "海味",
+    level: 2, short: "漁港", cnyShort: "海味", cats: ["sea", "veg"],
     title: "第 2 關｜🐟 漁港搶鮮現撈", cnyTitle: "第 2 關｜🦞 年貨漁港搶鮮",
-    desc: "記 3 樣食材！會出現「一籃全收」與顧客急單，把握黃金 x2 時段！",
+    desc: "漁港生猛海鮮＋早市蔬果大集合！記 3 樣食材，小心過期地雷！",
     memoCount: 3, memoSeconds: 3.8, roundSeconds: 24,
-    spawnMs: 750, stayMs: 2050, badRate: 0.24, flashRate: 0.15, bonusRate: 0.12, magicRate: 0.10,
+    spawnMs: 740, stayMs: 2000, badRate: 0.25, flashRate: 0.15, bonusRate: 0.12, magicRate: 0.10,
     mathCount: 2, targetScore: 240
   },
   {
-    level: 3, short: "比價", cnyShort: "送禮",
-    title: "第 3 關｜⚖️ 精打細算比價王", cnyTitle: "第 3 關｜🎁 過年禮盒比價王",
-    desc: "搶限時爆品＋廚房猜料理／抓包帳單／超市優惠比價PK隨機登場！",
-    memoCount: 3, memoSeconds: 3.5, roundSeconds: 25,
-    spawnMs: 670, stayMs: 1850, badRate: 0.28, flashRate: 0.20, bonusRate: 0.13, magicRate: 0.10,
+    level: 3, short: "肉蛋", cnyShort: "肉品", cats: ["meat", "sea"],
+    title: "第 3 關｜🥩 生鮮肉品蛋奶鋪", cnyTitle: "第 3 關｜🍖 圍爐肉品禮盒",
+    desc: "全新肉品蛋奶＋海鮮登場！進階 8 格掀牌＋親子算數＋料理配對！",
+    memoCount: 3, memoSeconds: 3.4, roundSeconds: 25,
+    spawnMs: 650, stayMs: 1800, badRate: 0.30, flashRate: 0.18, bonusRate: 0.13, magicRate: 0.10,
     mathCount: 2, targetScore: 300
   },
   {
-    level: 4, short: "團購", cnyShort: "批發",
-    title: "第 4 關｜🛒 團購批發大戰", cnyTitle: "第 4 關｜🧨 辦年貨批發大戰",
-    desc: "記 4 樣食材！連對 5 次加碼＋3 關不重複趣味益智挑戰！",
-    memoCount: 4, memoSeconds: 3.2, roundSeconds: 26,
-    spawnMs: 580, stayMs: 1650, badRate: 0.34, flashRate: 0.20, bonusRate: 0.14, magicRate: 0.12,
+    level: 4, short: "乾貨", cnyShort: "南北", cats: ["dry", "meat", "veg"],
+    title: "第 4 關｜🍄 南北乾貨團購戰", cnyTitle: "第 4 關｜🧨 南北年貨批發戰",
+    desc: "記 4 樣南北貨與熟食！速度加快＋3 關不重複益智與親子同樂！",
+    memoCount: 4, memoSeconds: 3.1, roundSeconds: 26,
+    spawnMs: 560, stayMs: 1620, badRate: 0.35, flashRate: 0.20, bonusRate: 0.14, magicRate: 0.12,
     mathCount: 3, targetScore: 380
   },
   {
-    level: 5, short: "決賽", cnyShort: "圍爐",
-    title: "第 5 關｜👑 菜市場終極總決賽", cnyTitle: "第 5 關｜👑 除夕圍爐總決賽",
-    desc: "記 4 樣＋雙倍加碼券雨＋急單連發＋3 大隨機益智大考驗！",
+    level: 5, short: "決賽", cnyShort: "圍爐", cats: ["veg", "sea", "meat", "dry"],
+    title: "第 5 關｜👑 全市場終極總決賽", cnyTitle: "第 5 關｜👑 除夕圍爐總決賽",
+    desc: "全市場 30+ 種商品混戰＋7 種地雷干擾＋12 格高難度翻翻樂！",
     memoCount: 4, memoSeconds: 2.8, roundSeconds: 28,
-    spawnMs: 500, stayMs: 1500, badRate: 0.38, flashRate: 0.22, bonusRate: 0.16, magicRate: 0.12,
+    spawnMs: 490, stayMs: 1460, badRate: 0.40, flashRate: 0.22, bonusRate: 0.16, magicRate: 0.12,
     mathCount: 3, targetScore: 460
   }
 ];
@@ -1480,6 +1715,8 @@ let selectedLevel = unlockedLevel;
 let bestScore = Number(localStorage.getItem(STORAGE_KEYS.bestScore) || 0);
 
 let activeCfg = STAGES[0];
+let roundGoodPool = [];
+let recentMemoNames = [];
 let score = 0, memoryBonusTotal = 0, speedBonusTotal = 0, mathBonusTotal = 0;
 let memoryTargets = [], foundTargets = new Set();
 let timeLeft = 22, combo = 0, isPlaying = false, isPeeking = false;
@@ -1489,11 +1726,14 @@ let nextOrderInSec = 5;
 
 let memoTimer = null, countdownTimer = null, gameLoopTimer = null, peekTimer = null;
 let earlyClearTimer = null, mathAdvanceTimer = null;
-let flipPeekTimer = null, flipMismatchTimer = null;
-let mjTimer = null;
+let flipPeekTimer = null, flipMismatchTimer = null, flipTempTimers = [];
+let mjTimer = null, mjCallTimer = null;
 let promoPopupTimer = null, promoPopupCallback = null;
 let puzzleQueue = [], mathIndex = 0, mathLocked = false;
-let recentCompareIds = [], recentQuizIds = [], recentRecipeIds = [];
+let puzzleRoundCounter = 0;
+let recentCompareIds = [], recentQuizIds = [], recentRecipeIds = [], recentFlipKeys = [], recentKidsIds = [];
+let roundsSinceCompare = 2;
+let lastFlipSubMode = "";
 
 const LEDGER_CATS = [
   { label: "🥬 蔬菜", defaultItem: "青菜" },
@@ -1561,17 +1801,17 @@ function hidePromoPopupImmediate() {
 }
 
 // =======================================================
-// 🏮 雙版面主題套用
+// 🏮 雙版面主題套用（包含麻將桌商城置入名稱同步）
 // =======================================================
 function applyThemeUI() {
   document.body.classList.toggle("theme-cny", isCnyTheme);
   document.getElementById("headerTitle").innerText = isCnyTheme ? "🏮 辦年貨聰明挑菜王" : "🥬 菜市場聰明挑菜王";
   document.getElementById("themeToggleBtn").innerText = isCnyTheme ? "🥬 一般版" : "🏮 過年版";
-  document.getElementById("heroEmoji").innerText = isCnyTheme ? "🧧🏮🍲" : "🧠🥬🍳";
-  document.getElementById("heroTitle").innerText = isCnyTheme ? "迎新春・打生鮮麻將・6種益智" : "接急單・搶雙倍・6種趣味益智";
+  document.getElementById("heroEmoji").innerText = isCnyTheme ? "🧧🏮👨‍👩‍👧" : "🧠🥬👨‍👩‍👧";
+  document.getElementById("heroTitle").innerText = isCnyTheme ? "迎新春・打生鮮麻將・親子買年貨" : "五大市場攤位・親子同樂買菜王";
   document.getElementById("heroDesc").innerText = isCnyTheme
-    ? "過年辦年貨動動腦！新增「生鮮麻將」摸一圈，還有搶年菜＋猜年菜／翻翻樂／超市比價PK，喜氣又省錢！"
-    : "接鄰居急單＋黃金雙倍時段，再玩「配菜猜料理／翻翻樂／抓包算錯錢／湊免運／超市優惠PK」，好玩又實用！";
+    ? "過年大人小孩一起玩！4 組自選生鮮麻將＋親子猜謎＋3 種掀牌翻翻樂＋猜年菜，喜氣又好玩！"
+    : "五大攤位 30+ 商品輪番換，再玩「3種掀牌翻翻樂／親子互動猜謎／配菜猜料理／抓包算錯錢」，大人小孩一起玩！";
 
   const tabsEl = document.getElementById("modeTabs");
   const mjTabBtn = document.getElementById("tabMahjongBtn");
@@ -1588,8 +1828,8 @@ function applyThemeUI() {
 
   const safeMall = escHtml(SITE_CONFIG.mallName);
   document.getElementById("resultQuestBox").innerHTML = isCnyTheme
-    ? `🧨 <b>過年辦年貨這樣買最省！</b><br>剛剛算得這麼精準，實際採買年菜與禮盒時，「<b>${safeMall}</b>」生鮮團購最划算！快進去搶新春優惠吧！`
-    : `🔥 <b>精明媽媽都這樣買！</b><br>剛剛學會超市怎麼算折扣最省，想買便宜又新鮮的肉品海鮮，「<b>${safeMall}</b>」生鮮團購最划算！快進去看看今日優惠吧！`;
+    ? `🧨 <b>過年辦年貨這樣買最省！</b><br>剛剛買菜腦力滿分，實際採買年菜與禮盒時，「<b>${safeMall}</b>」生鮮團購最划算！快進去搶新春優惠吧！`
+    : `🔥 <b>精明媽媽都這樣買！</b><br>天天挑對好貨又省錢，想買便宜又新鮮的肉品海鮮，「<b>${safeMall}</b>」生鮮團購最划算！快進去看看今日優惠吧！`;
   document.getElementById("resultShopBtn").innerText = isCnyTheme
     ? `🧨 立即逛「${SITE_CONFIG.mallName}」辦年貨`
     : `🛍️ 立即逛「${SITE_CONFIG.mallName}」搶好康`;
@@ -1597,6 +1837,12 @@ function applyThemeUI() {
     ? `🏮 辦年貨缺海味或禮盒嗎？點下方去「${SITE_CONFIG.mallName}」挑好禮！`
     : `💬 想知道今天「${SITE_CONFIG.mallName}」有什麼超值好康？點下方立即逛逛！`;
   document.getElementById("ledgerOaBtn").innerText = `🛍️ 前往「${SITE_CONFIG.mallName}」`;
+
+  // 🛍️ 麻將桌置入團購商城名稱
+  const mjBrandEl = document.getElementById("mjMallBrandName");
+  if (mjBrandEl) mjBrandEl.innerText = SITE_CONFIG.mallName;
+  const mjResShopBtn = document.getElementById("mjResShopBtn");
+  if (mjResShopBtn) mjResShopBtn.innerText = `🛍️ 去「${SITE_CONFIG.mallName}」買年菜`;
 
   if (document.getElementById("screenStart").classList.contains("active")) {
     renderStageMap();
@@ -1714,8 +1960,8 @@ function playBell(freq, vol = 0.3, delay = 0, dur = 0.34) {
 function playSoftKick(vol = 0.38) {
   playToneNode(115, 48, 0.13, "sine", vol, 0);
 }
-function playWoodblock(freq = 680, vol = 0.18) {
-  playToneNode(freq, freq * 0.85, 0.055, "sine", vol, 0);
+function playWoodblock(freq = 680, vol = 0.18, delay = 0) {
+  playToneNode(freq, freq * 0.85, 0.055, "sine", vol, delay);
 }
 function playShaker(vol = 0.09, dur = 0.04) {
   if (!soundEnabled) return;
@@ -2069,7 +2315,7 @@ function showToast(msg) {
 }
 
 // =======================================================
-// 🧠 關卡進行：記憶清單 -> 九宮格（含急單 + 雙倍時段 + 魔法道具）
+// 🧠 關卡進行：依關卡換不同攤位商品池 -> 記憶清單 -> 九宮格
 // =======================================================
 function clearAllGameTimers() {
   stopBgBeat();
@@ -2081,7 +2327,10 @@ function clearAllGameTimers() {
   clearTimeout(mathAdvanceTimer);
   clearInterval(flipPeekTimer);
   clearTimeout(flipMismatchTimer);
+  flipTempTimers.forEach(t => clearTimeout(t));
+  flipTempTimers = [];
   clearTimeout(mjTimer);
+  clearTimeout(mjCallTimer);
   hidePromoPopupImmediate();
   document.querySelectorAll(".stall-cell").forEach(c => {
     if (c._hideTimer) clearTimeout(c._hideTimer);
@@ -2100,6 +2349,13 @@ function handleStartClick() {
   startLevel(selectedLevel);
 }
 
+function buildRoundGoodPool(cfg) {
+  const basePool = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
+  const catMatched = basePool.filter(it => cfg.cats.includes(it.cat));
+  const pool = catMatched.length >= 8 ? catMatched : basePool;
+  return [...pool].sort(() => Math.random() - 0.5);
+}
+
 function startLevel(lvl) {
   ensureAudioReady();
   clearAllGameTimers();
@@ -2114,9 +2370,16 @@ function startLevel(lvl) {
   nextOrderInSec = 4;
   foundTargets = new Set();
 
-  const goodPool = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
-  const shuffled = [...goodPool].sort(() => Math.random() - 0.5);
-  memoryTargets = shuffled.slice(0, activeCfg.memoCount);
+  roundGoodPool = buildRoundGoodPool(activeCfg);
+
+  let freshChoices = roundGoodPool.filter(it => !recentMemoNames.includes(it.name));
+  if (freshChoices.length < activeCfg.memoCount) {
+    recentMemoNames = [];
+    freshChoices = [...roundGoodPool];
+  }
+  memoryTargets = freshChoices.sort(() => Math.random() - 0.5).slice(0, activeCfg.memoCount);
+  memoryTargets.forEach(t => recentMemoNames.push(t.name));
+  if (recentMemoNames.length > 10) recentMemoNames = recentMemoNames.slice(-10);
 
   document.getElementById("memoLevelPill").innerText = getStageTitle(activeCfg);
   document.getElementById("memoSubText").innerHTML =
@@ -2172,7 +2435,7 @@ function updateOrderStripUI() {
 
 function triggerCustomerOrder() {
   if (!isPlaying || timeLeft <= 3) return;
-  const goodPool = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
+  const goodPool = roundGoodPool.length ? roundGoodPool : (isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL);
   const customers = ["鄰居陳媽媽", "巷口林阿姨", "樓上張婆婆", "團購主王媽", "美玲姐"];
   const item = pickOne(goodPool);
   const customer = pickOne(customers);
@@ -2250,7 +2513,7 @@ function beginPickingPhase() {
   gameLoopTimer = setInterval(() => {
     if (!isPlaying) return;
     const forceOrder = Boolean(rushOrder && Math.random() < 0.45);
-    const forceTarget = !forceOrder && foundTargets.size < memoryTargets.length && Math.random() < 0.42;
+    const forceTarget = !forceOrder && foundTargets.size < memoryTargets.length && Math.random() < 0.40;
     spawnItem(forceTarget, forceOrder);
 
     if (doubleRushActive && Math.random() < 0.8) {
@@ -2302,7 +2565,7 @@ function spawnItem(preferTarget = false, preferOrder = false) {
   const r = Math.random();
   let kind = "good", itemData, isTarget = false, isOrderItem = false, magicType = "";
 
-  const goodPool = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
+  const goodPool = roundGoodPool.length ? roundGoodPool : (isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL);
   const flashItem = isCnyTheme
     ? { emoji: "🧧", name: "限時年貨", pts: 40, msg: "🔥 搶到今日限時年貨爆品！超省！" }
     : { emoji: "🛒", name: "限時爆品", pts: 40, msg: "🔥 搶到今日限時特價爆品！超省！" };
@@ -2337,7 +2600,8 @@ function spawnItem(preferTarget = false, preferOrder = false) {
     kind = "flash"; itemData = flashItem;
   } else if (r < magicRate + activeCfg.bonusRate + rushBonus + activeCfg.flashRate + activeCfg.badRate) {
     kind = "bad";
-    const badPool = activeCfg.level === 1 ? ITEMS_BAD.slice(0, 2) : ITEMS_BAD;
+    const maxBadCount = Math.min(ITEMS_BAD.length, 2 + activeCfg.level);
+    const badPool = ITEMS_BAD.slice(0, maxBadCount);
     itemData = badPool[Math.floor(Math.random() * badPool.length)];
   } else {
     itemData = goodPool[Math.floor(Math.random() * goodPool.length)];
@@ -2506,7 +2770,7 @@ function spawnItem(preferTarget = false, preferOrder = false) {
   cell.appendChild(btn);
 
   const stay = (isOrderItem || kind === "bonus" || kind === "flash" || kind === "magic")
-    ? Math.max(1250, activeCfg.stayMs - 200)
+    ? Math.max(1220, activeCfg.stayMs - 200)
     : activeCfg.stayMs;
   cell._hideTimer = setTimeout(() => {
     if (cell.dataset.active === "1") {
@@ -2532,7 +2796,7 @@ function updateHud() {
 }
 
 // =======================================================
-// 🎲 6 大多元互動益智關引擎（超市同金額不同折扣 PK + 正中央彈跳置入）
+// 🎲 多元互動益智關引擎（親子互動＋3種掀牌翻翻樂＋減量比價）
 // =======================================================
 function finishPickingPhase() {
   isPlaying = false;
@@ -2548,14 +2812,161 @@ function pickOne(arr) {
 }
 
 function buildPuzzleQueue(lvl, count) {
-  const otherTypes = ["recipe_cook", "basket_exact", "receipt_check", "memory_flip", "market_quiz"]
+  puzzleRoundCounter++;
+  const selectedTypes = [];
+
+  // 1. 優先安排「掀牌蓋牌翻翻樂（3種變化）」與「👨‍👩‍👧 親子互動題庫」
+  if (puzzleRoundCounter === 1 || Math.random() < 0.85) {
+    selectedTypes.push("memory_flip");
+  }
+  if (puzzleRoundCounter === 1 || Math.random() < 0.80) {
+    selectedTypes.push("kids_coop");
+  }
+
+  // 2. 其他實用好玩小遊戲輪流搭配
+  const otherGames = ["recipe_cook", "basket_exact", "receipt_check", "market_quiz"]
     .sort(() => Math.random() - 0.5);
 
-  const selectedTypes = ["compare_vs", ...otherTypes.slice(0, Math.max(1, count - 1))];
-  return selectedTypes.sort(() => Math.random() - 0.5).map(t => createPuzzleData(t, lvl));
+  // 減少打折比較(compare_vs)：不強制出現，間隔2輪後最多 22% 機率出現一次
+  const allowCompare = roundsSinceCompare >= 2 && Math.random() < 0.22;
+  if (allowCompare && selectedTypes.length < count) {
+    selectedTypes.push("compare_vs");
+    roundsSinceCompare = 0;
+  } else {
+    roundsSinceCompare++;
+  }
+
+  for (const t of otherGames) {
+    if (selectedTypes.length >= count) break;
+    if (!selectedTypes.includes(t)) selectedTypes.push(t);
+  }
+
+  return selectedTypes.slice(0, count).sort(() => Math.random() - 0.5).map(t => createPuzzleData(t, lvl));
 }
 
 function createPuzzleData(type, lvl) {
+  if (type === "kids_coop") {
+    // 👨‍👩‍👧 親子同樂互動題庫（14 題不重複，適合爸媽/阿公阿嬤唸給小朋友一起猜！）
+    const kidsBank = [
+      {
+        id: "kc1",
+        q: "猜猜看！哪一種蔬菜是長在「泥土裡面」，像橘色的小火箭？",
+        ans: { e: "🥕", n: "紅蘿蔔" },
+        wrongs: [{ e: "🥬", n: "高麗菜" }, { e: "🍅", n: "牛番茄" }, { e: "🌽", n: "甜玉米" }],
+        exp: "紅蘿蔔是埋在土裡長大的根莖類蔬菜喔！"
+      },
+      {
+        id: "kc2",
+        q: "媽媽買了 🍎🍎🍎（3顆蘋果）和 🍌🍌（2根香蕉），袋子裡一共有幾樣水果？",
+        ans: { e: "5️⃣", n: "5 樣" },
+        wrongs: [{ e: "3️⃣", n: "3 樣" }, { e: "4️⃣", n: "4 樣" }, { e: "6️⃣", n: "6 樣" }],
+        exp: "3 ＋ 2 ＝ 5 樣！寶貝數得好清楚！"
+      },
+      {
+        id: "kc3",
+        q: "外面綠綠有黑色條紋、切開紅通通又有黑籽，夏天吃最消暑的水果是？",
+        ans: { e: "🍉", n: "大西瓜" },
+        wrongs: [{ e: "🍍", n: "金鑽鳳梨" }, { e: "🍌", n: "北蕉" }, { e: "🍊", n: "大橘子" }],
+        exp: "大西瓜夏天冰冰吃最涼快啦！"
+      },
+      {
+        id: "kc4",
+        q: "甜甜的「蜂蜜 🍯」，是哪一種小昆蟲每天飛來飛去採花蜜做出來的呢？",
+        ans: { e: "🐝", n: "小蜜蜂" },
+        wrongs: [{ e: "🦋", n: "花蝴蝶" }, { e: "🐜", n: "小螞蟻" }, { e: "🐞", n: "小瓢蟲" }],
+        exp: "嗡嗡嗡～勤勞的小蜜蜂採花蜜做蜂蜜喔！"
+      },
+      {
+        id: "kc5",
+        q: "猜猜我是誰：頭頂戴著像皇冠一樣刺刺的綠葉子，吃起來酸甜多汁的是？",
+        ans: { e: "🍍", n: "金鑽鳳梨" },
+        wrongs: [{ e: "🍎", n: "富士蘋果" }, { e: "🍇", n: "紫葡萄" }, { e: "🍌", n: "香蕉" }],
+        exp: "鳳梨台語叫做「旺來」，戴著綠皇冠超可愛！"
+      },
+      {
+        id: "kc6",
+        q: "多吃橘紅色的「紅蘿蔔 🥕」，對小朋友身體哪裡最有幫助呢？",
+        ans: { e: "👀", n: "保護眼睛" },
+        wrongs: [{ e: "👂", n: "耳朵變大" }, { e: "🦵", n: "跑得像車快" }, { e: "😴", n: "馬上想睡覺" }],
+        exp: "紅蘿蔔有滿滿維生素 A，可以保護眼睛亮晶晶！"
+      },
+      {
+        id: "kc7",
+        q: "買一串 30 元的香蕉 🍌，拿 50 元硬幣給老闆，老闆要找回多少元？",
+        ans: { e: "🪙", n: "20 元" },
+        wrongs: [{ e: "🪙", n: "10 元" }, { e: "🪙", n: "30 元" }, { e: "🪙", n: "40 元" }],
+        exp: "50 － 30 ＝ 20 元！寶貝以後可以幫忙付錢囉！"
+      },
+      {
+        id: "kc8",
+        q: "白白嫩嫩、方方正正的「板豆腐 🧈」，是用什麼豆子做出來的？",
+        ans: { e: "🫘", n: "黃豆" },
+        wrongs: [{ e: "🥜", n: "花生" }, { e: "🌽", n: "玉米" }, { e: "🌰", n: "栗子" }],
+        exp: "豆腐和豆漿都是營養滿滿的黃豆變出來的喔！"
+      },
+      {
+        id: "kc9",
+        q: "長耳朵的小兔子 🐰 最喜歡啃哪一種脆脆甜甜的蔬菜？",
+        ans: { e: "🥕", n: "紅蘿蔔" },
+        wrongs: [{ e: "🌶️", n: "朝天椒" }, { e: "🧄", n: "大蒜頭" }, { e: "🧅", n: "生洋蔥" }],
+        exp: "小兔子最愛喀滋喀滋啃紅蘿蔔了！"
+      },
+      {
+        id: "kc10",
+        q: "1 盒雞蛋有 4 顆 🥚🥚🥚🥚，媽媽買了 2 盒，總共有幾顆雞蛋？",
+        ans: { e: "8️⃣", n: "8 顆" },
+        wrongs: [{ e: "6️⃣", n: "6 顆" }, { e: "4️⃣", n: "4 顆" }, { e: "🔟", n: "10 顆" }],
+        exp: "4 ＋ 4 ＝ 8 顆！親子合作算得超快！"
+      },
+      {
+        id: "kc11",
+        q: "買完菜回家準備吃飯前，小朋友要先做什麼事情才衛生呢？",
+        ans: { e: "🧼", n: "用肥皂洗手" },
+        wrongs: [{ e: "📺", n: "先看電視" }, { e: "👟", n: "穿鞋踩沙發" }, { e: "🎮", n: "馬上玩玩具" }],
+        exp: "先用肥皂搓搓手，把細菌洗光光再吃飯喔！"
+      },
+      {
+        id: "kc12",
+        q: "過年吃紅通通的「蘋果 🍎」，代表祝福全家人什麼好兆頭呢？",
+        ans: { e: "🕊️", n: "平平安安" },
+        wrongs: [{ e: "🏃", n: "跑得最快" }, { e: "😴", n: "天天睡懶覺" }, { e: "☔", n: "天天下大雨" }],
+        exp: "蘋果的「蘋」就是平安，祝全家人平平安安！"
+      },
+      {
+        id: "kc13",
+        q: "做小朋友最愛的香甜「玉米濃湯」，一定要放哪兩樣食材呢？",
+        ans: { e: "🌽🥛", n: "玉米和牛奶" },
+        wrongs: [{ e: "🍌🌶️", n: "香蕉和辣椒" }, { e: "🍉🧄", n: "西瓜和大蒜" }, { e: "🍎🦴", n: "蘋果和魚骨" }],
+        exp: "甜玉米加上香濃牛奶，喝起來暖呼呼超好喝！"
+      },
+      {
+        id: "kc14",
+        q: "爸爸夾了 3 隻大白蝦 🦐🦐🦐，寶貝又夾了 4 隻，盤子共有幾隻蝦？",
+        ans: { e: "7️⃣", n: "7 隻" },
+        wrongs: [{ e: "5️⃣", n: "5 隻" }, { e: "6️⃣", n: "6 隻" }, { e: "9️⃣", n: "9 隻" }],
+        exp: "3 ＋ 4 ＝ 7 隻大白蝦，全家一起吃最幸福！"
+      }
+    ];
+
+    let candidates = kidsBank.filter(k => !recentKidsIds.includes(k.id));
+    if (!candidates.length) { recentKidsIds = []; candidates = kidsBank; }
+    const pick = pickOne(candidates);
+    recentKidsIds.push(pick.id);
+    if (recentKidsIds.length > 8) recentKidsIds.shift();
+
+    const options = [{ ...pick.ans, isRight: true }, ...pick.wrongs.map(w => ({ ...w, isRight: false }))]
+      .sort(() => Math.random() - 0.5);
+
+    return {
+      type: "kids_coop",
+      tag: "👨‍👩‍👧 親子同樂互動題",
+      q: pick.q,
+      ansName: pick.ans.n,
+      exp: pick.exp,
+      options
+    };
+  }
+
   if (type === "compare_vs") {
     const normalBank = [
       {
@@ -2577,28 +2988,10 @@ function createPuzzleData(type, lvl) {
         tip: "「第 2 件 1 折」等於兩件 55 折 ($110)，比「2 件 6 折」($120) 省更多！"
       },
       {
-        id: "v_half", emoji: "🐟", item: "挪威厚切鮭魚", qty: 2, unit: "片", unitPrice: 200,
-        aPromo: "第 2 片半價", aTotal: 300,
-        bPromo: "2 片打 7 折", bTotal: 280,
-        tip: "「第 2 件半價」等於打 75 折，直接「打 7 折」更便宜！"
-      },
-      {
         id: "v_buy2get1", emoji: "🥟", item: "冷凍手工水餃", qty: 3, unit: "包", unitPrice: 120,
         aPromo: "買 2 送 1", aTotal: 240,
         bPromo: "3 包打 7 折", bTotal: 252,
         tip: "「買 2 送 1」大約等於打 67 折，比「打 7 折」還省喔！"
-      },
-      {
-        id: "v_buy3get1", emoji: "🥓", item: "精選五花肉片", qty: 4, unit: "盒", unitPrice: 150,
-        aPromo: "買 3 送 1", aTotal: 450,
-        bPromo: "4 盒打 7 折", bTotal: 420,
-        tip: "「買 3 送 1」等於打 75 折，看到「打 7 折」就直接拿 7 折！"
-      },
-      {
-        id: "v_60off", emoji: "🍗", item: "去骨雞腿排", qty: 2, unit: "包", unitPrice: 150,
-        aPromo: "第 2 包 6 折", aTotal: 240,
-        bPromo: "2 包現折 $70", bTotal: 230,
-        tip: "「第 2 件 6 折」其實等於兩件打 8 折（只省 $60），「現折 $70」比較划算！"
       },
       {
         id: "v_coupon", emoji: "🧻", item: "抽取式衛生紙", qty: 2, unit: "串", unitPrice: 200,
@@ -2619,18 +3012,6 @@ function createPuzzleData(type, lvl) {
         aPromo: "加 1 元多 1 盒", aTotal: 401,
         bPromo: "2 盒打 55 折", bTotal: 440,
         tip: "「加 1 元多 1 件」幾乎對半 5 折 ($401)，比「打 55 折」($440) 超值太多！"
-      },
-      {
-        id: "vc_hamper", emoji: "🎁", item: "新春年菜禮盒", qty: 1, unit: "組", unitPrice: 1500,
-        aPromo: "滿千折百（折$100）", aTotal: 1400,
-        bPromo: "全組直接打 9 折", bTotal: 1350,
-        tip: "買到 $1500 時，「滿千折百」只少 $100，「全組 9 折」直接少 $150 最省！"
-      },
-      {
-        id: "vc_sausage", emoji: "🍖", item: "古早味香腸", qty: 4, unit: "包", unitPrice: 150,
-        aPromo: "買 3 送 1", aTotal: 450,
-        bPromo: "4 包現折 $180", bTotal: 420,
-        tip: "「買 3 送 1」只折 1 包 ($150)，直接「現折 $180」比較便宜！"
       }
     ];
 
@@ -2639,7 +3020,7 @@ function createPuzzleData(type, lvl) {
     if (!candidates.length) { recentCompareIds = []; candidates = bank; }
     const pick = pickOne(candidates);
     recentCompareIds.push(pick.id);
-    if (recentCompareIds.length > 6) recentCompareIds.shift();
+    if (recentCompareIds.length > 5) recentCompareIds.shift();
 
     const origTotal = pick.unitPrice * pick.qty;
     const baseSub = pick.qty === 1
@@ -2648,11 +3029,9 @@ function createPuzzleData(type, lvl) {
     const opt1 = { promo: pick.aPromo, total: pick.aTotal, baseSub };
     const opt2 = { promo: pick.bPromo, total: pick.bTotal, baseSub };
     const swap = Math.random() < 0.5;
-    const leftOpt = swap ? opt2 : opt1;
-    const rightOpt = swap ? opt1 : opt2;
     const cards = [
-      { label: "🅰️ 優惠 A", ...leftOpt },
-      { label: "🅱️ 優惠 B", ...rightOpt }
+      { label: "🅰️ 優惠 A", ...(swap ? opt2 : opt1) },
+      { label: "🅱️ 優惠 B", ...(swap ? opt1 : opt2) }
     ];
     return {
       type: "compare_vs",
@@ -2661,7 +3040,6 @@ function createPuzzleData(type, lvl) {
       item: pick.item,
       qty: pick.qty,
       unit: pick.unit,
-      unitPrice: pick.unitPrice,
       origTotal,
       tip: pick.tip,
       cards
@@ -2675,19 +3053,23 @@ function createPuzzleData(type, lvl) {
       { id: "r3", ings: ["🍍 鳳梨", "🦐 新鮮蝦仁"], ans: { e: "🍤", n: "鳳梨蝦球" }, wrongs: [{ e: "🍖", n: "紅燒肉" }, { e: "🍲", n: "酸菜白肉鍋" }, { e: "🥬", n: "炒高麗菜" }] },
       { id: "r4", ings: ["🌿 九層塔", "🍆 紫茄子"], ans: { e: "🍆", n: "塔香茄子" }, wrongs: [{ e: "🍲", n: "薑母鴨" }, { e: "🥚", n: "蒸蛋" }, { e: "🐟", n: "紅燒魚" }] },
       { id: "r5", ings: ["🐟 鮮魚塊", "🥣 味噌", "🧈 板豆腐"], ans: { e: "🍲", n: "味噌鮮魚湯" }, wrongs: [{ e: "🍛", n: "咖哩雞" }, { e: "🥩", n: "滷牛腱" }, { e: "🥬", n: "蒜炒空心菜" }] },
-      { id: "r6", ings: ["🦪 鮮蚵", "🥬 小白菜", "🥚 雞蛋"], ans: { e: "🥞", n: "台式蚵仔煎" }, wrongs: [{ e: "🍲", n: "羊肉爐" }, { e: "🍗", n: "三杯雞" }, { e: "🥟", n: "紅油抄手" }] }
+      { id: "r6", ings: ["🦪 鮮蚵", "🥬 小白菜", "🥚 雞蛋"], ans: { e: "🥞", n: "台式蚵仔煎" }, wrongs: [{ e: "🍲", n: "羊肉爐" }, { e: "🍗", n: "三杯雞" }, { e: "🥟", n: "紅油抄手" }] },
+      { id: "r7", ings: ["🦑 澎湖軟絲", "🥬 西芹", "🌶️ 辣椒"], ans: { e: "🦑", n: "西芹炒軟絲" }, wrongs: [{ e: "🍳", n: "蘿蔔糕" }, { e: "🍲", n: "藥燉排骨" }, { e: "🥗", n: "和風生菜" }] },
+      { id: "r8", ings: ["🍗 去骨雞腿", "🍄 新社香菇", "🌰 甘栗"], ans: { e: "🍲", n: "香菇栗子雞湯" }, wrongs: [{ e: "🍤", n: "月亮蝦餅" }, { e: "🥟", n: "鍋貼" }, { e: "🐟", n: "糖醋黃魚" }] },
+      { id: "r9", ings: ["🥬 高麗菜", "🥩 梅花絞肉", "🥟 水餃皮"], ans: { e: "🥟", n: "高麗菜水餃" }, wrongs: [{ e: "🍲", n: "麻油腰花" }, { e: "🥩", n: "黑胡椒牛排" }, { e: "🍰", n: "海綿蛋糕" }] }
     ];
     const cnyRecipes = [
       { id: "rc1", ings: ["🥬 蒜苗", "🥓 臘肉"], ans: { e: "🥓", n: "蒜苗炒臘肉" }, wrongs: [{ e: "🍲", n: "四神湯" }, { e: "🍤", n: "鳳梨蝦球" }, { e: "🥚", n: "番茄炒蛋" }] },
       { id: "rc2", ings: ["🦪 乾干貝", "🐷 豬腳", "🌰 栗子"], ans: { e: "🍲", n: "富貴佛跳牆" }, wrongs: [{ e: "🥬", n: "燙青菜" }, { e: "🍳", n: "蔥花蛋" }, { e: "🍝", n: "炒麵" }] },
-      { id: "rc3", ings: ["🥬 大白菜", "🍖 紅燒肉丸"], ans: { e: "🥘", n: "紅燒獅子頭" }, wrongs: [{ e: "🐟", n: "煎白帶魚" }, { e: "🥞", n: "蘿蔔糕" }, { e: "🥗", n: "和風沙拉" }] }
+      { id: "rc3", ings: ["🥬 大白菜", "🍖 紅燒肉丸"], ans: { e: "🥘", n: "紅燒獅子頭" }, wrongs: [{ e: "🐟", n: "煎白帶魚" }, { e: "🥞", n: "蘿蔔糕" }, { e: "🥗", n: "和風沙拉" }] },
+      { id: "rc4", ings: ["🦀 肥美紅蟳", "🍚 糯米飯", "🍄 香菇"], ans: { e: "🦀", n: "紅蟳米糕" }, wrongs: [{ e: "🥟", n: "鮮肉湯圓" }, { e: "🍳", n: "菜脯蛋" }, { e: "🍗", n: "椒麻雞" }] }
     ];
     const bank = isCnyTheme ? [...cnyRecipes, ...normalRecipes] : normalRecipes;
     let candidates = bank.filter(r => !recentRecipeIds.includes(r.id));
     if (!candidates.length) { recentRecipeIds = []; candidates = bank; }
     const pick = pickOne(candidates);
     recentRecipeIds.push(pick.id);
-    if (recentRecipeIds.length > 5) recentRecipeIds.shift();
+    if (recentRecipeIds.length > 6) recentRecipeIds.shift();
 
     const options = [{ ...pick.ans, isRight: true }, ...pick.wrongs.map(w => ({ ...w, isRight: false }))]
       .sort(() => Math.random() - 0.5);
@@ -2695,20 +3077,13 @@ function createPuzzleData(type, lvl) {
   }
 
   if (type === "basket_exact") {
-    const goods = isCnyTheme
-      ? [
-          { e: "🍊", n: "大吉柑", p: 35 }, { e: "🥟", n: "金元寶", p: 45 },
-          { e: "🥬", n: "長年菜", p: 25 }, { e: "🍖", n: "香腸", p: 65 },
-          { e: "🐟", n: "鮮魚", p: 80 },   { e: "🍬", n: "牛軋糖", p: 50 },
-          { e: "🍄", n: "香菇", p: 40 },   { e: "🦐", n: "明蝦", p: 95 }
-        ]
-      : [
-          { e: "🥬", n: "高麗菜", p: 35 }, { e: "🍅", n: "牛番茄", p: 45 },
-          { e: "🌽", n: "甜玉米", p: 25 }, { e: "🥚", n: "雞蛋", p: 55 },
-          { e: "🐟", n: "鮮魚", p: 80 },   { e: "🥩", n: "梅花肉", p: 65 },
-          { e: "🥕", n: "紅蘿蔔", p: 20 }, { e: "🦐", n: "白蝦", p: 90 }
-        ];
-    const pool = [...goods].sort(() => Math.random() - 0.5).slice(0, 6);
+    const baseSource = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
+    const pricePool = [25, 30, 35, 45, 50, 55, 65, 75, 80, 95, 110];
+    const pool = [...baseSource].sort(() => Math.random() - 0.5).slice(0, 6).map((g, i) => ({
+      e: g.emoji,
+      n: g.name,
+      p: pricePool[(i * 2 + Math.floor(Math.random() * 3)) % pricePool.length]
+    }));
     const pickCount = lvl >= 3 ? 3 : 2;
     const solutionIndices = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, pickCount);
     const target = solutionIndices.reduce((s, idx) => s + pool[idx].p, 0);
@@ -2716,16 +3091,18 @@ function createPuzzleData(type, lvl) {
   }
 
   if (type === "receipt_check") {
-    const names = isCnyTheme
-      ? [["🥬", "長年菜"], ["🐟", "黃金鯧"], ["🍖", "臘肉香腸"], ["🍊", "吉利桶柑"], ["🍄", "乾香菇"]]
-      : [["🥬", "高麗菜"], ["🐟", "現撈鮮魚"], ["🥚", "土雞蛋"], ["🥩", "梅花肉"], ["🌽", "甜玉米"]];
-    const picked = [...names].sort(() => Math.random() - 0.5).slice(0, 3);
-    const rows = picked.map(([e, n]) => ({
-      e, n, p: pickOne([25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 110, 120])
+    const baseSource = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
+    const rowCount = lvl >= 3 ? 4 : 3;
+    const picked = [...baseSource].sort(() => Math.random() - 0.5).slice(0, rowCount);
+    const priceList = lvl >= 3
+      ? [25, 35, 38, 45, 48, 55, 65, 72, 85, 95, 115, 125]
+      : [25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 110, 120];
+    const rows = picked.map(it => ({
+      e: it.emoji, n: it.name, p: pickOne(priceList)
     }));
     const realSum = rows.reduce((s, r) => s + r.p, 0);
     const mode = pickOne(["over", "exact", "under"]);
-    const diff = mode === "exact" ? 0 : (mode === "over" ? pickOne([10, 20, 30]) : -pickOne([10, 20]));
+    const diff = mode === "exact" ? 0 : (mode === "over" ? pickOne([10, 15, 20, 30]) : -pickOne([10, 15, 20]));
     return {
       type: "receipt_check",
       tag: "🧾 抓包！老闆有沒有算錯？",
@@ -2737,23 +3114,115 @@ function createPuzzleData(type, lvl) {
   }
 
   if (type === "memory_flip") {
-    const pool = isCnyTheme
-      ? [["🧧", "紅包"], ["🍲", "佛跳牆"], ["🍊", "大吉柑"], ["🥟", "金元寶"], ["🐟", "年年有餘"]]
-      : [["🥬", "高麗菜"], ["🍅", "牛番茄"], ["🦐", "大白蝦"], ["🐟", "現撈魚"], ["🌽", "甜玉米"]];
-    const chosen = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+    // 🔄 輪流切換 3 種不同的掀牌蓋牌玩法組合，且商品完全不重複！
+    const subModes = ["classic_pairs", "dish_match", "treasure_hunt"].filter(m => m !== lastFlipSubMode);
+    const subMode = pickOne(subModes);
+    lastFlipSubMode = subMode;
+
+    const fullCatalog = isCnyTheme
+      ? [...ITEMS_GOOD_CNY, ...ITEMS_GOOD_NORMAL.slice(0, 8)]
+      : ITEMS_GOOD_NORMAL;
+
+    if (subMode === "dish_match") {
+      const dishPairBank = [
+        { key: "dm1", ing: ["🍅", "牛番茄"], dish: ["🍳", "番茄炒蛋"] },
+        { key: "dm2", ing: ["🍍", "金鑽鳳梨"], dish: ["🍤", "鳳梨蝦球"] },
+        { key: "dm3", ing: ["🌽", "甜玉米"], dish: ["🍲", "玉米排骨湯"] },
+        { key: "dm4", ing: ["🐟", "鮮魚塊"], dish: ["🥣", "味噌魚湯"] },
+        { key: "dm5", ing: ["🍆", "紫茄子"], dish: ["🥘", "塔香茄子"] },
+        { key: "dm6", ing: ["🦪", "東石鮮蚵"], dish: ["🥞", "台式蚵仔煎"] },
+        { key: "dm7", ing: ["🥬", "高麗菜"], dish: ["🥟", "高麗菜水餃"] },
+        { key: "dm8", ing: ["🍗", "去骨雞腿"], dish: ["🍄", "香菇雞湯"] },
+        { key: "dm9", ing: ["🥓", "臘肉"], dish: ["🥬", "蒜苗炒臘肉"] },
+        { key: "dm10", ing: ["🦀", "肥美紅蟳"], dish: ["🍚", "紅蟳米糕"] },
+        { key: "dm11", ing: ["🥚", "土雞蛋"], dish: ["🍮", "焦糖布丁"] },
+        { key: "dm12", ing: ["🍎", "富士蘋果"], dish: ["🥧", "香酥蘋果派"] }
+      ];
+      const pairCount = lvl >= 3 ? 4 : 3;
+      let avail = dishPairBank.filter(x => !recentFlipKeys.includes(x.key));
+      if (avail.length < pairCount) { recentFlipKeys = []; avail = dishPairBank; }
+      const chosen = [...avail].sort(() => Math.random() - 0.5).slice(0, pairCount);
+      chosen.forEach(x => recentFlipKeys.push(x.key));
+      if (recentFlipKeys.length > 10) recentFlipKeys = recentFlipKeys.slice(-10);
+
+      const cards = [];
+      chosen.forEach(item => {
+        cards.push({ pairKey: item.key, role: "ing", e: item.ing[0], n: item.ing[1] });
+        cards.push({ pairKey: item.key, role: "dish", e: item.dish[0], n: item.dish[1] });
+      });
+      return {
+        type: "memory_flip",
+        subMode: "dish_match",
+        tag: "🍳 食材⇄料理配對翻翻樂",
+        cols: pairCount === 4 ? 4 : 3,
+        pairCount,
+        peekSec: lvl >= 4 ? 3 : 4,
+        cards: cards.sort(() => Math.random() - 0.5)
+      };
+    }
+
+    if (subMode === "treasure_hunt") {
+      const targetCount = lvl >= 4 ? 4 : 3;
+      const badCount = 2;
+      const decoyCount = 9 - targetCount - badCount;
+
+      let avail = fullCatalog.filter(it => !recentFlipKeys.includes(it.name));
+      if (avail.length < targetCount + decoyCount) { recentFlipKeys = []; avail = [...fullCatalog]; }
+      const shuffledGood = [...avail].sort(() => Math.random() - 0.5);
+      const targets = shuffledGood.slice(0, targetCount);
+      const decoys = shuffledGood.slice(targetCount, targetCount + decoyCount);
+      const bads = [...ITEMS_BAD].sort(() => Math.random() - 0.5).slice(0, badCount);
+
+      targets.forEach(t => recentFlipKeys.push(t.name));
+      if (recentFlipKeys.length > 10) recentFlipKeys = recentFlipKeys.slice(-10);
+
+      const cards = [
+        ...targets.map(t => ({ kind: "target", key: t.name, e: t.emoji, n: t.name })),
+        ...decoys.map(d => ({ kind: "decoy", key: d.name, e: d.emoji, n: d.name })),
+        ...bads.map(b => ({ kind: "bad", key: b.name, e: b.emoji, n: b.name }))
+      ].sort(() => Math.random() - 0.5);
+
+      return {
+        type: "memory_flip",
+        subMode: "treasure_hunt",
+        tag: "🔍 尋寶避雷翻翻樂",
+        cols: 3,
+        targets: targets.map(t => ({ e: t.emoji, n: t.name })),
+        peekSec: lvl >= 4 ? 3 : 4,
+        cards
+      };
+    }
+
+    const pairCount = lvl >= 5 ? 6 : (lvl >= 3 ? 4 : 3);
+    let avail = fullCatalog.filter(it => !recentFlipKeys.includes(it.name));
+    if (avail.length < pairCount) { recentFlipKeys = []; avail = [...fullCatalog]; }
+    const chosen = [...avail].sort(() => Math.random() - 0.5).slice(0, pairCount);
+    chosen.forEach(it => recentFlipKeys.push(it.name));
+    if (recentFlipKeys.length > 12) recentFlipKeys = recentFlipKeys.slice(-12);
+
     const cards = [...chosen, ...chosen]
-      .map(([e, n], idx) => ({ id: idx, pairKey: n, e, n }))
+      .map((it, idx) => ({ id: idx, pairKey: it.name, e: it.emoji, n: it.name }))
       .sort(() => Math.random() - 0.5);
-    return { type: "memory_flip", tag: "🃏 買菜記憶翻翻樂", cards };
+
+    return {
+      type: "memory_flip",
+      subMode: "classic_pairs",
+      tag: `🃏 買菜翻翻樂（${pairCount}組挑戰）`,
+      cols: pairCount >= 4 ? 4 : 3,
+      pairCount,
+      peekSec: lvl >= 5 ? 3 : 4,
+      cards
+    };
   }
 
-  // market_quiz
+  // market_quiz (⭕❌)
   const quizNormal = [
     { id: "q1", text: "挑鮮魚時，魚眼「清澈透亮」、魚鰓鮮紅才新鮮！", ans: true, exp: "沒錯！眼珠混濁代表放比較久囉！" },
     { id: "q2", text: "同體積的高麗菜，拿起來「越輕」代表裡面越飽滿扎實！", ans: false, exp: "相反喔！挑高麗菜要選「沉甸甸」的才清脆多汁！" },
     { id: "q3", text: "買商品看到「買 2 送 1」，大約等於打 67 折！", ans: true, exp: "沒錯！付 2 份錢拿 3 份，2 ÷ 3 ≈ 0.67 折超划算！" },
     { id: "q4", text: "挑選紅蘿蔔時，表皮「越光滑無鬚根、拿起來有重量」較甜！", ans: true, exp: "沒錯！有太多鬚根的通常偏老或纖維粗。" },
-    { id: "q5", text: "雞蛋表面洗得越光滑發亮，代表在常溫下可以放越久！", ans: false, exp: "洗選蛋保護膜洗掉了，買回家記得要冰冰箱喔！" }
+    { id: "q5", text: "雞蛋表面洗得越光滑發亮，代表在常溫下可以放越久！", ans: false, exp: "洗選蛋保護膜洗掉了，買回家記得要冰冰箱喔！" },
+    { id: "q6", text: "挑白蝦時，蝦頭跟蝦身「緊緊相連、沒發黑」才新鮮！", ans: true, exp: "答對了！蝦頭鬆脫發黑代表不新鮮囉！" }
   ];
   const quizCny = [
     { id: "qc1", text: "除夕圍爐吃「長年菜（芥菜）」，象徵長命百歲、苦盡甘來！", ans: true, exp: "沒錯！整株不切斷咬著吃最吉祥！" },
@@ -2778,6 +3247,8 @@ function renderCurrentPuzzle() {
   clearTimeout(mathAdvanceTimer);
   clearInterval(flipPeekTimer);
   clearTimeout(flipMismatchTimer);
+  flipTempTimers.forEach(t => clearTimeout(t));
+  flipTempTimers = [];
   hidePromoPopupImmediate();
 
   const p = puzzleQueue[mathIndex];
@@ -2788,6 +3259,30 @@ function renderCurrentPuzzle() {
   const headline = document.getElementById("puzzleHeadline");
   const body = document.getElementById("puzzleBody");
   body.innerHTML = "";
+
+  if (p.type === "kids_coop") {
+    headline.innerHTML = `爸爸媽媽／阿公阿嬤唸給小朋友一起猜！`;
+    const banner = document.createElement("div");
+    banner.className = "kids-banner";
+    banner.innerHTML = `
+      <div class="kids-badge">🎈 親子同樂時間・一起選答案</div>
+      <div class="kids-q-txt">${escHtml(p.q)}</div>
+    `;
+    body.appendChild(banner);
+
+    const grid = document.createElement("div");
+    grid.className = "kids-opts";
+    p.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "kids-opt-btn";
+      btn.dataset.right = opt.isRight ? "1" : "0";
+      btn.innerHTML = `<span class="ke">${opt.e}</span><span>${escHtml(opt.n)}</span>`;
+      btn.onclick = () => handleKidsPick(btn, opt, p, grid);
+      grid.appendChild(btn);
+    });
+    body.appendChild(grid);
+    return;
+  }
 
   if (p.type === "compare_vs") {
     headline.innerHTML = `【${escHtml(p.item)}】${p.qty}${p.unit}（原價共 <b>$${p.origTotal}</b>），選哪種優惠最省？`;
@@ -2971,89 +3466,7 @@ function renderCurrentPuzzle() {
   }
 
   if (p.type === "memory_flip") {
-    headline.innerHTML = `記住位置！翻出 <b>3 對一樣的食材</b>`;
-    const status = document.createElement("div");
-    status.className = "flip-status";
-    status.innerText = "👀 快記住！3 秒後蓋牌...";
-    body.appendChild(status);
-
-    const grid = document.createElement("div");
-    grid.className = "flip-grid";
-    const cardEls = [];
-    let isPeekingPhase = true;
-    let firstIdx = null;
-    let flipLocked = false;
-    let matchedCount = 0;
-
-    p.cards.forEach((c, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "flip-card open";
-      btn.innerHTML = `<div>${c.e}</div><div class="fn">${c.n}</div>`;
-      btn.onclick = () => {
-        if (isPeekingPhase || flipLocked || mathLocked) return;
-        if (btn.classList.contains("matched") || idx === firstIdx) return;
-
-        playTone("tap");
-        btn.classList.add("open");
-        btn.innerHTML = `<div>${c.e}</div><div class="fn">${c.n}</div>`;
-
-        if (firstIdx === null) {
-          firstIdx = idx;
-          return;
-        }
-
-        const prevIdx = firstIdx;
-        firstIdx = null;
-        if (p.cards[prevIdx].pairKey === c.pairKey) {
-          btn.classList.add("matched");
-          cardEls[prevIdx].classList.add("matched");
-          matchedCount++;
-          playTone("target");
-          status.innerText = `✨ 配對成功 ${matchedCount} / 3 對！`;
-          if (matchedCount === 3) {
-            mathLocked = true;
-            mathBonusTotal += 50;
-            score += 50;
-            playTone("bonus");
-            showCenteredPromoPopup({
-              badgeText: `🎉 記憶力超群！全數配對 +50 元`,
-              detailHtml: `3 對新鮮食材全部一秒找齊，媽媽腦力 100 分！`,
-              btnText: getNextMathBtnLabel(),
-              onConfirm: advanceMathQuestion,
-              autoMs: 2800
-            });
-          }
-        } else {
-          flipLocked = true;
-          flipMismatchTimer = setTimeout(() => {
-            [btn, cardEls[prevIdx]].forEach(el => {
-              el.classList.remove("open");
-              el.innerHTML = `<div>🧺</div>`;
-            });
-            flipLocked = false;
-          }, 520);
-        }
-      };
-      cardEls.push(btn);
-      grid.appendChild(btn);
-    });
-    body.appendChild(grid);
-
-    let leftSec = 3;
-    flipPeekTimer = setInterval(() => {
-      leftSec--;
-      if (leftSec > 0) {
-        status.innerText = `👀 快記住！${leftSec} 秒後蓋牌...`;
-      } else {
-        clearInterval(flipPeekTimer);
-        isPeekingPhase = false;
-        status.innerText = "👇 蓋牌囉！請找出 3 對相同食材！";
-        cardEls.forEach(el => {
-          el.classList.remove("open");
-          el.innerHTML = `<div>🧺</div>`;
-        });
-      }
-    }, 850);
+    renderMemoryFlipPuzzle(p, headline, body);
     return;
   }
 
@@ -3077,6 +3490,230 @@ function renderCurrentPuzzle() {
     btns.appendChild(btn);
   });
   body.appendChild(btns);
+}
+
+function handleKidsPick(clickedBtn, opt, p, grid) {
+  if (mathLocked) return;
+  mathLocked = true;
+  const allBtns = Array.from(grid.querySelectorAll(".kids-opt-btn"));
+  const fb = document.getElementById("mathFeedback");
+
+  if (opt.isRight) {
+    clickedBtn.classList.add("correct");
+    mathBonusTotal += 50;
+    score += 50;
+    playTone("bonus");
+    showCenteredPromoPopup({
+      badgeText: `🌟 寶貝太棒了！答對 +50 元`,
+      detailHtml: `👏 答案就是「<b>${escHtml(p.ansName)}</b>」！<br>💡 ${escHtml(p.exp)}`,
+      btnText: getNextMathBtnLabel(),
+      onConfirm: advanceMathQuestion,
+      autoMs: 3000
+    });
+  } else {
+    clickedBtn.classList.add("wrong");
+    const rightBtn = allBtns.find(b => b.dataset.right === "1");
+    if (rightBtn) rightBtn.classList.add("correct");
+    playTone("bad");
+    fb.style.color = "#b45309";
+    fb.innerHTML = `沒關係～正確答案是「<b>${escHtml(p.ansName)}</b>」喔！<br><small style="font-size:15px;">${escHtml(p.exp)}</small>`;
+    showMathNextBtn(false);
+  }
+}
+
+// ===== 🃏 掀牌蓋牌翻翻樂：3 種組合渲染與互動邏輯 =====
+function renderMemoryFlipPuzzle(p, headline, body) {
+  const status = document.createElement("div");
+  status.className = "flip-status";
+  status.innerText = `👀 快記住！${p.peekSec} 秒後蓋牌...`;
+
+  const grid = document.createElement("div");
+  grid.className = "flip-grid" + (p.cols === 4 ? " cols-4" : "");
+
+  const cardEls = [];
+  let isPeekingPhase = true;
+  let flipLocked = false;
+
+  const paintCardFace = (btn, c) => {
+    if (p.subMode === "dish_match") {
+      const tag = c.role === "ing" ? `<span class="flip-role-tag ing">食材</span>` : `<span class="flip-role-tag dish">料理</span>`;
+      btn.innerHTML = `${tag}<div>${c.e}</div><div class="fn">${c.n}</div>`;
+    } else if (p.subMode === "treasure_hunt" && c.kind === "bad") {
+      btn.innerHTML = `<span class="flip-role-tag bad">壞菜</span><div>${c.e}</div><div class="fn">${c.n}</div>`;
+    } else {
+      btn.innerHTML = `<div>${c.e}</div><div class="fn">${c.n}</div>`;
+    }
+  };
+
+  const paintCardBack = (btn, c) => {
+    btn.classList.remove("open", "bad-hit", "back-ing", "back-dish");
+    if (p.subMode === "dish_match") {
+      btn.classList.add(c.role === "ing" ? "back-ing" : "back-dish");
+      btn.innerHTML = c.role === "ing"
+        ? `<div>🥬</div><div class="fn">找食材</div>`
+        : `<div>🍳</div><div class="fn">找料理</div>`;
+    } else {
+      btn.innerHTML = `<div>🧺</div>`;
+    }
+  };
+
+  if (p.subMode === "treasure_hunt") {
+    headline.innerHTML = `記住位置！蓋牌後只翻出 <b>指定的 ${p.targets.length} 樣好菜</b>（避開壞菜）`;
+    const targetBar = document.createElement("div");
+    targetBar.className = "flip-target-bar";
+    targetBar.innerHTML = p.targets.map(t =>
+      `<span class="flip-target-chip" data-tname="${escHtml(t.n)}">${t.e} ${escHtml(t.n)}</span>`
+    ).join("");
+    body.appendChild(targetBar);
+    body.appendChild(status);
+
+    const foundSet = new Set();
+    p.cards.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.className = "flip-card open";
+      paintCardFace(btn, c);
+
+      btn.onclick = () => {
+        if (isPeekingPhase || flipLocked || mathLocked) return;
+        if (btn.classList.contains("matched") || btn.classList.contains("open")) return;
+
+        btn.classList.add("open");
+        paintCardFace(btn, c);
+
+        if (c.kind === "target") {
+          btn.classList.add("matched");
+          foundSet.add(c.key);
+          const chip = targetBar.querySelector(`[data-tname="${CSS.escape(c.key)}"]`);
+          if (chip) chip.classList.add("done");
+          playTone("target");
+          status.innerText = `✨ 找到「${c.n}」！進度 ${foundSet.size} / ${p.targets.length} 樣！`;
+
+          if (foundSet.size === p.targets.length) {
+            mathLocked = true;
+            mathBonusTotal += 50;
+            score += 50;
+            playTone("bonus");
+            showCenteredPromoPopup({
+              badgeText: `🎉 尋寶達人！精準挑對 +50 元`,
+              detailHtml: `沒被壞菜騙到，順利把 <b>${p.targets.length} 樣指定食材</b> 全部翻出來！`,
+              btnText: getNextMathBtnLabel(),
+              onConfirm: advanceMathQuestion,
+              autoMs: 2800
+            });
+          }
+        } else if (c.kind === "bad") {
+          btn.classList.add("bad-hit");
+          playTone("bad");
+          status.innerText = `💀 哎呀踩到「${c.n}」！記住位置別再點它囉～`;
+          const t = setTimeout(() => {
+            if (!mathLocked) paintCardBack(btn, c);
+          }, 720);
+          flipTempTimers.push(t);
+        } else {
+          playTone("tap");
+          status.innerText = `😅「${c.n}」不在這次清單內喔，繼續找！`;
+          const t = setTimeout(() => {
+            if (!mathLocked) paintCardBack(btn, c);
+          }, 680);
+          flipTempTimers.push(t);
+        }
+      };
+
+      cardEls.push({ btn, c });
+      grid.appendChild(btn);
+    });
+    body.appendChild(grid);
+  } else {
+    headline.innerHTML = p.subMode === "dish_match"
+      ? `翻出一張「🥬食材」配對煮出來的「🍳料理」（共 ${p.pairCount} 組）`
+      : `記住位置！翻出 <b>${p.pairCount} 對一樣的新鮮商品</b>`;
+    body.appendChild(status);
+
+    let firstIdx = null;
+    let matchedCount = 0;
+
+    p.cards.forEach((c, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "flip-card open";
+      paintCardFace(btn, c);
+
+      btn.onclick = () => {
+        if (isPeekingPhase || flipLocked || mathLocked) return;
+        if (btn.classList.contains("matched") || idx === firstIdx) return;
+
+        playTone("tap");
+        btn.classList.add("open");
+        paintCardFace(btn, c);
+
+        if (firstIdx === null) {
+          firstIdx = idx;
+          return;
+        }
+
+        const prevIdx = firstIdx;
+        firstIdx = null;
+        const prevCard = p.cards[prevIdx];
+        const isPairMatch = prevCard.pairKey === c.pairKey &&
+          (p.subMode !== "dish_match" || prevCard.role !== c.role);
+
+        if (isPairMatch) {
+          btn.classList.add("matched");
+          cardEls[prevIdx].btn.classList.add("matched");
+          matchedCount++;
+          playTone("target");
+          status.innerText = p.subMode === "dish_match"
+            ? `👨‍🍳 上菜配對成功 ${matchedCount} / ${p.pairCount} 組！`
+            : `✨ 配對成功 ${matchedCount} / ${p.pairCount} 對！`;
+
+          if (matchedCount === p.pairCount) {
+            mathLocked = true;
+            mathBonusTotal += 50;
+            score += 50;
+            playTone("bonus");
+            showCenteredPromoPopup({
+              badgeText: `🎉 記憶力超群！全數配對 +50 元`,
+              detailHtml: p.subMode === "dish_match"
+                ? `${p.pairCount} 道食材與家常菜全部配對成功，太強啦！`
+                : `${p.pairCount} 組全新商品全部一秒找齊，媽媽腦力 100 分！`,
+              btnText: getNextMathBtnLabel(),
+              onConfirm: advanceMathQuestion,
+              autoMs: 2800
+            });
+          }
+        } else {
+          flipLocked = true;
+          flipMismatchTimer = setTimeout(() => {
+            paintCardBack(btn, c);
+            paintCardBack(cardEls[prevIdx].btn, prevCard);
+            flipLocked = false;
+          }, 540);
+        }
+      };
+
+      cardEls.push({ btn, c });
+      grid.appendChild(btn);
+    });
+    body.appendChild(grid);
+  }
+
+  let leftSec = p.peekSec;
+  flipPeekTimer = setInterval(() => {
+    leftSec--;
+    if (leftSec > 0) {
+      status.innerText = `👀 快記住！${leftSec} 秒後蓋牌...`;
+    } else {
+      clearInterval(flipPeekTimer);
+      isPeekingPhase = false;
+      if (p.subMode === "dish_match") {
+        status.innerText = `👇 蓋牌囉！選 1 張「🥬食材」配 1 張「🍳料理」！`;
+      } else if (p.subMode === "treasure_hunt") {
+        status.innerText = `👇 蓋牌囉！請找出上方 ${p.targets.length} 樣好菜，別翻到壞菜！`;
+      } else {
+        status.innerText = `👇 蓋牌囉！請找出 ${p.pairCount} 對相同商品！`;
+      }
+      cardEls.forEach(({ btn, c }) => paintCardBack(btn, c));
+    }
+  }, 900);
 }
 
 function handleRecipePick(clickedBtn, opt, p, grid) {
@@ -3158,7 +3795,7 @@ function handleReceiptAnswer(clickedBtn, key, p, btnsBox) {
     playTone("bonus");
     showCenteredPromoPopup({
       badgeText: `👏 眼力太準啦！+50 元`,
-      detailHtml: `3 樣加起來實際是 <b>$${p.realSum} 元</b>，完全沒被算錯！`,
+      detailHtml: `${p.rows.length} 樣加起來實際是 <b>$${p.realSum} 元</b>，完全沒被算錯！`,
       btnText: getNextMathBtnLabel(),
       onConfirm: advanceMathQuestion,
       autoMs: 2800
@@ -3169,11 +3806,10 @@ function handleReceiptAnswer(clickedBtn, key, p, btnsBox) {
     if (rightBtn) rightBtn.classList.add("correct");
     playTone("bad");
     fb.style.color = "#b45309";
-    fb.innerHTML = `其實 3 樣加起來是 <b>$${p.realSum} 元</b>，老闆寫 $${p.bossTotal} 元！`;
+    fb.innerHTML = `其實 ${p.rows.length} 樣加起來是 <b>$${p.realSum} 元</b>，老闆寫 $${p.bossTotal} 元！`;
     showMathNextBtn(false);
   }
 }
-
 function handleQuizAnswer(clickedBtn, val, p, btnsBox) {
   if (mathLocked) return;
   mathLocked = true;
@@ -3289,38 +3925,130 @@ function shareToSisters() {
   const shareUrl = window.location.href;
   const todayBest = getTodayBest();
   const titleName = isCnyTheme ? "《辦年貨聰明挑菜王》" : "《菜市場聰明挑菜王》";
-  const text = `🥬 姐妹們來挑戰${titleName}！有接急單、雙倍搶菜，還有橘子/雞/魚生鮮麻將跟超市比價超好玩～我今日最高分拿到 ${todayBest} 元，加入「${SITE_CONFIG.oaName}」好友就能免費玩還能逛團購商城喔 👉 ${shareUrl}`;
+  const text = `🥬 姐妹們來挑戰${titleName}！有親子猜謎、3種掀牌翻翻樂、還有 4 組自選生鮮麻將超好玩～我今日最高分拿到 ${todayBest} 元，加入「${SITE_CONFIG.oaName}」好友就能免費玩還能逛「${SITE_CONFIG.mallName}」喔 👉 ${shareUrl}`;
   copyText(text, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！");
 }
 
 // =======================================================
-// 🀄 過年版限定：生鮮麻將（橘子代筒、雞代鳥、魚代萬，仿原版排列數量！）
+// 🀄 過年版限定：4 組自選生鮮麻將＋清晰語音＋商城牌桌置入
 // =======================================================
-const MJ_TILE_DEFS = [
-  { id: "orange_1", suit: "orange", rank: 1, label: "1橘", emoji: "🍊", fullName: "一橘", order: 1 },
-  { id: "orange_2", suit: "orange", rank: 2, label: "2橘", emoji: "🍊", fullName: "二橘", order: 2 },
-  { id: "orange_3", suit: "orange", rank: 3, label: "3橘", emoji: "🍊", fullName: "三橘", order: 3 },
-  { id: "orange_4", suit: "orange", rank: 4, label: "4橘", emoji: "🍊", fullName: "四橘", order: 4 },
-  { id: "orange_5", suit: "orange", rank: 5, label: "5橘", emoji: "🍊", fullName: "五橘", order: 5 },
+function buildDeckTiles(s1, s2, s3, honors) {
+  const list = [];
+  const makeSuit = (suitKey, cfg, baseOrder) => {
+    for (let r = 1; r <= 5; r++) {
+      const emoji = (r === 1 && cfg.rank1Emoji) ? cfg.rank1Emoji : cfg.emoji;
+      list.push({
+        id: `${suitKey}_${r}`,
+        suit: suitKey,
+        rank: r,
+        label: `${r}${cfg.unit}`,
+        emoji,
+        fullName: `${["", "一", "二", "三", "四", "五"][r]}${cfg.unit}`,
+        order: baseOrder + r
+      });
+    }
+  };
+  makeSuit("s1", s1, 0);
+  makeSuit("s2", s2, 10);
+  makeSuit("s3", s3, 20);
+  honors.forEach((h, idx) => {
+    list.push({
+      id: `hon_${idx + 1}`,
+      suit: "honor",
+      rank: 0,
+      label: "大字",
+      emoji: h.emoji,
+      word: h.word,
+      fullName: h.fullName,
+      order: 31 + idx
+    });
+  });
+  return list;
+}
 
-  { id: "chicken_1", suit: "chicken", rank: 1, label: "1雞", emoji: "🐓", fullName: "一雞", order: 11 },
-  { id: "chicken_2", suit: "chicken", rank: 2, label: "2雞", emoji: "🐔", fullName: "二雞", order: 12 },
-  { id: "chicken_3", suit: "chicken", rank: 3, label: "3雞", emoji: "🐔", fullName: "三雞", order: 13 },
-  { id: "chicken_4", suit: "chicken", rank: 4, label: "4雞", emoji: "🐔", fullName: "四雞", order: 14 },
-  { id: "chicken_5", suit: "chicken", rank: 5, label: "5雞", emoji: "🐔", fullName: "五雞", order: 15 },
+const MJ_DECK_PRESETS = {
+  classic: {
+    key: "classic",
+    icon: "🍊",
+    shortName: "橘雞魚",
+    name: "橘雞魚經典組",
+    desc: "🍊橘代筒、🐔雞代條、🐟魚代萬",
+    tiles: buildDeckTiles(
+      { unit: "橘", emoji: "🍊" },
+      { unit: "雞", emoji: "🐔", rank1Emoji: "🐓" },
+      { unit: "魚", emoji: "🐟" },
+      [
+        { emoji: "🥟", word: "發財", fullName: "發財元寶" },
+        { emoji: "🍲", word: "佛跳", fullName: "團圓佛跳牆" },
+        { emoji: "🥬", word: "長年", fullName: "長壽長年菜" }
+      ]
+    )
+  },
+  seafood: {
+    key: "seafood",
+    icon: "🦐",
+    shortName: "蝦蟹貝",
+    name: "海鮮澎湃組",
+    desc: "🦐明蝦代筒、🦀螃蟹代條、🦪干貝代萬",
+    tiles: buildDeckTiles(
+      { unit: "蝦", emoji: "🦐" },
+      { unit: "蟹", emoji: "🦀" },
+      { unit: "貝", emoji: "🦪" },
+      [
+        { emoji: "🦞", word: "龍蝦", fullName: "吉祥大龍蝦" },
+        { emoji: "🐟", word: "年餘", fullName: "年年有餘" },
+        { emoji: "🍲", word: "海味", fullName: "海鮮團圓鍋" }
+      ]
+    )
+  },
+  fruit: {
+    key: "fruit",
+    icon: "🍎",
+    shortName: "蘋鳳瓜",
+    name: "鮮果百匯組",
+    desc: "🍎蘋果代筒、🍍鳳梨代條、🍉西瓜代萬",
+    tiles: buildDeckTiles(
+      { unit: "蘋", emoji: "🍎" },
+      { unit: "鳳", emoji: "🍍" },
+      { unit: "瓜", emoji: "🍉" },
+      [
+        { emoji: "🍊", word: "大吉", fullName: "大吉大利" },
+        { emoji: "🍇", word: "紫氣", fullName: "紫氣東來" },
+        { emoji: "🍑", word: "壽桃", fullName: "福壽雙全" }
+      ]
+    )
+  },
+  hotpot: {
+    key: "hotpot",
+    icon: "🥩",
+    shortName: "肉菜菇",
+    name: "圍爐肉菜組",
+    desc: "🥩梅花肉代筒、🥬青菜代條、🍄香菇代萬",
+    tiles: buildDeckTiles(
+      { unit: "肉", emoji: "🥩" },
+      { unit: "菜", emoji: "🥬" },
+      { unit: "菇", emoji: "🍄" },
+      [
+        { emoji: "🥟", word: "元寶", fullName: "招財金元寶" },
+        { emoji: "🍖", word: "香腸", fullName: "古早味香腸" },
+        { emoji: "🍲", word: "圍爐", fullName: "幸福圍爐鍋" }
+      ]
+    )
+  }
+};
 
-  { id: "fish_1", suit: "fish", rank: 1, label: "1魚", emoji: "🐟", fullName: "一魚", order: 21 },
-  { id: "fish_2", suit: "fish", rank: 2, label: "2魚", emoji: "🐟", fullName: "二魚", order: 22 },
-  { id: "fish_3", suit: "fish", rank: 3, label: "3魚", emoji: "🐟", fullName: "三魚", order: 23 },
-  { id: "fish_4", suit: "fish", rank: 4, label: "4魚", emoji: "🐟", fullName: "四魚", order: 24 },
-  { id: "fish_5", suit: "fish", rank: 5, label: "5魚", emoji: "🐟", fullName: "五魚", order: 25 },
+let activeMjDeckKey = localStorage.getItem(STORAGE_KEYS.mjDeckKey) || "classic";
+if (!MJ_DECK_PRESETS[activeMjDeckKey]) activeMjDeckKey = "classic";
 
-  { id: "hon_1", suit: "honor", rank: 0, label: "大字", emoji: "🥟", word: "發財", fullName: "發財元寶", order: 31 },
-  { id: "hon_2", suit: "honor", rank: 0, label: "大字", emoji: "🍲", word: "佛跳", fullName: "團圓佛跳牆", order: 32 },
-  { id: "hon_3", suit: "honor", rank: 0, label: "大字", emoji: "🥬", word: "長年", fullName: "長壽長年菜", order: 33 }
-];
-
-const MJ_DEF_MAP = Object.fromEntries(MJ_TILE_DEFS.map(d => [d.id, d]));
+function getActiveMjDeck() {
+  return MJ_DECK_PRESETS[activeMjDeckKey] || MJ_DECK_PRESETS.classic;
+}
+function getActiveMjTileDefs() {
+  return getActiveMjDeck().tiles;
+}
+function getActiveMjDefMap() {
+  return Object.fromEntries(getActiveMjTileDefs().map(d => [d.id, d]));
+}
 
 let mjState = {
   active: false,
@@ -3336,11 +4064,49 @@ let mjState = {
   chiChoosing: false
 };
 
+function renderMjDeckSelector() {
+  const box = document.getElementById("mjDeckBtns");
+  if (!box) return;
+  box.innerHTML = Object.values(MJ_DECK_PRESETS).map(preset => `
+    <button class="mj-deck-btn ${preset.key === activeMjDeckKey ? "active" : ""}" onclick="selectMjDeck('${preset.key}')">
+      <span class="de">${preset.icon}</span>${escHtml(preset.shortName)}
+    </button>
+  `).join("");
+
+  const activeDeck = getActiveMjDeck();
+  const badge = document.getElementById("mjActiveDeckBadge");
+  if (badge) badge.innerText = `🀄 ${activeDeck.name}（8張）`;
+}
+
+function selectMjDeck(key) {
+  if (!MJ_DECK_PRESETS[key] || key === activeMjDeckKey) return;
+  const targetDeck = MJ_DECK_PRESETS[key];
+  if (mjState.active && !mjState.finished) {
+    if (!confirm(`要換成「${targetDeck.icon} ${targetDeck.name}」並重新開一局嗎？`)) return;
+  }
+
+  playTone("target");
+  activeMjDeckKey = key;
+  localStorage.setItem(STORAGE_KEYS.mjDeckKey, key);
+  renderMjDeckSelector();
+  renderMahjongDex();
+
+  if (mjState.active && !mjState.finished) {
+    startMahjongGame();
+  } else {
+    mjState.players = [];
+    mjState.finished = false;
+    document.getElementById("mjResultBox").classList.remove("open");
+    renderMahjongBoard();
+    setMjStatus(`已換成【${targetDeck.icon} ${targetDeck.name}】！點下方立即開打～`);
+    showToast(`🀄 已切換為【${targetDeck.name}】！`);
+  }
+}
+
 // =======================================================
-// 🗣️ 麻將真人語音（吃 / 碰 / 胡 / 自摸｜清晰優化版）
+// 🗣️ 麻將語音修復版（自然雙字詞＋原音不變調＋偵測中文語音＋清脆牌聲備援）
 // =======================================================
 const MJ_VOICE_CONFIG = {
-  // 若想追求 100% 真實人聲（像明星三缺一），可用手機錄 4 個 1 秒短音檔放到網路空間並填入網址
   urls: {
     chi: "",
     pong: "",
@@ -3349,15 +4115,23 @@ const MJ_VOICE_CONFIG = {
   }
 };
 
-const MJ_VOICE_WORDS = {
-  chi: "吃！",
-  pong: "碰！",
-  hu: "胡牌啦！",
-  zimo: "自摸啦！"
+// 使用 2~3 字自然詞組，徹底解決手機瀏覽器 TTS 唸單字「吃」「碰」時含糊或被切斷的問題
+const MJ_VOICE_PHRASES = {
+  chi: "吃牌",
+  pong: "碰牌",
+  hu: "胡牌了",
+  zimo: "自摸了"
+};
+
+const MJ_CALL_LABELS = {
+  chi: "🥢 吃！",
+  pong: "🔥 碰！",
+  hu: "🀄 胡牌！",
+  zimo: "🎊 自摸！"
 };
 
 let cachedTwVoice = null;
-let mjVoiceUnlocked = false;
+let mjVoiceMode = localStorage.getItem(STORAGE_KEYS.mjVoiceMode) || "tts"; // "tts" | "sfx"
 const mjAudioPool = {};
 
 function loadTwVoice() {
@@ -3365,11 +4139,10 @@ function loadTwVoice() {
   const voices = window.speechSynthesis.getVoices() || [];
   if (!voices.length) return null;
 
-  // 優先挑選自然清晰度最高的高階台灣國語語音
   cachedTwVoice =
     voices.find(v => /zh[-_]TW/i.test(v.lang) && /Natural|Online|Neural|Enhanced|Premium|Mei-Jia|HsiaoChen|YunJhe|Google/i.test(v.name)) ||
     voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
-    voices.find(v => /zh/i.test(v.lang)) ||
+    voices.find(v => /^(zh|cmn|yue)/i.test(v.lang) || /Chinese|Taiwan|Mandarin/i.test(v.name)) ||
     null;
   return cachedTwVoice;
 }
@@ -3378,12 +4151,48 @@ if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged
   window.speechSynthesis.onvoiceschanged = loadTwVoice;
 }
 
-function unlockMjVoice() {
-  if (mjVoiceUnlocked) return;
-  mjVoiceUnlocked = true;
+function updateMjVoiceBtnUI() {
+  const btn = document.getElementById("mjVoiceModeBtn");
+  if (!btn) return;
+  btn.innerText = mjVoiceMode === "tts" ? "🗣️ 語音：清晰人聲" : "🔔 語音：清脆牌聲";
+}
 
+function toggleMjVoiceMode() {
+  mjVoiceMode = mjVoiceMode === "tts" ? "sfx" : "tts";
+  localStorage.setItem(STORAGE_KEYS.mjVoiceMode, mjVoiceMode);
+  updateMjVoiceBtnUI();
+  playMjTileClack("pong");
+  showToast(mjVoiceMode === "tts"
+    ? "🗣️ 已切換為【清晰人聲】（若裝置無中文語音將自動用清脆牌聲）"
+    : "🔔 已切換為【清脆麻將牌聲】");
+}
+
+function playMjTileClack(type) {
+  if (!soundEnabled) return;
+  ensureAudioReady();
+  // 仿竹片麻將拍桌「啪嗒！」清脆聲
+  playWoodblock(880, 0.28, 0);
+  playWoodblock(1160, 0.22, 0.055);
+  if (type === "hu" || type === "zimo") {
+    playBell(1046.5, 0.28, 0.12, 0.3);
+    playBell(1318.5, 0.25, 0.2, 0.35);
+  }
+}
+
+function showMjCallPop(label) {
+  const el = document.getElementById("mjCallPop");
+  if (!el) return;
+  clearTimeout(mjCallTimer);
+  el.classList.remove("show");
+  void el.offsetWidth;
+  el.innerText = label;
+  el.classList.add("show");
+  mjCallTimer = setTimeout(() => el.classList.remove("show"), 1200);
+}
+
+function unlockMjVoice() {
   Object.entries(MJ_VOICE_CONFIG.urls).forEach(([key, url]) => {
-    if (!url) return;
+    if (!url || mjAudioPool[key]) return;
     try {
       const a = new Audio(url);
       a.preload = "auto";
@@ -3392,20 +4201,16 @@ function unlockMjVoice() {
       mjAudioPool[key] = a;
     } catch {}
   });
-
-  if ("speechSynthesis" in window) {
-    try {
-      loadTwVoice();
-      const u = new SpeechSynthesisUtterance(" ");
-      u.lang = "zh-TW";
-      u.volume = 0;
-      window.speechSynthesis.speak(u);
-    } catch {}
-  }
+  loadTwVoice();
 }
 
 function speakMjCall(type, playerIdx = 0, onAfterSound = null) {
-  if (!soundEnabled) return;
+  showMjCallPop(MJ_CALL_LABELS[type] || "🀄");
+
+  if (!soundEnabled) {
+    if (typeof onAfterSound === "function") onAfterSound();
+    return;
+  }
 
   const customUrl = MJ_VOICE_CONFIG.urls[type];
   if (customUrl) {
@@ -3421,21 +4226,30 @@ function speakMjCall(type, playerIdx = 0, onAfterSound = null) {
       };
       if (typeof onAfterSound === "function") {
         a.onended = finish;
-        setTimeout(finish, 1100);
+        setTimeout(finish, 1300);
       }
-      a.play().catch(() => speakMjTts(type, playerIdx, onAfterSound));
+      a.play().catch(() => speakMjTts(type, onAfterSound));
       return;
     } catch {}
   }
 
-  speakMjTts(type, playerIdx, onAfterSound);
+  if (mjVoiceMode === "sfx") {
+    playMjTileClack(type);
+    if (typeof onAfterSound === "function") setTimeout(onAfterSound, 220);
+    return;
+  }
+
+  speakMjTts(type, onAfterSound);
 }
 
-function speakMjTts(type, playerIdx = 0, onAfterSound = null) {
-  if (!soundEnabled) return;
-  const text = MJ_VOICE_WORDS[type];
-  if (!("speechSynthesis" in window) || !text) {
-    if (typeof onAfterSound === "function") onAfterSound();
+function speakMjTts(type, onAfterSound = null) {
+  const text = MJ_VOICE_PHRASES[type];
+  const voice = cachedTwVoice || loadTwVoice();
+
+  // 若無中文語音包或裝置不支援 speechSynthesis，改放清脆麻將牌聲，避免英文引擎唸出怪聲
+  if (!("speechSynthesis" in window) || !text || !voice) {
+    playMjTileClack(type);
+    if (typeof onAfterSound === "function") setTimeout(onAfterSound, 220);
     return;
   }
 
@@ -3443,42 +4257,34 @@ function speakMjTts(type, playerIdx = 0, onAfterSound = null) {
   const finishCb = () => {
     if (doneCalled) return;
     doneCalled = true;
-    if (typeof onAfterSound === "function") onAfterSound();
+    if (typeof onAfterSound === "function") {
+      setTimeout(onAfterSound, 90);
+    }
   };
 
   try {
-    const voice = cachedTwVoice || loadTwVoice();
     const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = "zh-TW";
-    if (voice) utter.voice = voice;
-
-    // 放慢一點點語速 (0.85~0.88) 並維持自然音高 (0.96~1.04)，咬字最清楚不失真
-    const seatStyle = [
-      { pitch: 1.00, rate: 0.86 }, // 0: 玩家自己
-      { pitch: 1.04, rate: 0.88 }, // 1: 陳媽
-      { pitch: 0.96, rate: 0.85 }, // 2: 王姐
-      { pitch: 1.02, rate: 0.86 }  // 3: 林嬸
-    ][playerIdx] || { pitch: 1.00, rate: 0.86 };
-
-    utter.pitch = seatStyle.pitch;
-    utter.rate = seatStyle.rate;
+    utter.lang = voice.lang || "zh-TW";
+    utter.voice = voice;
+    // 嚴格保持 pitch = 1.0 與自然語速 0.96，避免變調產生的電子金屬怪聲
+    utter.pitch = 1.0;
+    utter.rate = 0.96;
     utter.volume = 1;
 
-    if (typeof onAfterSound === "function") {
-      utter.onend = finishCb;
-      utter.onerror = finishCb;
-      setTimeout(finishCb, 950); // 安全保底：講完或超時必放慶祝音效
-    }
+    utter.onend = finishCb;
+    utter.onerror = finishCb;
+    setTimeout(finishCb, 1450);
 
     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
       window.speechSynthesis.cancel();
       setTimeout(() => {
         if (soundEnabled) window.speechSynthesis.speak(utter);
-      }, 60);
+      }, 90);
     } else {
       window.speechSynthesis.speak(utter);
     }
   } catch {
+    playMjTileClack(type);
     finishCb();
   }
 }
@@ -3502,23 +4308,32 @@ function toggleMahjongDex() {
 }
 
 function renderMahjongDex() {
+  const deck = getActiveMjDeck();
+  const titleEl = document.getElementById("mjDexTitle");
   const grid = document.getElementById("mjDexGrid");
-  if (grid.children.length > 0) return;
-  grid.innerHTML = MJ_TILE_DEFS.map(d => renderMjTileHtml(d, "dex")).join("")
+  if (!grid || !titleEl) return;
+
+  titleEl.innerText = `🀄 【${deck.name}】（72張）：${deck.desc}`;
+  grid.innerHTML = deck.tiles.map(d => renderMjTileHtml(d, "dex")).join("")
     + `<div class="mj-dex-legend">8張即胡牌！<br>2組順/刻＋1對眼</div>`;
 }
 
 function initMahjongScreen() {
+  updateMjVoiceBtnUI();
+  renderMjDeckSelector();
   renderMahjongDex();
   updateMjStatsUI();
+  const brandEl = document.getElementById("mjMallBrandName");
+  if (brandEl) brandEl.innerText = SITE_CONFIG.mallName;
   if (!mjState.active && !mjState.finished) {
     renderMahjongBoard();
   }
 }
 
 function createMahjongDeck() {
+  const defs = getActiveMjTileDefs();
   const deck = [];
-  MJ_TILE_DEFS.forEach(def => {
+  defs.forEach(def => {
     for (let i = 0; i < 4; i++) {
       deck.push({ ...def, uid: `${def.id}_${i}` });
     }
@@ -3570,8 +4385,10 @@ function startMahjongGame() {
 }
 
 function canFormAllMelds(counts) {
+  const defs = getActiveMjTileDefs();
+  const defMap = getActiveMjDefMap();
   let firstId = null;
-  for (const def of MJ_TILE_DEFS) {
+  for (const def of defs) {
     if ((counts[def.id] || 0) > 0) {
       firstId = def.id;
       break;
@@ -3579,7 +4396,7 @@ function canFormAllMelds(counts) {
   }
   if (!firstId) return true;
 
-  const def = MJ_DEF_MAP[firstId];
+  const def = defMap[firstId];
   if (counts[firstId] >= 3) {
     counts[firstId] -= 3;
     if (canFormAllMelds(counts)) { counts[firstId] += 3; return true; }
@@ -3616,12 +4433,14 @@ function canMjWin(handTiles, meldsCount) {
 }
 
 function extractHandMelds(counts, acc) {
+  const defs = getActiveMjTileDefs();
+  const defMap = getActiveMjDefMap();
   let firstId = null;
-  for (const def of MJ_TILE_DEFS) {
+  for (const def of defs) {
     if ((counts[def.id] || 0) > 0) { firstId = def.id; break; }
   }
   if (!firstId) return acc;
-  const def = MJ_DEF_MAP[firstId];
+  const def = defMap[firstId];
 
   if (counts[firstId] >= 3) {
     counts[firstId] -= 3;
@@ -3676,7 +4495,7 @@ function evaluateWinBonus(handTiles, melds, isSelfDraw) {
   if (honorTriplets > 0) {
     const hBonus = honorTriplets * 40;
     prize += hBonus;
-    tags.push(`年菜大字(${honorTriplets}組) +${hBonus}元`);
+    tags.push(`大字組(${honorTriplets}組) +${hBonus}元`);
   }
   return { prize, tags };
 }
@@ -3684,7 +4503,7 @@ function evaluateWinBonus(handTiles, melds, isSelfDraw) {
 function getWaitingTiles(handTiles, meldsCount) {
   if (handTiles.length !== (2 - meldsCount) * 3 + 1) return [];
   const waits = [];
-  MJ_TILE_DEFS.forEach(def => {
+  getActiveMjTileDefs().forEach(def => {
     if (canMjWin([...handTiles, def], meldsCount)) waits.push(def);
   });
   return waits;
@@ -3977,7 +4796,7 @@ function finishMahjongPlayerWin(winHand, melds, isSelfDraw, winTile) {
 
   showCenteredPromoPopup({
     badgeText: isSelfDraw ? `🎊 自摸大胡！贏得 $${prize} 元` : `🎉 恭喜胡牌！贏得 $${prize} 元`,
-    detailHtml: `${tags.join(" ＋ ")}<br>手氣旺到擋不住！圍爐加菜快逛團購商城～`,
+    detailHtml: `${tags.join(" ＋ ")}<br>手氣旺到擋不住！圍爐加菜快逛「<b>${escHtml(SITE_CONFIG.mallName)}</b>」～`,
     btnText: "🧧 太讚了！查看結果",
     autoMs: 0
   });
@@ -4056,18 +4875,21 @@ function renderMahjongBoard() {
 
   document.getElementById("mjWallLeftTxt").innerText = mjState.players.length ? mjState.wall.length : 44;
 
+  const activeDeck = getActiveMjDeck();
+  const defs = activeDeck.tiles;
+
   if (!mjState.players.length) {
     oppRow.innerHTML = [
       { n: "林嬸(上家)", t: "7張" },
       { n: "王姐(對家)", t: "7張" },
       { n: "陳媽(下家)", t: "7張" }
     ].map(o => `<div class="mj-opp-card"><div class="mj-opp-name">${o.n}</div><div>手牌 ${o.t}</div></div>`).join("");
-    seaGrid.innerHTML = `<div style="color:rgba(255,255,255,0.85);font-size:15px;font-weight:bold;margin:auto;text-align:center;line-height:1.55;">🀄 橘子＝筒子｜公雞＝條子(鳥)｜鮮魚＝萬子<br>點下方「開一桌生鮮麻將」即可發牌開打！</div>`;
+    seaGrid.innerHTML = `<div style="color:rgba(255,255,255,0.88);font-size:15px;font-weight:bold;margin:auto;text-align:center;line-height:1.55;">🀄 目前牌組：【${escHtml(activeDeck.name)}】<br>${escHtml(activeDeck.desc)}<br>點下方「開一桌生鮮麻將」即可發牌開打！</div>`;
     myMeldsEl.innerHTML = "";
     const previewTiles = [
-      MJ_TILE_DEFS[0], MJ_TILE_DEFS[1], MJ_TILE_DEFS[2],
-      MJ_TILE_DEFS[5], MJ_TILE_DEFS[8],
-      MJ_TILE_DEFS[14], MJ_TILE_DEFS[15]
+      defs[0], defs[1], defs[2],
+      defs[5], defs[8],
+      defs[14], defs[15]
     ];
     myHandEl.innerHTML = previewTiles.map(d => renderMjTileHtml(d, "hand")).join("");
     actionRow.innerHTML = "";
