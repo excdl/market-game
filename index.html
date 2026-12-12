@@ -849,11 +849,11 @@
     display: flex;
     justify-content: center;
     align-items: flex-end;
-    gap: 3px;
+    gap: 2px;
     flex-wrap: nowrap;
   }
 
-  /* 🀄 麻將牌面本體（老花眼超大文字＋真實 1～5 排列數量） */
+  /* 🀄 麻將牌面本體（老花眼超大文字＋真實 1～5 排列數量＋防溢出） */
   .mj-tile {
     background: linear-gradient(180deg, #fffef9, #f5efe0);
     border: 1.5px solid #d6d3d1;
@@ -881,32 +881,59 @@
     line-height: 1.05;
     letter-spacing: -0.4px;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .mj-pips {
     width: 100%;
     flex: 1;
+    min-width: 0;
+    min-height: 0;
     display: grid;
     place-items: center;
     overflow: hidden;
+    padding: 1px;
   }
   .mj-pips.pips-1 { display: flex; align-items: center; justify-content: center; }
   .mj-pips.pips-2 { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
-  .mj-pips.pips-3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
-  .mj-pips.pips-3 span:nth-child(1) { grid-area: 1 / 1; }
-  .mj-pips.pips-3 span:nth-child(2) { grid-area: 2 / 2; }
-  .mj-pips.pips-3 span:nth-child(3) { grid-area: 3 / 3; }
-  .mj-pips.pips-4 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
-  .mj-pips.pips-5 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+
+  /* 3 改用 1 欄 3 列做斜角錯位，避免 3 欄把窄牌面擠爆 */
+  .mj-pips.pips-3 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    padding: 1px 2px;
+  }
+  .mj-pips.pips-3 span:nth-child(1) { grid-area: 1 / 1; justify-self: start; }
+  .mj-pips.pips-3 span:nth-child(2) { grid-area: 2 / 1; justify-self: center; }
+  .mj-pips.pips-3 span:nth-child(3) { grid-area: 3 / 1; justify-self: end; }
+
+  /* 4 改用 minmax(0, 1fr) 防止被內容撐開 */
+  .mj-pips.pips-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 5 改用 2 欄 3 列（上2、中1置中、下2），每個圖案空間變寬不溢出 */
+  .mj-pips.pips-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
   .mj-pips.pips-5 span:nth-child(1) { grid-area: 1 / 1; }
-  .mj-pips.pips-5 span:nth-child(2) { grid-area: 1 / 3; }
-  .mj-pips.pips-5 span:nth-child(3) { grid-area: 2 / 2; }
+  .mj-pips.pips-5 span:nth-child(2) { grid-area: 1 / 2; }
+  .mj-pips.pips-5 span:nth-child(3) { grid-area: 2 / 1 / 2 / 3; }
   .mj-pips.pips-5 span:nth-child(4) { grid-area: 3 / 1; }
-  .mj-pips.pips-5 span:nth-child(5) { grid-area: 3 / 3; }
-  .mj-pips span { line-height: 1; display: block; }
+  .mj-pips.pips-5 span:nth-child(5) { grid-area: 3 / 2; }
+
+  .mj-pips span {
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   .mj-honor-body {
     flex: 1;
+    min-height: 0;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -916,7 +943,7 @@
   }
   .mj-honor-word { font-weight: 900; line-height: 1.05; letter-spacing: -0.5px; white-space: nowrap; }
 
-  /* 手牌自適應大張尺寸（在任何手機都不超寬，字體超大） */
+  /* 手牌自適應大張尺寸（在任何手機都不超寬不溢出） */
   .mj-tile.hand {
     flex: 1 1 0;
     min-width: 0;
@@ -931,17 +958,17 @@
     z-index: 2;
   }
   .mj-tile.hand.just-drawn {
-    margin-left: 4px;
+    margin-left: 3px;
     box-shadow: 0 0 0 2px #fde047, 0 3px 6px rgba(0,0,0,0.28);
   }
-  .mj-tile.hand .mj-rank { font-size: 16px; }
-  .mj-tile.hand .pips-1 span { font-size: 29px; }
-  .mj-tile.hand .pips-2 span { font-size: 19px; }
-  .mj-tile.hand .pips-3 span { font-size: 13px; }
-  .mj-tile.hand .pips-4 span { font-size: 16px; }
-  .mj-tile.hand .pips-5 span { font-size: 12px; }
-  .mj-tile.hand .mj-honor-emo { font-size: 28px; line-height: 1; }
-  .mj-tile.hand .mj-honor-word { font-size: 17px; }
+  .mj-tile.hand .mj-rank { font-size: clamp(14px, 3.8vw, 16px); }
+  .mj-tile.hand .pips-1 span { font-size: clamp(22px, 6.2vw, 28px); }
+  .mj-tile.hand .pips-2 span { font-size: clamp(15px, 4.2vw, 19px); }
+  .mj-tile.hand .pips-3 span { font-size: clamp(11px, 3.1vw, 14px); }
+  .mj-tile.hand .pips-4 span { font-size: clamp(10px, 2.8vw, 13px); }
+  .mj-tile.hand .pips-5 span { font-size: clamp(9.5px, 2.5vw, 12px); }
+  .mj-tile.hand .mj-honor-emo { font-size: clamp(22px, 6vw, 28px); line-height: 1; }
+  .mj-tile.hand .mj-honor-word { font-size: clamp(14px, 4vw, 17px); }
 
   /* 棄牌海 & 吃碰區大張尺寸 */
   .mj-tile.mini {
@@ -959,8 +986,8 @@
   .mj-tile.mini .mj-rank { font-size: 14px; }
   .mj-tile.mini .pips-1 span { font-size: 24px; }
   .mj-tile.mini .pips-2 span { font-size: 15px; }
-  .mj-tile.mini .pips-3 span { font-size: 11px; }
-  .mj-tile.mini .pips-4 span { font-size: 13px; }
+  .mj-tile.mini .pips-3 span { font-size: 10.5px; }
+  .mj-tile.mini .pips-4 span { font-size: 12.5px; }
   .mj-tile.mini .pips-5 span { font-size: 10px; }
   .mj-tile.mini .mj-honor-emo { font-size: 23px; line-height: 1; }
   .mj-tile.mini .mj-honor-word { font-size: 15px; }
@@ -972,14 +999,14 @@
     border-bottom-width: 4px;
     border-radius: 8px;
   }
-  .mj-tile.dex .mj-rank { font-size: 16px; }
-  .mj-tile.dex .pips-1 span { font-size: 31px; }
-  .mj-tile.dex .pips-2 span { font-size: 20px; }
-  .mj-tile.dex .pips-3 span { font-size: 14px; }
-  .mj-tile.dex .pips-4 span { font-size: 17px; }
-  .mj-tile.dex .pips-5 span { font-size: 13px; }
-  .mj-tile.dex .mj-honor-emo { font-size: 29px; line-height: 1; }
-  .mj-tile.dex .mj-honor-word { font-size: 18px; }
+  .mj-tile.dex .mj-rank { font-size: clamp(14px, 3.8vw, 16px); }
+  .mj-tile.dex .pips-1 span { font-size: clamp(24px, 6.8vw, 31px); }
+  .mj-tile.dex .pips-2 span { font-size: clamp(16px, 4.5vw, 20px); }
+  .mj-tile.dex .pips-3 span { font-size: clamp(12px, 3.4vw, 15px); }
+  .mj-tile.dex .pips-4 span { font-size: clamp(13px, 3.6vw, 16px); }
+  .mj-tile.dex .pips-5 span { font-size: clamp(11px, 3.0vw, 13px); }
+  .mj-tile.dex .mj-honor-emo { font-size: clamp(24px, 6.5vw, 29px); line-height: 1; }
+  .mj-tile.dex .mj-honor-word { font-size: clamp(15px, 4.2vw, 18px); }
 
   .mj-drawn-badge {
     position: absolute;
@@ -1823,6 +1850,7 @@ function toggleSound() {
     if (isPlaying) startBgBeat(doubleRushActive);
   } else {
     stopBgBeat();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   }
 }
 
@@ -3308,6 +3336,122 @@ let mjState = {
   chiChoosing: false
 };
 
+// =======================================================
+// 🗣️ 麻將真人語音（吃 / 碰 / 胡 / 自摸）
+// =======================================================
+const MJ_VOICE_CONFIG = {
+  // 若未來有錄製真人 MP3（例如放 GitHub / 雲端空間），將網址填入下方即可優先播放真人錄音；留空則用內建台灣國語語音
+  urls: {
+    chi: "",
+    pong: "",
+    hu: "",
+    zimo: ""
+  }
+};
+
+const MJ_VOICE_WORDS = {
+  chi: "吃！",
+  pong: "碰！",
+  hu: "胡牌！",
+  zimo: "自摸！"
+};
+
+let cachedTwVoice = null;
+let mjVoiceUnlocked = false;
+const mjAudioPool = {};
+
+function loadTwVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices() || [];
+  if (!voices.length) return null;
+  cachedTwVoice =
+    voices.find(v => /zh[-_]TW/i.test(v.lang) && /Mei-Jia|HsiaoChen|Yating|Hanhan|Google|國語|台灣|臺灣/i.test(v.name)) ||
+    voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
+    voices.find(v => /zh/i.test(v.lang)) ||
+    null;
+  return cachedTwVoice;
+}
+
+if ("speechSynthesis" in window && typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+  window.speechSynthesis.onvoiceschanged = loadTwVoice;
+}
+
+function unlockMjVoice() {
+  if (mjVoiceUnlocked) return;
+  mjVoiceUnlocked = true;
+
+  Object.entries(MJ_VOICE_CONFIG.urls).forEach(([key, url]) => {
+    if (!url) return;
+    try {
+      const a = new Audio(url);
+      a.preload = "auto";
+      a.volume = 0;
+      a.play().then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(() => {});
+      mjAudioPool[key] = a;
+    } catch {}
+  });
+
+  if ("speechSynthesis" in window) {
+    try {
+      loadTwVoice();
+      const u = new SpeechSynthesisUtterance(" ");
+      u.lang = "zh-TW";
+      u.volume = 0;
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
+}
+
+function speakMjCall(type, playerIdx = 0) {
+  if (!soundEnabled) return;
+
+  const customUrl = MJ_VOICE_CONFIG.urls[type];
+  if (customUrl) {
+    try {
+      const a = mjAudioPool[type] || new Audio(customUrl);
+      a.currentTime = 0;
+      a.volume = 1;
+      a.play().catch(() => speakMjTts(type, playerIdx));
+      return;
+    } catch {}
+  }
+
+  speakMjTts(type, playerIdx);
+}
+
+function speakMjTts(type, playerIdx = 0) {
+  if (!soundEnabled || !("speechSynthesis" in window)) return;
+  const text = MJ_VOICE_WORDS[type];
+  if (!text) return;
+
+  try {
+    const voice = cachedTwVoice || loadTwVoice();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "zh-TW";
+    if (voice) utter.voice = voice;
+
+    const seatStyle = [
+      { pitch: 1.08, rate: 1.08 }, // 0: 玩家自己
+      { pitch: 1.22, rate: 1.10 }, // 1: 陳媽(下家)
+      { pitch: 0.94, rate: 1.05 }, // 2: 王姐(對家)
+      { pitch: 1.14, rate: 1.02 }  // 3: 林嬸(上家)
+    ][playerIdx] || { pitch: 1.08, rate: 1.06 };
+
+    utter.pitch = seatStyle.pitch;
+    utter.rate = seatStyle.rate;
+    utter.volume = 1;
+
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+      setTimeout(() => {
+        if (soundEnabled) window.speechSynthesis.speak(utter);
+      }, 25);
+    } else {
+      window.speechSynthesis.speak(utter);
+    }
+  } catch {}
+}
+
 function getMjStats() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.mjStats) || '{"wins":0,"score":0}'); }
   catch { return { wins: 0, score: 0 }; }
@@ -3361,6 +3505,7 @@ function sortMjHand(hand) {
 
 function startMahjongGame() {
   ensureAudioReady();
+  unlockMjVoice();
   clearTimeout(mjTimer);
   hidePromoPopupImmediate();
   playTone("target");
@@ -3659,6 +3804,7 @@ function handleDiscardResolved(fromIdx, dTile) {
       aiPl.melds.push({ type: "pong", tiles: [...used, dTile] });
       mjState.discards.pop();
       playTone("tap");
+      speakMjCall("pong", idx);
       setMjStatus(`🔥 ${aiPl.name}喊碰！【${dTile.emoji}${dTile.fullName}】`);
       mjState.turn = idx;
       mjState.phase = "ai";
@@ -3724,6 +3870,7 @@ function onMjAction(act, chiIdx = 0) {
   if (act === "pong") {
     const matches = p0.hand.filter(t => t.id === dTile.id).slice(0, 2);
     if (matches.length < 2) return;
+    speakMjCall("pong", 0);
     p0.hand = sortMjHand(p0.hand.filter(t => t.uid !== matches[0].uid && t.uid !== matches[1].uid));
     p0.melds.push({ type: "pong", tiles: [...matches, dTile] });
     mjState.discards.pop();
@@ -3746,6 +3893,7 @@ function onMjAction(act, chiIdx = 0) {
       renderMahjongBoard();
       return;
     }
+    speakMjCall("chi", 0);
     const pair = opts[chiIdx] || opts[0];
     p0.hand = sortMjHand(p0.hand.filter(t => t.uid !== pair[0].uid && t.uid !== pair[1].uid));
     const meldTiles = sortMjHand([pair[0], pair[1], dTile]);
@@ -3780,6 +3928,7 @@ function finishMahjongPlayerWin(winHand, melds, isSelfDraw, winTile) {
   mjState.players[0].hand = sortMjHand(winHand);
   clearTimeout(mjTimer);
   playTone("finish");
+  speakMjCall(isSelfDraw ? "zimo" : "hu", 0);
 
   const { prize, tags } = evaluateWinBonus(winHand, melds, isSelfDraw);
   const st = getMjStats();
@@ -3812,6 +3961,7 @@ function finishMahjongAiWin(winnerIdx, winTile, isSelfDraw) {
   mjState.finished = true;
   clearTimeout(mjTimer);
   playTone("fail");
+  speakMjCall(isSelfDraw ? "zimo" : "hu", winnerIdx);
 
   const winner = mjState.players[winnerIdx];
   const resBox = document.getElementById("mjResultBox");
