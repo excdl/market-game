@@ -1,3 +1,21 @@
+
+已經把全站的文字尺寸全面加大，特別針對 **40～70 歲常見的老花眼閱讀習慣** 做了清晰度與高對比優化！
+
+### 老花友善字體加大重點
+1. **麻將牌字體大幅升級**：
+   - **手牌區（8張牌）**：牌頂端數字與花色（`1橘`、`3雞`、`5魚`）加大到 **`16px` 粗體**；大字牌（`發財`、`佛跳`、`長年`）加大到 **`17px` 粗體**，牌身高度拉高至 `82px` 更清楚好點。
+   - **棄牌海與吃碰牌**：小牌放大至 `48px × 68px`，牌面文字從 `11px` 升級為 **`14px`～`15px` 粗體**。
+   - **牌組圖鑑**：牌格拉高至 `86px`，數字與文字升級至 **`16px`～`18px` 粗體**。
+   - **提示與狀態列**：輪到誰摸牌、聽牌提示（胡哪幾張）、吃碰胡按鈕全部放大至 **`15px`～`18px`**。
+2. **遊戲九宮格與益智關卡**：
+   - 九宮格品項名稱從 `13px` 加大至 **`16px` 粗體**，分數標籤放大至 **`13px`**。
+   - 益智題標題、超市 PK 優惠字樣、口訣提示框、記帳本輸入框與明細、以及正中央的置入大彈跳視窗（主標 **`26px`**、說明 **`16px`**、按鈕 **`20px`**）全數加大並提高對比度。
+
+---
+
+### 完整更新版程式碼
+
+```html
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -16,6 +34,7 @@
     justify-content: center;
     min-height: 100vh;
     transition: background 0.25s;
+    font-size: 16px;
   }
   body.theme-cny { background: #fff0e6; }
 
@@ -55,7 +74,7 @@
   .header-bar {
     background: linear-gradient(135deg, #ff7043, #f4511e);
     color: #fff;
-    padding: 10px 12px;
+    padding: 11px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -67,9 +86,9 @@
     border-bottom: 3px solid #fbc02d;
   }
   .header-title {
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 900;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.3px;
     text-shadow: 0 2px 3px rgba(0,0,0,0.2);
     white-space: nowrap;
   }
@@ -79,9 +98,9 @@
     border: 1.5px solid #fff;
     color: #fff;
     border-radius: 99px;
-    padding: 4px 9px;
-    font-size: 12px;
-    font-weight: bold;
+    padding: 5px 10px;
+    font-size: 14px;
+    font-weight: 900;
     white-space: nowrap;
   }
   body.theme-cny .pill-btn.theme-btn {
@@ -101,15 +120,16 @@
   .mode-tabs.three-cols { grid-template-columns: 1fr 1fr 1fr; }
   body.theme-cny .mode-tabs { background: #ffebee; border-bottom-color: #ffcdd2; }
   .mode-tab-btn {
-    padding: 10px 4px;
+    padding: 11px 3px;
     border: none;
     border-radius: 10px;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 900;
     background: transparent;
-    color: #795548;
+    color: #6d4c41;
     white-space: nowrap;
   }
+  .mode-tabs.three-cols .mode-tab-btn { font-size: 15.5px; }
   .mode-tab-btn.active {
     background: #fff;
     color: #e65100;
@@ -117,7 +137,7 @@
   }
   body.theme-cny .mode-tab-btn.active { color: #b71c1c; }
 
-  .screen { display: none; flex: 1; flex-direction: column; padding: 14px 15px 24px; }
+  .screen { display: none; flex: 1; flex-direction: column; padding: 14px 13px 26px; }
   .screen.active { display: flex; }
 
   /* ===== 首頁與關卡選擇 ===== */
@@ -126,14 +146,14 @@
     background: #fff3e0;
     border: 2px solid #ffcc80;
     border-radius: 12px;
-    padding: 8px 10px;
+    padding: 9px 10px;
     text-align: center;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 900;
     color: #bf360c;
   }
   body.theme-cny .rec-chip { background: #fff5f5; border-color: #fbc02d; color: #b71c1c; }
-  .rec-chip b { display: block; font-size: 19px; color: #e65100; margin-top: 2px; }
+  .rec-chip b { display: block; font-size: 22px; color: #e65100; margin-top: 2px; }
   body.theme-cny .rec-chip b { color: #c62828; }
 
   .hero-card {
@@ -149,17 +169,17 @@
     border-color: #fbc02d;
     background: linear-gradient(180deg, #fffdf9, #fff5f0);
   }
-  .hero-emoji { font-size: 40px; line-height: 1.1; margin-bottom: 4px; }
-  .hero-card h1 { margin: 0 0 6px; font-size: 21px; color: #bf360c; }
+  .hero-emoji { font-size: 42px; line-height: 1.1; margin-bottom: 4px; }
+  .hero-card h1 { margin: 0 0 6px; font-size: 23px; color: #bf360c; }
   body.theme-cny .hero-card h1 { color: #b71c1c; }
-  .hero-card p { margin: 0; font-size: 14px; line-height: 1.5; color: #5d4037; }
+  .hero-card p { margin: 0; font-size: 16px; line-height: 1.55; color: #4e342e; font-weight: bold; }
 
   .cny-mj-home-card {
     display: none;
     background: linear-gradient(135deg, #fff8e1, #ffebee);
     border: 2.5px solid #d32f2f;
     border-radius: 16px;
-    padding: 11px 12px;
+    padding: 12px;
     margin-bottom: 12px;
     align-items: center;
     justify-content: space-between;
@@ -167,25 +187,25 @@
     box-shadow: 0 4px 12px rgba(183, 28, 28, 0.12);
   }
   body.theme-cny .cny-mj-home-card { display: flex; }
-  .cny-mj-home-txt b { display: block; font-size: 15px; color: #b71c1c; margin-bottom: 2px; }
-  .cny-mj-home-txt span { font-size: 12px; color: #6d4c41; }
+  .cny-mj-home-txt b { display: block; font-size: 17px; color: #b71c1c; margin-bottom: 3px; }
+  .cny-mj-home-txt span { font-size: 14px; color: #5d4037; font-weight: bold; line-height: 1.4; display: block; }
   .cny-mj-go-btn {
     background: linear-gradient(180deg, #e53935, #b71c1c);
     color: #ffd54f;
     border: 2px solid #ffd54f;
     border-radius: 12px;
-    padding: 9px 12px;
-    font-size: 14px;
+    padding: 10px 13px;
+    font-size: 16px;
     font-weight: 900;
     white-space: nowrap;
     flex-shrink: 0;
   }
 
-  .gate-card { border-radius: 16px; padding: 13px; margin-bottom: 12px; text-align: center; }
+  .gate-card { border-radius: 16px; padding: 14px; margin-bottom: 12px; text-align: center; }
   .gate-card.locked { background: #fff8e1; border: 2.5px solid #ffb300; }
   .gate-card.unlocked { background: #e8f9ee; border: 2.5px solid #06c755; }
-  .gate-title { font-size: 17px; font-weight: 900; margin: 0 0 5px; }
-  .gate-desc { font-size: 13px; margin: 0 0 10px; line-height: 1.45; color: #4e342e; }
+  .gate-title { font-size: 19px; font-weight: 900; margin: 0 0 6px; }
+  .gate-desc { font-size: 15px; margin: 0 0 10px; line-height: 1.5; color: #4e342e; font-weight: bold; }
 
   .stage-map-box {
     background: #fff;
@@ -196,10 +216,10 @@
   }
   body.theme-cny .stage-map-box { border-color: #ffcdd2; }
   .stage-map-title {
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 900;
     color: #4e342e;
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     display: flex;
     justify-content: space-between;
   }
@@ -208,33 +228,34 @@
     border: 2px solid #cbd5e1;
     background: #f8fafc;
     border-radius: 12px;
-    padding: 8px 2px;
+    padding: 9px 2px;
     text-align: center;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 900;
-    color: #64748b;
+    color: #475569;
   }
-  .stage-btn .st-num { display: block; font-size: 15px; margin-bottom: 2px; }
+  .stage-btn .st-num { display: block; font-size: 16px; margin-bottom: 2px; }
   .stage-btn.cleared { background: #dcfce7; border-color: #22c55e; color: #166534; }
   .stage-btn.current { background: #fff3e0; border-color: #ff7043; color: #e65100; }
   body.theme-cny .stage-btn.current { background: #ffebee; border-color: #d32f2f; color: #b71c1c; }
   .stage-btn.selected { box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.28); transform: translateY(-1px); }
   .stage-preview {
-    margin-top: 8px;
-    padding: 8px 10px;
+    margin-top: 10px;
+    padding: 10px;
     background: #fffaf0;
     border-radius: 10px;
-    font-size: 13px;
-    color: #5d4037;
-    line-height: 1.45;
+    font-size: 15px;
+    color: #4e342e;
+    line-height: 1.5;
+    font-weight: bold;
   }
 
   .big-btn {
     width: 100%;
-    padding: 14px;
+    padding: 15px;
     border: none;
     border-radius: 14px;
-    font-size: 19px;
+    font-size: 21px;
     font-weight: 900;
     color: #fff;
     box-shadow: 0 5px 0 rgba(0,0,0,0.16);
@@ -255,16 +276,16 @@
     color: #009940;
     border: 2.5px solid #06c755;
     box-shadow: none;
-    font-size: 16px;
-    padding: 12px;
+    font-size: 18px;
+    padding: 13px;
     margin-top: 10px;
   }
   .btn-sub-gray {
     background: #eceff1;
     color: #37474f;
     box-shadow: none;
-    font-size: 16px;
-    padding: 12px;
+    font-size: 18px;
+    padding: 13px;
     margin-top: 10px;
   }
 
@@ -283,9 +304,9 @@
     display: inline-block;
     background: #ff7043;
     color: #fff;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 900;
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 99px;
     margin-bottom: 8px;
   }
@@ -293,17 +314,17 @@
   .memo-items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
   .memo-card { background: #f1f8e9; border: 2.5px solid #66bb6a; border-radius: 14px; padding: 12px 6px; }
   body.theme-cny .memo-card { background: #fff8e1; border-color: #ffb300; }
-  .memo-card .e { font-size: 38px; line-height: 1.1; }
-  .memo-card .n { font-size: 16px; font-weight: 900; color: #1b5e20; margin-top: 4px; }
+  .memo-card .e { font-size: 40px; line-height: 1.1; }
+  .memo-card .n { font-size: 19px; font-weight: 900; color: #1b5e20; margin-top: 4px; }
   body.theme-cny .memo-card .n { color: #b71c1c; }
-  .memo-countdown { font-size: 19px; font-weight: 900; color: #e65100; }
+  .memo-countdown { font-size: 22px; font-weight: 900; color: #e65100; }
 
   /* ===== 挑菜九宮格 ===== */
   .lvl-banner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 900;
     color: #bf360c;
     margin-bottom: 6px;
@@ -312,47 +333,48 @@
   .double-badge {
     background: linear-gradient(90deg, #f59e0b, #ef4444);
     color: #fff;
-    padding: 2px 9px;
+    padding: 3px 10px;
     border-radius: 99px;
-    font-size: 12px;
+    font-size: 14px;
     animation: pulse 0.45s infinite alternate;
   }
 
   .hud-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 7px; }
   .hud-box { background: #fff; border: 2.5px solid #ffe0b2; border-radius: 14px; padding: 6px 10px; text-align: center; }
   body.theme-cny .hud-box { border-color: #fbc02d; }
-  .hud-lbl { font-size: 12px; color: #795548; font-weight: bold; }
-  .hud-val { font-size: 23px; font-weight: 900; color: #e65100; line-height: 1.2; }
+  .hud-lbl { font-size: 14px; color: #6d4c41; font-weight: 900; }
+  .hud-val { font-size: 26px; font-weight: 900; color: #e65100; line-height: 1.2; }
   body.theme-cny .hud-val { color: #c62828; }
   .hud-val.urgent { color: #d50000; animation: pulse 0.45s infinite alternate; }
   @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
 
-  .memory-bar { background: #f1f8e9; border: 2px solid #81c784; border-radius: 12px; padding: 7px 10px; margin-bottom: 7px; }
+  .memory-bar { background: #f1f8e9; border: 2px solid #81c784; border-radius: 12px; padding: 8px 10px; margin-bottom: 7px; }
   body.theme-cny .memory-bar { background: #fff8e1; border-color: #fbc02d; }
-  .memory-bar-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; color: #2e7d32; margin-bottom: 5px; }
+  .memory-bar-top { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 900; color: #2e7d32; margin-bottom: 6px; }
   body.theme-cny .memory-bar-top { color: #b71c1c; }
-  .peek-btn { background: #fff; border: 1.5px solid #66bb6a; color: #2e7d32; border-radius: 99px; padding: 2px 9px; font-size: 12px; font-weight: bold; }
+  .peek-btn { background: #fff; border: 1.5px solid #66bb6a; color: #2e7d32; border-radius: 99px; padding: 3px 10px; font-size: 14px; font-weight: 900; }
   .memory-slots { display: flex; flex-wrap: wrap; gap: 6px; }
   .memory-slot {
-    flex: 1; min-width: 72px; background: #fff; border: 2px dashed #a5d6a7;
-    border-radius: 8px; padding: 4px 4px; text-align: center; font-size: 13px; font-weight: 900; color: #558b2f;
+    flex: 1; min-width: 82px; background: #fff; border: 2px dashed #a5d6a7;
+    border-radius: 8px; padding: 5px 4px; text-align: center; font-size: 15px; font-weight: 900; color: #558b2f;
   }
   .memory-slot.found { background: #c8e6c9; border-style: solid; border-color: #2e7d32; color: #1b5e20; }
 
   .order-strip {
-    min-height: 36px;
+    min-height: 40px;
     border-radius: 10px;
-    padding: 6px 10px;
+    padding: 7px 10px;
     margin-bottom: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 900;
     background: #fff3e0;
     border: 1.5px solid #ffe0b2;
-    color: #8d6e63;
+    color: #6d4c41;
     transition: all 0.2s;
+    text-align: center;
   }
   .order-strip.active {
     background: linear-gradient(90deg, #fff1f2, #ffe4e6);
@@ -361,7 +383,7 @@
     box-shadow: 0 3px 10px rgba(244, 63, 94, 0.18);
   }
 
-  .comment-banner { text-align: center; font-size: 14px; font-weight: 900; color: #bf360c; min-height: 22px; margin-bottom: 6px; }
+  .comment-banner { text-align: center; font-size: 16px; font-weight: 900; color: #bf360c; min-height: 24px; margin-bottom: 6px; }
   body.theme-cny .comment-banner { color: #b71c1c; }
 
   .stall-grid {
@@ -373,7 +395,7 @@
     box-shadow: 0 0 0 3px #f59e0b, 0 0 18px rgba(245, 158, 11, 0.45);
   }
   .stall-cell {
-    aspect-ratio: 1 / 1.02; background: #f5ebd6; border: 3px solid #d7ccc8; border-radius: 15px;
+    aspect-ratio: 1 / 1.04; background: #f5ebd6; border: 3px solid #d7ccc8; border-radius: 15px;
     position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
     box-shadow: inset 0 -5px 0 rgba(141, 110, 99, 0.18);
   }
@@ -393,10 +415,10 @@
     padding: 3px; animation: popUp 0.14s ease-out;
   }
   @keyframes popUp { from { transform: scale(0.55); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
-  .item-emoji { font-size: 35px; line-height: 1.05; }
-  .item-name { font-size: 13px; font-weight: 900; color: #3e2723; margin-top: 2px; }
-  .item-pts { font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 99px; margin-top: 2px; }
-  .pts-good { background: #e8f5e9; color: #2e7d32; }
+  .item-emoji { font-size: 36px; line-height: 1.05; }
+  .item-name { font-size: 16px; font-weight: 900; color: #2d241e; margin-top: 2px; line-height: 1.1; }
+  .item-pts { font-size: 13px; font-weight: 900; padding: 2px 7px; border-radius: 99px; margin-top: 3px; }
+  .pts-good { background: #e8f5e9; color: #1b5e20; }
   .pts-order { background: #f43f5e; color: #fff; }
   .pts-flash { background: #ec407a; color: #fff; }
   .pts-bonus { background: #06c755; color: #fff; }
@@ -405,7 +427,7 @@
   .pts-bad { background: #ffcdd2; color: #b71c1c; }
 
   .float-tip {
-    position: absolute; font-size: 17px; font-weight: 900; pointer-events: none;
+    position: absolute; font-size: 20px; font-weight: 900; pointer-events: none;
     animation: floatUp 0.65s ease-out forwards; z-index: 5; text-shadow: 0 2px 4px #fff;
   }
   @keyframes floatUp { 0% { transform: translateY(6px) scale(0.9); opacity: 1; } 100% { transform: translateY(-28px) scale(1.1); opacity: 0; } }
@@ -419,14 +441,14 @@
   body.theme-cny .puzzle-card { border-color: #fbc02d; }
   .puzzle-step {
     display: inline-block; background: #fff3e0; color: #e65100;
-    font-size: 13px; font-weight: 900; padding: 4px 12px; border-radius: 99px; margin-bottom: 10px;
+    font-size: 15px; font-weight: 900; padding: 5px 13px; border-radius: 99px; margin-bottom: 10px;
   }
   body.theme-cny .puzzle-step { background: #ffebee; color: #b71c1c; }
   .puzzle-headline {
-    font-size: 19px; font-weight: 900; color: #3e2723; margin: 0 0 12px; line-height: 1.4; text-align: center;
+    font-size: 21px; font-weight: 900; color: #2d241e; margin: 0 0 14px; line-height: 1.45; text-align: center;
   }
   .puzzle-feedback {
-    margin-top: 12px; font-size: 15px; font-weight: 900; text-align: center; min-height: 26px; line-height: 1.5;
+    margin-top: 12px; font-size: 17px; font-weight: 900; text-align: center; min-height: 28px; line-height: 1.55;
   }
 
   /* 🎁 置於題目正中央的超醒目大彈跳視窗 */
@@ -443,7 +465,7 @@
   .promo-popup-overlay.open { display: flex; }
   .promo-modal {
     width: 100%;
-    max-width: 390px;
+    max-width: 400px;
     background: #fffdf8;
     border: 4px solid #f59e0b;
     border-radius: 24px;
@@ -466,8 +488,8 @@
     color: #166534;
     border: 2px solid #22c55e;
     border-radius: 99px;
-    padding: 4px 14px;
-    font-size: 15px;
+    padding: 5px 14px;
+    font-size: 17px;
     font-weight: 900;
     margin-bottom: 10px;
   }
@@ -475,7 +497,7 @@
     background: linear-gradient(135deg, #06c755, #15803d);
     color: #fff;
     border-radius: 18px;
-    padding: 14px 12px;
+    padding: 15px 12px;
     margin: 4px 0 12px;
     box-shadow: 0 6px 16px rgba(21, 128, 61, 0.28);
   }
@@ -485,26 +507,26 @@
     border: 2px solid #ffd54f;
     box-shadow: 0 6px 16px rgba(183, 28, 28, 0.3);
   }
-  .promo-hero-icon { font-size: 36px; line-height: 1.1; margin-bottom: 4px; }
-  .promo-hero-main { font-size: 24px; font-weight: 900; letter-spacing: 0.5px; line-height: 1.25; }
-  .promo-hero-sub { font-size: 14px; font-weight: bold; opacity: 0.96; margin-top: 5px; }
+  .promo-hero-icon { font-size: 38px; line-height: 1.1; margin-bottom: 4px; }
+  .promo-hero-main { font-size: 26px; font-weight: 900; letter-spacing: 0.5px; line-height: 1.25; }
+  .promo-hero-sub { font-size: 16px; font-weight: 900; opacity: 0.96; margin-top: 6px; line-height: 1.4; }
   .promo-modal-detail {
     background: #fffbeb;
     border: 2px dashed #f59e0b;
     border-radius: 12px;
-    padding: 10px 10px;
-    font-size: 14px;
+    padding: 11px 10px;
+    font-size: 16px;
     font-weight: 900;
     color: #78350f;
-    line-height: 1.5;
+    line-height: 1.55;
     margin-bottom: 14px;
   }
   .promo-modal-btn {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     border: none;
     border-radius: 14px;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 900;
     color: #fff;
     background: linear-gradient(180deg, #ff8f00, #ef6c00);
@@ -520,34 +542,35 @@
   .vs-card {
     background: #fffaf0; border: 3px solid #ffb74d; border-radius: 16px;
     padding: 13px 8px; text-align: center; display: flex; flex-direction: column;
-    justify-content: space-between; align-items: center; gap: 6px;
+    justify-content: space-between; align-items: center; gap: 7px;
     transition: transform 0.12s, border-color 0.15s;
   }
   .vs-card:active:not(:disabled) { transform: scale(0.97); }
   .vs-card.winner { background: #dcfce7 !important; border-color: #16a34a !important; box-shadow: 0 0 0 3px rgba(22,163,74,0.22); }
   .vs-card.loser { background: #fee2e2 !important; border-color: #ef4444 !important; opacity: 0.78; }
   .vs-store-tag {
-    font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 99px;
+    font-size: 15px; font-weight: 900; padding: 4px 11px; border-radius: 99px;
     background: #ffedd5; color: #c2410c;
   }
   .vs-card.winner .vs-store-tag { background: #16a34a; color: #fff; }
-  .vs-emoji { font-size: 36px; line-height: 1.1; }
-  .vs-item-title { font-size: 14px; font-weight: 900; color: #2d241e; }
-  .vs-price-main { font-size: 14px; font-weight: 900; color: #78716c; }
+  .vs-emoji { font-size: 38px; line-height: 1.1; }
+  .vs-item-title { font-size: 17px; font-weight: 900; color: #2d241e; }
+  .vs-price-main { font-size: 15px; font-weight: 900; color: #57534e; line-height: 1.35; }
   .vs-promo-pill {
-    font-size: 16px; font-weight: 900; padding: 7px 6px; border-radius: 10px;
-    background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e; width: 100%;
+    font-size: 18px; font-weight: 900; padding: 8px 6px; border-radius: 10px;
+    background: #fef3c7; border: 2px solid #f59e0b; color: #92400e; width: 100%; line-height: 1.3;
   }
-  .vs-tap-hint { font-size: 12px; color: #64748b; font-weight: bold; }
+  .vs-tap-hint { font-size: 14px; color: #475569; font-weight: 900; }
   .vs-tip-box {
-    margin-top: 6px;
-    padding: 7px 10px;
+    margin-top: 8px;
+    padding: 9px 10px;
     background: #fffbeb;
-    border: 1.5px dashed #f59e0b;
+    border: 2px dashed #f59e0b;
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 15px;
     color: #92400e;
     font-weight: 900;
+    line-height: 1.5;
   }
 
   /* 2. 湊剛剛好買菜籃 */
@@ -556,26 +579,26 @@
     padding: 10px 12px; margin-bottom: 12px; text-align: center;
   }
   .basket-nums { display: flex; justify-content: space-around; align-items: baseline; margin-bottom: 6px; }
-  .basket-nums span { font-size: 14px; font-weight: 900; color: #6d4c41; }
-  .basket-nums b { font-size: 24px; color: #e65100; }
+  .basket-nums span { font-size: 16px; font-weight: 900; color: #6d4c41; }
+  .basket-nums b { font-size: 26px; color: #e65100; }
   .basket-nums b.over { color: #dc2626; }
   .basket-nums b.exact { color: #16a34a; }
-  .basket-bar-bg { height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .basket-bar-bg { height: 14px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
   .basket-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #fb923c, #22c55e); transition: width 0.2s; }
   .basket-bar-fill.over { background: #ef4444; }
   .basket-items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
   .basket-item-btn {
     background: #fff; border: 2.5px solid #cbd5e1; border-radius: 14px;
-    padding: 10px 8px; display: flex; align-items: center; justify-content: center; gap: 8px;
-    font-size: 16px; font-weight: 900; color: #1e293b;
+    padding: 11px 8px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 18px; font-weight: 900; color: #1e293b;
   }
   .basket-item-btn.selected { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 3px 0 #86efac; }
   .basket-item-btn.hinted { border-color: #f59e0b; background: #fef3c7; }
-  .basket-item-btn .be { font-size: 28px; }
+  .basket-item-btn .be { font-size: 30px; }
   .basket-tools { display: flex; gap: 8px; }
   .basket-tool-btn {
-    flex: 1; padding: 8px; border-radius: 10px; border: 1.5px solid #cbd5e1;
-    background: #f8fafc; font-size: 13px; font-weight: 900; color: #475569;
+    flex: 1; padding: 10px; border-radius: 10px; border: 2px solid #cbd5e1;
+    background: #f8fafc; font-size: 15px; font-weight: 900; color: #334155;
   }
 
   /* 3. 抓包！老闆帳單核對 */
@@ -584,45 +607,45 @@
     padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.05);
   }
   .receipt-row {
-    display: flex; justify-content: space-between; font-size: 17px; font-weight: 900;
-    padding: 5px 0; border-bottom: 1px dotted #d7ccc8; color: #3e2723;
+    display: flex; justify-content: space-between; font-size: 19px; font-weight: 900;
+    padding: 6px 0; border-bottom: 1px dotted #d7ccc8; color: #3e2723;
   }
   .receipt-total {
     display: flex; justify-content: space-between; align-items: center;
-    font-size: 20px; font-weight: 900; padding-top: 8px; margin-top: 4px; color: #b71c1c;
+    font-size: 22px; font-weight: 900; padding-top: 9px; margin-top: 4px; color: #b71c1c;
   }
-  .receipt-btns { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .receipt-btns { display: grid; grid-template-columns: 1fr; gap: 9px; }
   .receipt-act-btn {
-    padding: 13px 10px; border-radius: 13px; border: 2.5px solid #cbd5e1;
-    background: #fff; font-size: 18px; font-weight: 900; color: #1e293b;
+    padding: 14px 10px; border-radius: 13px; border: 2.5px solid #cbd5e1;
+    background: #fff; font-size: 19px; font-weight: 900; color: #1e293b;
   }
   .receipt-act-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
   .receipt-act-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
 
   /* 4. 買菜翻翻樂 */
-  .flip-status { text-align: center; font-size: 15px; font-weight: 900; color: #e65100; margin-bottom: 10px; }
+  .flip-status { text-align: center; font-size: 17px; font-weight: 900; color: #e65100; margin-bottom: 10px; }
   .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 8px; }
   .flip-card {
     aspect-ratio: 1 / 1.08; border-radius: 14px; border: 3px solid #cbd5e1;
     background: linear-gradient(135deg, #fff3e0, #ffe0b2);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-size: 30px; font-weight: 900; color: #bf360c; padding: 4px;
+    font-size: 32px; font-weight: 900; color: #bf360c; padding: 4px;
     transition: transform 0.14s, background 0.14s;
   }
   .flip-card.open { background: #fff; border-color: #fb923c; }
   .flip-card.matched { background: #dcfce7; border-color: #22c55e; }
-  .flip-card .fn { font-size: 12px; color: #3e2723; margin-top: 3px; }
+  .flip-card .fn { font-size: 15px; color: #3e2723; margin-top: 3px; font-weight: 900; }
 
   /* 5. 挑菜小百科 ⭕❌ */
   .tf-box {
     background: #fffaf0; border: 2.5px dashed #ffb74d; border-radius: 14px;
-    padding: 16px 14px; font-size: 19px; font-weight: 900; line-height: 1.5;
-    color: #3e2723; text-align: center; margin-bottom: 14px;
+    padding: 16px 14px; font-size: 21px; font-weight: 900; line-height: 1.5;
+    color: #2d241e; text-align: center; margin-bottom: 14px;
   }
   .tf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .tf-btn {
-    padding: 16px 8px; border-radius: 14px; border: 2.5px solid #cbd5e1;
-    background: #fff; font-size: 21px; font-weight: 900; color: #1e293b;
+    padding: 17px 8px; border-radius: 14px; border: 2.5px solid #cbd5e1;
+    background: #fff; font-size: 22px; font-weight: 900; color: #1e293b;
   }
   .tf-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
   .tf-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
@@ -636,25 +659,25 @@
     margin-bottom: 12px;
     text-align: center;
   }
-  .pot-label { font-size: 13px; font-weight: 900; color: #c2410c; margin-bottom: 8px; }
+  .pot-label { font-size: 15px; font-weight: 900; color: #c2410c; margin-bottom: 8px; }
   .pot-ings { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; }
   .pot-chip {
     background: #fff; border: 2px solid #fdba74; border-radius: 12px;
-    padding: 6px 10px; font-size: 15px; font-weight: 900; color: #3e2723;
+    padding: 7px 11px; font-size: 17px; font-weight: 900; color: #3e2723;
     display: inline-flex; align-items: center; gap: 4px;
   }
-  .pot-plus { font-size: 18px; font-weight: 900; color: #ea580c; }
+  .pot-plus { font-size: 19px; font-weight: 900; color: #ea580c; }
   .recipe-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .recipe-btn {
-    padding: 14px 6px; border-radius: 14px; border: 2.5px solid #cbd5e1;
-    background: #fff; font-size: 17px; font-weight: 900; color: #1e293b;
-    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    padding: 15px 6px; border-radius: 14px; border: 2.5px solid #cbd5e1;
+    background: #fff; font-size: 19px; font-weight: 900; color: #1e293b;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
   }
-  .recipe-btn .re { font-size: 32px; line-height: 1.05; }
+  .recipe-btn .re { font-size: 34px; line-height: 1.05; }
   .recipe-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
   .recipe-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
 
-  /* ===== 🀄 過年版：生鮮麻將小遊戲（真實排列數量＋放大字體） ===== */
+  /* ===== 🀄 過年版：生鮮麻將小遊戲（40-70歲老花超大字＋真實排列數量） ===== */
   .mj-top-bar {
     display: flex;
     justify-content: space-between;
@@ -668,17 +691,17 @@
     border: 1.5px solid #ef9a9a;
     color: #b71c1c;
     border-radius: 99px;
-    padding: 4px 10px;
-    font-size: 12px;
+    padding: 5px 11px;
+    font-size: 14px;
     font-weight: 900;
   }
   .mj-dex-btn {
     background: #fff8e1;
-    border: 1.5px solid #fbc02d;
+    border: 2px solid #fbc02d;
     color: #8e0000;
     border-radius: 99px;
-    padding: 5px 10px;
-    font-size: 12px;
+    padding: 6px 11px;
+    font-size: 14px;
     font-weight: 900;
     white-space: nowrap;
   }
@@ -691,22 +714,22 @@
     margin-bottom: 10px;
   }
   .mj-dex-box.open { display: block; }
-  .mj-dex-title { font-size: 13px; font-weight: 900; color: #b71c1c; margin-bottom: 8px; text-align: center; line-height: 1.4; }
+  .mj-dex-title { font-size: 15px; font-weight: 900; color: #b71c1c; margin-bottom: 8px; text-align: center; line-height: 1.45; }
   .mj-dex-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .mj-dex-legend {
     grid-column: span 2;
     background: #fff8e1;
-    border: 1.5px dashed #f59e0b;
+    border: 2px dashed #f59e0b;
     border-radius: 8px;
-    padding: 4px 6px;
-    font-size: 11px;
+    padding: 6px;
+    font-size: 14px;
     font-weight: 900;
     color: #78350f;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    line-height: 1.35;
+    line-height: 1.4;
   }
 
   .mj-table {
@@ -714,7 +737,7 @@
     border: 4px solid #b71c1c;
     box-shadow: inset 0 0 18px rgba(0,0,0,0.28), 0 4px 14px rgba(183,28,28,0.16);
     border-radius: 18px;
-    padding: 10px 7px 12px;
+    padding: 10px 6px 12px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -725,32 +748,33 @@
     gap: 5px;
   }
   .mj-opp-card {
-    background: rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.28);
     border: 1.5px solid rgba(255, 213, 79, 0.35);
     border-radius: 10px;
-    padding: 5px 4px;
+    padding: 6px 4px;
     text-align: center;
     color: #fff;
-    font-size: 11px;
+    font-size: 13px;
+    font-weight: bold;
     transition: all 0.2s;
   }
   .mj-opp-card.turn {
-    background: rgba(183, 28, 28, 0.72);
+    background: rgba(183, 28, 28, 0.78);
     border-color: #ffd54f;
     box-shadow: 0 0 8px rgba(255, 213, 79, 0.5);
   }
-  .mj-opp-name { font-weight: 900; color: #ffd54f; font-size: 12px; }
-  .mj-opp-melds { font-size: 11px; color: #dcfce7; margin-top: 2px; min-height: 14px; font-weight: bold; }
+  .mj-opp-name { font-weight: 900; color: #ffd54f; font-size: 14px; margin-bottom: 2px; }
+  .mj-opp-melds { font-size: 13px; color: #dcfce7; margin-top: 2px; min-height: 16px; font-weight: 900; }
 
   .mj-center-meta {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(0,0,0,0.22);
+    background: rgba(0,0,0,0.24);
     border-radius: 10px;
-    padding: 5px 10px;
+    padding: 6px 10px;
     color: #fef3c7;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: 900;
   }
 
@@ -759,7 +783,7 @@
     border: 1.5px dashed rgba(255, 255, 255, 0.28);
     border-radius: 12px;
     padding: 7px;
-    min-height: 112px;
+    min-height: 136px;
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
@@ -770,42 +794,44 @@
     background: #fff8e1;
     border: 2px solid #fbc02d;
     border-radius: 10px;
-    padding: 7px 8px;
+    padding: 8px;
     text-align: center;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 900;
     color: #8e0000;
+    line-height: 1.4;
   }
 
   .mj-wait-hint {
-    background: rgba(254, 243, 199, 0.96);
+    background: rgba(254, 243, 199, 0.98);
     border: 2px solid #f59e0b;
     border-radius: 10px;
-    padding: 6px 8px;
+    padding: 7px 8px;
     text-align: center;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 900;
     color: #92400e;
     display: none;
+    line-height: 1.4;
   }
 
   .mj-action-row {
     display: flex;
-    gap: 6px;
+    gap: 7px;
     justify-content: center;
     flex-wrap: wrap;
   }
   .mj-act-btn {
     border: none;
-    border-radius: 10px;
-    padding: 9px 14px;
-    font-size: 15px;
+    border-radius: 11px;
+    padding: 10px 15px;
+    font-size: 17px;
     font-weight: 900;
     color: #fff;
     box-shadow: 0 3px 0 rgba(0,0,0,0.22);
   }
   .mj-act-btn:active { transform: translateY(2px); }
-  .mj-act-hu { background: linear-gradient(180deg, #f59e0b, #d97706); border: 2px solid #fff; font-size: 16px; animation: pulse 0.45s infinite alternate; }
+  .mj-act-hu { background: linear-gradient(180deg, #f59e0b, #d97706); border: 2px solid #fff; font-size: 18px; animation: pulse 0.45s infinite alternate; }
   .mj-act-pong { background: linear-gradient(180deg, #ef4444, #b91c1c); }
   .mj-act-chi { background: linear-gradient(180deg, #0284c7, #0369a1); }
   .mj-act-pass { background: #64748b; }
@@ -827,14 +853,15 @@
   .mj-hand-wrap {
     background: rgba(0, 0, 0, 0.24);
     border-radius: 12px;
-    padding: 8px 3px 7px;
+    padding: 9px 3px 7px;
   }
   .mj-hand-tip {
-    font-size: 12px;
+    font-size: 14px;
     color: #fef08a;
     text-align: center;
-    font-weight: bold;
-    margin-bottom: 6px;
+    font-weight: 900;
+    margin-bottom: 7px;
+    line-height: 1.35;
   }
   .mj-hand-row {
     display: flex;
@@ -844,7 +871,7 @@
     flex-wrap: nowrap;
   }
 
-  /* 🀄 麻將牌面本體（文字放大＋真實 1～5 排列數量） */
+  /* 🀄 麻將牌面本體（老花眼超大文字＋真實 1～5 排列數量） */
   .mj-tile {
     background: linear-gradient(180deg, #fffef9, #f5efe0);
     border: 1.5px solid #d6d3d1;
@@ -854,10 +881,9 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 2px 2px 3px;
+    padding: 2px 1px 3px;
     position: relative;
     box-shadow: 0 2px 4px rgba(0,0,0,0.24);
-    flex-shrink: 0;
   }
   .mj-tile.suit-orange { color: #c2410c; }
   .mj-tile.suit-chicken { color: #15803d; }
@@ -868,15 +894,13 @@
     border-bottom-color: #d97706;
   }
 
-  /* 牌頂端大數字／字樣 */
   .mj-rank {
     font-weight: 900;
     line-height: 1.05;
-    letter-spacing: -0.3px;
+    letter-spacing: -0.4px;
     white-space: nowrap;
   }
 
-  /* 排列數量容器（1～5 如真麻將） */
   .mj-pips {
     width: 100%;
     flex: 1;
@@ -899,7 +923,6 @@
   .mj-pips.pips-5 span:nth-child(5) { grid-area: 3 / 3; }
   .mj-pips span { line-height: 1; display: block; }
 
-  /* 大字牌中央排版 */
   .mj-honor-body {
     flex: 1;
     width: 100%;
@@ -909,12 +932,14 @@
     justify-content: center;
     gap: 2px;
   }
-  .mj-honor-word { font-weight: 900; line-height: 1.05; }
+  .mj-honor-word { font-weight: 900; line-height: 1.05; letter-spacing: -0.5px; white-space: nowrap; }
 
-  /* 手牌大張尺寸 */
+  /* 手牌自適應大張尺寸（在任何手機都不超寬，字體超大） */
   .mj-tile.hand {
-    width: 47px;
-    height: 74px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 50px;
+    height: 82px;
     cursor: pointer;
     transition: transform 0.12s, box-shadow 0.12s;
   }
@@ -924,64 +949,65 @@
     z-index: 2;
   }
   .mj-tile.hand.just-drawn {
-    margin-left: 5px;
+    margin-left: 4px;
     box-shadow: 0 0 0 2px #fde047, 0 3px 6px rgba(0,0,0,0.28);
   }
-  .mj-tile.hand .mj-rank { font-size: 13px; }
+  .mj-tile.hand .mj-rank { font-size: 16px; }
   .mj-tile.hand .pips-1 span { font-size: 29px; }
-  .mj-tile.hand .pips-2 span { font-size: 18px; }
+  .mj-tile.hand .pips-2 span { font-size: 19px; }
   .mj-tile.hand .pips-3 span { font-size: 13px; }
   .mj-tile.hand .pips-4 span { font-size: 16px; }
   .mj-tile.hand .pips-5 span { font-size: 12px; }
   .mj-tile.hand .mj-honor-emo { font-size: 28px; line-height: 1; }
-  .mj-tile.hand .mj-honor-word { font-size: 15px; }
+  .mj-tile.hand .mj-honor-word { font-size: 17px; }
 
-  /* 棄牌海 & 吃碰小牌尺寸 */
+  /* 棄牌海 & 吃碰區大張尺寸 */
   .mj-tile.mini {
-    width: 40px;
-    height: 58px;
-    border-bottom-width: 3px;
-    border-radius: 6px;
+    width: 48px;
+    height: 68px;
+    border-bottom-width: 4px;
+    border-radius: 7px;
     padding: 2px 1px;
+    flex-shrink: 0;
   }
   .mj-tile.mini.latest {
     box-shadow: 0 0 0 2.5px #fbbf24;
     transform: scale(1.06);
   }
-  .mj-tile.mini .mj-rank { font-size: 11px; }
-  .mj-tile.mini .pips-1 span { font-size: 21px; }
-  .mj-tile.mini .pips-2 span { font-size: 13px; }
-  .mj-tile.mini .pips-3 span { font-size: 10px; }
-  .mj-tile.mini .pips-4 span { font-size: 12px; }
-  .mj-tile.mini .pips-5 span { font-size: 9px; }
-  .mj-tile.mini .mj-honor-emo { font-size: 21px; line-height: 1; }
-  .mj-tile.mini .mj-honor-word { font-size: 12px; }
+  .mj-tile.mini .mj-rank { font-size: 14px; }
+  .mj-tile.mini .pips-1 span { font-size: 24px; }
+  .mj-tile.mini .pips-2 span { font-size: 15px; }
+  .mj-tile.mini .pips-3 span { font-size: 11px; }
+  .mj-tile.mini .pips-4 span { font-size: 13px; }
+  .mj-tile.mini .pips-5 span { font-size: 10px; }
+  .mj-tile.mini .mj-honor-emo { font-size: 23px; line-height: 1; }
+  .mj-tile.mini .mj-honor-word { font-size: 15px; }
 
   /* 圖鑑大格尺寸（5欄展示 1～5） */
   .mj-tile.dex {
     width: 100%;
-    height: 76px;
+    height: 86px;
     border-bottom-width: 4px;
     border-radius: 8px;
   }
-  .mj-tile.dex .mj-rank { font-size: 14px; }
-  .mj-tile.dex .pips-1 span { font-size: 30px; }
-  .mj-tile.dex .pips-2 span { font-size: 19px; }
+  .mj-tile.dex .mj-rank { font-size: 16px; }
+  .mj-tile.dex .pips-1 span { font-size: 31px; }
+  .mj-tile.dex .pips-2 span { font-size: 20px; }
   .mj-tile.dex .pips-3 span { font-size: 14px; }
-  .mj-tile.dex .pips-4 span { font-size: 16px; }
+  .mj-tile.dex .pips-4 span { font-size: 17px; }
   .mj-tile.dex .pips-5 span { font-size: 13px; }
-  .mj-tile.dex .mj-honor-emo { font-size: 28px; line-height: 1; }
-  .mj-tile.dex .mj-honor-word { font-size: 16px; }
+  .mj-tile.dex .mj-honor-emo { font-size: 29px; line-height: 1; }
+  .mj-tile.dex .mj-honor-word { font-size: 18px; }
 
   .mj-drawn-badge {
     position: absolute;
-    top: -6px;
-    right: -4px;
+    top: -7px;
+    right: -3px;
     background: #ef4444;
     color: #fff;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: 900;
-    padding: 1px 4px;
+    padding: 1px 5px;
     border-radius: 99px;
   }
 
@@ -996,8 +1022,8 @@
     box-shadow: 0 6px 16px rgba(183, 28, 28, 0.14);
   }
   .mj-result-box.open { display: block; }
-  .mj-res-title { font-size: 20px; font-weight: 900; color: #b71c1c; margin: 0 0 6px; }
-  .mj-res-detail { font-size: 14px; color: #4e342e; line-height: 1.5; margin-bottom: 8px; }
+  .mj-res-title { font-size: 22px; font-weight: 900; color: #b71c1c; margin: 0 0 6px; }
+  .mj-res-detail { font-size: 16px; color: #4e342e; line-height: 1.55; margin-bottom: 8px; font-weight: bold; }
 
   /* ===== 結算與導流頁 ===== */
   .result-card {
@@ -1007,64 +1033,65 @@
   body.theme-cny .result-card { border-color: #fbc02d; background: linear-gradient(180deg, #fffdf8, #fff5ee); }
   .title-badge {
     display: inline-block; background: #fff3e0; color: #e65100; border: 2px solid #ffb74d;
-    padding: 5px 15px; border-radius: 99px; font-size: 17px; font-weight: 900; margin-bottom: 8px;
+    padding: 6px 16px; border-radius: 99px; font-size: 19px; font-weight: 900; margin-bottom: 8px;
   }
   body.theme-cny .title-badge { background: #c62828; color: #ffd54f; border-color: #ffd54f; }
-  .final-score-lbl { font-size: 15px; color: #6d4c41; font-weight: bold; }
-  .final-score-num { font-size: 38px; font-weight: 900; color: #d84315; margin: 2px 0 8px; }
+  .final-score-lbl { font-size: 17px; color: #5d4037; font-weight: 900; }
+  .final-score-num { font-size: 42px; font-weight: 900; color: #d84315; margin: 2px 0 8px; }
   .result-records { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-  .res-rec-box { background: #fff8e1; border: 1.5px solid #ffe082; border-radius: 10px; padding: 7px 6px; font-size: 12px; color: #6d4c41; font-weight: bold; }
-  .res-rec-box b { display: block; font-size: 17px; color: #bf360c; margin-top: 2px; }
-  .result-breakdown { font-size: 12px; color: #795548; background: #fffaf0; border-radius: 10px; padding: 6px 10px; margin-bottom: 8px; }
-  .result-msg { font-size: 14px; color: #4e342e; line-height: 1.45; margin: 0; }
+  .res-rec-box { background: #fff8e1; border: 1.5px solid #ffe082; border-radius: 10px; padding: 8px 6px; font-size: 14px; color: #5d4037; font-weight: 900; }
+  .res-rec-box b { display: block; font-size: 20px; color: #bf360c; margin-top: 2px; }
+  .result-breakdown { font-size: 14px; color: #6d4c41; background: #fffaf0; border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; font-weight: bold; }
+  .result-msg { font-size: 16px; color: #4e342e; line-height: 1.5; margin: 0; font-weight: bold; }
 
   .quest-box {
     background: #f0fdf4; border: 2.5px solid #06c755; border-radius: 16px;
-    padding: 12px; margin-bottom: 12px; text-align: center; font-size: 14px; font-weight: bold; color: #056830; line-height: 1.5;
+    padding: 13px; margin-bottom: 12px; text-align: center; font-size: 16px; font-weight: 900; color: #056830; line-height: 1.55;
   }
 
   /* ===== 📒 買菜流水記帳本 ===== */
   .ledger-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
   .sum-card { background: #fff; border: 2.5px solid #ffe0b2; border-radius: 14px; padding: 10px 12px; text-align: center; }
   .sum-card.month { border-color: #81c784; background: #f1f8e9; }
-  .sum-lbl { font-size: 13px; color: #6d4c41; font-weight: bold; }
-  .sum-val { font-size: 24px; font-weight: 900; color: #e65100; margin-top: 2px; }
+  .sum-lbl { font-size: 15px; color: #5d4037; font-weight: 900; }
+  .sum-val { font-size: 26px; font-weight: 900; color: #e65100; margin-top: 2px; }
   .sum-card.month .sum-val { color: #1b5e20; }
 
   .ledger-form { background: #fff; border: 2px solid #f0e6d2; border-radius: 16px; padding: 12px; margin-bottom: 12px; }
-  .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .cat-chip { border: 2px solid #e0d6c3; background: #fffaf0; border-radius: 99px; padding: 6px 11px; font-size: 14px; font-weight: bold; color: #4e342e; }
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+  .cat-chip { border: 2px solid #e0d6c3; background: #fffaf0; border-radius: 99px; padding: 7px 12px; font-size: 16px; font-weight: 900; color: #4e342e; }
   .cat-chip.active { background: #ff7043; border-color: #e65100; color: #fff; }
   body.theme-cny .cat-chip.active { background: #d32f2f; border-color: #b71c1c; }
   .ledger-inputs { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; margin-bottom: 10px; }
-  .ledger-inputs input { width: 100%; padding: 10px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 16px; font-weight: bold; }
-  .ledger-add-btn { width: 100%; padding: 12px; border: none; border-radius: 12px; background: #ff7043; color: #fff; font-size: 18px; font-weight: 900; }
+  .ledger-inputs input { width: 100%; padding: 11px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 18px; font-weight: 900; }
+  .ledger-add-btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: #ff7043; color: #fff; font-size: 20px; font-weight: 900; }
   body.theme-cny .ledger-add-btn { background: #d32f2f; }
 
   .ledger-actions { display: flex; gap: 8px; margin-bottom: 10px; }
   .ledger-actions button {
-    flex: 1; padding: 10px 8px; border-radius: 10px; border: 2px solid #06c755;
-    background: #e8f9ee; color: #056830; font-size: 14px; font-weight: 900;
+    flex: 1; padding: 11px 8px; border-radius: 10px; border: 2px solid #06c755;
+    background: #e8f9ee; color: #056830; font-size: 15px; font-weight: 900;
   }
 
   .ledger-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
   .ledger-row {
-    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 12px;
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 11px 12px;
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  .ledger-left b { font-size: 16px; color: #2d241e; }
-  .ledger-left small { display: block; font-size: 12px; color: #78716c; margin-top: 2px; }
+  .ledger-left b { font-size: 18px; color: #2d241e; }
+  .ledger-left small { display: block; font-size: 14px; color: #64748b; margin-top: 2px; font-weight: bold; }
   .ledger-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .ledger-amt { font-size: 18px; font-weight: 900; color: #d84315; }
-  .ledger-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 5px 9px; font-size: 13px; font-weight: bold; }
+  .ledger-amt { font-size: 20px; font-weight: 900; color: #d84315; }
+  .ledger-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 6px 10px; font-size: 15px; font-weight: 900; }
 
-  .line-mini-banner { background: #e8f9ee; border: 2px solid #06c755; border-radius: 14px; padding: 12px; text-align: center; margin-top: auto; }
-  .line-mini-banner p { margin: 0 0 8px; font-size: 14px; font-weight: bold; color: #056830; }
+  .line-mini-banner { background: #e8f9ee; border: 2px solid #06c755; border-radius: 14px; padding: 13px; text-align: center; margin-top: auto; }
+  .line-mini-banner p { margin: 0 0 9px; font-size: 16px; font-weight: 900; color: #056830; line-height: 1.45; }
 
   .toast {
     position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
-    background: rgba(30, 41, 59, 0.92); color: #fff; padding: 10px 18px;
-    border-radius: 99px; font-size: 14px; font-weight: bold; display: none; z-index: 999; white-space: nowrap;
+    background: rgba(30, 41, 59, 0.94); color: #fff; padding: 11px 18px;
+    border-radius: 16px; font-size: 16px; font-weight: 900; display: none; z-index: 999;
+    max-width: 90%; text-align: center; line-height: 1.4;
   }
 </style>
 </head>
@@ -1102,7 +1129,7 @@
     <div id="cnyMahjongHomeCard" class="cny-mj-home-card">
       <div class="cny-mj-home-txt">
         <b>🀄 過年版限定｜生鮮麻將開桌啦！</b>
-        <span>用橘子(筒)、雞(條)、魚(萬)排數製成的 72 張麻將牌，快來摸一圈！</span>
+        <span>用橘子(筒)、雞(條)、魚(萬)排數製成的 72 張大字麻將牌，快來摸一圈！</span>
       </div>
       <button class="cny-mj-go-btn" onclick="switchMode('mahjong')">🧧 馬上開打</button>
     </div>
@@ -1129,8 +1156,8 @@
   <section id="screenMemo" class="screen">
     <div class="memo-box">
       <div id="memoLevelPill" class="lvl-pill">第 1 關｜早市搶青菜</div>
-      <h2 style="margin:0 0 6px;color:#1b5e20;font-size:21px;">🧠 請記住今天要買的食材</h2>
-      <p id="memoSubText" style="margin:0;color:#558b2f;font-size:14px;">挑齊全部清單馬上直接過關，剩餘秒數再賺省時獎金！</p>
+      <h2 style="margin:0 0 8px;color:#1b5e20;font-size:23px;">🧠 請記住今天要買的食材</h2>
+      <p id="memoSubText" style="margin:0;color:#558b2f;font-size:16px;font-weight:bold;line-height:1.5;">挑齊全部清單馬上直接過關，剩餘秒數再賺省時獎金！</p>
       <div id="memoItemsGrid" class="memo-items"></div>
       <div id="memoCountdown" class="memo-countdown">4 秒後開始挑菜...</div>
       <button class="big-btn btn-start" style="margin-top:14px;" onclick="skipMemoCountdown()">⚡ 我記好了！立刻開始挑菜</button>
@@ -1157,7 +1184,7 @@
 
     <div class="memory-bar">
       <div class="memory-bar-top">
-        <span>📝 找齊以下清單即刻晉級（每秒+5元）</span>
+        <span>📝 找齊清單即晉級（每秒+5元）</span>
         <button id="peekBtn" class="peek-btn" onclick="peekMemoryHint()">👀 偷看提示</button>
       </div>
       <div id="memorySlots" class="memory-slots"></div>
@@ -1216,7 +1243,7 @@
     </div>
 
     <div class="ledger-form">
-      <div style="font-size:14px;font-weight:900;color:#5d4037;margin-bottom:6px;">⚡ 快選分類（點一下就帶入）：</div>
+      <div style="font-size:16px;font-weight:900;color:#5d4037;margin-bottom:8px;">⚡ 快選分類（點一下就帶入）：</div>
       <div id="ledgerCatChips" class="cat-chips"></div>
       <div class="ledger-inputs">
         <input id="ledgerItemInput" type="text" placeholder="品項（例：高麗菜）" value="青菜">
@@ -1234,7 +1261,7 @@
 
     <div class="line-mini-banner">
       <p id="ledgerOaTip">💬 想知道今天團購商城有什麼超值生鮮美食？點下方立即逛逛！</p>
-      <button id="ledgerOaBtn" class="big-btn btn-line" style="padding:11px;font-size:16px;" onclick="openShoppingSite()">🛍️ 前往「生鮮美食團購商城」</button>
+      <button id="ledgerOaBtn" class="big-btn btn-line" style="padding:12px;font-size:18px;" onclick="openShoppingSite()">🛍️ 前往「生鮮美食團購商城」</button>
     </div>
   </section>
 
@@ -1279,7 +1306,7 @@
     <div id="mjResultBox" class="mj-result-box">
       <div id="mjResTitle" class="mj-res-title">🎊 恭喜自摸胡牌！</div>
       <div id="mjResDetail" class="mj-res-detail"></div>
-      <button class="big-btn btn-line" style="margin-top:10px;padding:11px;font-size:16px;" onclick="openShoppingSite()">🛍️ 去「生鮮美食團購商城」買年菜</button>
+      <button class="big-btn btn-line" style="margin-top:10px;padding:12px;font-size:18px;" onclick="openShoppingSite()">🛍️ 去「生鮮美食團購商城」買年菜</button>
     </div>
   </section>
 </div>
@@ -2849,7 +2876,7 @@ function renderCurrentPuzzle() {
         fb.style.color = "#dc2626";
         fb.innerText = `超過 ${cur - p.target} 元囉！再點一下已選的菜拿出來～`;
       } else {
-        fb.style.color = "#64748b";
+        fb.style.color = "#475569";
         fb.innerText = cur === 0 ? "點下方食材放進菜籃" : `還差 ${p.target - cur} 元！`;
       }
     };
@@ -3161,7 +3188,7 @@ function handleQuizAnswer(clickedBtn, val, p, btnsBox) {
     if (rightBtn) rightBtn.classList.add("correct");
     playTone("bad");
     fb.style.color = "#b45309";
-    fb.innerHTML = `差一點～答案是「${p.ans ? "⭕ 對" : "❌ 錯"}」<br><small>${p.exp}</small>`;
+    fb.innerHTML = `差一點～答案是「${p.ans ? "⭕ 對" : "❌ 錯"}」<br><small style="font-size:15px;">${p.exp}</small>`;
     showMathNextBtn(false);
   }
 }
@@ -3260,28 +3287,24 @@ function shareToSisters() {
 // 🀄 過年版限定：生鮮麻將（橘子代筒、雞代鳥、魚代萬，仿原版排列數量！）
 // =======================================================
 const MJ_TILE_DEFS = [
-  // 🍊 橘子門（代替筒子 1~5）
   { id: "orange_1", suit: "orange", rank: 1, label: "1橘", emoji: "🍊", fullName: "一橘", order: 1 },
   { id: "orange_2", suit: "orange", rank: 2, label: "2橘", emoji: "🍊", fullName: "二橘", order: 2 },
   { id: "orange_3", suit: "orange", rank: 3, label: "3橘", emoji: "🍊", fullName: "三橘", order: 3 },
   { id: "orange_4", suit: "orange", rank: 4, label: "4橘", emoji: "🍊", fullName: "四橘", order: 4 },
   { id: "orange_5", suit: "orange", rank: 5, label: "5橘", emoji: "🍊", fullName: "五橘", order: 5 },
 
-  // 🐔 雞門（代替條子/鳥 1~5，1雞用大公雞🐓呼應么雞！）
   { id: "chicken_1", suit: "chicken", rank: 1, label: "1雞", emoji: "🐓", fullName: "一雞", order: 11 },
   { id: "chicken_2", suit: "chicken", rank: 2, label: "2雞", emoji: "🐔", fullName: "二雞", order: 12 },
   { id: "chicken_3", suit: "chicken", rank: 3, label: "3雞", emoji: "🐔", fullName: "三雞", order: 13 },
   { id: "chicken_4", suit: "chicken", rank: 4, label: "4雞", emoji: "🐔", fullName: "四雞", order: 14 },
   { id: "chicken_5", suit: "chicken", rank: 5, label: "5雞", emoji: "🐔", fullName: "五雞", order: 15 },
 
-  // 🐟 鮮魚門（代替萬子 1~5）
   { id: "fish_1", suit: "fish", rank: 1, label: "1魚", emoji: "🐟", fullName: "一魚", order: 21 },
   { id: "fish_2", suit: "fish", rank: 2, label: "2魚", emoji: "🐟", fullName: "二魚", order: 22 },
   { id: "fish_3", suit: "fish", rank: 3, label: "3魚", emoji: "🐟", fullName: "三魚", order: 23 },
   { id: "fish_4", suit: "fish", rank: 4, label: "4魚", emoji: "🐟", fullName: "四魚", order: 24 },
   { id: "fish_5", suit: "fish", rank: 5, label: "5魚", emoji: "🐟", fullName: "五魚", order: 25 },
 
-  // 🧧 年菜大字牌（代替三元牌 中發白）
   { id: "hon_1", suit: "honor", rank: 0, label: "大字", emoji: "🥟", word: "發財", fullName: "發財元寶", order: 31 },
   { id: "hon_2", suit: "honor", rank: 0, label: "大字", emoji: "🍲", word: "佛跳", fullName: "團圓佛跳牆", order: 32 },
   { id: "hon_3", suit: "honor", rank: 0, label: "大字", emoji: "🥬", word: "長年", fullName: "長壽長年菜", order: 33 }
@@ -3325,7 +3348,7 @@ function renderMahjongDex() {
   const grid = document.getElementById("mjDexGrid");
   if (grid.children.length > 0) return;
   grid.innerHTML = MJ_TILE_DEFS.map(d => renderMjTileHtml(d, "dex")).join("")
-    + `<div class="mj-dex-legend">8張即胡牌！<br>2組順子/刻子＋1對眼</div>`;
+    + `<div class="mj-dex-legend">8張即胡牌！<br>2組順/刻＋1對眼</div>`;
 }
 
 function initMahjongScreen() {
@@ -3788,7 +3811,7 @@ function finishMahjongPlayerWin(winHand, melds, isSelfDraw, winTile) {
     ? `🎊 自摸【${winTile.emoji}${winTile.fullName}】大胡！`
     : `🎉 恭喜胡牌【${winTile.emoji}${winTile.fullName}】！`;
   document.getElementById("mjResDetail").innerHTML =
-    `${tags.join(" ＋ ")}<br><b style="font-size:19px;color:#b71c1c;">本局贏得 NT$ ${prize} 元！</b>`;
+    `${tags.join(" ＋ ")}<br><b style="font-size:21px;color:#b71c1c;">本局贏得 NT$ ${prize} 元！</b>`;
   resBox.classList.add("open");
 
   setMjStatus(`🏆 恭喜胡牌！本局贏得 ${prize} 元！`);
@@ -3840,7 +3863,6 @@ function setMjStatus(msg) {
   document.getElementById("mjStatusBar").innerText = msg;
 }
 
-// 🀄 產生真實麻將排列數量（1~5）與放大文字的牌面
 function renderMjTileHtml(t, sizeCls, extraCls = "", onClickAttr = "", badge = "") {
   let centerHtml = "";
   if (t.suit === "honor") {
@@ -3882,7 +3904,7 @@ function renderMahjongBoard() {
       { n: "王姐(對家)", t: "7張" },
       { n: "陳媽(下家)", t: "7張" }
     ].map(o => `<div class="mj-opp-card"><div class="mj-opp-name">${o.n}</div><div>手牌 ${o.t}</div></div>`).join("");
-    seaGrid.innerHTML = `<div style="color:rgba(255,255,255,0.72);font-size:13px;margin:auto;text-align:center;line-height:1.5;">🀄 橘子＝筒子｜公雞＝條子(鳥)｜鮮魚＝萬子<br>點下方「開一桌生鮮麻將」即可發牌開打！</div>`;
+    seaGrid.innerHTML = `<div style="color:rgba(255,255,255,0.85);font-size:15px;font-weight:bold;margin:auto;text-align:center;line-height:1.55;">🀄 橘子＝筒子｜公雞＝條子(鳥)｜鮮魚＝萬子<br>點下方「開一桌生鮮麻將」即可發牌開打！</div>`;
     myMeldsEl.innerHTML = "";
     const previewTiles = [
       MJ_TILE_DEFS[0], MJ_TILE_DEFS[1], MJ_TILE_DEFS[2],
@@ -3910,9 +3932,9 @@ function renderMahjongBoard() {
   }).join("");
 
   if (!mjState.discards.length) {
-    seaGrid.innerHTML = `<div style="color:rgba(255,255,255,0.68);font-size:13px;margin:auto;">尚未有人打出牌</div>`;
+    seaGrid.innerHTML = `<div style="color:rgba(255,255,255,0.8);font-size:15px;font-weight:bold;margin:auto;">尚未有人打出牌</div>`;
   } else {
-    const visibleDiscards = mjState.discards.slice(-16);
+    const visibleDiscards = mjState.discards.slice(-14);
     seaGrid.innerHTML = visibleDiscards.map((d, idx) =>
       renderMjTileHtml(d, "mini", idx === visibleDiscards.length - 1 ? "latest" : "")
     ).join("");
@@ -4016,7 +4038,7 @@ function renderLedgerUI() {
 
   const listBox = document.getElementById("ledgerList");
   if (!list.length) {
-    listBox.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:24px 10px;background:#fff;border-radius:14px;border:1.5px dashed #cbd5e1;">還沒有買菜紀錄，在上方選分類、輸金額就能輕鬆記一筆！</div>`;
+    listBox.innerHTML = `<div style="text-align:center;color:#64748b;font-size:16px;font-weight:bold;padding:24px 12px;background:#fff;border-radius:14px;border:1.5px dashed #cbd5e1;line-height:1.5;">還沒有買菜紀錄，在上方選分類、輸金額就能輕鬆記一筆！</div>`;
     return;
   }
 
