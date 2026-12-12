@@ -6,10 +6,7 @@
 <title>菜市場聰明挑菜王｜生鮮美食團購</title>
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <style>
-  * {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
     font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
@@ -18,7 +15,10 @@
     display: flex;
     justify-content: center;
     min-height: 100vh;
+    transition: background 0.25s;
   }
+  body.theme-cny { background: #fff0e6; }
+
   button {
     font-family: inherit;
     cursor: pointer;
@@ -26,10 +26,7 @@
     user-select: none;
     -webkit-user-select: none;
   }
-  button:disabled {
-    opacity: 0.55;
-    cursor: not-allowed;
-  }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
   input { font-family: inherit; }
 
   .app-wrap {
@@ -42,43 +39,55 @@
     box-shadow: 0 0 24px rgba(120, 72, 20, 0.12);
     position: relative;
   }
+  body.theme-cny .app-wrap { background: #fff9f2; box-shadow: 0 0 28px rgba(183, 28, 28, 0.16); }
 
+  /* 頂部條紋：一般市集橘白棚 vs 過年紅金春聯 */
   .awning {
-    background: repeating-linear-gradient(
-      90deg,
-      #e65100 0px,
-      #e65100 28px,
-      #fff3e0 28px,
-      #fff3e0 56px
-    );
+    background: repeating-linear-gradient(90deg, #e65100 0px, #e65100 28px, #fff3e0 28px, #fff3e0 56px);
     height: 16px;
     width: 100%;
     flex-shrink: 0;
+  }
+  body.theme-cny .awning {
+    background: repeating-linear-gradient(90deg, #b71c1c 0px, #b71c1c 28px, #ffd54f 28px, #ffd54f 56px);
   }
 
   .header-bar {
     background: linear-gradient(135deg, #ff7043, #f4511e);
     color: #fff;
-    padding: 11px 14px;
+    padding: 10px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 6px;
     border-bottom: 3px solid #d84315;
   }
-  .header-title {
-    font-size: 19px;
-    font-weight: 900;
-    letter-spacing: 0.5px;
-    text-shadow: 0 2px 3px rgba(0,0,0,0.2);
+  body.theme-cny .header-bar {
+    background: linear-gradient(135deg, #d32f2f, #b71c1c);
+    border-bottom: 3px solid #fbc02d;
   }
-  .sound-btn {
+  .header-title {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    text-shadow: 0 2px 3px rgba(0,0,0,0.2);
+    white-space: nowrap;
+  }
+  .header-actions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+  .pill-btn {
     background: rgba(255,255,255,0.22);
-    border: 2px solid #fff;
+    border: 1.5px solid #fff;
     color: #fff;
     border-radius: 99px;
-    padding: 4px 11px;
-    font-size: 13px;
+    padding: 4px 9px;
+    font-size: 12px;
     font-weight: bold;
+    white-space: nowrap;
+  }
+  body.theme-cny .pill-btn.theme-btn {
+    background: #ffd54f;
+    color: #8e0000;
+    border-color: #fff8e1;
   }
 
   .mode-tabs {
@@ -89,6 +98,7 @@
     gap: 6px;
     border-bottom: 2px solid #ffe0b2;
   }
+  body.theme-cny .mode-tabs { background: #ffebee; border-bottom-color: #ffcdd2; }
   .mode-tab-btn {
     padding: 10px 8px;
     border: none;
@@ -103,24 +113,13 @@
     color: #e65100;
     box-shadow: 0 2px 6px rgba(230, 81, 0, 0.15);
   }
+  body.theme-cny .mode-tab-btn.active { color: #b71c1c; }
 
-  .screen {
-    display: none;
-    flex: 1;
-    flex-direction: column;
-    padding: 14px 15px 24px;
-  }
-  .screen.active {
-    display: flex;
-  }
+  .screen { display: none; flex: 1; flex-direction: column; padding: 14px 15px 24px; }
+  .screen.active { display: flex; }
 
   /* ===== 首頁與關卡選擇 ===== */
-  .record-strip {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
+  .record-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .rec-chip {
     background: #fff3e0;
     border: 2px solid #ffcc80;
@@ -131,32 +130,29 @@
     font-weight: 900;
     color: #bf360c;
   }
-  .rec-chip b {
-    display: block;
-    font-size: 19px;
-    color: #e65100;
-    margin-top: 2px;
-  }
+  body.theme-cny .rec-chip { background: #fff5f5; border-color: #fbc02d; color: #b71c1c; }
+  .rec-chip b { display: block; font-size: 19px; color: #e65100; margin-top: 2px; }
+  body.theme-cny .rec-chip b { color: #c62828; }
 
   .hero-card {
     background: #fff;
     border: 3px solid #ffe0b2;
     border-radius: 18px;
-    padding: 14px 14px;
+    padding: 14px;
     text-align: center;
     box-shadow: 0 6px 16px rgba(230, 81, 0, 0.08);
     margin-bottom: 12px;
   }
-  .hero-emoji { font-size: 42px; line-height: 1.1; margin-bottom: 4px; }
+  body.theme-cny .hero-card {
+    border-color: #fbc02d;
+    background: linear-gradient(180deg, #fffdf9, #fff5f0);
+  }
+  .hero-emoji { font-size: 40px; line-height: 1.1; margin-bottom: 4px; }
   .hero-card h1 { margin: 0 0 6px; font-size: 21px; color: #bf360c; }
+  body.theme-cny .hero-card h1 { color: #b71c1c; }
   .hero-card p { margin: 0; font-size: 14px; line-height: 1.5; color: #5d4037; }
 
-  .gate-card {
-    border-radius: 16px;
-    padding: 13px;
-    margin-bottom: 12px;
-    text-align: center;
-  }
+  .gate-card { border-radius: 16px; padding: 13px; margin-bottom: 12px; text-align: center; }
   .gate-card.locked { background: #fff8e1; border: 2.5px solid #ffb300; }
   .gate-card.unlocked { background: #e8f9ee; border: 2.5px solid #06c755; }
   .gate-title { font-size: 17px; font-weight: 900; margin: 0 0 5px; }
@@ -169,6 +165,7 @@
     padding: 12px;
     margin-bottom: 14px;
   }
+  body.theme-cny .stage-map-box { border-color: #ffcdd2; }
   .stage-map-title {
     font-size: 15px;
     font-weight: 900;
@@ -177,11 +174,7 @@
     display: flex;
     justify-content: space-between;
   }
-  .stage-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-  }
+  .stage-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .stage-btn {
     border: 2px solid #cbd5e1;
     background: #f8fafc;
@@ -195,6 +188,7 @@
   .stage-btn .st-num { display: block; font-size: 15px; margin-bottom: 2px; }
   .stage-btn.cleared { background: #dcfce7; border-color: #22c55e; color: #166534; }
   .stage-btn.current { background: #fff3e0; border-color: #ff7043; color: #e65100; }
+  body.theme-cny .stage-btn.current { background: #ffebee; border-color: #d32f2f; color: #b71c1c; }
   .stage-btn.selected { box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.28); transform: translateY(-1px); }
   .stage-preview {
     margin-top: 8px;
@@ -222,6 +216,10 @@
   }
   .big-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.16); }
   .btn-start { background: linear-gradient(180deg, #ff8f00, #ef6c00); }
+  body.theme-cny .btn-start {
+    background: linear-gradient(180deg, #e53935, #b71c1c);
+    border: 2px solid #ffd54f;
+  }
   .btn-line { background: linear-gradient(180deg, #06c755, #00a846); }
   .btn-sub-green {
     background: #fff;
@@ -251,6 +249,7 @@
     margin: auto 0;
     box-shadow: 0 8px 20px rgba(46, 125, 50, 0.12);
   }
+  body.theme-cny .memo-box { border-color: #d32f2f; }
   .lvl-pill {
     display: inline-block;
     background: #ff7043;
@@ -261,20 +260,13 @@
     border-radius: 99px;
     margin-bottom: 8px;
   }
-  .memo-items {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin: 14px 0;
-  }
-  .memo-card {
-    background: #f1f8e9;
-    border: 2.5px solid #66bb6a;
-    border-radius: 14px;
-    padding: 12px 6px;
-  }
+  body.theme-cny .lvl-pill { background: #c62828; border: 1.5px solid #ffd54f; }
+  .memo-items { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
+  .memo-card { background: #f1f8e9; border: 2.5px solid #66bb6a; border-radius: 14px; padding: 12px 6px; }
+  body.theme-cny .memo-card { background: #fff8e1; border-color: #ffb300; }
   .memo-card .e { font-size: 38px; line-height: 1.1; }
   .memo-card .n { font-size: 16px; font-weight: 900; color: #1b5e20; margin-top: 4px; }
+  body.theme-cny .memo-card .n { color: #b71c1c; }
   .memo-countdown { font-size: 19px; font-weight: 900; color: #e65100; }
 
   /* ===== 挑菜九宮格 ===== */
@@ -287,109 +279,49 @@
     color: #bf360c;
     margin-bottom: 6px;
   }
+  body.theme-cny .lvl-banner { color: #b71c1c; }
   .hud-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
-  .hud-box {
-    background: #fff;
-    border: 2.5px solid #ffe0b2;
-    border-radius: 14px;
-    padding: 7px 10px;
-    text-align: center;
-  }
+  .hud-box { background: #fff; border: 2.5px solid #ffe0b2; border-radius: 14px; padding: 7px 10px; text-align: center; }
+  body.theme-cny .hud-box { border-color: #fbc02d; }
   .hud-lbl { font-size: 13px; color: #795548; font-weight: bold; }
   .hud-val { font-size: 24px; font-weight: 900; color: #e65100; line-height: 1.2; }
+  body.theme-cny .hud-val { color: #c62828; }
   .hud-val.urgent { color: #d50000; animation: pulse 0.45s infinite alternate; }
   @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); } }
 
-  .memory-bar {
-    background: #f1f8e9;
-    border: 2px solid #81c784;
-    border-radius: 12px;
-    padding: 8px 10px;
-    margin-bottom: 8px;
-  }
-  .memory-bar-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 13px;
-    font-weight: 900;
-    color: #2e7d32;
-    margin-bottom: 6px;
-  }
-  .peek-btn {
-    background: #fff;
-    border: 1.5px solid #66bb6a;
-    color: #2e7d32;
-    border-radius: 99px;
-    padding: 3px 10px;
-    font-size: 12px;
-    font-weight: bold;
-  }
+  .memory-bar { background: #f1f8e9; border: 2px solid #81c784; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; }
+  body.theme-cny .memory-bar { background: #fff8e1; border-color: #fbc02d; }
+  .memory-bar-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 900; color: #2e7d32; margin-bottom: 6px; }
+  body.theme-cny .memory-bar-top { color: #b71c1c; }
+  .peek-btn { background: #fff; border: 1.5px solid #66bb6a; color: #2e7d32; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: bold; }
   .memory-slots { display: flex; flex-wrap: wrap; gap: 6px; }
   .memory-slot {
-    flex: 1;
-    min-width: 72px;
-    background: #fff;
-    border: 2px dashed #a5d6a7;
-    border-radius: 8px;
-    padding: 5px 4px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 900;
-    color: #558b2f;
+    flex: 1; min-width: 72px; background: #fff; border: 2px dashed #a5d6a7;
+    border-radius: 8px; padding: 5px 4px; text-align: center; font-size: 13px; font-weight: 900; color: #558b2f;
   }
-  .memory-slot.found {
-    background: #c8e6c9;
-    border-style: solid;
-    border-color: #2e7d32;
-    color: #1b5e20;
-  }
+  .memory-slot.found { background: #c8e6c9; border-style: solid; border-color: #2e7d32; color: #1b5e20; }
 
-  .comment-banner {
-    text-align: center;
-    font-size: 15px;
-    font-weight: 900;
-    color: #bf360c;
-    min-height: 24px;
-    margin-bottom: 8px;
-  }
+  .comment-banner { text-align: center; font-size: 15px; font-weight: 900; color: #bf360c; min-height: 24px; margin-bottom: 8px; }
+  body.theme-cny .comment-banner { color: #b71c1c; }
 
-  .stall-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
-    flex: 1;
-    align-content: start;
-  }
+  .stall-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; flex: 1; align-content: start; }
   .stall-cell {
-    aspect-ratio: 1 / 1.04;
-    background: #f5ebd6;
-    border: 3px solid #d7ccc8;
-    border-radius: 16px;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    aspect-ratio: 1 / 1.04; background: #f5ebd6; border: 3px solid #d7ccc8; border-radius: 16px;
+    position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
     box-shadow: inset 0 -5px 0 rgba(141, 110, 99, 0.18);
   }
+  body.theme-cny .stall-cell { background: #ffe8e5; border-color: #ef9a9a; }
   .stall-cell.has-good { background: #fff; border-color: #66bb6a; }
-  .stall-cell.has-target { background: #fffde7; border-color: #fbc02d; box-shadow: 0 4px 10px rgba(251, 192, 45, 0.3); }
+  .stall-cell.has-target { background: #fffde7; border-color: #fbc02d; box-shadow: 0 4px 10px rgba(251, 192, 45, 0.35); }
   .stall-cell.has-flash { background: #fff0f6; border-color: #ec407a; box-shadow: 0 4px 12px rgba(236, 64, 122, 0.25); }
   .stall-cell.has-bonus { background: #e8f9ee; border-color: #06c755; box-shadow: 0 4px 12px rgba(6, 199, 85, 0.28); }
+  body.theme-cny .stall-cell.has-bonus { background: #ffebee; border-color: #d32f2f; box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3); }
   .stall-cell.has-bad { background: #ffebee; border-color: #ef5350; }
 
   .item-btn {
-    width: 100%;
-    height: 100%;
-    border: none;
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 3px;
-    animation: popUp 0.14s ease-out;
+    width: 100%; height: 100%; border: none; background: transparent;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 3px; animation: popUp 0.14s ease-out;
   }
   @keyframes popUp { from { transform: scale(0.55); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
   .item-emoji { font-size: 36px; line-height: 1.05; }
@@ -398,264 +330,106 @@
   .pts-good { background: #e8f5e9; color: #2e7d32; }
   .pts-flash { background: #ec407a; color: #fff; }
   .pts-bonus { background: #06c755; color: #fff; }
+  body.theme-cny .pts-bonus { background: #d32f2f; color: #ffd54f; }
   .pts-bad { background: #ffcdd2; color: #b71c1c; }
 
   .float-tip {
-    position: absolute;
-    font-size: 17px;
-    font-weight: 900;
-    pointer-events: none;
-    animation: floatUp 0.65s ease-out forwards;
-    z-index: 5;
-    text-shadow: 0 2px 4px #fff;
+    position: absolute; font-size: 17px; font-weight: 900; pointer-events: none;
+    animation: floatUp 0.65s ease-out forwards; z-index: 5; text-shadow: 0 2px 4px #fff;
   }
-  @keyframes floatUp {
-    0% { transform: translateY(6px) scale(0.9); opacity: 1; }
-    100% { transform: translateY(-28px) scale(1.1); opacity: 0; }
-  }
+  @keyframes floatUp { 0% { transform: translateY(6px) scale(0.9); opacity: 1; } 100% { transform: translateY(-28px) scale(1.1); opacity: 0; } }
 
   /* ===== 婆媽市場腦力題 ===== */
   .math-card {
-    background: #fff;
-    border: 3px solid #ffcc80;
-    border-radius: 20px;
-    padding: 18px 15px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-    margin: auto 0;
+    background: #fff; border: 3px solid #ffcc80; border-radius: 20px;
+    padding: 18px 15px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); margin: auto 0;
   }
+  body.theme-cny .math-card { border-color: #fbc02d; }
   .math-step {
-    display: inline-block;
-    background: #fff3e0;
-    color: #e65100;
-    font-size: 13px;
-    font-weight: 900;
-    padding: 4px 12px;
-    border-radius: 99px;
-    margin-bottom: 10px;
+    display: inline-block; background: #fff3e0; color: #e65100;
+    font-size: 13px; font-weight: 900; padding: 4px 12px; border-radius: 99px; margin-bottom: 10px;
   }
+  body.theme-cny .math-step { background: #ffebee; color: #b71c1c; }
   .math-question {
-    font-size: 18px;
-    font-weight: 900;
-    line-height: 1.55;
-    color: #3e2723;
-    margin: 0 0 16px;
-    background: #fffaf0;
-    padding: 14px;
-    border-radius: 14px;
-    border: 2px dashed #ffb74d;
+    font-size: 18px; font-weight: 900; line-height: 1.55; color: #3e2723;
+    margin: 0 0 16px; background: #fffaf0; padding: 14px; border-radius: 14px; border: 2px dashed #ffb74d;
   }
-  .math-question .mall-hi {
-    color: #008a38;
-    background: #e8f9ee;
-    padding: 1px 5px;
-    border-radius: 6px;
-  }
+  .math-question .mall-hi { color: #008a38; background: #e8f9ee; padding: 1px 5px; border-radius: 6px; }
   .math-options { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
   .math-opt-btn {
-    padding: 15px 8px;
-    font-size: 21px;
-    font-weight: 900;
-    border: 2.5px solid #cbd5e1;
-    border-radius: 14px;
-    background: #fff;
-    color: #1e293b;
+    padding: 15px 8px; font-size: 21px; font-weight: 900; border: 2.5px solid #cbd5e1;
+    border-radius: 14px; background: #fff; color: #1e293b;
   }
   .math-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
   .math-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
-  .math-feedback {
-    margin-top: 14px;
-    font-size: 15px;
-    font-weight: 900;
-    text-align: center;
-    min-height: 28px;
-    line-height: 1.45;
-  }
+  .math-feedback { margin-top: 14px; font-size: 15px; font-weight: 900; text-align: center; min-height: 28px; line-height: 1.45; }
 
   /* ===== 結算與導流頁 ===== */
   .result-card {
-    background: #fff;
-    border: 3px solid #ffcc80;
-    border-radius: 20px;
-    padding: 16px 14px;
-    text-align: center;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.07);
-    margin-bottom: 12px;
+    background: #fff; border: 3px solid #ffcc80; border-radius: 20px;
+    padding: 16px 14px; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,0.07); margin-bottom: 12px;
   }
+  body.theme-cny .result-card { border-color: #fbc02d; background: linear-gradient(180deg, #fffdf8, #fff5ee); }
   .title-badge {
-    display: inline-block;
-    background: #fff3e0;
-    color: #e65100;
-    border: 2px solid #ffb74d;
-    padding: 5px 15px;
-    border-radius: 99px;
-    font-size: 17px;
-    font-weight: 900;
-    margin-bottom: 8px;
+    display: inline-block; background: #fff3e0; color: #e65100; border: 2px solid #ffb74d;
+    padding: 5px 15px; border-radius: 99px; font-size: 17px; font-weight: 900; margin-bottom: 8px;
   }
+  body.theme-cny .title-badge { background: #c62828; color: #ffd54f; border-color: #ffd54f; }
   .final-score-lbl { font-size: 15px; color: #6d4c41; font-weight: bold; }
   .final-score-num { font-size: 38px; font-weight: 900; color: #d84315; margin: 2px 0 8px; }
-  .result-records {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .res-rec-box {
-    background: #fff8e1;
-    border: 1.5px solid #ffe082;
-    border-radius: 10px;
-    padding: 7px 6px;
-    font-size: 12px;
-    color: #6d4c41;
-    font-weight: bold;
-  }
-  .res-rec-box b {
-    display: block;
-    font-size: 17px;
-    color: #bf360c;
-    margin-top: 2px;
-  }
-  .result-breakdown {
-    font-size: 12px;
-    color: #795548;
-    background: #fffaf0;
-    border-radius: 10px;
-    padding: 6px 10px;
-    margin-bottom: 8px;
-  }
+  .result-records { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .res-rec-box { background: #fff8e1; border: 1.5px solid #ffe082; border-radius: 10px; padding: 7px 6px; font-size: 12px; color: #6d4c41; font-weight: bold; }
+  .res-rec-box b { display: block; font-size: 17px; color: #bf360c; margin-top: 2px; }
+  .result-breakdown { font-size: 12px; color: #795548; background: #fffaf0; border-radius: 10px; padding: 6px 10px; margin-bottom: 8px; }
   .result-msg { font-size: 14px; color: #4e342e; line-height: 1.45; margin: 0; }
 
   .quest-box {
-    background: #f0fdf4;
-    border: 2.5px solid #06c755;
-    border-radius: 16px;
-    padding: 12px;
-    margin-bottom: 12px;
-    text-align: center;
-    font-size: 14px;
-    font-weight: bold;
-    color: #056830;
-    line-height: 1.5;
+    background: #f0fdf4; border: 2.5px solid #06c755; border-radius: 16px;
+    padding: 12px; margin-bottom: 12px; text-align: center; font-size: 14px; font-weight: bold; color: #056830; line-height: 1.5;
   }
 
   /* ===== 📒 買菜流水記帳本 ===== */
-  .ledger-summary {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .sum-card {
-    background: #fff;
-    border: 2.5px solid #ffe0b2;
-    border-radius: 14px;
-    padding: 10px 12px;
-    text-align: center;
-  }
+  .ledger-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .sum-card { background: #fff; border: 2.5px solid #ffe0b2; border-radius: 14px; padding: 10px 12px; text-align: center; }
   .sum-card.month { border-color: #81c784; background: #f1f8e9; }
   .sum-lbl { font-size: 13px; color: #6d4c41; font-weight: bold; }
   .sum-val { font-size: 24px; font-weight: 900; color: #e65100; margin-top: 2px; }
   .sum-card.month .sum-val { color: #1b5e20; }
 
-  .ledger-form {
-    background: #fff;
-    border: 2px solid #f0e6d2;
-    border-radius: 16px;
-    padding: 12px;
-    margin-bottom: 12px;
-  }
+  .ledger-form { background: #fff; border: 2px solid #f0e6d2; border-radius: 16px; padding: 12px; margin-bottom: 12px; }
   .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .cat-chip {
-    border: 2px solid #e0d6c3;
-    background: #fffaf0;
-    border-radius: 99px;
-    padding: 6px 11px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #4e342e;
-  }
+  .cat-chip { border: 2px solid #e0d6c3; background: #fffaf0; border-radius: 99px; padding: 6px 11px; font-size: 14px; font-weight: bold; color: #4e342e; }
   .cat-chip.active { background: #ff7043; border-color: #e65100; color: #fff; }
+  body.theme-cny .cat-chip.active { background: #d32f2f; border-color: #b71c1c; }
   .ledger-inputs { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; margin-bottom: 10px; }
-  .ledger-inputs input {
-    width: 100%;
-    padding: 10px;
-    border: 2px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-  }
-  .ledger-add-btn {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 12px;
-    background: #ff7043;
-    color: #fff;
-    font-size: 18px;
-    font-weight: 900;
-  }
+  .ledger-inputs input { width: 100%; padding: 10px; border: 2px solid #cbd5e1; border-radius: 10px; font-size: 16px; font-weight: bold; }
+  .ledger-add-btn { width: 100%; padding: 12px; border: none; border-radius: 12px; background: #ff7043; color: #fff; font-size: 18px; font-weight: 900; }
+  body.theme-cny .ledger-add-btn { background: #d32f2f; }
 
   .ledger-actions { display: flex; gap: 8px; margin-bottom: 10px; }
   .ledger-actions button {
-    flex: 1;
-    padding: 10px 8px;
-    border-radius: 10px;
-    border: 2px solid #06c755;
-    background: #e8f9ee;
-    color: #056830;
-    font-size: 14px;
-    font-weight: 900;
+    flex: 1; padding: 10px 8px; border-radius: 10px; border: 2px solid #06c755;
+    background: #e8f9ee; color: #056830; font-size: 14px; font-weight: 900;
   }
 
   .ledger-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
   .ledger-row {
-    background: #fff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 10px 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
+    background: #fff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   .ledger-left b { font-size: 16px; color: #2d241e; }
   .ledger-left small { display: block; font-size: 12px; color: #78716c; margin-top: 2px; }
   .ledger-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .ledger-amt { font-size: 18px; font-weight: 900; color: #d84315; }
-  .ledger-del {
-    background: #fee2e2;
-    color: #b91c1c;
-    border: none;
-    border-radius: 8px;
-    padding: 5px 9px;
-    font-size: 13px;
-    font-weight: bold;
-  }
+  .ledger-del { background: #fee2e2; color: #b91c1c; border: none; border-radius: 8px; padding: 5px 9px; font-size: 13px; font-weight: bold; }
 
-  .line-mini-banner {
-    background: #e8f9ee;
-    border: 2px solid #06c755;
-    border-radius: 14px;
-    padding: 12px;
-    text-align: center;
-    margin-top: auto;
-  }
+  .line-mini-banner { background: #e8f9ee; border: 2px solid #06c755; border-radius: 14px; padding: 12px; text-align: center; margin-top: auto; }
   .line-mini-banner p { margin: 0 0 8px; font-size: 14px; font-weight: bold; color: #056830; }
 
   .toast {
-    position: fixed;
-    bottom: 22px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(30, 41, 59, 0.92);
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 99px;
-    font-size: 14px;
-    font-weight: bold;
-    display: none;
-    z-index: 999;
-    white-space: nowrap;
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    background: rgba(30, 41, 59, 0.92); color: #fff; padding: 10px 18px;
+    border-radius: 99px; font-size: 14px; font-weight: bold; display: none; z-index: 999; white-space: nowrap;
   }
 </style>
 </head>
@@ -664,8 +438,11 @@
 <div class="app-wrap">
   <div class="awning"></div>
   <header class="header-bar">
-    <div class="header-title">🥬 菜市場聰明挑菜王</div>
-    <button id="soundToggleBtn" class="sound-btn" onclick="toggleSound()">🔊 音效：開</button>
+    <div id="headerTitle" class="header-title">🥬 菜市場聰明挑菜王</div>
+    <div class="header-actions">
+      <button id="themeToggleBtn" class="pill-btn theme-btn" onclick="toggleThemeManual()">🏮 過年版</button>
+      <button id="soundToggleBtn" class="pill-btn" onclick="toggleSound()">🔊 開</button>
+    </div>
   </header>
 
   <nav class="mode-tabs">
@@ -681,9 +458,9 @@
     </div>
 
     <div class="hero-card">
-      <div class="hero-emoji">🧠🥬⚖️</div>
-      <h1>記菜單・搶爆品・比價算找零</h1>
-      <p>五大關卡由簡單到燒腦！挑齊清單馬上晉級、剩餘秒數再換獎金，快來挑戰！</p>
+      <div id="heroEmoji" class="hero-emoji">🧠🥬⚖️</div>
+      <h1 id="heroTitle">記菜單・搶爆品・比價算找零</h1>
+      <p id="heroDesc">五大關卡由簡單到燒腦！挑齊清單馬上晉級、剩餘秒數再換獎金，快來挑戰！</p>
     </div>
 
     <div id="friendGateCard" class="gate-card locked">
@@ -825,8 +602,30 @@ const SITE_CONFIG = {
   mallName: "生鮮美食團購商城",    // 置入行銷於比價題中的商城名稱
   oaAddFriendUrl: "https://line.me/R/ti/p/@894yfisr",
   shoppingUrl: "https://line.me/R/ti/p/@894yfisr",
-  liffId: "" // 留空即可直接上線
+  liffId: "",                      // 留空即可直接上線
+  themeMode: "auto"                // "auto": 過年前1個月～元宵自動切過年版；"cny": 強制過年版；"normal": 強制一般版
 };
+
+// 2026~2036 農曆正月初一公曆日期（用來精準判斷過年前 30 天～元宵節）
+const CNY_DATES = [
+  "2026-02-17", "2027-02-06", "2028-01-26", "2029-02-13", "2030-02-03",
+  "2031-01-23", "2032-02-11", "2033-01-31", "2034-02-19", "2035-02-08", "2036-01-28"
+];
+
+function isCnySeasonNow() {
+  const now = new Date();
+  const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  return CNY_DATES.some(ds => {
+    const [y, m, d] = ds.split("-").map(Number);
+    const cnyMid = new Date(y, m - 1, d).getTime();
+    const diffDays = (cnyMid - todayMid) / 86400000;
+    return diffDays <= 30 && diffDays >= -14; // 春節前 30 天 ~ 正月十五元宵節
+  });
+}
+
+let isCnyTheme = SITE_CONFIG.themeMode === "cny"
+  ? true
+  : (SITE_CONFIG.themeMode === "normal" ? false : isCnySeasonNow());
 
 const STORAGE_KEYS = {
   unlocked: "cx_mom_oa_friend_894yfisr",
@@ -837,7 +636,7 @@ const STORAGE_KEYS = {
   ledger: "cx_mom_grocery_ledger_v1"
 };
 
-const ITEMS_GOOD = [
+const ITEMS_GOOD_NORMAL = [
   { emoji: "🥬", name: "高麗菜", pts: 15, msg: "這顆高麗菜真清脆！" },
   { emoji: "🍅", name: "牛番茄", pts: 15, msg: "紅通通煮蛋花湯剛好！" },
   { emoji: "🥕", name: "紅蘿蔔", pts: 15, msg: "挑得好，又甜又飽滿！" },
@@ -846,8 +645,17 @@ const ITEMS_GOOD = [
   { emoji: "🥩", name: "梅花肉", pts: 25, msg: "油花漂亮，賺到了！" },
   { emoji: "🦐", name: "新鮮白蝦", pts: 30, msg: "活跳跳省超多！" }
 ];
-const ITEM_FLASH = { emoji: "🛒", name: "團購爆品", pts: 40, msg: `🔥 搶到「${SITE_CONFIG.mallName}」今日爆品！超省！` };
-const ITEM_BONUS = { emoji: "🎟️", name: "團購折價券", pts: 55, msg: `🎉 搶到「${SITE_CONFIG.mallName}」加碼折價券！` };
+
+const ITEMS_GOOD_CNY = [
+  { emoji: "🥬", name: "長年菜", pts: 15, msg: "吃長年菜祝大家長命百歲！" },
+  { emoji: "🍊", name: "大吉柑", pts: 15, msg: "大吉大利好彩頭！" },
+  { emoji: "🥟", name: "金元寶", pts: 20, msg: "招財進寶財源滾滾來！" },
+  { emoji: "🍲", name: "佛跳牆", pts: 30, msg: "除夕圍爐必備團圓大菜！" },
+  { emoji: "🐟", name: "年年有餘", pts: 25, msg: "大魚現撈，年年有餘！" },
+  { emoji: "🍖", name: "香腸臘肉", pts: 25, msg: "過年加菜香噴噴！" },
+  { emoji: "🦐", name: "富貴明蝦", pts: 30, msg: "紅通通喜氣又省錢！" }
+];
+
 const ITEMS_BAD = [
   { emoji: "🥀", name: "枯黃菜葉", pts: -15, msg: "哎呀！這把放太久啦～" },
   { emoji: "🐛", name: "蟲蛀果實", pts: -20, msg: "小心！裡面有菜蟲喔～" },
@@ -856,35 +664,40 @@ const ITEMS_BAD = [
 
 const STAGES = [
   {
-    level: 1, short: "早市", title: "第 1 關｜🌅 早市搶青菜",
+    level: 1, short: "早市", cnyShort: "年菜",
+    title: "第 1 關｜🌅 早市搶青菜", cnyTitle: "第 1 關｜🧧 採買年菜暖身",
     desc: "記 2 樣菜＋基礎組合與團購比價，挑齊清單直接晉級！",
     memoCount: 2, memoSeconds: 4.5, roundSeconds: 22,
     spawnMs: 880, stayMs: 2450, badRate: 0.14, flashRate: 0.10, bonusRate: 0.12,
     mathCount: 2, targetScore: 140
   },
   {
-    level: 2, short: "漁港", title: "第 2 關｜🐟 漁港搶鮮現撈",
+    level: 2, short: "漁港", cnyShort: "海味",
+    title: "第 2 關｜🐟 漁港搶鮮現撈", cnyTitle: "第 2 關｜🦞 年貨漁港搶鮮",
     desc: "記 3 樣食材，小心解凍不新鮮！考驗斤兩換算與團購比價。",
     memoCount: 3, memoSeconds: 3.8, roundSeconds: 24,
     spawnMs: 750, stayMs: 2050, badRate: 0.24, flashRate: 0.15, bonusRate: 0.12,
     mathCount: 2, targetScore: 220
   },
   {
-    level: 3, short: "比價", title: "第 3 關｜⚖️ 精打細算比價王",
+    level: 3, short: "比價", cnyShort: "送禮",
+    title: "第 3 關｜⚖️ 精打細算比價王", cnyTitle: "第 3 關｜🎁 過年禮盒比價王",
     desc: "團購爆品大量上架！考驗商城比價與湊零錢找整數。",
     memoCount: 3, memoSeconds: 3.5, roundSeconds: 25,
     spawnMs: 670, stayMs: 1850, badRate: 0.28, flashRate: 0.20, bonusRate: 0.13,
     mathCount: 2, targetScore: 280
   },
   {
-    level: 4, short: "團購", title: "第 4 關｜🛒 團購批發大戰",
+    level: 4, short: "團購", cnyShort: "批發",
+    title: "第 4 關｜🛒 團購批發大戰", cnyTitle: "第 4 關｜🧨 辦年貨批發大戰",
     desc: "記 4 樣食材！連對 5 次發動【黃金加倍】，考驗滿額折抵與比價。",
     memoCount: 4, memoSeconds: 3.2, roundSeconds: 26,
     spawnMs: 580, stayMs: 1650, badRate: 0.34, flashRate: 0.20, bonusRate: 0.14,
     mathCount: 2, targetScore: 340
   },
   {
-    level: 5, short: "決賽", title: "第 5 關｜👑 菜市場終極總決賽",
+    level: 5, short: "決賽", cnyShort: "圍爐",
+    title: "第 5 關｜👑 菜市場終極總決賽", cnyTitle: "第 5 關｜👑 除夕圍爐總決賽",
     desc: "記 4 樣＋極速折價券雨＋3 題綜合魔王腦力題！挑戰傳奇稱號！",
     memoCount: 4, memoSeconds: 2.8, roundSeconds: 28,
     spawnMs: 500, stayMs: 1500, badRate: 0.38, flashRate: 0.22, bonusRate: 0.16,
@@ -933,6 +746,7 @@ let timeLeft = 22, combo = 0, isPlaying = false, isPeeking = false;
 let memoTimer = null, countdownTimer = null, gameLoopTimer = null, peekTimer = null;
 let earlyClearTimer = null, mathAdvanceTimer = null;
 let mathQuestions = [], mathIndex = 0, mathLocked = false;
+let recentCompareIds = []; // 題目防重複記錄
 
 const LEDGER_CATS = [
   { label: "🥬 蔬菜", defaultItem: "青菜" },
@@ -944,15 +758,57 @@ const LEDGER_CATS = [
 let selectedLedgerCat = LEDGER_CATS[0].label;
 
 // =======================================================
-// 🔊 強節奏 Web Audio 合成器與手機/LINE 瀏覽器全面解鎖
+// 🏮 雙版面主題套用
+// =======================================================
+function applyThemeUI() {
+  document.body.classList.toggle("theme-cny", isCnyTheme);
+  document.getElementById("headerTitle").innerText = isCnyTheme ? "🏮 辦年貨聰明挑菜王" : "🥬 菜市場聰明挑菜王";
+  document.getElementById("themeToggleBtn").innerText = isCnyTheme ? "🥬 一般版" : "🏮 過年版";
+  document.getElementById("heroEmoji").innerText = isCnyTheme ? "🧧🏮🍲" : "🧠🥬⚖️";
+  document.getElementById("heroTitle").innerText = isCnyTheme ? "迎新春・搶年貨・算優惠" : "記菜單・搶爆品・比價算找零";
+  document.getElementById("heroDesc").innerText = isCnyTheme
+    ? "過年辦年貨動動腦！記年菜清單、比價年貨禮盒、算找零紅包，喜氣滿滿省荷包！"
+    : "五大關卡由簡單到燒腦！挑齊清單馬上晉級、剩餘秒數再換獎金，快來挑戰！";
+
+  const safeMall = escHtml(SITE_CONFIG.mallName);
+  document.getElementById("resultQuestBox").innerHTML = isCnyTheme
+    ? `🧨 <b>過年辦年貨這樣買最省！</b><br>剛剛比價算出來，在「<b>${safeMall}</b>」買年菜跟伴手禮盒真的省超多！快進商城搶新春好康吧！`
+    : `🔥 <b>精明媽媽都這樣買！</b><br>剛剛比價算出來，在「<b>${safeMall}</b>」買生鮮與團購美食真的省超多！快進去看看今日限時優惠吧！`;
+  document.getElementById("resultShopBtn").innerText = isCnyTheme
+    ? `🧨 立即逛「${SITE_CONFIG.mallName}」辦年貨`
+    : `🛍️ 立即逛「${SITE_CONFIG.mallName}」搶好康`;
+  document.getElementById("ledgerOaTip").innerText = isCnyTheme
+    ? `🏮 辦年貨缺海味或禮盒嗎？點下方去「${SITE_CONFIG.mallName}」挑好禮！`
+    : `💬 想知道今天「${SITE_CONFIG.mallName}」有什麼超值好康？點下方立即逛逛！`;
+  document.getElementById("ledgerOaBtn").innerText = `🛍️ 前往「${SITE_CONFIG.mallName}」`;
+
+  if (document.getElementById("screenStart").classList.contains("active")) {
+    renderStageMap();
+  }
+}
+
+function toggleThemeManual() {
+  isCnyTheme = !isCnyTheme;
+  playTone("target");
+  applyThemeUI();
+  if (isPlaying && soundEnabled) startBgBeat(timeLeft <= 8);
+  showToast(isCnyTheme ? "🏮 已切換為【過年喜慶版】" : "🥬 已切換為【一般市集版】");
+}
+
+function getStageTitle(st) {
+  return isCnyTheme ? st.cnyTitle : st.title;
+}
+
+// =======================================================
+// 🎵 婆婆媽媽專屬：溫暖木琴＋招財叮咚＋雙主題節奏
 // =======================================================
 let soundEnabled = true;
 let audioCtx = null;
 let masterGain = null;
 let noiseBuffer = null;
+let isAudioUnlocked = false;
 let beatTimer = null;
 let beatStep = 0;
-let isRushBeat = false;
 
 function ensureAudioReady() {
   const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -961,48 +817,52 @@ function ensureAudioReady() {
   if (!audioCtx) {
     audioCtx = new Ctx();
     const comp = audioCtx.createDynamicsCompressor();
-    comp.threshold.value = -14;
-    comp.knee.value = 18;
-    comp.ratio.value = 6;
-    comp.attack.value = 0.003;
-    comp.release.value = 0.15;
+    comp.threshold.value = -16;
+    comp.knee.value = 20;
+    comp.ratio.value = 5;
+    comp.attack.value = 0.005;
+    comp.release.value = 0.18;
 
     masterGain = audioCtx.createGain();
-    masterGain.gain.value = 0.85;
+    masterGain.gain.value = 0.88;
     masterGain.connect(comp);
     comp.connect(audioCtx.destination);
 
-    // 建立白噪音緩衝（供 Hi-Hat 節奏鼓點使用）
-    const bufSize = Math.floor(audioCtx.sampleRate * 0.12);
+    const bufSize = Math.floor(audioCtx.sampleRate * 0.1);
     noiseBuffer = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
     const data = noiseBuffer.getChannelData(0);
     for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
   }
 
   if (audioCtx.state === "suspended") {
-    audioCtx.resume().catch(() => {});
+    audioCtx.resume().then(() => {
+      if (audioCtx.state === "running") isAudioUnlocked = true;
+    }).catch(() => {});
+  } else if (audioCtx.state === "running") {
+    isAudioUnlocked = true;
   }
 
-  // iOS / LINE 內建瀏覽器解鎖：播放 1 frame 無聲脈衝
-  try {
-    const silent = audioCtx.createBuffer(1, 1, 22050);
-    const src = audioCtx.createBufferSource();
-    src.buffer = silent;
-    src.connect(audioCtx.destination);
-    src.start(0);
-  } catch (e) {}
+  if (!isAudioUnlocked) {
+    try {
+      const silent = audioCtx.createBuffer(1, 1, 22050);
+      const src = audioCtx.createBufferSource();
+      src.buffer = silent;
+      src.connect(audioCtx.destination);
+      src.start(0);
+      if (audioCtx.state === "running") isAudioUnlocked = true;
+    } catch (e) {}
+  }
 
   return audioCtx;
 }
 
-// 使用者首次碰觸畫面任何位置即立即解鎖音效
 ["touchstart", "pointerdown", "click"].forEach(evt => {
   window.addEventListener(evt, () => {
     if (soundEnabled) ensureAudioReady();
   }, { passive: true, capture: true });
 });
 
-function playOsc(freqStart, freqEnd, duration, type = "triangle", vol = 0.35, delay = 0) {
+function playToneNode(freqStart, freqEnd, dur, type = "sine", vol = 0.3, delay = 0) {
   if (!soundEnabled) return;
   const ctx = ensureAudioReady();
   if (!ctx || !masterGain) return;
@@ -1013,23 +873,35 @@ function playOsc(freqStart, freqEnd, duration, type = "triangle", vol = 0.35, de
   osc.type = type;
   osc.frequency.setValueAtTime(freqStart, t);
   if (freqEnd && freqEnd !== freqStart) {
-    osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t + duration);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(25, freqEnd), t + dur);
   }
   g.gain.setValueAtTime(0.001, t);
-  g.gain.linearRampToValueAtTime(vol, t + 0.008);
-  g.gain.exponentialRampToValueAtTime(0.001, t + duration);
+  g.gain.linearRampToValueAtTime(vol, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
 
   osc.connect(g);
   g.connect(masterGain);
   osc.start(t);
-  osc.stop(t + duration + 0.02);
+  osc.stop(t + dur + 0.02);
 }
 
-// 🥁 鼓點合成：大鼓 Kick & 銅鈸 Hi-Hat
-function playKick(vol = 0.55) {
-  playOsc(145, 42, 0.13, "sine", vol, 0);
+function playMarimba(freq, vol = 0.35, delay = 0, dur = 0.2) {
+  playToneNode(freq, freq * 0.995, dur, "sine", vol, delay);
+  playToneNode(freq * 2, freq * 2, 0.045, "sine", vol * 0.25, delay);
 }
-function playHiHat(vol = 0.18, dur = 0.045) {
+
+function playBell(freq, vol = 0.3, delay = 0, dur = 0.34) {
+  playToneNode(freq, freq, dur, "sine", vol, delay);
+  playToneNode(freq * 2, freq * 2, dur * 0.65, "sine", vol * 0.2, delay);
+}
+
+function playSoftKick(vol = 0.38) {
+  playToneNode(115, 48, 0.13, "sine", vol, 0);
+}
+function playWoodblock(freq = 680, vol = 0.18) {
+  playToneNode(freq, freq * 0.85, 0.055, "sine", vol, 0);
+}
+function playShaker(vol = 0.09, dur = 0.04) {
   if (!soundEnabled) return;
   const ctx = ensureAudioReady();
   if (!ctx || !masterGain || !noiseBuffer) return;
@@ -1039,8 +911,9 @@ function playHiHat(vol = 0.18, dur = 0.045) {
   src.buffer = noiseBuffer;
 
   const filter = ctx.createBiquadFilter();
-  filter.type = "highpass";
-  filter.frequency.value = 6500;
+  filter.type = "bandpass";
+  filter.frequency.value = 3600;
+  filter.Q.value = 1.8;
 
   const g = ctx.createGain();
   g.gain.setValueAtTime(vol, t);
@@ -1053,30 +926,47 @@ function playHiHat(vol = 0.18, dur = 0.045) {
   src.stop(t + dur + 0.01);
 }
 
-// 🎵 動感背景節拍（挑菜進行中播放，最後 8 秒自動加速升調！）
-const GROOVE_NOTES = [261.6, 0, 329.6, 392.0, 440.0, 0, 392.0, 329.6]; // C4-E4-G4-A4 歡快律動
+// 一般版早市五聲旋律 vs 過年版喜氣迎春五聲旋律
+const MARKET_MELODY = [
+  523.25, 0, 659.25, 783.99, 659.25, 0, 587.33, 523.25,
+  659.25, 0, 783.99, 880.00, 783.99, 0, 659.25, 587.33
+];
+const CNY_MELODY = [
+  783.99, 783.99, 880.00, 783.99, 659.25, 523.25, 659.25, 783.99,
+  1046.50, 0, 880.00, 783.99, 659.25, 783.99, 659.25, 523.25
+];
+const MARKET_BASS = [
+  130.81, 0, 0, 0, 196.00, 0, 0, 0,
+  164.81, 0, 0, 0, 196.00, 0, 146.83, 0
+];
+
 function startBgBeat(rush = false) {
   stopBgBeat();
   if (!soundEnabled || !isPlaying) return;
   ensureAudioReady();
-  isRushBeat = rush;
-  const intervalMs = rush ? 170 : 225; // 平常 ~133 BPM，最後8秒衝刺 ~176 BPM！
-  const pitchMult = rush ? 1.122 : 1;  // 衝刺時整段升高兩半音，刺激感瞬間拉滿
+  const intervalMs = rush ? 205 : 260;
+  const pitchMult = rush ? 1.122 : 1;
 
   beatTimer = setInterval(() => {
     if (!soundEnabled || !isPlaying || document.hidden) return;
-    const step = beatStep % 8;
+    const step = beatStep % 16;
 
-    // 1、3拍強勁大鼓，反拍清脆 Hi-Hat
-    if (step === 0 || step === 4) playKick(0.5);
-    else if (step % 2 === 1) playHiHat(rush ? 0.22 : 0.16, 0.04);
-    else playKick(0.24);
+    if (step % 4 === 0) playSoftKick(rush ? 0.42 : 0.34);
+    else if (step % 4 === 2) playWoodblock(rush ? 780 : 660, rush ? 0.19 : 0.14);
+    else playShaker(rush ? 0.11 : 0.08, 0.035);
 
-    // 跳動低音旋律
-    const note = GROOVE_NOTES[step];
-    if (note > 0) {
-      playOsc(note * pitchMult, note * pitchMult * 0.98, 0.11, "triangle", 0.22, 0);
+    const bass = MARKET_BASS[step];
+    if (bass > 0) {
+      playToneNode(bass * pitchMult, bass * pitchMult, 0.2, "triangle", 0.18, 0);
     }
+
+    const melPool = isCnyTheme ? CNY_MELODY : MARKET_MELODY;
+    const mel = melPool[step];
+    if (mel > 0) {
+      if (isCnyTheme) playBell(mel * pitchMult, rush ? 0.14 : 0.11, 0, 0.17);
+      else playMarimba(mel * pitchMult, rush ? 0.17 : 0.14, 0, 0.16);
+    }
+
     beatStep++;
   }, intervalMs);
 }
@@ -1086,13 +976,12 @@ function stopBgBeat() {
   beatTimer = null;
 }
 
-// 🎮 連擊升調音效（C5 大調五聲音階越連擊越高亢）
-const COMBO_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.5];
+const MOM_COMBO_NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66];
 function playComboNote(comboCount) {
-  const idx = Math.min(COMBO_SCALE.length - 1, Math.max(0, comboCount - 1));
-  const f = COMBO_SCALE[idx];
-  playOsc(f, f * 1.15, 0.11, "triangle", 0.38, 0);
-  playOsc(f * 1.5, f * 1.5, 0.08, "sine", 0.2, 0.03);
+  const idx = Math.min(MOM_COMBO_NOTES.length - 1, Math.max(0, comboCount - 1));
+  const f = MOM_COMBO_NOTES[idx];
+  playMarimba(f, 0.4, 0, 0.2);
+  playBell(f * 1.5, 0.14, 0.03, 0.18);
 }
 
 function playTone(type) {
@@ -1100,76 +989,60 @@ function playTone(type) {
   ensureAudioReady();
 
   if (type === "tap") {
-    playOsc(540, 760, 0.055, "triangle", 0.25, 0);
+    playWoodblock(740, 0.24);
   } else if (type === "tick") {
-    playHiHat(0.22, 0.03);
-    playOsc(880, 620, 0.05, "sine", 0.22, 0);
+    playWoodblock(920, 0.2);
   } else if (type === "good") {
     playComboNote(combo || 1);
   } else if (type === "target") {
-    // 挑中目標清單：清脆雙響＋大鼓推力
-    playKick(0.45);
-    playOsc(659.25, 659.25, 0.09, "square", 0.2, 0);
-    playOsc(987.77, 1318.5, 0.16, "triangle", 0.36, 0.06);
+    playBell(783.99, 0.34, 0, 0.22);
+    playBell(1046.50, 0.38, 0.08, 0.32);
   } else if (type === "bonus") {
-    // 爆品 / 折價券 / 腦力答對：高速上升琶音！
-    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => {
-      playOsc(f, f * 1.03, 0.11, "triangle", 0.32, idx * 0.048);
-    });
+    playBell(659.25, 0.28, 0, 0.2);
+    playBell(783.99, 0.30, 0.07, 0.22);
+    playBell(1046.50, 0.34, 0.14, 0.28);
+    playBell(1318.51, 0.32, 0.21, 0.35);
   } else if (type === "fever") {
-    // 5連擊啟動黃金時刻
-    [440, 554, 659, 880, 1108].forEach((f, idx) => {
-      playOsc(f, f * 1.08, 0.12, "sawtooth", 0.16, idx * 0.045);
+    [523.25, 659.25, 783.99, 1046.50].forEach((f, idx) => {
+      playMarimba(f, 0.32, idx * 0.06, 0.22);
     });
   } else if (type === "warning") {
-    // 最後 8 秒鈴聲提醒
-    playOsc(1046.5, 1046.5, 0.1, "square", 0.24, 0);
-    playOsc(1318.5, 1318.5, 0.14, "square", 0.26, 0.11);
+    playBell(987.77, 0.28, 0, 0.22);
+    playBell(987.77, 0.30, 0.15, 0.26);
   } else if (type === "bad") {
-    // 踩雷 / 答錯：明顯低沉警示
-    playOsc(195, 105, 0.22, "sawtooth", 0.28, 0);
-    playOsc(150, 85, 0.22, "square", 0.18, 0.06);
+    playToneNode(270, 210, 0.16, "triangle", 0.34, 0);
+    playToneNode(215, 140, 0.24, "triangle", 0.32, 0.12);
   } else if (type === "finish") {
-    // 過關勝利號角
-    playKick(0.55);
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-      playOsc(f, f, 0.22, "triangle", 0.34, idx * 0.085);
-    });
-    playOsc(1567.98, 1567.98, 0.32, "sine", 0.25, 0.34);
+    playSoftKick(0.42);
+    playMarimba(523.25, 0.34, 0, 0.24);
+    playMarimba(659.25, 0.34, 0.1, 0.24);
+    playMarimba(783.99, 0.36, 0.2, 0.26);
+    playBell(1046.50, 0.40, 0.3, 0.45);
+    playBell(1567.98, 0.22, 0.34, 0.45);
   } else if (type === "fail") {
-    [392, 349, 311].forEach((f, idx) => {
-      playOsc(f, f * 0.94, 0.18, "triangle", 0.28, idx * 0.12);
-    });
+    playMarimba(440.00, 0.28, 0, 0.2);
+    playMarimba(392.00, 0.28, 0.14, 0.22);
+    playMarimba(329.63, 0.30, 0.28, 0.32);
   }
 }
 
 function toggleSound() {
   soundEnabled = !soundEnabled;
-  document.getElementById("soundToggleBtn").innerText = soundEnabled ? "🔊 音效：開" : "🔇 音效：關";
+  document.getElementById("soundToggleBtn").innerText = soundEnabled ? "🔊 開" : "🔇 關";
   if (soundEnabled) {
     ensureAudioReady();
-    playTone("bonus"); // 打開瞬間馬上播放清脆音效讓玩家確認有聲音
+    playTone("target");
     if (isPlaying) startBgBeat(timeLeft <= 8);
   } else {
     stopBgBeat();
   }
 }
 
-function applySiteBranding() {
-  const safeMall = escHtml(SITE_CONFIG.mallName);
-  document.getElementById("resultQuestBox").innerHTML =
-    `🔥 <b>精明媽媽都這樣買！</b><br>剛剛比價算出來，在「<b>${safeMall}</b>」買生鮮與團購美食真的省超多！快進去看看今日限時優惠吧！`;
-  document.getElementById("resultShopBtn").innerText = `🛍️ 立即逛「${SITE_CONFIG.mallName}」搶好康`;
-  document.getElementById("ledgerOaTip").innerText =
-    `💬 想知道今天「${SITE_CONFIG.mallName}」有什麼超值好康？點下方立即逛逛！`;
-  document.getElementById("ledgerOaBtn").innerText = `🛍️ 前往「${SITE_CONFIG.mallName}」`;
-}
-
 // =======================================================
 // 💚 加入好友檢查與解鎖
 // =======================================================
 async function initFriendGate() {
-  applySiteBranding();
+  applyThemeUI();
 
   if (SITE_CONFIG.liffId && typeof liff !== "undefined") {
     try {
@@ -1206,7 +1079,8 @@ function renderStageMap() {
     btn.className = "stage-btn"
       + (isCleared ? " cleared" : (isUnlockedStage ? " current" : ""))
       + (isSelected ? " selected" : "");
-    btn.innerHTML = `<span class="st-num">${isCleared ? "⭐" : (isUnlockedStage ? "▶" : "🔒")}${st.level}關</span>${st.short}`;
+    const labelShort = isCnyTheme ? st.cnyShort : st.short;
+    btn.innerHTML = `<span class="st-num">${isCleared ? "⭐" : (isUnlockedStage ? "▶" : "🔒")}${st.level}關</span>${labelShort}`;
     btn.onclick = () => {
       if (!isUnlockedStage) {
         playTone("bad");
@@ -1223,14 +1097,14 @@ function renderStageMap() {
 
   const selCfg = STAGES[selectedLevel - 1] || STAGES[0];
   document.getElementById("stagePreview").innerHTML =
-    `<b>${selCfg.title}</b>（過關目標 ${selCfg.targetScore} 元）<br>${selCfg.desc}`;
+    `<b>${getStageTitle(selCfg)}</b>（過關目標 ${selCfg.targetScore} 元）<br>${selCfg.desc}`;
 }
 
 function updateStartBtnText() {
   const startBtn = document.getElementById("mainStartBtn");
   if (!isFriendVerified) return;
   startBtn.disabled = false;
-  startBtn.innerText = `🛒 開始挑戰第 ${selectedLevel} 關！`;
+  startBtn.innerText = isCnyTheme ? `🧧 開始挑戰第 ${selectedLevel} 關！` : `🛒 開始挑戰第 ${selectedLevel} 關！`;
 }
 
 function refreshStartScreenUI(needLiffLogin = false) {
@@ -1302,7 +1176,7 @@ async function handleAddFriendClick() {
   setTimeout(() => {
     playTone("bonus");
     refreshStartScreenUI(false);
-    showToast("🎉 已解鎖遊戲！點下方橘色按鈕即可開始！");
+    showToast("🎉 已解鎖遊戲！點下方按鈕即可開始！");
   }, 350);
 }
 
@@ -1323,10 +1197,7 @@ window.addEventListener("pageshow", () => {
   if (!isLiffReady) refreshStartScreenUI(false);
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    stopBgBeat();
-    return;
-  }
+  if (document.hidden) { stopBgBeat(); return; }
   if (isPlaying && soundEnabled) startBgBeat(timeLeft <= 8);
   if (document.getElementById("screenStart").classList.contains("active")) {
     if (isLiffReady) initFriendGate();
@@ -1377,7 +1248,7 @@ function showToast(msg) {
 }
 
 // =======================================================
-// 🧠 關卡進行：記憶清單 -> 挑菜九宮格 -> 婆媽腦力置入題
+// 🧠 關卡進行：記憶清單 -> 挑菜九宮格 -> 隨機腦力題庫
 // =======================================================
 function clearAllGameTimers() {
   stopBgBeat();
@@ -1415,10 +1286,11 @@ function startLevel(lvl) {
   combo = 0; isPlaying = false; isPeeking = false;
   foundTargets = new Set();
 
-  const shuffled = [...ITEMS_GOOD].sort(() => Math.random() - 0.5);
+  const goodPool = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
+  const shuffled = [...goodPool].sort(() => Math.random() - 0.5);
   memoryTargets = shuffled.slice(0, activeCfg.memoCount);
 
-  document.getElementById("memoLevelPill").innerText = activeCfg.title;
+  document.getElementById("memoLevelPill").innerText = getStageTitle(activeCfg);
   document.getElementById("memoSubText").innerHTML =
     `挑齊這 <b>${activeCfg.memoCount} 樣</b> 馬上過關進下一階段，剩餘秒數每秒再賺 <b>+5 元</b>！`;
 
@@ -1463,10 +1335,12 @@ function beginPickingPhase() {
   beatStep = 0;
   isPlaying = true;
 
-  document.getElementById("gameLevelTitle").innerText = activeCfg.title;
+  document.getElementById("gameLevelTitle").innerText = getStageTitle(activeCfg);
   document.getElementById("gameTargetGoal").innerText = `目標：${activeCfg.targetScore} 元`;
   document.getElementById("timeDisplay").classList.remove("urgent");
-  document.getElementById("commentBanner").innerText = "開始！快找出剛剛記住的食材！";
+  document.getElementById("commentBanner").innerText = isCnyTheme
+    ? "🏮 開始辦年貨！快找出剛剛記住的食材！"
+    : "開始！快找出剛剛記住的食材！";
 
   renderMemorySlots(false);
   updateHud();
@@ -1483,9 +1357,10 @@ function beginPickingPhase() {
     updateHud();
     if (timeLeft === 8) {
       playTone("warning");
-      startBgBeat(true); // 最後 8 秒自動加快鼓點速度！
-      document.getElementById("commentBanner").innerText =
-        activeCfg.level === 5 ? "🎟️ 最後 8 秒！團購折價券跟爆品大放送！" : "🔥 最後 8 秒！衝刺搶爆品！";
+      startBgBeat(true);
+      document.getElementById("commentBanner").innerText = isCnyTheme
+        ? "🧨 最後 8 秒！開運紅包跟年貨大放送！"
+        : (activeCfg.level === 5 ? "🎟️ 最後 8 秒！團購折價券跟爆品大放送！" : "🔥 最後 8 秒！衝刺搶爆品！");
       document.getElementById("timeDisplay").classList.add("urgent");
     } else if (timeLeft > 0 && timeLeft <= 3) {
       playTone("tick");
@@ -1546,6 +1421,14 @@ function spawnItem(preferTarget = false) {
   const r = Math.random();
   let kind = "good", itemData, isTarget = false;
 
+  const goodPool = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
+  const flashItem = isCnyTheme
+    ? { emoji: "🧧", name: "年貨爆品", pts: 40, msg: `🔥 搶到「${SITE_CONFIG.mallName}」年貨爆品！超省！` }
+    : { emoji: "🛒", name: "團購爆品", pts: 40, msg: `🔥 搶到「${SITE_CONFIG.mallName}」今日爆品！超省！` };
+  const bonusItem = isCnyTheme
+    ? { emoji: "🧨", name: "開運紅包", pts: 55, msg: `🎉 搶到「${SITE_CONFIG.mallName}」新春加碼紅包！` }
+    : { emoji: "🎟️", name: "團購折價券", pts: 55, msg: `🎉 搶到「${SITE_CONFIG.mallName}」加碼折價券！` };
+
   const unfound = memoryTargets.filter(t => !foundTargets.has(t.name));
   const rushBonus = (timeLeft <= 8 && activeCfg.level === 5) ? 0.14 : 0;
 
@@ -1553,15 +1436,15 @@ function spawnItem(preferTarget = false) {
     itemData = unfound[Math.floor(Math.random() * unfound.length)];
     isTarget = true;
   } else if (r < activeCfg.bonusRate + rushBonus) {
-    kind = "bonus"; itemData = ITEM_BONUS;
+    kind = "bonus"; itemData = bonusItem;
   } else if (r < activeCfg.bonusRate + rushBonus + activeCfg.flashRate) {
-    kind = "flash"; itemData = ITEM_FLASH;
+    kind = "flash"; itemData = flashItem;
   } else if (r < activeCfg.bonusRate + rushBonus + activeCfg.flashRate + activeCfg.badRate) {
     kind = "bad";
     const badPool = activeCfg.level === 1 ? ITEMS_BAD.slice(0, 2) : ITEMS_BAD;
     itemData = badPool[Math.floor(Math.random() * badPool.length)];
   } else {
-    itemData = ITEMS_GOOD[Math.floor(Math.random() * ITEMS_GOOD.length)];
+    itemData = goodPool[Math.floor(Math.random() * goodPool.length)];
     isTarget = memoryTargets.some(t => t.name === itemData.name);
   }
 
@@ -1667,7 +1550,7 @@ function updateHud() {
 }
 
 // =======================================================
-// 🧮 婆媽腦力題庫（答對立即進下一題，不需等待）
+// 🧮 多組隨機＋防重複腦力題庫（置入「生鮮美食團購商城」）
 // =======================================================
 function finishPickingPhase() {
   isPlaying = false;
@@ -1687,132 +1570,220 @@ function generateMarketBrainQuestions(lvl, count) {
   const mallRaw = SITE_CONFIG.mallName;
 
   const poolByType = {
+    // 類型1：多組隨機買菜組合（隨機替換不同食材組與單價）
     combo: () => {
-      const a = pickOne([35, 45, 55, 65]);
-      const b = pickOne([40, 50, 60]);
-      const ans = a * 2 + b * 2;
+      const sets = [
+        { n1: "高麗菜 1 顆", p1: [35, 45, 55, 65], q1: 2, n2: "甜玉米 3 支", p2: [40, 50, 60], m2: 2, q2Label: "6 支玉米" },
+        { n1: "牛番茄 1 袋", p1: [45, 55, 65], q1: 2, n2: "新鮮雞蛋 1 盒", p2: [55, 65, 75], m2: 2, q2Label: "2 盒雞蛋" },
+        { n1: "手工水餃 1 包", p1: [95, 110, 125], q1: 2, n2: "貢丸 1 斤", p2: [110, 120, 130], m2: 1, q2Label: "1 斤貢丸" },
+        { n1: "有機青菜 1 把", p1: [25, 30, 35], q1: 3, n2: "板豆腐 1 盒", p2: [20, 25, 30], m2: 2, q2Label: "2 盒豆腐" }
+      ];
+      const s = pickOne(sets);
+      const v1 = pickOne(s.p1);
+      const v2 = pickOne(s.p2);
+      const ans = v1 * s.q1 + v2 * s.m2;
       return {
         tag: "🛒 買菜組合計算",
-        text: `高麗菜 1 顆 <b>${a} 元</b>、玉米 3 支 <b>${b} 元</b>，媽媽買了 <b>2 顆高麗菜</b> 和 <b>6 支玉米</b>，一共多少元？`,
-        ans, trap: a + b * 2,
-        explain: `2顆高麗菜 ${a * 2} 元 ＋ 6支玉米(2份) ${b * 2} 元 ＝ ${ans} 元`
+        text: `${s.n1} <b>${v1} 元</b>、${s.n2} <b>${v2} 元</b>，媽媽買了 <b>${s.q1} 份 ${s.n1.split(" ")[0]}</b> 和 <b>${s.q2Label}</b>，一共多少元？`,
+        ans, trap: v1 + v2 * s.m2,
+        explain: `${s.q1}份 ${v1 * s.q1} 元 ＋ ${s.q2Label} ${v2 * s.m2} 元 ＝ ${ans} 元`
       };
     },
+
+    // 類型2：多組隨機斤兩換算（半斤／1斤半／2斤組）
     jinLiang: () => {
-      if (Math.random() < 0.5) {
+      const mode = Math.floor(Math.random() * 3);
+      if (mode === 0) {
+        const items = ["現撈鮭魚", "鮮甜大白蝦", "透抽花枝", "台灣松阪豬"];
+        const vegs = ["青蔥", "九層塔", "蒜頭", "嫩薑"];
         const p = pickOne([240, 280, 320, 360]);
         const veg = pickOne([35, 45, 55]);
         const ans = p / 2 + veg;
         return {
           tag: "⚖️ 斤兩換算題",
-          text: `現撈鮭魚 <b>1 斤 ${p} 元</b>，買了 <b>半斤</b> 再加一把 <b>${veg} 元</b> 的青蔥，總共要付多少元？`,
+          text: `${pickOne(items)} <b>1 斤 ${p} 元</b>，買了 <b>半斤</b> 再加 1 把 <b>${veg} 元</b> 的${pickOne(vegs)}，總共要付多少元？`,
           ans, trap: p + veg,
           explain: `半斤是 ${p} ÷ 2 ＝ ${p / 2} 元，再加 ${veg} 元 ＝ ${ans} 元`
         };
       }
-      const p = pickOne([160, 180, 220, 240, 260]);
-      const ans = p * 1.5;
+      if (mode === 1) {
+        const meats = ["黑豬梅花肉", "去骨雞腿肉", "特選五花肉", "頂級牛腱"];
+        const p = pickOne([160, 180, 220, 240, 260]);
+        const ans = p * 1.5;
+        return {
+          tag: "⚖️ 斤兩換算題",
+          text: `${pickOne(meats)} <b>1 斤 ${p} 元</b>，老闆切了 <b>1 斤又 8 兩（1 斤半）</b>，一共多少元？`,
+          ans, trap: p + 80,
+          explain: `1 斤 ${p} 元 ＋ 半斤 ${p / 2} 元 ＝ ${ans} 元`
+        };
+      }
+      const p = pickOne([120, 140, 160, 200]);
+      const cnt = pickOne([2, 3]);
+      const veg = pickOne([20, 30, 40]);
+      const ans = (p / 2) * cnt + veg;
       return {
         tag: "⚖️ 斤兩換算題",
-        text: `黑豬梅花肉 <b>1 斤 ${p} 元</b>，老闆切了 <b>1 斤又 8 兩（1 斤半）</b>，一共多少元？`,
-        ans, trap: p + 80,
-        explain: `1 斤 ${p} 元 ＋ 半斤 ${p / 2} 元 ＝ ${ans} 元`
+        text: `蛤蜊 <b>1 斤 ${p} 元</b>，買了 <b>${cnt} 份半斤裝</b> 再加 1 份 <b>${veg} 元</b>絲瓜，共要多少元？`,
+        ans, trap: p * cnt + veg,
+        explain: `每半斤 ${p / 2} 元 × ${cnt} ＝ ${(p / 2) * cnt} 元，再加 ${veg} 元 ＝ ${ans} 元`
       };
     },
+
+    // 類型3：🔥 多組隨機團購商城比價題（含過年年貨題＋不重複抽取）
     compare: () => {
-      const bank = [
+      const normalBank = [
         {
+          id: "c_shrimp",
           text: `【哪攤較划算】買 2 盒鮮甜大白蝦：<br>A 傳統早市：1 盒 240 元（買 2 盒）<br>B ${mall}：2 盒組特價 <b>410 元</b>，好友券再折 <b>30 元</b><br>選<b>比較便宜</b>那邊只要多少元？`,
           ans: 380, trap: 480,
           explain: `早市 480 元 vs ${mallRaw} 410－30 ＝ 380 元，在「${mallRaw}」買現省 100 元！`
         },
         {
+          id: "c_salmon",
           text: `【哪攤較划算】買 2 片厚切鮭魚：<br>A ${mall}：1 片 150 元「<b>第 2 片半價</b>」<br>B 一般量販店：2 片合購特價 <b>260 元</b><br>選<b>比較划算</b>那邊共要多少元？`,
           ans: 225, trap: 260,
           explain: `${mallRaw} 150＋75 ＝ 225 元，比量販店 260 元現省 35 元！`
         },
         {
+          id: "c_dumpling",
           text: `【哪攤較划算】買 2 包手工高麗菜水餃：<br>A 一般超市：1 包 135 元「<b>第 2 包 8 折</b>」<br>B ${mall}：2 包團購價 <b>215 元</b><br>選<b>比較便宜</b>那家只要多少元？`,
           ans: 215, trap: 243,
           explain: `超市 135＋108 ＝ 243 元，「${mallRaw}」2 包只要 215 元更划算！`
         },
         {
+          id: "c_mango",
           text: `【哪攤較划算】買 3 斤產地愛文芒果：<br>A ${mall}：3 斤箱裝 <b>240 元</b>，領券再折 <b>20 元</b><br>B 路邊攤販：1 斤 85 元（買 3 斤）<br>選<b>比較便宜</b>那邊只要多少元？`,
           ans: 220, trap: 255,
           explain: `${mallRaw} 240－20 ＝ 220 元，比路邊攤 255 元省 35 元！`
         },
         {
+          id: "c_pork",
           text: `【哪攤較划算】買 2 斤台灣梅花豬：<br>A 傳統肉攤：1 斤 190 元（買 2 斤）<br>B ${mall}：2 斤家庭組 <b>350 元再打 9 折</b><br>選<b>比較省</b>那邊總共多少元？`,
           ans: 315, trap: 380,
           explain: `傳統肉攤 380 元 vs ${mallRaw} 350×0.9 ＝ 315 元，現省 65 元！`
         },
         {
+          id: "c_steak",
           text: `【哪攤較划算】買 3 盒特選骰子牛：<br>A ${mall}：1 盒 180 元「<b>買 2 送 1</b>」<br>B 連鎖超市：1 盒 140 元（買 3 盒）<br>選<b>比較便宜</b>那邊共幾元？`,
           ans: 360, trap: 420,
           explain: `${mallRaw} 買 2 送 1 ＝ 180×2 ＝ 360 元，比超市 420 元現省 60 元！`
+        },
+        {
+          id: "c_chicken",
+          text: `【哪攤較划算】買 4 包滴雞精禮盒：<br>A 藥妝門市：1 包 130 元（買 4 包）<br>B ${mall}：4 包組合 <b>480 元再折 50 元</b><br>選<b>比較省</b>那邊只要幾元？`,
+          ans: 430, trap: 520,
+          explain: `門市 520 元 vs ${mallRaw} 480－50 ＝ 430 元，現省 90 元！`
         }
       ];
-      const item = pickOne(bank);
-      return { tag: "🆚 團購比價挑戰", text: item.text, ans: item.ans, trap: item.trap, explain: item.explain };
-    },
-    smartChange: () => {
-      const cases = [
-        { cost: 364, pay: 500, coin: 14 },
-        { cost: 318, pay: 500, coin: 18 },
-        { cost: 426, pay: 500, coin: 26 },
-        { cost: 738, pay: 1000, coin: 38 },
-        { cost: 645, pay: 1000, coin: 45 },
-        { cost: 812, pay: 1000, coin: 12 }
+
+      const cnyBank = [
+        {
+          id: "cny_ftq",
+          text: `【年貨比價】買 2 盅干貝佛跳牆：<br>A 傳統年貨街：1 盅 590 元（買 2 盅）<br>B ${mall}：2 盅團圓組 <b>1080 元再折 100 元</b><br>選<b>比較便宜</b>那邊只要多少元？`,
+          ans: 980, trap: 1180,
+          explain: `年貨街 1180 元 vs ${mallRaw} 1080－100 ＝ 980 元，現省 200 元！`
+        },
+        {
+          id: "cny_scallop",
+          text: `【年貨比價】買 2 盒日本生食干貝：<br>A ${mall}：1 盒 460 元「<b>第 2 盒半價</b>」<br>B 百貨超市：2 盒新春特價 <b>780 元</b><br>選<b>比較划算</b>那邊要付幾元？`,
+          ans: 690, trap: 780,
+          explain: `${mallRaw} 460＋230 ＝ 690 元，比百貨省了 90 元！`
+        },
+        {
+          id: "cny_sausage",
+          text: `【年貨比價】買 3 包古早味香腸：<br>A 一般賣場：1 包 165 元（買 3 包）<br>B ${mall}：1 包 210 元「<b>買 2 送 1</b>」<br>選<b>比較便宜</b>那家共幾元？`,
+          ans: 420, trap: 495,
+          explain: `${mallRaw} 買 2 送 1 ＝ 210×2 ＝ 420 元，比賣場 495 元省 75 元！`
+        }
       ];
-      const c = pickOne(cases);
-      const ans = (c.pay + c.coin) - c.cost;
+
+      const bank = isCnyTheme ? [...cnyBank, ...normalBank] : normalBank;
+      let candidates = bank.filter(b => !recentCompareIds.includes(b.id));
+      if (!candidates.length) {
+        recentCompareIds = [];
+        candidates = bank;
+      }
+      const item = pickOne(candidates);
+      recentCompareIds.push(item.id);
+      if (recentCompareIds.length > 5) recentCompareIds.shift();
+
+      return { tag: isCnyTheme ? "🏮 年貨團購比價" : "🆚 團購比價挑戰", text: item.text, ans: item.ans, trap: item.trap, explain: item.explain };
+    },
+
+    // 類型4：動態隨機湊零錢找整數
+    smartChange: () => {
+      const pay = pickOne([500, 1000]);
+      const tens = pay === 500 ? pickOne([2, 3, 4]) : pickOne([6, 7, 8]);
+      const ones = pickOne([12, 14, 18, 24, 26, 35, 38, 45]);
+      const cost = tens * 100 + ones;
+      const ans = (pay + ones) - cost;
+      const scene = isCnyTheme
+        ? pickOne(["採購年貨禮盒", "買圍爐生鮮", "挑年菜乾貨"])
+        : pickOne(["菜市場買菜", "買新鮮魚肉", "挑選當季水果"]);
       return {
         tag: "🪙 湊零錢找整數",
-        text: `買菜總共 <b>${c.cost} 元</b>，媽媽拿出 <b>${c.pay} 元</b> 並多給 <b>${c.coin} 元零錢</b>，老闆應找回多少整數？`,
-        ans, trap: c.pay - c.cost,
-        explain: `共付 ${c.pay + c.coin} 元 － ${c.cost} 元 ＝ 找回 ${ans} 元`
+        text: `${scene}總共 <b>${cost} 元</b>，媽媽拿出 <b>${pay} 元</b> 並多給 <b>${ones} 元零錢</b>，老闆應找回多少整數？`,
+        ans, trap: pay - cost,
+        explain: `共付 ${pay + ones} 元 － ${cost} 元 ＝ 找回 ${ans} 元`
       };
     },
+
+    // 類型5：多組隨機團購商城折扣／滿額折
     discount: () => {
       if (Math.random() < 0.5) {
         const cases = [
-          { orig: 400, rate: 0.85, label: "85 折", coupon: 30 },
-          { orig: 600, rate: 0.85, label: "85 折", coupon: 50 },
-          { orig: 500, rate: 0.8,  label: "8 折",  coupon: 40 },
-          { orig: 480, rate: 0.85, label: "85 折", coupon: 28 }
+          { item: "海鮮拼盤", orig: 400, rate: 0.85, label: "85 折", coupon: 30 },
+          { item: "干貝烏魚子組", orig: 800, rate: 0.85, label: "85 折", coupon: 60 },
+          { item: "嚴選牛排組", orig: 600, rate: 0.85, label: "85 折", coupon: 50 },
+          { item: "產地鮮果禮盒", orig: 500, rate: 0.8,  label: "8 折",  coupon: 40 },
+          { item: "海陸火鍋組", orig: 480, rate: 0.85, label: "85 折", coupon: 28 }
         ];
         const c = pickOne(cases);
         const ans = Math.round(c.orig * c.rate) - c.coupon;
         return {
           tag: "🎟️ 團購折上折",
-          text: `${mall}海鮮拼盤原價 <b>${c.orig} 元</b>，團購價打 <b>${c.label}</b>，再折好友券 <b>${c.coupon} 元</b>，實付多少元？`,
+          text: `${mall}${c.item}原價 <b>${c.orig} 元</b>，團購價打 <b>${c.label}</b>，再折好友券 <b>${c.coupon} 元</b>，實付多少元？`,
           ans, trap: Math.round(c.orig * c.rate),
           explain: `${c.orig} × ${c.rate} ＝ ${Math.round(c.orig * c.rate)} 元，再減 ${c.coupon} ＝ ${ans} 元`
         };
       }
       const cases = [
-        { s: 180, d: 170 }, { s: 210, d: 140 }, { s: 195, d: 155 }, { s: 225, d: 135 }
+        { n1: "雪花牛排", s: 180, n2: "手工水餃", d: 170 },
+        { n1: "挪威鯖魚", s: 210, n2: "花枝丸", d: 140 },
+        { n1: "無骨雞腿排", s: 195, n2: "海鮮煎餅", d: 155 },
+        { n1: "鮮甜白蝦", s: 225, n2: "手工貢丸", d: 135 }
       ];
       const c = pickOne(cases);
       const raw = c.s * 2 + c.d;
       const ans = raw - 60;
       return {
         tag: "🛒 團購滿額折抵",
-        text: `${mall}「<b>滿 500 折 60</b>」！買了 <b>2 盒 ${c.s} 元</b>牛排和 <b>1 包 ${c.d} 元</b>水餃，折抵後實付多少元？`,
+        text: `${mall}「<b>滿 500 折 60</b>」！買了 <b>2 盒 ${c.s} 元</b>${c.n1}和 <b>1 包 ${c.d} 元</b>${c.n2}，折抵後實付多少元？`,
         ans, trap: raw,
         explain: `原總價 ${c.s * 2}＋${c.d} ＝ ${raw} 元，滿500折60 ＝ ${ans} 元`
       };
     }
   };
 
+  // 每關也加入隨機變化，確保每次進同一關都有不同驚喜
   let generators = [];
-  if (lvl === 1) generators = [poolByType.combo, poolByType.compare];
-  else if (lvl === 2) generators = [poolByType.jinLiang, poolByType.compare];
-  else if (lvl === 3) generators = [poolByType.compare, poolByType.smartChange];
-  else if (lvl === 4) generators = [poolByType.discount, poolByType.compare];
-  else generators = [poolByType.jinLiang, poolByType.compare, poolByType.discount];
+  if (lvl === 1) {
+    generators = [pickOne([poolByType.combo, poolByType.smartChange]), poolByType.compare];
+  } else if (lvl === 2) {
+    generators = [pickOne([poolByType.jinLiang, poolByType.combo]), poolByType.compare];
+  } else if (lvl === 3) {
+    generators = [poolByType.compare, pickOne([poolByType.smartChange, poolByType.jinLiang])];
+  } else if (lvl === 4) {
+    generators = [pickOne([poolByType.discount, poolByType.smartChange]), poolByType.compare];
+  } else {
+    generators = [
+      poolByType.jinLiang,
+      poolByType.compare,
+      pickOne([poolByType.discount, poolByType.smartChange])
+    ];
+  }
 
-  return generators.slice(0, count).map(fn => fn());
+  return generators.slice(0, count).sort(() => Math.random() - 0.5).map(fn => fn());
 }
 
 function buildOptions(q) {
@@ -1903,16 +1874,16 @@ function endRoundResult() {
   }
 
   const clearedCount = getClearedSet().size;
-  let badge = "🌱 快樂逛菜市場新手";
-  if (passed && activeCfg.level === 5) badge = "👑 菜市場傳奇總冠軍";
-  else if (score >= 420) badge = "🏆 神算比價女王";
-  else if (score >= 280) badge = "🌟 神級挑菜大廚";
-  else if (score >= 150) badge = "🧺 精打細算好媽媽";
+  let badge = isCnyTheme ? "🧧 喜氣逛年貨新手" : "🌱 快樂逛菜市場新手";
+  if (passed && activeCfg.level === 5) badge = isCnyTheme ? "👑 辦年貨傳奇總司令" : "👑 菜市場傳奇總冠軍";
+  else if (score >= 420) badge = isCnyTheme ? "🏮 招財進寶大當家" : "🏆 神算比價女王";
+  else if (score >= 280) badge = isCnyTheme ? "🧨 圍爐辦桌神廚" : "🌟 神級挑菜大廚";
+  else if (score >= 150) badge = isCnyTheme ? "🍊 精打細算好彩頭" : "🧺 精打細算好媽媽";
 
   const pickOnly = score - memoryBonusTotal - speedBonusTotal - mathBonusTotal;
   document.getElementById("resultBadge").innerText = badge;
   document.getElementById("resultLevelStatus").innerText = passed
-    ? (activeCfg.level === 5 ? "🎊 恭喜全破 5 大關卡！本輪一共獲得" : `🎉 ${activeCfg.title} 過關成功！本輪獲得`)
+    ? (activeCfg.level === 5 ? "🎊 恭喜全破 5 大關卡！本輪一共獲得" : `🎉 ${getStageTitle(activeCfg)} 過關成功！本輪獲得`)
     : `💪 差一點就達標（目標 ${activeCfg.targetScore} 元）！本輪獲得`;
   document.getElementById("finalScore").innerText = `NT$ ${score}`;
   document.getElementById("resTodayBest").innerText = `${todayBest} 元`;
@@ -1921,7 +1892,7 @@ function endRoundResult() {
     `挑菜 ${pickOnly} 元 ＋ 記憶 ${memoryBonusTotal} 元 ＋ 省時 ${speedBonusTotal} 元 ＋ 腦力題 ${mathBonusTotal} 元`;
   document.getElementById("resultMsg").innerText = passed
     ? (activeCfg.level === 5
-        ? `太厲害啦！您已經全破 ${clearedCount} 關！現在去「${SITE_CONFIG.mallName}」逛逛看今天有什麼超值生鮮吧！`
+        ? `太厲害啦！您已經全破 ${clearedCount} 關！現在去「${SITE_CONFIG.mallName}」逛逛看今天有什麼超值好康吧！`
         : `眼力跟算數都是一流的！繼續挑戰下一關，或先逛逛「${SITE_CONFIG.mallName}」撿便宜喔！`)
     : `別氣餒～再試一次一定過關！也歡迎先到「${SITE_CONFIG.mallName}」看看今日特價！`;
 
@@ -1949,7 +1920,8 @@ function shareToSisters() {
   playTone("tap");
   const shareUrl = window.location.href;
   const todayBest = getTodayBest();
-  const text = `🥬 姐妹們來挑戰《菜市場聰明挑菜王》！有5關還要算斤兩跟比價超好玩～我今日最高分拿到 ${todayBest} 元，加入「${SITE_CONFIG.oaName}」好友就能免費玩還能逛團購商城喔 👉 ${shareUrl}`;
+  const titleName = isCnyTheme ? "《辦年貨聰明挑菜王》" : "《菜市場聰明挑菜王》";
+  const text = `🥬 姐妹們來挑戰${titleName}！有5關還要算斤兩跟比價超好玩～我今日最高分拿到 ${todayBest} 元，加入「${SITE_CONFIG.oaName}」好友就能免費玩還能逛團購商城喔 👉 ${shareUrl}`;
   copyText(text, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！");
 }
 
