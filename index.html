@@ -3337,10 +3337,10 @@ let mjState = {
 };
 
 // =======================================================
-// 🗣️ 麻將真人語音（吃 / 碰 / 胡 / 自摸）
+// 🗣️ 麻將真人語音（吃 / 碰 / 胡 / 自摸｜清晰優化版）
 // =======================================================
 const MJ_VOICE_CONFIG = {
-  // 若未來有錄製真人 MP3（例如放 GitHub / 雲端空間），將網址填入下方即可優先播放真人錄音；留空則用內建台灣國語語音
+  // 若想追求 100% 真實人聲（像明星三缺一），可用手機錄 4 個 1 秒短音檔放到網路空間並填入網址
   urls: {
     chi: "",
     pong: "",
@@ -3352,8 +3352,8 @@ const MJ_VOICE_CONFIG = {
 const MJ_VOICE_WORDS = {
   chi: "吃！",
   pong: "碰！",
-  hu: "胡牌！",
-  zimo: "自摸！"
+  hu: "胡牌啦！",
+  zimo: "自摸啦！"
 };
 
 let cachedTwVoice = null;
@@ -3364,8 +3364,10 @@ function loadTwVoice() {
   if (!("speechSynthesis" in window)) return null;
   const voices = window.speechSynthesis.getVoices() || [];
   if (!voices.length) return null;
+
+  // 優先挑選自然清晰度最高的高階台灣國語語音
   cachedTwVoice =
-    voices.find(v => /zh[-_]TW/i.test(v.lang) && /Mei-Jia|HsiaoChen|Yating|Hanhan|Google|國語|台灣|臺灣/i.test(v.name)) ||
+    voices.find(v => /zh[-_]TW/i.test(v.lang) && /Natural|Online|Neural|Enhanced|Premium|Mei-Jia|HsiaoChen|YunJhe|Google/i.test(v.name)) ||
     voices.find(v => /zh[-_]TW/i.test(v.lang)) ||
     voices.find(v => /zh/i.test(v.lang)) ||
     null;
@@ -3402,7 +3404,7 @@ function unlockMjVoice() {
   }
 }
 
-function speakMjCall(type, playerIdx = 0) {
+function speakMjCall(type, playerIdx = 0, onAfterSound = null) {
   if (!soundEnabled) return;
 
   const customUrl = MJ_VOICE_CONFIG.urls[type];
@@ -3411,18 +3413,38 @@ function speakMjCall(type, playerIdx = 0) {
       const a = mjAudioPool[type] || new Audio(customUrl);
       a.currentTime = 0;
       a.volume = 1;
-      a.play().catch(() => speakMjTts(type, playerIdx));
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        if (typeof onAfterSound === "function") onAfterSound();
+      };
+      if (typeof onAfterSound === "function") {
+        a.onended = finish;
+        setTimeout(finish, 1100);
+      }
+      a.play().catch(() => speakMjTts(type, playerIdx, onAfterSound));
       return;
     } catch {}
   }
 
-  speakMjTts(type, playerIdx);
+  speakMjTts(type, playerIdx, onAfterSound);
 }
 
-function speakMjTts(type, playerIdx = 0) {
-  if (!soundEnabled || !("speechSynthesis" in window)) return;
+function speakMjTts(type, playerIdx = 0, onAfterSound = null) {
+  if (!soundEnabled) return;
   const text = MJ_VOICE_WORDS[type];
-  if (!text) return;
+  if (!("speechSynthesis" in window) || !text) {
+    if (typeof onAfterSound === "function") onAfterSound();
+    return;
+  }
+
+  let doneCalled = false;
+  const finishCb = () => {
+    if (doneCalled) return;
+    doneCalled = true;
+    if (typeof onAfterSound === "function") onAfterSound();
+  };
 
   try {
     const voice = cachedTwVoice || loadTwVoice();
@@ -3430,26 +3452,35 @@ function speakMjTts(type, playerIdx = 0) {
     utter.lang = "zh-TW";
     if (voice) utter.voice = voice;
 
+    // 放慢一點點語速 (0.85~0.88) 並維持自然音高 (0.96~1.04)，咬字最清楚不失真
     const seatStyle = [
-      { pitch: 1.08, rate: 1.08 }, // 0: 玩家自己
-      { pitch: 1.22, rate: 1.10 }, // 1: 陳媽(下家)
-      { pitch: 0.94, rate: 1.05 }, // 2: 王姐(對家)
-      { pitch: 1.14, rate: 1.02 }  // 3: 林嬸(上家)
-    ][playerIdx] || { pitch: 1.08, rate: 1.06 };
+      { pitch: 1.00, rate: 0.86 }, // 0: 玩家自己
+      { pitch: 1.04, rate: 0.88 }, // 1: 陳媽
+      { pitch: 0.96, rate: 0.85 }, // 2: 王姐
+      { pitch: 1.02, rate: 0.86 }  // 3: 林嬸
+    ][playerIdx] || { pitch: 1.00, rate: 0.86 };
 
     utter.pitch = seatStyle.pitch;
     utter.rate = seatStyle.rate;
     utter.volume = 1;
 
+    if (typeof onAfterSound === "function") {
+      utter.onend = finishCb;
+      utter.onerror = finishCb;
+      setTimeout(finishCb, 950); // 安全保底：講完或超時必放慶祝音效
+    }
+
     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
       window.speechSynthesis.cancel();
       setTimeout(() => {
         if (soundEnabled) window.speechSynthesis.speak(utter);
-      }, 25);
+      }, 60);
     } else {
       window.speechSynthesis.speak(utter);
     }
-  } catch {}
+  } catch {
+    finishCb();
+  }
 }
 
 function getMjStats() {
@@ -3803,7 +3834,6 @@ function handleDiscardResolved(fromIdx, dTile) {
       aiPl.hand = aiPl.hand.filter(t => t.uid !== used[0].uid && t.uid !== used[1].uid);
       aiPl.melds.push({ type: "pong", tiles: [...used, dTile] });
       mjState.discards.pop();
-      playTone("tap");
       speakMjCall("pong", idx);
       setMjStatus(`🔥 ${aiPl.name}喊碰！【${dTile.emoji}${dTile.fullName}】`);
       mjState.turn = idx;
@@ -3870,7 +3900,6 @@ function onMjAction(act, chiIdx = 0) {
   if (act === "pong") {
     const matches = p0.hand.filter(t => t.id === dTile.id).slice(0, 2);
     if (matches.length < 2) return;
-    speakMjCall("pong", 0);
     p0.hand = sortMjHand(p0.hand.filter(t => t.uid !== matches[0].uid && t.uid !== matches[1].uid));
     p0.melds.push({ type: "pong", tiles: [...matches, dTile] });
     mjState.discards.pop();
@@ -3878,7 +3907,7 @@ function onMjAction(act, chiIdx = 0) {
     mjState.turn = 0;
     mjState.phase = "discard";
     mjState.selectedUid = p0.hand[p0.hand.length - 1]?.uid || null;
-    playTone("bonus");
+    speakMjCall("pong", 0, () => playTone("bonus"));
     setMjStatus(`🔥 碰到了【${dTile.emoji}${dTile.fullName}】！請打出一張牌`);
     renderMahjongBoard();
     return;
@@ -3893,7 +3922,6 @@ function onMjAction(act, chiIdx = 0) {
       renderMahjongBoard();
       return;
     }
-    speakMjCall("chi", 0);
     const pair = opts[chiIdx] || opts[0];
     p0.hand = sortMjHand(p0.hand.filter(t => t.uid !== pair[0].uid && t.uid !== pair[1].uid));
     const meldTiles = sortMjHand([pair[0], pair[1], dTile]);
@@ -3904,7 +3932,7 @@ function onMjAction(act, chiIdx = 0) {
     mjState.turn = 0;
     mjState.phase = "discard";
     mjState.selectedUid = p0.hand[p0.hand.length - 1]?.uid || null;
-    playTone("target");
+    speakMjCall("chi", 0, () => playTone("target"));
     setMjStatus(`🥢 吃到了【${dTile.emoji}${dTile.fullName}】！請打出一張牌`);
     renderMahjongBoard();
     return;
@@ -3927,8 +3955,7 @@ function finishMahjongPlayerWin(winHand, melds, isSelfDraw, winTile) {
   mjState.finished = true;
   mjState.players[0].hand = sortMjHand(winHand);
   clearTimeout(mjTimer);
-  playTone("finish");
-  speakMjCall(isSelfDraw ? "zimo" : "hu", 0);
+  speakMjCall(isSelfDraw ? "zimo" : "hu", 0, () => playTone("finish"));
 
   const { prize, tags } = evaluateWinBonus(winHand, melds, isSelfDraw);
   const st = getMjStats();
@@ -3960,8 +3987,7 @@ function finishMahjongAiWin(winnerIdx, winTile, isSelfDraw) {
   mjState.active = false;
   mjState.finished = true;
   clearTimeout(mjTimer);
-  playTone("fail");
-  speakMjCall(isSelfDraw ? "zimo" : "hu", winnerIdx);
+  speakMjCall(isSelfDraw ? "zimo" : "hu", winnerIdx, () => playTone("fail"));
 
   const winner = mjState.players[winnerIdx];
   const resBox = document.getElementById("mjResultBox");
