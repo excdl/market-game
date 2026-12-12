@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>菜市場聰明挑菜王｜生鮮美食團購</title>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    margin: 0;
+    font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+    background: #fff9eb;
+    color: #2d241e;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  input { font-family: inherit; }
+
+  .app-wrap {
+    width: 100%;
+    max-width: 460px;
+    min-height: 100vh;
+    background: #fffdf7;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 24px rgba(120, 72, 20, 0.12);
+    position: relative;
+  }
+
+  .awning {
+    background: repeating-linear-gradient(
+      90deg,
+      #e65100 0px,
+      #e65100 28px,
+      #fff3e0 28px,
+      #fff3e0 56px
+    );
+    height: 16px;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  .header-bar {
+    background: linear-gradient(135deg, #ff7043, #f4511e);
+    color: #fff;
+    padding: 11px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #d84315;
+  }
+  .header-title {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 3px rgba(0,0,0,0.2);
+  }
+  .sound-btn {
+    background: rgba(255,255,255,0.22);
+    border: 2px solid #fff;
+    color: #fff;
+    border-radius: 99px;
+    padding: 4px 11px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff3e0;
+    padding: 6px;
+    gap: 6px;
+    border-bottom: 2px solid #ffe0b2;
+  }
+  .mode-tab-btn {
+    padding: 10px 8px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 900;
+    background: transparent;
+    color: #795548;
+  }
+  .mode-tab-btn.active {
+    background: #fff;
+    color: #e65100;
+    box-shadow: 0 2px 6px rgba(230, 81, 0, 0.15);
+  }
+
+  .screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    padding: 14px 15px 24px;
+  }
+  .screen.active {
+    display: flex;
+  }
+
+  /* ===== 首頁與關卡選擇 ===== */
+  .record-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .rec-chip {
+    background: #fff3e0;
+    border: 2px solid #ffcc80;
+    border-radius: 12px;
+    padding: 8px 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #bf360c;
+  }
+  .rec-chip b {
+    display: block;
+    font-size: 19px;
+    color: #e65100;
+    margin-top: 2px;
+  }
+
+  .hero-card {
+    background: #fff;
+    border: 3px solid #ffe0b2;
+    border-radius: 18px;
+    padding: 14px 14px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(230, 81, 0, 0.08);
+    margin-bottom: 12px;
+  }
+  .hero-emoji { font-size: 42px; line-height: 1.1; margin-bottom: 4px; }
+  .hero-card h1 { margin: 0 0 6px; font-size: 21px; color: #bf360c; }
+  .hero-card p { margin: 0; font-size: 14px; line-height: 1.5; color: #5d4037; }
+
+  .gate-card {
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .gate-card.locked { background: #fff8e1; border: 2.5px solid #ffb300; }
+  .gate-card.unlocked { background: #e8f9ee; border: 2.5px solid #06c755; }
+  .gate-title { font-size: 17px; font-weight: 900; margin: 0 0 5px; }
+  .gate-desc { font-size: 13px; margin: 0 0 10px; line-height: 1.45; color: #4e342e; }
+
+  .stage-map-box {
+    background: #fff;
+    border: 2px solid #f0e6d2;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .stage-map-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #4e342e;
+    margin: 0 0 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .stage-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .stage-btn {
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 8px 2px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 900;
+    color: #64748b;
+  }
+  .stage-btn .st-num { display: block; font-size: 15px; margin-bottom: 2px; }
+  .stage-btn.cleared { background: #dcfce7; border-color: #22c55e; color: #166534; }
+  .stage-btn.current { background: #fff3e0; border-color: #ff7043; color: #e65100; }
+  .stage-btn.selected { box-shadow: 0 0 0 3px rgba(230, 81, 0, 0.28); transform: translateY(-1px); }
+  .stage-preview {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: #fffaf0;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #5d4037;
+    line-height: 1.45;
+  }
+
+  .big-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+    font-size: 19px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.16);
+    transition: transform 0.1s;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+  }
+  .big-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.16); }
+  .btn-start { background: linear-gradient(180deg, #ff8f00, #ef6c00); }
+  .btn-line { background: linear-gradient(180deg, #06c755, #00a846); }
+  .btn-sub-green {
+    background: #fff;
+    color: #009940;
+    border: 2.5px solid #06c755;
+    box-shadow: none;
+    font-size: 16px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .btn-sub-gray {
+    background: #eceff1;
+    color: #37474f;
+    box-shadow: none;
+    font-size: 16px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+
+  /* ===== 記憶準備頁 ===== */
+  .memo-box {
+    background: #fff;
+    border: 3px solid #81c784;
+    border-radius: 20px;
+    padding: 20px 14px;
+    text-align: center;
+    margin: auto 0;
+    box-shadow: 0 8px 20px rgba(46, 125, 50, 0.12);
+  }
+  .lvl-pill {
+    display: inline-block;
+    background: #ff7043;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 8px;
+  }
+  .memo-items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .memo-card {
+    background: #f1f8e9;
+    border: 2.5px solid #66bb6a;
+    border-radius: 14px;
+    padding: 12px 6px;
+  }
+  .memo-card .e { font-size: 38px; line-height: 1.1; }
+  .memo-card .n { font-size: 16px; font-weight: 900; color: #1b5e20; margin-top: 4px; }
+  .memo-countdown { font-size: 20px; font-weight: 900; color: #e65100; }
+
+  /* ===== 挑菜九宮格 ===== */
+  .lvl-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: #bf360c;
+    margin-bottom: 6px;
+  }
+  .hud-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+  .hud-box {
+    background: #fff;
+    border: 2.5px solid #ffe0b2;
+    border-radius: 14px;
+    padding: 7px 10px;
+    text-align: center;
+  }
+  .hud-lbl { font-size: 13px; color: #795548; font-weight: bold; }
+  .hud-val { font-size: 24px; font-weight: 900; color: #e65100; line-height: 1.2; }
+  .hud-val.urgent { color: #d50000; animation: pulse 0.6s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+  .memory-bar {
+    background: #f1f8e9;
+    border: 2px solid #81c784;
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+  .memory-bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #2e7d32;
+    margin-bottom: 6px;
+  }
+  .peek-btn {
+    background: #fff;
+    border: 1.5px solid #66bb6a;
+    color: #2e7d32;
+    border-radius: 99px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .memory-slots { display: flex; flex-wrap: wrap; gap: 6px; }
+  .memory-slot {
+    flex: 1;
+    min-width: 72px;
+    background: #fff;
+    border: 2px dashed #a5d6a7;
+    border-radius: 8px;
+    padding: 5px 4px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #558b2f;
+  }
+  .memory-slot.found {
+    background: #c8e6c9;
+    border-style: solid;
+    border-color: #2e7d32;
+    color: #1b5e20;
+  }
+
+  .comment-banner {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 900;
+    color: #bf360c;
+    min-height: 24px;
+    margin-bottom: 8px;
+  }
+
+  .stall-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    flex: 1;
+    align-content: start;
+  }
+  .stall-cell {
+    aspect-ratio: 1 / 1.04;
+    background: #f5ebd6;
+    border: 3px solid #d7ccc8;
+    border-radius: 16px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: inset 0 -5px 0 rgba(141, 110, 99, 0.18);
+  }
+  .stall-cell.has-good { background: #fff; border-color: #66bb6a; }
+  .stall-cell.has-target { background: #fffde7; border-color: #fbc02d; box-shadow: 0 4px 10px rgba(251, 192, 45, 0.3); }
+  .stall-cell.has-flash { background: #fff0f6; border-color: #ec407a; box-shadow: 0 4px 12px rgba(236, 64, 122, 0.25); }
+  .stall-cell.has-bonus { background: #e8f9ee; border-color: #06c755; box-shadow: 0 4px 12px rgba(6, 199, 85, 0.28); }
+  .stall-cell.has-bad { background: #ffebee; border-color: #ef5350; }
+
+  .item-btn {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    animation: popUp 0.15s ease-out;
+  }
+  @keyframes popUp { from { transform: scale(0.55); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
+  .item-emoji { font-size: 36px; line-height: 1.05; }
+  .item-name { font-size: 13px; font-weight: 900; color: #3e2723; margin-top: 2px; }
+  .item-pts { font-size: 12px; font-weight: 900; padding: 1px 7px; border-radius: 99px; margin-top: 2px; }
+  .pts-good { background: #e8f5e9; color: #2e7d32; }
+  .pts-flash { background: #ec407a; color: #fff; }
+  .pts-bonus { background: #06c755; color: #fff; }
+  .pts-bad { background: #ffcdd2; color: #b71c1c; }
+
+  .float-tip {
+    position: absolute;
+    font-size: 17px;
+    font-weight: 900;
+    pointer-events: none;
+    animation: floatUp 0.65s ease-out forwards;
+    z-index: 5;
+    text-shadow: 0 2px 4px #fff;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(6px) scale(0.9); opacity: 1; }
+    100% { transform: translateY(-28px) scale(1.1); opacity: 0; }
+  }
+
+  /* ===== 婆媽市場腦力題 ===== */
+  .math-card {
+    background: #fff;
+    border: 3px solid #ffcc80;
+    border-radius: 20px;
+    padding: 18px 15px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    margin: auto 0;
+  }
+  .math-step {
+    display: inline-block;
+    background: #fff3e0;
+    color: #e65100;
+    font-size: 13px;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+  .math-question {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.55;
+    color: #3e2723;
+    margin: 0 0 16px;
+    background: #fffaf0;
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px dashed #ffb74d;
+  }
+  .math-question .mall-hi {
+    color: #008a38;
+    background: #e8f9ee;
+    padding: 1px 5px;
+    border-radius: 6px;
+  }
+  .math-options { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .math-opt-btn {
+    padding: 15px 8px;
+    font-size: 21px;
+    font-weight: 900;
+    border: 2.5px solid #cbd5e1;
+    border-radius: 14px;
+    background: #fff;
+    color: #1e293b;
+  }
+  .math-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .math-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .math-feedback {
+    margin-top: 14px;
+    font-size: 15px;
+    font-weight: 900;
+    text-align: center;
+    min-height: 40px;
+    line-height: 1.45;
+  }
+
+  /* ===== 結算與導流頁 ===== */
+  .result-card {
+    background: #fff;
+    border: 3px solid #ffcc80;
+    border-radius: 20px;
+    padding: 16px 14px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.07);
+    margin-bottom: 12px;
+  }
+  .title-badge {
+    display: inline-block;
+    background: #fff3e0;
+    color: #e65100;
+    border: 2px solid #ffb74d;
+    padding: 5px 15px;
+    border-radius: 99px;
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .final-score-lbl { font-size: 15px; color: #6d4c41; font-weight: bold; }
+  .final-score-num { font-size: 38px; font-weight: 900; color: #d84315; margin: 2px 0 8px; }
+  .result-records {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .res-rec-box {
+    background: #fff8e1;
+    border: 1.5px solid #ffe082;
+    border-radius: 10px;
+    padding: 7px 6px;
+    font-size: 12px;
+    color: #6d4c41;
+    font-weight: bold;
+  }
+  .res-rec-box b {
+    display: block;
+    font-size: 17px;
+    color: #bf360c;
+    margin-top: 2px;
+  }
+  .result-breakdown {
+    font-size: 12px;
+    color: #795548;
+    background: #fffaf0;
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+  }
+  .result-msg { font-size: 14px; color: #4e342e; line-height: 1.45; margin: 0; }
+
+  .quest-box {
+    background: #f0fdf4;
+    border: 2.5px solid #06c755;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #056830;
+    line-height: 1.5;
+  }
+
+  /* ===== 📒 買菜流水記帳本 ===== */
+  .ledger-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .sum-card {
+    background: #fff;
+    border: 2.5px solid #ffe0b2;
+    border-radius: 14px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .sum-card.month { border-color: #81c784; background: #f1f8e9; }
+  .sum-lbl { font-size: 13px; color: #6d4c41; font-weight: bold; }
+  .sum-val { font-size: 24px; font-weight: 900; color: #e65100; margin-top: 2px; }
+  .sum-card.month .sum-val { color: #1b5e20; }
+
+  .ledger-form {
+    background: #fff;
+    border: 2px solid #f0e6d2;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .cat-chip {
+    border: 2px solid #e0d6c3;
+    background: #fffaf0;
+    border-radius: 99px;
+    padding: 6px 11px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #4e342e;
+  }
+  .cat-chip.active { background: #ff7043; border-color: #e65100; color: #fff; }
+  .ledger-inputs { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .ledger-inputs input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .ledger-add-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #ff7043;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  .ledger-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+  .ledger-actions button {
+    flex: 1;
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 2px solid #06c755;
+    background: #e8f9ee;
+    color: #056830;
+    font-size: 14px;
+    font-weight: 900;
+  }
+
+  .ledger-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .ledger-row {
+    background: #fff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ledger-left b { font-size: 16px; color: #2d241e; }
+  .ledger-left small { display: block; font-size: 12px; color: #78716c; margin-top: 2px; }
+  .ledger-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .ledger-amt { font-size: 18px; font-weight: 900; color: #d84315; }
+  .ledger-del {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .line-mini-banner {
+    background: #e8f9ee;
+    border: 2px solid #06c755;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    margin-top: auto;
+  }
+  .line-mini-banner p { margin: 0 0 8px; font-size: 14px; font-weight: bold; color: #056830; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(30, 41, 59, 0.92);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 99px;
+    font-size: 14px;
+    font-weight: bold;
+    display: none;
+    z-index: 999;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+
+<div class="app-wrap">
+  <div class="awning"></div>
+  <header class="header-bar">
+    <div class="header-title">🥬 菜市場聰明挑菜王</div>
+    <button id="soundToggleBtn" class="sound-btn" onclick="toggleSound()">🔊 音效：開</button>
+  </header>
+
+  <nav class="mode-tabs">
+    <button class="mode-tab-btn active" id="tabGameBtn" onclick="switchMode('game')">🎮 腦力闖關 (5關)</button>
+    <button class="mode-tab-btn" id="tabLedgerBtn" onclick="switchMode('ledger')">📒 買菜記帳本</button>
+  </nav>
+
+  <!-- 1️⃣ 首頁 -->
+  <section id="screenStart" class="screen active">
+    <div class="record-strip">
+      <div class="rec-chip">📅 今日最高分<b id="todayBestTxt">0 元</b></div>
+      <div class="rec-chip">🏆 歷史最高分<b id="bestScoreTxt">0 元</b></div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-emoji">🧠🥬⚖️</div>
+      <h1>記菜單・搶爆品・比價算找零</h1>
+      <p>五大關卡由簡單到燒腦！邊玩邊比價哪攤最划算、算斤兩跟湊零錢，看看團購商城到底省多少！</p>
+    </div>
+
+    <div id="friendGateCard" class="gate-card locked">
+      <div id="gateTitle" class="gate-title">🔒 加入「生鮮美食團購」好友即可解鎖！</div>
+      <p id="gateDesc" class="gate-desc">點下方加入我們的 LINE 官方帳號好友，立即免費解鎖全部 5 大腦力關卡！</p>
+      <div id="gateActionArea"></div>
+    </div>
+
+    <!-- 5 關地圖選擇 -->
+    <div class="stage-map-box">
+      <div class="stage-map-title">
+        <span>🗺️ 5 大關卡挑戰進度</span>
+        <span id="stageProgressTxt" style="color:#e65100;">已過關 0 / 5 關</span>
+      </div>
+      <div id="stageGrid" class="stage-grid"></div>
+      <div id="stagePreview" class="stage-preview"></div>
+    </div>
+
+    <button id="mainStartBtn" class="big-btn btn-start" onclick="handleStartClick()" disabled>🔒 請先加入 LINE 好友解鎖</button>
+  </section>
+
+  <!-- 1.5️⃣ 記憶準備頁 -->
+  <section id="screenMemo" class="screen">
+    <div class="memo-box">
+      <div id="memoLevelPill" class="lvl-pill">第 1 關｜早市搶青菜</div>
+      <h2 style="margin:0 0 6px;color:#1b5e20;font-size:21px;">🧠 請記住今天要買的食材</h2>
+      <p id="memoSubText" style="margin:0;color:#558b2f;font-size:14px;">挑菜時點中它們，省錢金直接變 <b>2 倍</b>！</p>
+      <div id="memoItemsGrid" class="memo-items"></div>
+      <div id="memoCountdown" class="memo-countdown">4 秒後開始挑菜...</div>
+    </div>
+  </section>
+
+  <!-- 2️⃣ 挑菜九宮格 -->
+  <section id="screenGame" class="screen">
+    <div class="lvl-banner">
+      <span id="gameLevelTitle">第 1 關｜早市搶青菜</span>
+      <span id="gameTargetGoal">目標：120 元</span>
+    </div>
+
+    <div class="hud-row">
+      <div class="hud-box">
+        <div class="hud-lbl">⏰ 剩餘時間</div>
+        <div id="timeDisplay" class="hud-val">22 秒</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-lbl">💰 本關累計</div>
+        <div id="scoreDisplay" class="hud-val">0 元</div>
+      </div>
+    </div>
+
+    <div class="memory-bar">
+      <div class="memory-bar-top">
+        <span>📝 採買記憶清單（點中2倍分）</span>
+        <button id="peekBtn" class="peek-btn" onclick="peekMemoryHint()">👀 偷看提示</button>
+      </div>
+      <div id="memorySlots" class="memory-slots"></div>
+    </div>
+
+    <div id="commentBanner" class="comment-banner">老闆剛補貨，快挑新鮮的！</div>
+    <div id="stallGrid" class="stall-grid"></div>
+  </section>
+
+  <!-- 3️⃣ 婆媽生活腦力題 -->
+  <section id="screenMath" class="screen">
+    <div class="math-card">
+      <div id="mathStepTag" class="math-step">🧮 菜市場腦力題第 1 / 2 題（答對 +50 元）</div>
+      <p id="mathQuestion" class="math-question"></p>
+      <div id="mathOptions" class="math-options"></div>
+      <div id="mathFeedback" class="math-feedback"></div>
+    </div>
+  </section>
+
+  <!-- 4️⃣ 結算與官網導流頁 -->
+  <section id="screenResult" class="screen">
+    <div class="result-card">
+      <div id="resultBadge" class="title-badge">👑 菜市場比價女王</div>
+      <div class="final-score-lbl" id="resultLevelStatus">第 1 關過關成功！本輪一共獲得</div>
+      <div id="finalScore" class="final-score-num">NT$ 0</div>
+      <div class="result-records">
+        <div class="res-rec-box">📅 今日最高分<b id="resTodayBest">0 元</b></div>
+        <div class="res-rec-box">🏆 歷史最高分<b id="resAllBest">0 元</b></div>
+      </div>
+      <div id="resultBreakdown" class="result-breakdown"></div>
+      <p id="resultMsg" class="result-msg"></p>
+    </div>
+
+    <div id="resultQuestBox" class="quest-box"></div>
+
+    <button id="nextLevelBtn" class="big-btn btn-start" onclick="playNextOrRetry()">🔥 繼續挑戰第 2 關</button>
+    <button id="resultShopBtn" class="big-btn btn-line" style="margin-top:10px;" onclick="openShoppingSite()">🛍️ 立即逛團購商城搶好康</button>
+    <button class="big-btn btn-sub-green" onclick="shareToSisters()">📲 分享今日最高分給姐妹</button>
+    <button class="big-btn btn-sub-gray" onclick="backToGameHome()">🏠 返回遊戲首頁（選關 / 看最高分）</button>
+    <button class="big-btn btn-sub-gray" onclick="switchMode('ledger')">📒 順手去記一筆買菜帳</button>
+  </section>
+
+  <!-- 5️⃣ 買菜流水記帳本 -->
+  <section id="screenLedger" class="screen">
+    <div class="ledger-summary">
+      <div class="sum-card">
+        <div class="sum-lbl">📅 今日買菜花費</div>
+        <div id="ledgerTodaySum" class="sum-val">0 元</div>
+      </div>
+      <div class="sum-card month">
+        <div class="sum-lbl">🗓️ 本月累計花費</div>
+        <div id="ledgerMonthSum" class="sum-val">0 元</div>
+      </div>
+    </div>
+
+    <div class="ledger-form">
+      <div style="font-size:14px;font-weight:900;color:#5d4037;margin-bottom:6px;">⚡ 快選分類（點一下就帶入）：</div>
+      <div id="ledgerCatChips" class="cat-chips"></div>
+      <div class="ledger-inputs">
+        <input id="ledgerItemInput" type="text" placeholder="品項（例：高麗菜）" value="青菜">
+        <input id="ledgerAmtInput" type="number" inputmode="numeric" placeholder="金額 (元)">
+      </div>
+      <button class="ledger-add-btn" onclick="addLedgerRecord()">➕ 記一筆流水帳</button>
+    </div>
+
+    <div class="ledger-actions">
+      <button onclick="copyLedgerToLine()">📲 複製今日明細貼到 LINE</button>
+      <button onclick="clearOldLedger()" style="border-color:#cbd5e1;background:#f8fafc;color:#475569;">🧹 清空紀錄</button>
+    </div>
+
+    <div id="ledgerList" class="ledger-list"></div>
+
+    <div class="line-mini-banner">
+      <p id="ledgerOaTip">💬 想知道今天團購商城有什麼超值生鮮美食？點下方立即逛逛！</p>
+      <button id="ledgerOaBtn" class="big-btn btn-line" style="padding:11px;font-size:16px;" onclick="openShoppingSite()">🛍️ 前往「生鮮美食團購商城」</button>
+    </div>
+  </section>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const SITE_CONFIG = {
+  oaName: "生鮮美食團購",          // 官方帳號名稱
+  mallName: "生鮮美食團購商城",    // 置入行銷於比價題中的商城名稱
+  oaAddFriendUrl: "https://line.me/R/ti/p/@894yfisr",
+  // 若您有獨立的商城網址可改這裡；若商城選單在官方帳號內，保持同一個網址即可
+  shoppingUrl: "https://line.me/R/ti/p/@894yfisr",
+  liffId: "" // 留空即可直接上線；若未來有申請 LIFF 並想由系統強制驗證好友再填入
+};
+
+const STORAGE_KEYS = {
+  unlocked: "cx_mom_oa_friend_894yfisr",
+  bestScore: "cx_mom_best_score_v2",
+  todayBest: "cx_mom_today_best_v2",
+  unlockedLevel: "cx_mom_unlocked_level_v2",
+  clearedLevels: "cx_mom_cleared_levels_v2",
+  ledger: "cx_mom_grocery_ledger_v1"
+};
+
+const ITEMS_GOOD = [
+  { emoji: "🥬", name: "高麗菜", pts: 15, msg: "這顆高麗菜真清脆！" },
+  { emoji: "🍅", name: "牛番茄", pts: 15, msg: "紅通通煮蛋花湯剛好！" },
+  { emoji: "🥕", name: "紅蘿蔔", pts: 15, msg: "挑得好，又甜又飽滿！" },
+  { emoji: "🌽", name: "甜玉米", pts: 20, msg: "煮排骨湯最對味！" },
+  { emoji: "🐟", name: "現撈鮮魚", pts: 25, msg: "眼睛亮晶晶，有青喔！" },
+  { emoji: "🥩", name: "梅花肉", pts: 25, msg: "油花漂亮，賺到了！" },
+  { emoji: "🦐", name: "新鮮白蝦", pts: 30, msg: "活跳跳省超多！" }
+];
+const ITEM_FLASH = { emoji: "🛒", name: "團購爆品", pts: 40, msg: `🔥 搶到「${SITE_CONFIG.mallName}」今日爆品！超省！` };
+const ITEM_BONUS = { emoji: "🎟️", name: "團購折價券", pts: 55, msg: `🎉 搶到「${SITE_CONFIG.mallName}」加碼折價券！` };
+const ITEMS_BAD = [
+  { emoji: "🥀", name: "枯黃菜葉", pts: -15, msg: "哎呀！這把放太久啦～" },
+  { emoji: "🐛", name: "蟲蛀果實", pts: -20, msg: "小心！裡面有菜蟲喔～" },
+  { emoji: "🧊", name: "解凍不鮮", pts: -25, msg: "這盤退冰太久了，別買！" }
+];
+
+// 📈 5 大主題關卡設計
+const STAGES = [
+  {
+    level: 1, short: "早市", title: "第 1 關｜🌅 早市搶青菜",
+    desc: "記 2 樣菜＋基礎組合與團購比價，輕鬆暖身好上手！",
+    memoCount: 2, memoSeconds: 4.5, roundSeconds: 22,
+    spawnMs: 900, stayMs: 2450, badRate: 0.14, flashRate: 0.10, bonusRate: 0.12,
+    mathCount: 2, targetScore: 120
+  },
+  {
+    level: 2, short: "漁港", title: "第 2 關｜🐟 漁港搶鮮現撈",
+    desc: "記 3 樣食材，小心解凍不新鮮！考驗斤兩換算與團購比價。",
+    memoCount: 3, memoSeconds: 3.8, roundSeconds: 24,
+    spawnMs: 760, stayMs: 2050, badRate: 0.24, flashRate: 0.15, bonusRate: 0.12,
+    mathCount: 2, targetScore: 210
+  },
+  {
+    level: 3, short: "比價", title: "第 3 關｜⚖️ 精打細算比價王",
+    desc: "團購爆品大量上架！考驗商城比價與湊零錢找整數。",
+    memoCount: 3, memoSeconds: 3.5, roundSeconds: 25,
+    spawnMs: 680, stayMs: 1850, badRate: 0.28, flashRate: 0.20, bonusRate: 0.13,
+    mathCount: 2, targetScore: 280
+  },
+  {
+    level: 4, short: "團購", title: "第 4 關｜🛒 團購批發大戰",
+    desc: "記 4 樣食材！連對 5 次發動【黃金加倍】，考驗滿額折抵與比價。",
+    memoCount: 4, memoSeconds: 3.2, roundSeconds: 26,
+    spawnMs: 580, stayMs: 1650, badRate: 0.34, flashRate: 0.20, bonusRate: 0.14,
+    mathCount: 2, targetScore: 350
+  },
+  {
+    level: 5, short: "決賽", title: "第 5 關｜👑 菜市場終極總決賽",
+    desc: "記 4 樣＋極速折價券雨＋3 題綜合魔王腦力題！挑戰傳奇稱號！",
+    memoCount: 4, memoSeconds: 2.8, roundSeconds: 28,
+    spawnMs: 500, stayMs: 1500, badRate: 0.38, flashRate: 0.22, bonusRate: 0.16,
+    mathCount: 3, targetScore: 440
+  }
+];
+
+function getTodayStr() {
+  const d = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
+  return d.toISOString().slice(0, 10);
+}
+function getTodayBest() {
+  const today = getTodayStr();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.todayBest) || "null");
+    if (saved && saved.date === today) return Number(saved.score) || 0;
+  } catch {}
+  return 0;
+}
+function updateTodayBest(newScore) {
+  const today = getTodayStr();
+  const best = Math.max(getTodayBest(), newScore);
+  localStorage.setItem(STORAGE_KEYS.todayBest, JSON.stringify({ date: today, score: best }));
+  return best;
+}
+function getClearedSet() {
+  try { return new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.clearedLevels) || "[]")); }
+  catch { return new Set(); }
+}
+function markLevelCleared(lvl) {
+  const s = getClearedSet();
+  s.add(lvl);
+  localStorage.setItem(STORAGE_KEYS.clearedLevels, JSON.stringify(Array.from(s)));
+}
+
+let isLiffReady = false;
+let isFriendVerified = localStorage.getItem(STORAGE_KEYS.unlocked) === "1";
+let unlockedLevel = Math.min(5, Math.max(1, Number(localStorage.getItem(STORAGE_KEYS.unlockedLevel) || 1)));
+let selectedLevel = unlockedLevel;
+let bestScore = Number(localStorage.getItem(STORAGE_KEYS.bestScore) || 0);
+
+let soundEnabled = true;
+let audioCtx = null;
+let activeCfg = STAGES[0];
+let score = 0, memoryBonusTotal = 0, mathBonusTotal = 0;
+let memoryTargets = [], foundTargets = new Set();
+let timeLeft = 22, combo = 0, isPlaying = false, isPeeking = false;
+let memoTimer = null, countdownTimer = null, gameLoopTimer = null, peekTimer = null;
+let mathQuestions = [], mathIndex = 0, mathLocked = false;
+
+const LEDGER_CATS = [
+  { label: "🥬 蔬菜", defaultItem: "青菜" },
+  { label: "🐟 魚肉", defaultItem: "鮮魚排骨" },
+  { label: "🍎 水果", defaultItem: "當季水果" },
+  { label: "🧻 日用品", defaultItem: "衛生紙雜貨" },
+  { label: "🛒 團購商城", defaultItem: SITE_CONFIG.mallName }
+];
+let selectedLedgerCat = LEDGER_CATS[0].label;
+
+function applySiteBranding() {
+  const safeMall = escHtml(SITE_CONFIG.mallName);
+  document.getElementById("resultQuestBox").innerHTML =
+    `🔥 <b>精明媽媽都這樣買！</b><br>剛剛比價算出來，在「<b>${safeMall}</b>」買生鮮與團購美食真的省超多！快進去看看今日限時優惠吧！`;
+  document.getElementById("resultShopBtn").innerText = `🛍️ 立即逛「${SITE_CONFIG.mallName}」搶好康`;
+  document.getElementById("ledgerOaTip").innerText =
+    `💬 想知道今天「${SITE_CONFIG.mallName}」有什麼超值好康？點下方立即逛逛！`;
+  document.getElementById("ledgerOaBtn").innerText = `🛍️ 前往「${SITE_CONFIG.mallName}」`;
+}
+
+// =======================================================
+// 💚 加入好友檢查與解鎖
+// =======================================================
+async function initFriendGate() {
+  applySiteBranding();
+
+  if (SITE_CONFIG.liffId && typeof liff !== "undefined") {
+    try {
+      await liff.init({ liffId: SITE_CONFIG.liffId });
+      isLiffReady = true;
+      if (!liff.isLoggedIn()) {
+        isFriendVerified = false;
+        refreshStartScreenUI(true);
+        return;
+      }
+      const fs = await liff.getFriendship();
+      isFriendVerified = Boolean(fs && fs.friendFlag);
+      if (isFriendVerified) localStorage.setItem(STORAGE_KEYS.unlocked, "1");
+      else localStorage.removeItem(STORAGE_KEYS.unlocked);
+    } catch (e) {
+      console.warn("LIFF fallback:", e);
+    }
+  }
+  refreshStartScreenUI(false);
+}
+
+function renderStageMap() {
+  const cleared = getClearedSet();
+  document.getElementById("stageProgressTxt").innerText = `已過關 ${cleared.size} / 5 關`;
+  const grid = document.getElementById("stageGrid");
+  grid.innerHTML = "";
+
+  STAGES.forEach(st => {
+    const isCleared = cleared.has(st.level);
+    const isUnlockedStage = st.level <= unlockedLevel;
+    const isSelected = st.level === selectedLevel;
+
+    const btn = document.createElement("button");
+    btn.className = "stage-btn"
+      + (isCleared ? " cleared" : (isUnlockedStage ? " current" : ""))
+      + (isSelected ? " selected" : "");
+    btn.innerHTML = `<span class="st-num">${isCleared ? "⭐" : (isUnlockedStage ? "▶" : "🔒")}${st.level}關</span>${st.short}`;
+    btn.onclick = () => {
+      if (!isUnlockedStage) {
+        showToast(`請先通過第 ${st.level - 1} 關就會解鎖第 ${st.level} 關喔！`);
+        return;
+      }
+      selectedLevel = st.level;
+      renderStageMap();
+      updateStartBtnText();
+    };
+    grid.appendChild(btn);
+  });
+
+  const selCfg = STAGES[selectedLevel - 1] || STAGES[0];
+  document.getElementById("stagePreview").innerHTML =
+    `<b>${selCfg.title}</b>（過關目標 ${selCfg.targetScore} 元）<br>${selCfg.desc}`;
+}
+
+function updateStartBtnText() {
+  const startBtn = document.getElementById("mainStartBtn");
+  if (!isFriendVerified) return;
+  startBtn.disabled = false;
+  startBtn.innerText = `🛒 開始挑戰第 ${selectedLevel} 關！`;
+}
+
+function refreshStartScreenUI(needLiffLogin = false) {
+  if (!isLiffReady) {
+    isFriendVerified = localStorage.getItem(STORAGE_KEYS.unlocked) === "1";
+  }
+
+  document.getElementById("todayBestTxt").innerText = `${getTodayBest()} 元`;
+  document.getElementById("bestScoreTxt").innerText = `${bestScore} 元`;
+  renderStageMap();
+
+  const card = document.getElementById("friendGateCard");
+  const title = document.getElementById("gateTitle");
+  const desc = document.getElementById("gateDesc");
+  const area = document.getElementById("gateActionArea");
+  const startBtn = document.getElementById("mainStartBtn");
+
+  if (needLiffLogin && isLiffReady) {
+    card.className = "gate-card locked";
+    title.innerText = "💚 請先登入 LINE 確認好友身分";
+    desc.innerText = `確認已加入「${SITE_CONFIG.oaName}」好友，即可免費玩 5 大關卡！`;
+    area.innerHTML = `<button class="big-btn btn-line" onclick="liff.login()">💚 登入 LINE 驗證好友</button>`;
+    startBtn.disabled = true;
+    startBtn.innerText = "🔒 請先登入並加入好友";
+    return;
+  }
+
+  if (isFriendVerified) {
+    card.className = "gate-card unlocked";
+    title.innerText = "✅ 已成為好友，全功能已解鎖！";
+    desc.innerText = `點選下方關卡即可挑戰，邊玩邊逛「${SITE_CONFIG.mallName}」最省荷包！`;
+    area.innerHTML = "";
+    updateStartBtnText();
+  } else {
+    card.className = "gate-card locked";
+    title.innerText = `🔒 加入「${SITE_CONFIG.oaName}」好友即可解鎖！`;
+    desc.innerText = "就像領免費貼圖一樣，先點下方加入 LINE 官方好友，就能立刻免費挑戰 5 大腦力關卡！";
+    area.innerHTML = isLiffReady
+      ? `<button class="big-btn btn-line" onclick="handleAddFriendClick()">💚 立即加入「${escHtml(SITE_CONFIG.oaName)}」好友</button>`
+      : `<a class="big-btn btn-line" href="${SITE_CONFIG.oaAddFriendUrl}" target="_blank" rel="noopener noreferrer" onclick="handleAddFriendClick()">💚 立即加入「${escHtml(SITE_CONFIG.oaName)}」好友</a>`;
+    startBtn.disabled = true;
+    startBtn.innerText = "🔒 請先加入好友才能開玩";
+  }
+}
+
+async function handleAddFriendClick() {
+  initAudio();
+  if (isLiffReady && typeof liff !== "undefined" && liff.isLoggedIn()) {
+    try {
+      if (typeof liff.requestFriendship === "function") {
+        await liff.requestFriendship();
+        const fs = await liff.getFriendship();
+        if (fs && fs.friendFlag) {
+          isFriendVerified = true;
+          localStorage.setItem(STORAGE_KEYS.unlocked, "1");
+          playTone("bonus");
+          showToast("🎉 加入好友成功！遊戲已解鎖！");
+          refreshStartScreenUI(false);
+          return;
+        }
+      }
+    } catch (e) { console.warn("requestFriendship fallback:", e); }
+    openUrlPreferLiff(SITE_CONFIG.oaAddFriendUrl);
+    return;
+  }
+
+  localStorage.setItem(STORAGE_KEYS.unlocked, "1");
+  isFriendVerified = true;
+  setTimeout(() => {
+    refreshStartScreenUI(false);
+    showToast("🎉 已解鎖遊戲！點下方橘色按鈕即可開始！");
+  }, 350);
+}
+
+function openUrlPreferLiff(url) {
+  if (isLiffReady && typeof liff !== "undefined" && liff.isInClient()) {
+    liff.openWindow({ url, external: false });
+  } else {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+}
+
+function openShoppingSite() {
+  openUrlPreferLiff(SITE_CONFIG.shoppingUrl || SITE_CONFIG.oaAddFriendUrl);
+}
+
+window.addEventListener("pageshow", () => {
+  if (!isLiffReady) refreshStartScreenUI(false);
+});
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && document.getElementById("screenStart").classList.contains("active")) {
+    if (isLiffReady) initFriendGate();
+    else refreshStartScreenUI(false);
+  }
+});
+
+// =======================================================
+// 🧭 分頁與音效
+// =======================================================
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function backToGameHome() {
+  clearAllGameTimers();
+  isPlaying = false;
+  document.getElementById("tabGameBtn").classList.add("active");
+  document.getElementById("tabLedgerBtn").classList.remove("active");
+  refreshStartScreenUI(false);
+  showScreen("screenStart");
+}
+
+function switchMode(mode) {
+  clearAllGameTimers();
+  isPlaying = false;
+  document.getElementById("tabGameBtn").classList.toggle("active", mode === "game");
+  document.getElementById("tabLedgerBtn").classList.toggle("active", mode === "ledger");
+
+  if (mode === "ledger") {
+    renderLedgerUI();
+    showScreen("screenLedger");
+  } else {
+    refreshStartScreenUI(false);
+    showScreen("screenStart");
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.innerText = msg;
+  el.style.display = "block";
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+}
+
+function initAudio() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+}
+
+function playTone(type) {
+  if (!soundEnabled || !audioCtx) return;
+  try {
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+
+    if (type === "good") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.exponentialRampToValueAtTime(990, now + 0.1);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.start(now); osc.stop(now + 0.15);
+    } else if (type === "bonus") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(784, now);
+      osc.frequency.setValueAtTime(1046, now + 0.08);
+      osc.frequency.setValueAtTime(1318, now + 0.16);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now); osc.stop(now + 0.31);
+    } else if (type === "bad") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.linearRampToValueAtTime(140, now + 0.2);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      osc.start(now); osc.stop(now + 0.23);
+    } else if (type === "finish") {
+      [523, 659, 784, 1046].forEach((freq, idx) => {
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(freq, now + idx * 0.09);
+        g.gain.setValueAtTime(0.11, now + idx * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.24);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now + idx * 0.09); o.stop(now + idx * 0.09 + 0.25);
+      });
+    }
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById("soundToggleBtn").innerText = soundEnabled ? "🔊 音效：開" : "🔇 音效：關";
+}
+
+// =======================================================
+// 🧠 關卡進行：記憶清單 -> 挑菜九宮格 -> 婆媽腦力置入題
+// =======================================================
+function clearAllGameTimers() {
+  clearInterval(memoTimer);
+  clearInterval(countdownTimer);
+  clearInterval(gameLoopTimer);
+  clearTimeout(peekTimer);
+  document.querySelectorAll(".stall-cell").forEach(c => {
+    if (c._hideTimer) clearTimeout(c._hideTimer);
+    c.className = "stall-cell";
+    c.dataset.active = "0";
+    c.innerHTML = "";
+  });
+}
+
+function handleStartClick() {
+  if (!isFriendVerified) {
+    showToast("🔒 請先加入 LINE 好友才能開玩！");
+    return;
+  }
+  startLevel(selectedLevel);
+}
+
+function startLevel(lvl) {
+  initAudio();
+  clearAllGameTimers();
+
+  const safeLvl = Math.min(5, Math.max(1, lvl));
+  selectedLevel = safeLvl;
+  activeCfg = STAGES[safeLvl - 1];
+  score = 0; memoryBonusTotal = 0; mathBonusTotal = 0;
+  combo = 0; isPlaying = false; isPeeking = false;
+  foundTargets = new Set();
+
+  const shuffled = [...ITEMS_GOOD].sort(() => Math.random() - 0.5);
+  memoryTargets = shuffled.slice(0, activeCfg.memoCount);
+
+  document.getElementById("memoLevelPill").innerText = activeCfg.title;
+  document.getElementById("memoSubText").innerHTML =
+    `挑菜時點中這 <b>${activeCfg.memoCount} 樣</b>，省錢金變 <b>2 倍</b>，全找到再加 <b>+50 元</b>！`;
+
+  const grid = document.getElementById("memoItemsGrid");
+  grid.style.gridTemplateColumns = activeCfg.memoCount === 3 ? "repeat(3, 1fr)" : "repeat(2, 1fr)";
+  grid.innerHTML = memoryTargets.map(it => `
+    <div class="memo-card">
+      <div class="e">${it.emoji}</div>
+      <div class="n">${it.name}</div>
+    </div>
+  `).join("");
+
+  let remainMs = activeCfg.memoSeconds * 1000;
+  document.getElementById("memoCountdown").innerText = `${Math.ceil(remainMs / 1000)} 秒後開始挑菜...`;
+  showScreen("screenMemo");
+
+  memoTimer = setInterval(() => {
+    remainMs -= 500;
+    const s = Math.max(1, Math.ceil(remainMs / 1000));
+    document.getElementById("memoCountdown").innerText = `${s} 秒後開始挑菜...`;
+    if (remainMs <= 0) {
+      clearInterval(memoTimer);
+      beginPickingPhase();
+    }
+  }, 500);
+}
+
+function beginPickingPhase() {
+  buildGrid();
+  timeLeft = activeCfg.roundSeconds;
+  isPlaying = true;
+
+  document.getElementById("gameLevelTitle").innerText = activeCfg.title;
+  document.getElementById("gameTargetGoal").innerText = `目標：${activeCfg.targetScore} 元`;
+  document.getElementById("timeDisplay").classList.remove("urgent");
+  document.getElementById("commentBanner").innerText = "開始！快找出剛剛記住的食材！";
+
+  renderMemorySlots(false);
+  updateHud();
+  showScreen("screenGame");
+
+  spawnItem(true);
+  spawnItem(false);
+
+  countdownTimer = setInterval(() => {
+    timeLeft--;
+    updateHud();
+    if (timeLeft === 8) {
+      document.getElementById("commentBanner").innerText =
+        activeCfg.level === 5 ? "🎟️ 最後 8 秒！團購折價券跟爆品大放送！" : "🔥 最後 8 秒！團購爆品快搶！";
+      document.getElementById("timeDisplay").classList.add("urgent");
+    }
+    if (timeLeft <= 0) finishPickingPhase();
+  }, 1000);
+
+  gameLoopTimer = setInterval(() => {
+    if (!isPlaying) return;
+    const forceTarget = foundTargets.size < memoryTargets.length && Math.random() < 0.35;
+    spawnItem(forceTarget);
+    if (timeLeft <= 8 && activeCfg.level >= 2 && Math.random() < 0.72) {
+      setTimeout(() => { if (isPlaying) spawnItem(false); }, 230);
+    }
+  }, activeCfg.spawnMs);
+}
+
+function buildGrid() {
+  const grid = document.getElementById("stallGrid");
+  grid.innerHTML = "";
+  for (let i = 0; i < 9; i++) {
+    const cell = document.createElement("div");
+    cell.className = "stall-cell";
+    cell.dataset.active = "0";
+    grid.appendChild(cell);
+  }
+}
+
+function renderMemorySlots(showHint) {
+  const box = document.getElementById("memorySlots");
+  box.innerHTML = memoryTargets.map((it, idx) => {
+    const found = foundTargets.has(it.name);
+    if (found) return `<div class="memory-slot found">✅ ${it.emoji}${it.name}</div>`;
+    if (showHint) return `<div class="memory-slot">👀 ${it.emoji}${it.name}</div>`;
+    return `<div class="memory-slot">❓ 食材 ${idx + 1}</div>`;
+  }).join("");
+}
+
+function peekMemoryHint() {
+  if (!isPlaying || isPeeking) return;
+  isPeeking = true;
+  renderMemorySlots(true);
+  const btn = document.getElementById("peekBtn");
+  btn.innerText = "提示中...";
+  peekTimer = setTimeout(() => {
+    isPeeking = false;
+    renderMemorySlots(false);
+    btn.innerText = "👀 偷看提示";
+  }, 1600);
+}
+
+function spawnItem(preferTarget = false) {
+  const cells = Array.from(document.querySelectorAll(".stall-cell")).filter(c => c.dataset.active === "0");
+  if (!cells.length) return;
+
+  const cell = cells[Math.floor(Math.random() * cells.length)];
+  const r = Math.random();
+  let kind = "good", itemData, isTarget = false;
+
+  const unfound = memoryTargets.filter(t => !foundTargets.has(t.name));
+  const rushBonus = (timeLeft <= 8 && activeCfg.level === 5) ? 0.14 : 0;
+
+  if (preferTarget && unfound.length) {
+    itemData = unfound[Math.floor(Math.random() * unfound.length)];
+    isTarget = true;
+  } else if (r < activeCfg.bonusRate + rushBonus) {
+    kind = "bonus"; itemData = ITEM_BONUS;
+  } else if (r < activeCfg.bonusRate + rushBonus + activeCfg.flashRate) {
+    kind = "flash"; itemData = ITEM_FLASH;
+  } else if (r < activeCfg.bonusRate + rushBonus + activeCfg.flashRate + activeCfg.badRate) {
+    kind = "bad";
+    const badPool = activeCfg.level === 1 ? ITEMS_BAD.slice(0, 2) : ITEMS_BAD;
+    itemData = badPool[Math.floor(Math.random() * badPool.length)];
+  } else {
+    itemData = ITEMS_GOOD[Math.floor(Math.random() * ITEMS_GOOD.length)];
+    isTarget = memoryTargets.some(t => t.name === itemData.name);
+  }
+
+  let pts = (kind === "good" && isTarget) ? itemData.pts * 2 : itemData.pts;
+  const feverActive = activeCfg.level >= 4 && combo >= 5 && kind !== "bad";
+  if (feverActive) pts += 15;
+
+  cell.dataset.active = "1";
+  const clsSuffix = (kind === "good" && isTarget) ? "target" : kind;
+  cell.className = `stall-cell has-${clsSuffix}`;
+
+  const btn = document.createElement("button");
+  btn.className = "item-btn";
+  const ptsCls = kind === "bonus" ? "pts-bonus" : (kind === "flash" ? "pts-flash" : (kind === "bad" ? "pts-bad" : "pts-good"));
+  const ptsText = pts > 0 ? (isTarget ? `2倍 +${pts}` : `+${pts}元`) : `${pts}元`;
+
+  btn.innerHTML = `
+    <div class="item-emoji">${itemData.emoji}</div>
+    <div class="item-name">${itemData.name}</div>
+    <div class="item-pts ${ptsCls}">${ptsText}</div>
+  `;
+
+  btn.onclick = () => {
+    if (!isPlaying || cell.dataset.active !== "1") return;
+    cell.dataset.active = "0";
+    if (cell._hideTimer) clearTimeout(cell._hideTimer);
+
+    score = Math.max(0, score + pts);
+    if (kind === "bad") {
+      combo = 0; playTone("bad");
+      document.getElementById("commentBanner").innerText = itemData.msg;
+    } else {
+      combo++;
+      if (isTarget && !foundTargets.has(itemData.name)) {
+        foundTargets.add(itemData.name);
+        renderMemorySlots(isPeeking);
+        playTone("bonus");
+        if (foundTargets.size === memoryTargets.length) {
+          memoryBonusTotal += 50; score += 50;
+          document.getElementById("commentBanner").innerText = "🎉 清單全記對！記憶獎金 +50 元！";
+        } else {
+          document.getElementById("commentBanner").innerText = `🎯 找到「${itemData.name}」！雙倍 +${pts} 元！`;
+        }
+      } else {
+        playTone(kind === "bonus" || kind === "flash" ? "bonus" : "good");
+        document.getElementById("commentBanner").innerText =
+          (activeCfg.level >= 4 && combo >= 5)
+            ? `🔥 ${combo} 連擊黃金時刻！每樣加碼 +15 元！`
+            : (combo >= 3 && kind === "good" ? `👏 連續挑對 ${combo} 樣，媽媽好眼力！` : itemData.msg);
+      }
+    }
+
+    cell.className = "stall-cell";
+    cell.innerHTML = "";
+    spawnFloatTip(cell, pts > 0 ? `+${pts}` : `${pts}`, kind === "bad" ? "#d50000" : "#06c755");
+    updateHud();
+  };
+
+  cell.innerHTML = "";
+  cell.appendChild(btn);
+
+  const stay = (kind === "bonus" || kind === "flash") ? Math.max(1150, activeCfg.stayMs - 300) : activeCfg.stayMs;
+  cell._hideTimer = setTimeout(() => {
+    if (cell.dataset.active === "1") {
+      cell.dataset.active = "0";
+      cell.className = "stall-cell";
+      cell.innerHTML = "";
+    }
+  }, stay);
+}
+
+function spawnFloatTip(cell, text, color) {
+  const tip = document.createElement("div");
+  tip.className = "float-tip";
+  tip.style.color = color;
+  tip.innerText = text + "元";
+  cell.appendChild(tip);
+  setTimeout(() => tip.remove(), 650);
+}
+
+function updateHud() {
+  document.getElementById("timeDisplay").innerText = `${Math.max(0, timeLeft)} 秒`;
+  document.getElementById("scoreDisplay").innerText = `${score} 元`;
+}
+
+// =======================================================
+// 🧮 婆媽腦力題庫（置入「生鮮美食團購商城」比價與折扣）
+// =======================================================
+function finishPickingPhase() {
+  isPlaying = false;
+  clearAllGameTimers();
+  mathQuestions = generateMarketBrainQuestions(activeCfg.level, activeCfg.mathCount);
+  mathIndex = 0;
+  showMathQuestion();
+  showScreen("screenMath");
+}
+
+function pickOne(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function generateMarketBrainQuestions(lvl, count) {
+  const mall = `<span class="mall-hi">${escHtml(SITE_CONFIG.mallName)}</span>`;
+  const mallRaw = SITE_CONFIG.mallName;
+
+  const poolByType = {
+    // 類型1：促銷組合多品項（第1關）
+    combo: () => {
+      const a = pickOne([35, 45, 55, 65]);
+      const b = pickOne([40, 50, 60]);
+      const ans = a * 2 + b * 2;
+      return {
+        tag: "🛒 買菜組合計算",
+        text: `高麗菜 1 顆 <b>${a} 元</b>、玉米 3 支 <b>${b} 元</b>，媽媽買了 <b>2 顆高麗菜</b> 和 <b>6 支玉米</b>，一共多少元？`,
+        ans, trap: a + b * 2,
+        explain: `2顆高麗菜 ${a * 2} 元 ＋ 6支玉米(2份) ${b * 2} 元 ＝ ${ans} 元`
+      };
+    },
+    // 類型2：斤兩與半斤換算（第2、5關）
+    jinLiang: () => {
+      if (Math.random() < 0.5) {
+        const p = pickOne([240, 280, 320, 360]);
+        const veg = pickOne([35, 45, 55]);
+        const ans = p / 2 + veg;
+        return {
+          tag: "⚖️ 斤兩換算題",
+          text: `現撈鮭魚 <b>1 斤 ${p} 元</b>，買了 <b>半斤</b> 再加一把 <b>${veg} 元</b> 的青蔥，總共要付多少元？`,
+          ans, trap: p + veg,
+          explain: `半斤是 ${p} ÷ 2 ＝ ${p / 2} 元，再加 ${veg} 元 ＝ ${ans} 元`
+        };
+      }
+      const p = pickOne([160, 180, 220, 240, 260]);
+      const ans = p * 1.5;
+      return {
+        tag: "⚖️ 斤兩換算題",
+        text: `黑豬梅花肉 <b>1 斤 ${p} 元</b>，老闆切了 <b>1 斤又 8 兩（1 斤半）</b>，一共多少元？`,
+        ans, trap: p + 80,
+        explain: `1 斤 ${p} 元 ＋ 半斤 ${p / 2} 元 ＝ ${ans} 元`
+      };
+    },
+    // 類型3：🔥 置入行銷比價題（一般市場/超市 vs 生鮮美食團購商城）
+    compare: () => {
+      const bank = [
+        {
+          text: `【哪攤較划算】買 2 盒鮮甜大白蝦：<br>A 傳統早市：1 盒 240 元（買 2 盒）<br>B ${mall}：2 盒組特價 <b>410 元</b>，好友券再折 <b>30 元</b><br>選<b>比較便宜</b>那邊只要多少元？`,
+          ans: 380, trap: 480,
+          explain: `早市 480 元 vs ${mallRaw} 410－30 ＝ 380 元，在「${mallRaw}」買現省 100 元！`
+        },
+        {
+          text: `【哪攤較划算】買 2 片厚切鮭魚：<br>A ${mall}：1 片 150 元「<b>第 2 片半價</b>」<br>B 一般量販店：2 片合購特價 <b>260 元</b><br>選<b>比較划算</b>那邊共要多少元？`,
+          ans: 225, trap: 260,
+          explain: `${mallRaw} 150＋75 ＝ 225 元，比量販店 260 元現省 35 元！`
+        },
+        {
+          text: `【哪攤較划算】買 2 包手工高麗菜水餃：<br>A 一般超市：1 包 135 元「<b>第 2 包 8 折</b>」<br>B ${mall}：2 包團購價 <b>215 元</b><br>選<b>比較便宜</b>那家只要多少元？`,
+          ans: 215, trap: 243,
+          explain: `超市 135＋108 ＝ 243 元，「${mallRaw}」2 包只要 215 元更划算！`
+        },
+        {
+          text: `【哪攤較划算】買 3 斤產地愛文芒果：<br>A ${mall}：3 斤箱裝 <b>240 元</b>，領券再折 <b>20 元</b><br>B 路邊攤販：1 斤 85 元（買 3 斤）<br>選<b>比較便宜</b>那邊只要多少元？`,
+          ans: 220, trap: 255,
+          explain: `${mallRaw} 240－20 ＝ 220 元，比路邊攤 255 元省 35 元！`
+        },
+        {
+          text: `【哪攤較划算】買 2 斤台灣梅花豬：<br>A 傳統肉攤：1 斤 190 元（買 2 斤）<br>B ${mall}：2 斤家庭組 <b>350 元再打 9 折</b><br>選<b>比較省</b>那邊總共多少元？`,
+          ans: 315, trap: 380,
+          explain: `傳統肉攤 380 元 vs ${mallRaw} 350×0.9 ＝ 315 元，現省 65 元！`
+        },
+        {
+          text: `【哪攤較划算】買 3 盒特選骰子牛：<br>A ${mall}：1 盒 180 元「<b>買 2 送 1</b>」<br>B 連鎖超市：1 盒 140 元（買 3 盒）<br>選<b>比較便宜</b>那邊共幾元？`,
+          ans: 360, trap: 420,
+          explain: `${mallRaw} 買 2 送 1 ＝ 180×2 ＝ 360 元，比超市 420 元現省 60 元！`
+        }
+      ];
+      const item = pickOne(bank);
+      return { tag: "🆚 團購比價挑戰", text: item.text, ans: item.ans, trap: item.trap, explain: item.explain };
+    },
+    // 類型4：市場給零錢找整數（第3、5關）
+    smartChange: () => {
+      const cases = [
+        { cost: 364, pay: 500, coin: 14 },
+        { cost: 318, pay: 500, coin: 18 },
+        { cost: 426, pay: 500, coin: 26 },
+        { cost: 738, pay: 1000, coin: 38 },
+        { cost: 645, pay: 1000, coin: 45 },
+        { cost: 812, pay: 1000, coin: 12 }
+      ];
+      const c = pickOne(cases);
+      const ans = (c.pay + c.coin) - c.cost;
+      return {
+        tag: "🪙 湊零錢找整數",
+        text: `買菜總共 <b>${c.cost} 元</b>，媽媽拿出 <b>${c.pay} 元</b> 並多給 <b>${c.coin} 元零錢</b>，老闆應找回多少整數？`,
+        ans, trap: c.pay - c.cost,
+        explain: `共付 ${c.pay + c.coin} 元 － ${c.cost} 元 ＝ 找回 ${ans} 元`
+      };
+    },
+    // 類型5：團購商城折扣／滿額折（第4、5關）
+    discount: () => {
+      if (Math.random() < 0.5) {
+        const cases = [
+          { orig: 400, rate: 0.85, label: "85 折", coupon: 30 },
+          { orig: 600, rate: 0.85, label: "85 折", coupon: 50 },
+          { orig: 500, rate: 0.8,  label: "8 折",  coupon: 40 },
+          { orig: 480, rate: 0.85, label: "85 折", coupon: 28 }
+        ];
+        const c = pickOne(cases);
+        const ans = Math.round(c.orig * c.rate) - c.coupon;
+        return {
+          tag: "🎟️ 團購折上折",
+          text: `${mall}海鮮拼盤原價 <b>${c.orig} 元</b>，團購價打 <b>${c.label}</b>，再折好友券 <b>${c.coupon} 元</b>，實付多少元？`,
+          ans, trap: Math.round(c.orig * c.rate),
+          explain: `${c.orig} × ${c.rate} ＝ ${Math.round(c.orig * c.rate)} 元，再減 ${c.coupon} ＝ ${ans} 元`
+        };
+      }
+      const cases = [
+        { s: 180, d: 170 }, { s: 210, d: 140 }, { s: 195, d: 155 }, { s: 225, d: 135 }
+      ];
+      const c = pickOne(cases);
+      const raw = c.s * 2 + c.d;
+      const ans = raw - 60;
+      return {
+        tag: "🛒 團購滿額折抵",
+        text: `${mall}「<b>滿 500 折 60</b>」！買了 <b>2 盒 ${c.s} 元</b>牛排和 <b>1 包 ${c.d} 元</b>水餃，折抵後實付多少元？`,
+        ans, trap: raw,
+        explain: `原總價 ${c.s * 2}＋${c.d} ＝ ${raw} 元，滿500折60 ＝ ${ans} 元`
+      };
+    }
+  };
+
+  // 每關都必出 1 題「團購商城比價題」，自然置入品牌優勢
+  let generators = [];
+  if (lvl === 1) generators = [poolByType.combo, poolByType.compare];
+  else if (lvl === 2) generators = [poolByType.jinLiang, poolByType.compare];
+  else if (lvl === 3) generators = [poolByType.compare, poolByType.smartChange];
+  else if (lvl === 4) generators = [poolByType.discount, poolByType.compare];
+  else generators = [poolByType.jinLiang, poolByType.compare, poolByType.discount];
+
+  return generators.slice(0, count).map(fn => fn());
+}
+
+function buildOptions(q) {
+  const set = new Set([q.ans]);
+  if (q.trap && q.trap > 0 && q.trap !== q.ans) set.add(q.trap);
+  const offsets = [-15, -10, -5, 5, 10, 15, 20, -20, 30];
+  while (set.size < 4) {
+    const candidate = q.ans + offsets[Math.floor(Math.random() * offsets.length)];
+    if (candidate > 0) set.add(candidate);
+  }
+  return Array.from(set).sort(() => Math.random() - 0.5);
+}
+
+function showMathQuestion() {
+  mathLocked = false;
+  const q = mathQuestions[mathIndex];
+  document.getElementById("mathStepTag").innerText = `${q.tag}｜第 ${mathIndex + 1} / ${mathQuestions.length} 題（答對 +50 元）`;
+  document.getElementById("mathQuestion").innerHTML = q.text;
+  document.getElementById("mathFeedback").innerText = "";
+
+  const opts = buildOptions(q);
+  const optBox = document.getElementById("mathOptions");
+  optBox.innerHTML = "";
+  opts.forEach(val => {
+    const btn = document.createElement("button");
+    btn.className = "math-opt-btn";
+    btn.innerText = `${val} 元`;
+    btn.onclick = () => checkMathAnswer(btn, val, q);
+    optBox.appendChild(btn);
+  });
+}
+
+function checkMathAnswer(clickedBtn, val, q) {
+  if (mathLocked) return;
+  mathLocked = true;
+  const allBtns = Array.from(document.querySelectorAll(".math-opt-btn"));
+  const fb = document.getElementById("mathFeedback");
+
+  if (val === q.ans) {
+    clickedBtn.classList.add("correct");
+    mathBonusTotal += 50; score += 50;
+    playTone("bonus");
+    fb.style.color = "#166534";
+    fb.innerHTML = `👏 算得太準了！（+50 元）<br><small>${q.explain}</small>`;
+  } else {
+    clickedBtn.classList.add("wrong");
+    const rightBtn = allBtns.find(b => b.innerText === `${q.ans} 元`);
+    if (rightBtn) rightBtn.classList.add("correct");
+    playTone("bad");
+    fb.style.color = "#b45309";
+    fb.innerHTML = `差一點～正確答案是 <b>${q.ans} 元</b><br><small>${q.explain}</small>`;
+  }
+
+  setTimeout(() => {
+    mathIndex++;
+    if (mathIndex < mathQuestions.length) showMathQuestion();
+    else endRoundResult();
+  }, 1900);
+}
+
+// =======================================================
+// 🏆 結算、今日最高分與導流
+// =======================================================
+function endRoundResult() {
+  playTone("finish");
+  const passed = score >= activeCfg.targetScore;
+  const todayBest = updateTodayBest(score);
+
+  if (score > bestScore) {
+    bestScore = score;
+    localStorage.setItem(STORAGE_KEYS.bestScore, String(bestScore));
+  }
+  if (passed) {
+    markLevelCleared(activeCfg.level);
+    if (activeCfg.level < 5 && activeCfg.level >= unlockedLevel) {
+      unlockedLevel = activeCfg.level + 1;
+      localStorage.setItem(STORAGE_KEYS.unlockedLevel, String(unlockedLevel));
+    }
+  }
+
+  const clearedCount = getClearedSet().size;
+  let badge = "🌱 快樂逛菜市場新手";
+  if (passed && activeCfg.level === 5) badge = "👑 菜市場傳奇總冠軍";
+  else if (score >= 420) badge = "🏆 神算比價女王";
+  else if (score >= 280) badge = "🌟 神級挑菜大廚";
+  else if (score >= 150) badge = "🧺 精打細算好媽媽";
+
+  document.getElementById("resultBadge").innerText = badge;
+  document.getElementById("resultLevelStatus").innerText = passed
+    ? (activeCfg.level === 5 ? "🎊 恭喜全破 5 大關卡！本輪一共獲得" : `🎉 ${activeCfg.title} 過關成功！本輪獲得`)
+    : `💪 差一點就達標（目標 ${activeCfg.targetScore} 元）！本輪獲得`;
+  document.getElementById("finalScore").innerText = `NT$ ${score}`;
+  document.getElementById("resTodayBest").innerText = `${todayBest} 元`;
+  document.getElementById("resAllBest").innerText = `${bestScore} 元`;
+  document.getElementById("resultBreakdown").innerText =
+    `挑菜 ${score - memoryBonusTotal - mathBonusTotal} 元 ＋ 記憶獎金 ${memoryBonusTotal} 元 ＋ 腦力題 ${mathBonusTotal} 元`;
+  document.getElementById("resultMsg").innerText = passed
+    ? (activeCfg.level === 5
+        ? `太厲害啦！您已經全破 ${clearedCount} 關！現在去「${SITE_CONFIG.mallName}」逛逛看今天有什麼超值生鮮吧！`
+        : `眼力跟算數都是一流的！繼續挑戰下一關，或先逛逛「${SITE_CONFIG.mallName}」撿便宜喔！`)
+    : `別氣餒～再試一次一定過關！也歡迎先到「${SITE_CONFIG.mallName}」看看今日特價！`;
+
+  const nextBtn = document.getElementById("nextLevelBtn");
+  if (passed && activeCfg.level < 5) {
+    nextBtn.innerText = `🔥 繼續挑戰第 ${activeCfg.level + 1} 關`;
+    nextBtn.dataset.targetLevel = String(activeCfg.level + 1);
+  } else if (passed && activeCfg.level === 5) {
+    nextBtn.innerText = `🏆 再戰終極第 5 關（刷新今日最高分）`;
+    nextBtn.dataset.targetLevel = "5";
+  } else {
+    nextBtn.innerText = `🔄 再挑戰一次第 ${activeCfg.level} 關`;
+    nextBtn.dataset.targetLevel = String(activeCfg.level);
+  }
+
+  showScreen("screenResult");
+}
+
+function playNextOrRetry() {
+  const targetLvl = Number(document.getElementById("nextLevelBtn").dataset.targetLevel || selectedLevel);
+  startLevel(targetLvl);
+}
+
+function shareToSisters() {
+  const shareUrl = window.location.href;
+  const todayBest = getTodayBest();
+  const text = `🥬 姐妹們來挑戰《菜市場聰明挑菜王》！有5關還要算斤兩跟比價超好玩～我今日最高分拿到 ${todayBest} 元，加入「${SITE_CONFIG.oaName}」好友就能免費玩還能逛團購商城喔 👉 ${shareUrl}`;
+  copyText(text, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！");
+}
+
+// =======================================================
+// 📒 買菜流水記帳本
+// =======================================================
+function getLedger() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.ledger) || "[]"); }
+  catch { return []; }
+}
+function saveLedger(list) { localStorage.setItem(STORAGE_KEYS.ledger, JSON.stringify(list)); }
+
+function renderLedgerUI() {
+  const chipBox = document.getElementById("ledgerCatChips");
+  chipBox.innerHTML = "";
+  LEDGER_CATS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "cat-chip" + (selectedLedgerCat === c.label ? " active" : "");
+    b.innerText = c.label;
+    b.onclick = () => {
+      selectedLedgerCat = c.label;
+      document.getElementById("ledgerItemInput").value = c.defaultItem;
+      document.getElementById("ledgerAmtInput").focus();
+      renderLedgerUI();
+    };
+    chipBox.appendChild(b);
+  });
+
+  const list = getLedger();
+  const today = getTodayStr();
+  const monthPrefix = today.slice(0, 7);
+  let todaySum = 0, monthSum = 0;
+
+  list.forEach(r => {
+    if (r.date === today) todaySum += Number(r.amount) || 0;
+    if (String(r.date || "").startsWith(monthPrefix)) monthSum += Number(r.amount) || 0;
+  });
+
+  document.getElementById("ledgerTodaySum").innerText = `${todaySum.toLocaleString("zh-TW")} 元`;
+  document.getElementById("ledgerMonthSum").innerText = `${monthSum.toLocaleString("zh-TW")} 元`;
+
+  const listBox = document.getElementById("ledgerList");
+  if (!list.length) {
+    listBox.innerHTML = `<div style="text-align:center;color:#94a3b8;padding:24px 10px;background:#fff;border-radius:14px;border:1.5px dashed #cbd5e1;">還沒有買菜紀錄，在上方選分類、輸金額就能輕鬆記一筆！</div>`;
+    return;
+  }
+
+  listBox.innerHTML = list.slice(0, 40).map(r => `
+    <div class="ledger-row">
+      <div class="ledger-left">
+        <b>${escHtml(r.category)}｜${escHtml(r.item)}</b>
+        <small>${escHtml(r.date)} ${escHtml(r.time || "")}</small>
+      </div>
+      <div class="ledger-right">
+        <span class="ledger-amt">$${Number(r.amount).toLocaleString("zh-TW")}</span>
+        <button class="ledger-del" onclick="deleteLedgerRecord('${r.id}')">刪除</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function addLedgerRecord() {
+  const itemEl = document.getElementById("ledgerItemInput");
+  const amtEl = document.getElementById("ledgerAmtInput");
+  const item = itemEl.value.trim() || "買菜雜支";
+  const amount = Math.round(Number(amtEl.value));
+  if (!amount || amount <= 0) {
+    showToast("⚠️ 請輸入大於 0 的金額喔！");
+    amtEl.focus();
+    return;
+  }
+
+  const now = new Date();
+  const timeStr = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  const list = getLedger();
+  list.unshift({
+    id: "L" + Date.now() + Math.random().toString(36).slice(2, 5),
+    date: getTodayStr(),
+    time: timeStr,
+    category: selectedLedgerCat,
+    item,
+    amount
+  });
+  saveLedger(list);
+  amtEl.value = "";
+  initAudio();
+  playTone("good");
+  showToast(`✅ 已記帳：${item} $${amount}`);
+  renderLedgerUI();
+}
+
+function deleteLedgerRecord(id) {
+  saveLedger(getLedger().filter(r => r.id !== id));
+  renderLedgerUI();
+  showToast("已刪除該筆紀錄");
+}
+
+function clearOldLedger() {
+  if (!getLedger().length || !confirm("確定要清空所有買菜記帳紀錄嗎？")) return;
+  saveLedger([]);
+  renderLedgerUI();
+  showToast("已清空記帳本");
+}
+
+function copyLedgerToLine() {
+  const today = getTodayStr();
+  const todayItems = getLedger().filter(r => r.date === today);
+  if (!todayItems.length) { showToast("今天還沒有記帳紀錄可以複製喔！"); return; }
+  const sum = todayItems.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
+  const lines = todayItems.map(r => `• ${r.category} ${r.item}：${r.amount} 元`);
+  const text = `📒 ${today} 買菜流水帳\n${lines.join("\n")}\n——————\n今日合計：${sum} 元\n🛒 ${SITE_CONFIG.mallName}：${SITE_CONFIG.shoppingUrl}`;
+  copyText(text, "✅ 已複製今日買菜明細，可直接貼到 LINE 群組或記事本！");
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else { fallbackCopy(text, okMsg); }
+}
+
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); showToast(okMsg); }
+  catch { alert("請長按複製以下內容：\n\n" + text); }
+  ta.remove();
+}
+
+function escHtml(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+initFriendGate();
+renderLedgerUI();
+</script>
+</body>
+</html>
