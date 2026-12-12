@@ -275,7 +275,7 @@
   }
   .memo-card .e { font-size: 38px; line-height: 1.1; }
   .memo-card .n { font-size: 16px; font-weight: 900; color: #1b5e20; margin-top: 4px; }
-  .memo-countdown { font-size: 20px; font-weight: 900; color: #e65100; }
+  .memo-countdown { font-size: 19px; font-weight: 900; color: #e65100; }
 
   /* ===== 挑菜九宮格 ===== */
   .lvl-banner {
@@ -297,8 +297,8 @@
   }
   .hud-lbl { font-size: 13px; color: #795548; font-weight: bold; }
   .hud-val { font-size: 24px; font-weight: 900; color: #e65100; line-height: 1.2; }
-  .hud-val.urgent { color: #d50000; animation: pulse 0.6s infinite alternate; }
-  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+  .hud-val.urgent { color: #d50000; animation: pulse 0.45s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); } }
 
   .memory-bar {
     background: #f1f8e9;
@@ -389,7 +389,7 @@
     align-items: center;
     justify-content: center;
     padding: 3px;
-    animation: popUp 0.15s ease-out;
+    animation: popUp 0.14s ease-out;
   }
   @keyframes popUp { from { transform: scale(0.55); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
   .item-emoji { font-size: 36px; line-height: 1.05; }
@@ -467,7 +467,7 @@
     font-size: 15px;
     font-weight: 900;
     text-align: center;
-    min-height: 40px;
+    min-height: 28px;
     line-height: 1.45;
   }
 
@@ -683,7 +683,7 @@
     <div class="hero-card">
       <div class="hero-emoji">🧠🥬⚖️</div>
       <h1>記菜單・搶爆品・比價算找零</h1>
-      <p>五大關卡由簡單到燒腦！邊玩邊比價哪攤最划算、算斤兩跟湊零錢，看看團購商城到底省多少！</p>
+      <p>五大關卡由簡單到燒腦！挑齊清單馬上晉級、剩餘秒數再換獎金，快來挑戰！</p>
     </div>
 
     <div id="friendGateCard" class="gate-card locked">
@@ -692,7 +692,6 @@
       <div id="gateActionArea"></div>
     </div>
 
-    <!-- 5 關地圖選擇 -->
     <div class="stage-map-box">
       <div class="stage-map-title">
         <span>🗺️ 5 大關卡挑戰進度</span>
@@ -710,9 +709,10 @@
     <div class="memo-box">
       <div id="memoLevelPill" class="lvl-pill">第 1 關｜早市搶青菜</div>
       <h2 style="margin:0 0 6px;color:#1b5e20;font-size:21px;">🧠 請記住今天要買的食材</h2>
-      <p id="memoSubText" style="margin:0;color:#558b2f;font-size:14px;">挑菜時點中它們，省錢金直接變 <b>2 倍</b>！</p>
+      <p id="memoSubText" style="margin:0;color:#558b2f;font-size:14px;">挑齊全部清單馬上直接過關，剩餘秒數再賺省時獎金！</p>
       <div id="memoItemsGrid" class="memo-items"></div>
       <div id="memoCountdown" class="memo-countdown">4 秒後開始挑菜...</div>
+      <button class="big-btn btn-start" style="margin-top:14px;" onclick="skipMemoCountdown()">⚡ 我記好了！立刻開始挑菜</button>
     </div>
   </section>
 
@@ -720,7 +720,7 @@
   <section id="screenGame" class="screen">
     <div class="lvl-banner">
       <span id="gameLevelTitle">第 1 關｜早市搶青菜</span>
-      <span id="gameTargetGoal">目標：120 元</span>
+      <span id="gameTargetGoal">目標：140 元</span>
     </div>
 
     <div class="hud-row">
@@ -736,7 +736,7 @@
 
     <div class="memory-bar">
       <div class="memory-bar-top">
-        <span>📝 採買記憶清單（點中2倍分）</span>
+        <span>📝 找齊以下清單即刻晉級（每秒+5元）</span>
         <button id="peekBtn" class="peek-btn" onclick="peekMemoryHint()">👀 偷看提示</button>
       </div>
       <div id="memorySlots" class="memory-slots"></div>
@@ -753,6 +753,7 @@
       <p id="mathQuestion" class="math-question"></p>
       <div id="mathOptions" class="math-options"></div>
       <div id="mathFeedback" class="math-feedback"></div>
+      <button id="mathNextBtn" class="big-btn btn-start" style="display:none;margin-top:12px;" onclick="advanceMathQuestion()">👉 我知道了，繼續</button>
     </div>
   </section>
 
@@ -823,9 +824,8 @@ const SITE_CONFIG = {
   oaName: "生鮮美食團購",          // 官方帳號名稱
   mallName: "生鮮美食團購商城",    // 置入行銷於比價題中的商城名稱
   oaAddFriendUrl: "https://line.me/R/ti/p/@894yfisr",
-  // 若您有獨立的商城網址可改這裡；若商城選單在官方帳號內，保持同一個網址即可
   shoppingUrl: "https://line.me/R/ti/p/@894yfisr",
-  liffId: "" // 留空即可直接上線；若未來有申請 LIFF 並想由系統強制驗證好友再填入
+  liffId: "" // 留空即可直接上線
 };
 
 const STORAGE_KEYS = {
@@ -854,27 +854,26 @@ const ITEMS_BAD = [
   { emoji: "🧊", name: "解凍不鮮", pts: -25, msg: "這盤退冰太久了，別買！" }
 ];
 
-// 📈 5 大主題關卡設計
 const STAGES = [
   {
     level: 1, short: "早市", title: "第 1 關｜🌅 早市搶青菜",
-    desc: "記 2 樣菜＋基礎組合與團購比價，輕鬆暖身好上手！",
+    desc: "記 2 樣菜＋基礎組合與團購比價，挑齊清單直接晉級！",
     memoCount: 2, memoSeconds: 4.5, roundSeconds: 22,
-    spawnMs: 900, stayMs: 2450, badRate: 0.14, flashRate: 0.10, bonusRate: 0.12,
-    mathCount: 2, targetScore: 120
+    spawnMs: 880, stayMs: 2450, badRate: 0.14, flashRate: 0.10, bonusRate: 0.12,
+    mathCount: 2, targetScore: 140
   },
   {
     level: 2, short: "漁港", title: "第 2 關｜🐟 漁港搶鮮現撈",
     desc: "記 3 樣食材，小心解凍不新鮮！考驗斤兩換算與團購比價。",
     memoCount: 3, memoSeconds: 3.8, roundSeconds: 24,
-    spawnMs: 760, stayMs: 2050, badRate: 0.24, flashRate: 0.15, bonusRate: 0.12,
-    mathCount: 2, targetScore: 210
+    spawnMs: 750, stayMs: 2050, badRate: 0.24, flashRate: 0.15, bonusRate: 0.12,
+    mathCount: 2, targetScore: 220
   },
   {
     level: 3, short: "比價", title: "第 3 關｜⚖️ 精打細算比價王",
     desc: "團購爆品大量上架！考驗商城比價與湊零錢找整數。",
     memoCount: 3, memoSeconds: 3.5, roundSeconds: 25,
-    spawnMs: 680, stayMs: 1850, badRate: 0.28, flashRate: 0.20, bonusRate: 0.13,
+    spawnMs: 670, stayMs: 1850, badRate: 0.28, flashRate: 0.20, bonusRate: 0.13,
     mathCount: 2, targetScore: 280
   },
   {
@@ -882,14 +881,14 @@ const STAGES = [
     desc: "記 4 樣食材！連對 5 次發動【黃金加倍】，考驗滿額折抵與比價。",
     memoCount: 4, memoSeconds: 3.2, roundSeconds: 26,
     spawnMs: 580, stayMs: 1650, badRate: 0.34, flashRate: 0.20, bonusRate: 0.14,
-    mathCount: 2, targetScore: 350
+    mathCount: 2, targetScore: 340
   },
   {
     level: 5, short: "決賽", title: "第 5 關｜👑 菜市場終極總決賽",
     desc: "記 4 樣＋極速折價券雨＋3 題綜合魔王腦力題！挑戰傳奇稱號！",
     memoCount: 4, memoSeconds: 2.8, roundSeconds: 28,
     spawnMs: 500, stayMs: 1500, badRate: 0.38, flashRate: 0.22, bonusRate: 0.16,
-    mathCount: 3, targetScore: 440
+    mathCount: 3, targetScore: 420
   }
 ];
 
@@ -927,13 +926,12 @@ let unlockedLevel = Math.min(5, Math.max(1, Number(localStorage.getItem(STORAGE_
 let selectedLevel = unlockedLevel;
 let bestScore = Number(localStorage.getItem(STORAGE_KEYS.bestScore) || 0);
 
-let soundEnabled = true;
-let audioCtx = null;
 let activeCfg = STAGES[0];
-let score = 0, memoryBonusTotal = 0, mathBonusTotal = 0;
+let score = 0, memoryBonusTotal = 0, speedBonusTotal = 0, mathBonusTotal = 0;
 let memoryTargets = [], foundTargets = new Set();
 let timeLeft = 22, combo = 0, isPlaying = false, isPeeking = false;
 let memoTimer = null, countdownTimer = null, gameLoopTimer = null, peekTimer = null;
+let earlyClearTimer = null, mathAdvanceTimer = null;
 let mathQuestions = [], mathIndex = 0, mathLocked = false;
 
 const LEDGER_CATS = [
@@ -944,6 +942,218 @@ const LEDGER_CATS = [
   { label: "🛒 團購商城", defaultItem: SITE_CONFIG.mallName }
 ];
 let selectedLedgerCat = LEDGER_CATS[0].label;
+
+// =======================================================
+// 🔊 強節奏 Web Audio 合成器與手機/LINE 瀏覽器全面解鎖
+// =======================================================
+let soundEnabled = true;
+let audioCtx = null;
+let masterGain = null;
+let noiseBuffer = null;
+let beatTimer = null;
+let beatStep = 0;
+let isRushBeat = false;
+
+function ensureAudioReady() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+
+  if (!audioCtx) {
+    audioCtx = new Ctx();
+    const comp = audioCtx.createDynamicsCompressor();
+    comp.threshold.value = -14;
+    comp.knee.value = 18;
+    comp.ratio.value = 6;
+    comp.attack.value = 0.003;
+    comp.release.value = 0.15;
+
+    masterGain = audioCtx.createGain();
+    masterGain.gain.value = 0.85;
+    masterGain.connect(comp);
+    comp.connect(audioCtx.destination);
+
+    // 建立白噪音緩衝（供 Hi-Hat 節奏鼓點使用）
+    const bufSize = Math.floor(audioCtx.sampleRate * 0.12);
+    noiseBuffer = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+  }
+
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume().catch(() => {});
+  }
+
+  // iOS / LINE 內建瀏覽器解鎖：播放 1 frame 無聲脈衝
+  try {
+    const silent = audioCtx.createBuffer(1, 1, 22050);
+    const src = audioCtx.createBufferSource();
+    src.buffer = silent;
+    src.connect(audioCtx.destination);
+    src.start(0);
+  } catch (e) {}
+
+  return audioCtx;
+}
+
+// 使用者首次碰觸畫面任何位置即立即解鎖音效
+["touchstart", "pointerdown", "click"].forEach(evt => {
+  window.addEventListener(evt, () => {
+    if (soundEnabled) ensureAudioReady();
+  }, { passive: true, capture: true });
+});
+
+function playOsc(freqStart, freqEnd, duration, type = "triangle", vol = 0.35, delay = 0) {
+  if (!soundEnabled) return;
+  const ctx = ensureAudioReady();
+  if (!ctx || !masterGain) return;
+
+  const t = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freqStart, t);
+  if (freqEnd && freqEnd !== freqStart) {
+    osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t + duration);
+  }
+  g.gain.setValueAtTime(0.001, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.001, t + duration);
+
+  osc.connect(g);
+  g.connect(masterGain);
+  osc.start(t);
+  osc.stop(t + duration + 0.02);
+}
+
+// 🥁 鼓點合成：大鼓 Kick & 銅鈸 Hi-Hat
+function playKick(vol = 0.55) {
+  playOsc(145, 42, 0.13, "sine", vol, 0);
+}
+function playHiHat(vol = 0.18, dur = 0.045) {
+  if (!soundEnabled) return;
+  const ctx = ensureAudioReady();
+  if (!ctx || !masterGain || !noiseBuffer) return;
+
+  const t = ctx.currentTime;
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer;
+
+  const filter = ctx.createBiquadFilter();
+  filter.type = "highpass";
+  filter.frequency.value = 6500;
+
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+  src.connect(filter);
+  filter.connect(g);
+  g.connect(masterGain);
+  src.start(t);
+  src.stop(t + dur + 0.01);
+}
+
+// 🎵 動感背景節拍（挑菜進行中播放，最後 8 秒自動加速升調！）
+const GROOVE_NOTES = [261.6, 0, 329.6, 392.0, 440.0, 0, 392.0, 329.6]; // C4-E4-G4-A4 歡快律動
+function startBgBeat(rush = false) {
+  stopBgBeat();
+  if (!soundEnabled || !isPlaying) return;
+  ensureAudioReady();
+  isRushBeat = rush;
+  const intervalMs = rush ? 170 : 225; // 平常 ~133 BPM，最後8秒衝刺 ~176 BPM！
+  const pitchMult = rush ? 1.122 : 1;  // 衝刺時整段升高兩半音，刺激感瞬間拉滿
+
+  beatTimer = setInterval(() => {
+    if (!soundEnabled || !isPlaying || document.hidden) return;
+    const step = beatStep % 8;
+
+    // 1、3拍強勁大鼓，反拍清脆 Hi-Hat
+    if (step === 0 || step === 4) playKick(0.5);
+    else if (step % 2 === 1) playHiHat(rush ? 0.22 : 0.16, 0.04);
+    else playKick(0.24);
+
+    // 跳動低音旋律
+    const note = GROOVE_NOTES[step];
+    if (note > 0) {
+      playOsc(note * pitchMult, note * pitchMult * 0.98, 0.11, "triangle", 0.22, 0);
+    }
+    beatStep++;
+  }, intervalMs);
+}
+
+function stopBgBeat() {
+  clearInterval(beatTimer);
+  beatTimer = null;
+}
+
+// 🎮 連擊升調音效（C5 大調五聲音階越連擊越高亢）
+const COMBO_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.5];
+function playComboNote(comboCount) {
+  const idx = Math.min(COMBO_SCALE.length - 1, Math.max(0, comboCount - 1));
+  const f = COMBO_SCALE[idx];
+  playOsc(f, f * 1.15, 0.11, "triangle", 0.38, 0);
+  playOsc(f * 1.5, f * 1.5, 0.08, "sine", 0.2, 0.03);
+}
+
+function playTone(type) {
+  if (!soundEnabled) return;
+  ensureAudioReady();
+
+  if (type === "tap") {
+    playOsc(540, 760, 0.055, "triangle", 0.25, 0);
+  } else if (type === "tick") {
+    playHiHat(0.22, 0.03);
+    playOsc(880, 620, 0.05, "sine", 0.22, 0);
+  } else if (type === "good") {
+    playComboNote(combo || 1);
+  } else if (type === "target") {
+    // 挑中目標清單：清脆雙響＋大鼓推力
+    playKick(0.45);
+    playOsc(659.25, 659.25, 0.09, "square", 0.2, 0);
+    playOsc(987.77, 1318.5, 0.16, "triangle", 0.36, 0.06);
+  } else if (type === "bonus") {
+    // 爆品 / 折價券 / 腦力答對：高速上升琶音！
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => {
+      playOsc(f, f * 1.03, 0.11, "triangle", 0.32, idx * 0.048);
+    });
+  } else if (type === "fever") {
+    // 5連擊啟動黃金時刻
+    [440, 554, 659, 880, 1108].forEach((f, idx) => {
+      playOsc(f, f * 1.08, 0.12, "sawtooth", 0.16, idx * 0.045);
+    });
+  } else if (type === "warning") {
+    // 最後 8 秒鈴聲提醒
+    playOsc(1046.5, 1046.5, 0.1, "square", 0.24, 0);
+    playOsc(1318.5, 1318.5, 0.14, "square", 0.26, 0.11);
+  } else if (type === "bad") {
+    // 踩雷 / 答錯：明顯低沉警示
+    playOsc(195, 105, 0.22, "sawtooth", 0.28, 0);
+    playOsc(150, 85, 0.22, "square", 0.18, 0.06);
+  } else if (type === "finish") {
+    // 過關勝利號角
+    playKick(0.55);
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+      playOsc(f, f, 0.22, "triangle", 0.34, idx * 0.085);
+    });
+    playOsc(1567.98, 1567.98, 0.32, "sine", 0.25, 0.34);
+  } else if (type === "fail") {
+    [392, 349, 311].forEach((f, idx) => {
+      playOsc(f, f * 0.94, 0.18, "triangle", 0.28, idx * 0.12);
+    });
+  }
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById("soundToggleBtn").innerText = soundEnabled ? "🔊 音效：開" : "🔇 音效：關";
+  if (soundEnabled) {
+    ensureAudioReady();
+    playTone("bonus"); // 打開瞬間馬上播放清脆音效讓玩家確認有聲音
+    if (isPlaying) startBgBeat(timeLeft <= 8);
+  } else {
+    stopBgBeat();
+  }
+}
 
 function applySiteBranding() {
   const safeMall = escHtml(SITE_CONFIG.mallName);
@@ -999,9 +1209,11 @@ function renderStageMap() {
     btn.innerHTML = `<span class="st-num">${isCleared ? "⭐" : (isUnlockedStage ? "▶" : "🔒")}${st.level}關</span>${st.short}`;
     btn.onclick = () => {
       if (!isUnlockedStage) {
+        playTone("bad");
         showToast(`請先通過第 ${st.level - 1} 關就會解鎖第 ${st.level} 關喔！`);
         return;
       }
+      playTone("tap");
       selectedLevel = st.level;
       renderStageMap();
       updateStartBtnText();
@@ -1065,7 +1277,7 @@ function refreshStartScreenUI(needLiffLogin = false) {
 }
 
 async function handleAddFriendClick() {
-  initAudio();
+  ensureAudioReady();
   if (isLiffReady && typeof liff !== "undefined" && liff.isLoggedIn()) {
     try {
       if (typeof liff.requestFriendship === "function") {
@@ -1088,6 +1300,7 @@ async function handleAddFriendClick() {
   localStorage.setItem(STORAGE_KEYS.unlocked, "1");
   isFriendVerified = true;
   setTimeout(() => {
+    playTone("bonus");
     refreshStartScreenUI(false);
     showToast("🎉 已解鎖遊戲！點下方橘色按鈕即可開始！");
   }, 350);
@@ -1102,6 +1315,7 @@ function openUrlPreferLiff(url) {
 }
 
 function openShoppingSite() {
+  playTone("tap");
   openUrlPreferLiff(SITE_CONFIG.shoppingUrl || SITE_CONFIG.oaAddFriendUrl);
 }
 
@@ -1109,14 +1323,19 @@ window.addEventListener("pageshow", () => {
   if (!isLiffReady) refreshStartScreenUI(false);
 });
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && document.getElementById("screenStart").classList.contains("active")) {
+  if (document.hidden) {
+    stopBgBeat();
+    return;
+  }
+  if (isPlaying && soundEnabled) startBgBeat(timeLeft <= 8);
+  if (document.getElementById("screenStart").classList.contains("active")) {
     if (isLiffReady) initFriendGate();
     else refreshStartScreenUI(false);
   }
 });
 
 // =======================================================
-// 🧭 分頁與音效
+// 🧭 分頁切換
 // =======================================================
 function showScreen(id) {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
@@ -1124,6 +1343,7 @@ function showScreen(id) {
 }
 
 function backToGameHome() {
+  playTone("tap");
   clearAllGameTimers();
   isPlaying = false;
   document.getElementById("tabGameBtn").classList.add("active");
@@ -1133,6 +1353,7 @@ function backToGameHome() {
 }
 
 function switchMode(mode) {
+  playTone("tap");
   clearAllGameTimers();
   isPlaying = false;
   document.getElementById("tabGameBtn").classList.toggle("active", mode === "game");
@@ -1155,70 +1376,17 @@ function showToast(msg) {
   window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
 }
 
-function initAudio() {
-  if (!audioCtx) {
-    const Ctx = window.AudioContext || window.webkitAudioContext;
-    if (Ctx) audioCtx = new Ctx();
-  }
-  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-}
-
-function playTone(type) {
-  if (!soundEnabled || !audioCtx) return;
-  try {
-    const now = audioCtx.currentTime;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.connect(gain); gain.connect(audioCtx.destination);
-
-    if (type === "good") {
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(660, now);
-      osc.frequency.exponentialRampToValueAtTime(990, now + 0.1);
-      gain.gain.setValueAtTime(0.11, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-      osc.start(now); osc.stop(now + 0.15);
-    } else if (type === "bonus") {
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(784, now);
-      osc.frequency.setValueAtTime(1046, now + 0.08);
-      osc.frequency.setValueAtTime(1318, now + 0.16);
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-      osc.start(now); osc.stop(now + 0.31);
-    } else if (type === "bad") {
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(220, now);
-      osc.frequency.linearRampToValueAtTime(140, now + 0.2);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-      osc.start(now); osc.stop(now + 0.23);
-    } else if (type === "finish") {
-      [523, 659, 784, 1046].forEach((freq, idx) => {
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = "triangle"; o.frequency.setValueAtTime(freq, now + idx * 0.09);
-        g.gain.setValueAtTime(0.11, now + idx * 0.09);
-        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.24);
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(now + idx * 0.09); o.stop(now + idx * 0.09 + 0.25);
-      });
-    }
-  } catch (e) {}
-}
-
-function toggleSound() {
-  soundEnabled = !soundEnabled;
-  document.getElementById("soundToggleBtn").innerText = soundEnabled ? "🔊 音效：開" : "🔇 音效：關";
-}
-
 // =======================================================
 // 🧠 關卡進行：記憶清單 -> 挑菜九宮格 -> 婆媽腦力置入題
 // =======================================================
 function clearAllGameTimers() {
+  stopBgBeat();
   clearInterval(memoTimer);
   clearInterval(countdownTimer);
   clearInterval(gameLoopTimer);
   clearTimeout(peekTimer);
+  clearTimeout(earlyClearTimer);
+  clearTimeout(mathAdvanceTimer);
   document.querySelectorAll(".stall-cell").forEach(c => {
     if (c._hideTimer) clearTimeout(c._hideTimer);
     c.className = "stall-cell";
@@ -1229,6 +1397,7 @@ function clearAllGameTimers() {
 
 function handleStartClick() {
   if (!isFriendVerified) {
+    playTone("bad");
     showToast("🔒 請先加入 LINE 好友才能開玩！");
     return;
   }
@@ -1236,13 +1405,13 @@ function handleStartClick() {
 }
 
 function startLevel(lvl) {
-  initAudio();
+  ensureAudioReady();
   clearAllGameTimers();
 
   const safeLvl = Math.min(5, Math.max(1, lvl));
   selectedLevel = safeLvl;
   activeCfg = STAGES[safeLvl - 1];
-  score = 0; memoryBonusTotal = 0; mathBonusTotal = 0;
+  score = 0; memoryBonusTotal = 0; speedBonusTotal = 0; mathBonusTotal = 0;
   combo = 0; isPlaying = false; isPeeking = false;
   foundTargets = new Set();
 
@@ -1251,7 +1420,7 @@ function startLevel(lvl) {
 
   document.getElementById("memoLevelPill").innerText = activeCfg.title;
   document.getElementById("memoSubText").innerHTML =
-    `挑菜時點中這 <b>${activeCfg.memoCount} 樣</b>，省錢金變 <b>2 倍</b>，全找到再加 <b>+50 元</b>！`;
+    `挑齊這 <b>${activeCfg.memoCount} 樣</b> 馬上過關進下一階段，剩餘秒數每秒再賺 <b>+5 元</b>！`;
 
   const grid = document.getElementById("memoItemsGrid");
   grid.style.gridTemplateColumns = activeCfg.memoCount === 3 ? "repeat(3, 1fr)" : "repeat(2, 1fr)";
@@ -1263,12 +1432,18 @@ function startLevel(lvl) {
   `).join("");
 
   let remainMs = activeCfg.memoSeconds * 1000;
-  document.getElementById("memoCountdown").innerText = `${Math.ceil(remainMs / 1000)} 秒後開始挑菜...`;
+  let lastShownSec = Math.ceil(remainMs / 1000);
+  document.getElementById("memoCountdown").innerText = `${lastShownSec} 秒後開始挑菜...`;
+  playTone("tap");
   showScreen("screenMemo");
 
   memoTimer = setInterval(() => {
     remainMs -= 500;
     const s = Math.max(1, Math.ceil(remainMs / 1000));
+    if (s !== lastShownSec && remainMs > 0) {
+      lastShownSec = s;
+      playTone("tick");
+    }
     document.getElementById("memoCountdown").innerText = `${s} 秒後開始挑菜...`;
     if (remainMs <= 0) {
       clearInterval(memoTimer);
@@ -1277,9 +1452,15 @@ function startLevel(lvl) {
   }, 500);
 }
 
+function skipMemoCountdown() {
+  clearInterval(memoTimer);
+  beginPickingPhase();
+}
+
 function beginPickingPhase() {
   buildGrid();
   timeLeft = activeCfg.roundSeconds;
+  beatStep = 0;
   isPlaying = true;
 
   document.getElementById("gameLevelTitle").innerText = activeCfg.title;
@@ -1291,6 +1472,9 @@ function beginPickingPhase() {
   updateHud();
   showScreen("screenGame");
 
+  playTone("target");
+  startBgBeat(false);
+
   spawnItem(true);
   spawnItem(false);
 
@@ -1298,16 +1482,20 @@ function beginPickingPhase() {
     timeLeft--;
     updateHud();
     if (timeLeft === 8) {
+      playTone("warning");
+      startBgBeat(true); // 最後 8 秒自動加快鼓點速度！
       document.getElementById("commentBanner").innerText =
-        activeCfg.level === 5 ? "🎟️ 最後 8 秒！團購折價券跟爆品大放送！" : "🔥 最後 8 秒！團購爆品快搶！";
+        activeCfg.level === 5 ? "🎟️ 最後 8 秒！團購折價券跟爆品大放送！" : "🔥 最後 8 秒！衝刺搶爆品！";
       document.getElementById("timeDisplay").classList.add("urgent");
+    } else if (timeLeft > 0 && timeLeft <= 3) {
+      playTone("tick");
     }
     if (timeLeft <= 0) finishPickingPhase();
   }, 1000);
 
   gameLoopTimer = setInterval(() => {
     if (!isPlaying) return;
-    const forceTarget = foundTargets.size < memoryTargets.length && Math.random() < 0.35;
+    const forceTarget = foundTargets.size < memoryTargets.length && Math.random() < 0.42;
     spawnItem(forceTarget);
     if (timeLeft <= 8 && activeCfg.level >= 2 && Math.random() < 0.72) {
       setTimeout(() => { if (isPlaying) spawnItem(false); }, 230);
@@ -1338,6 +1526,7 @@ function renderMemorySlots(showHint) {
 
 function peekMemoryHint() {
   if (!isPlaying || isPeeking) return;
+  playTone("tap");
   isPeeking = true;
   renderMemorySlots(true);
   const btn = document.getElementById("peekBtn");
@@ -1401,23 +1590,35 @@ function spawnItem(preferTarget = false) {
     if (cell._hideTimer) clearTimeout(cell._hideTimer);
 
     score = Math.max(0, score + pts);
+    let completedMemoryNow = false;
+
     if (kind === "bad") {
-      combo = 0; playTone("bad");
+      combo = 0;
+      playTone("bad");
       document.getElementById("commentBanner").innerText = itemData.msg;
     } else {
       combo++;
       if (isTarget && !foundTargets.has(itemData.name)) {
         foundTargets.add(itemData.name);
         renderMemorySlots(isPeeking);
-        playTone("bonus");
         if (foundTargets.size === memoryTargets.length) {
-          memoryBonusTotal += 50; score += 50;
-          document.getElementById("commentBanner").innerText = "🎉 清單全記對！記憶獎金 +50 元！";
+          completedMemoryNow = true;
+          memoryBonusTotal += 50;
+          const speedBonus = Math.max(0, timeLeft) * 5;
+          speedBonusTotal += speedBonus;
+          score += 50 + speedBonus;
+          playTone("bonus");
+          document.getElementById("commentBanner").innerText =
+            `🎉 清單全挑齊！省時獎勵 +${speedBonus} 元，直接進入下一階段！`;
         } else {
+          playTone("target");
           document.getElementById("commentBanner").innerText = `🎯 找到「${itemData.name}」！雙倍 +${pts} 元！`;
         }
       } else {
-        playTone(kind === "bonus" || kind === "flash" ? "bonus" : "good");
+        if (activeCfg.level >= 4 && combo === 5) playTone("fever");
+        else if (kind === "bonus" || kind === "flash") playTone("bonus");
+        else playComboNote(combo);
+
         document.getElementById("commentBanner").innerText =
           (activeCfg.level >= 4 && combo >= 5)
             ? `🔥 ${combo} 連擊黃金時刻！每樣加碼 +15 元！`
@@ -1429,6 +1630,13 @@ function spawnItem(preferTarget = false) {
     cell.innerHTML = "";
     spawnFloatTip(cell, pts > 0 ? `+${pts}` : `${pts}`, kind === "bad" ? "#d50000" : "#06c755");
     updateHud();
+
+    if (completedMemoryNow) {
+      isPlaying = false;
+      clearAllGameTimers();
+      showToast(`⚡ 清單全數完成！剩餘 ${timeLeft} 秒省時獎金 +${speedBonusTotal} 元！`);
+      earlyClearTimer = setTimeout(finishPickingPhase, 450);
+    }
   };
 
   cell.innerHTML = "";
@@ -1459,7 +1667,7 @@ function updateHud() {
 }
 
 // =======================================================
-// 🧮 婆媽腦力題庫（置入「生鮮美食團購商城」比價與折扣）
+// 🧮 婆媽腦力題庫（答對立即進下一題，不需等待）
 // =======================================================
 function finishPickingPhase() {
   isPlaying = false;
@@ -1479,7 +1687,6 @@ function generateMarketBrainQuestions(lvl, count) {
   const mallRaw = SITE_CONFIG.mallName;
 
   const poolByType = {
-    // 類型1：促銷組合多品項（第1關）
     combo: () => {
       const a = pickOne([35, 45, 55, 65]);
       const b = pickOne([40, 50, 60]);
@@ -1491,7 +1698,6 @@ function generateMarketBrainQuestions(lvl, count) {
         explain: `2顆高麗菜 ${a * 2} 元 ＋ 6支玉米(2份) ${b * 2} 元 ＝ ${ans} 元`
       };
     },
-    // 類型2：斤兩與半斤換算（第2、5關）
     jinLiang: () => {
       if (Math.random() < 0.5) {
         const p = pickOne([240, 280, 320, 360]);
@@ -1513,7 +1719,6 @@ function generateMarketBrainQuestions(lvl, count) {
         explain: `1 斤 ${p} 元 ＋ 半斤 ${p / 2} 元 ＝ ${ans} 元`
       };
     },
-    // 類型3：🔥 置入行銷比價題（一般市場/超市 vs 生鮮美食團購商城）
     compare: () => {
       const bank = [
         {
@@ -1550,7 +1755,6 @@ function generateMarketBrainQuestions(lvl, count) {
       const item = pickOne(bank);
       return { tag: "🆚 團購比價挑戰", text: item.text, ans: item.ans, trap: item.trap, explain: item.explain };
     },
-    // 類型4：市場給零錢找整數（第3、5關）
     smartChange: () => {
       const cases = [
         { cost: 364, pay: 500, coin: 14 },
@@ -1569,7 +1773,6 @@ function generateMarketBrainQuestions(lvl, count) {
         explain: `共付 ${c.pay + c.coin} 元 － ${c.cost} 元 ＝ 找回 ${ans} 元`
       };
     },
-    // 類型5：團購商城折扣／滿額折（第4、5關）
     discount: () => {
       if (Math.random() < 0.5) {
         const cases = [
@@ -1602,7 +1805,6 @@ function generateMarketBrainQuestions(lvl, count) {
     }
   };
 
-  // 每關都必出 1 題「團購商城比價題」，自然置入品牌優勢
   let generators = [];
   if (lvl === 1) generators = [poolByType.combo, poolByType.compare];
   else if (lvl === 2) generators = [poolByType.jinLiang, poolByType.compare];
@@ -1626,10 +1828,12 @@ function buildOptions(q) {
 
 function showMathQuestion() {
   mathLocked = false;
+  clearTimeout(mathAdvanceTimer);
   const q = mathQuestions[mathIndex];
   document.getElementById("mathStepTag").innerText = `${q.tag}｜第 ${mathIndex + 1} / ${mathQuestions.length} 題（答對 +50 元）`;
   document.getElementById("mathQuestion").innerHTML = q.text;
   document.getElementById("mathFeedback").innerText = "";
+  document.getElementById("mathNextBtn").style.display = "none";
 
   const opts = buildOptions(q);
   const optBox = document.getElementById("mathOptions");
@@ -1651,10 +1855,12 @@ function checkMathAnswer(clickedBtn, val, q) {
 
   if (val === q.ans) {
     clickedBtn.classList.add("correct");
-    mathBonusTotal += 50; score += 50;
+    mathBonusTotal += 50;
+    score += 50;
     playTone("bonus");
     fb.style.color = "#166534";
-    fb.innerHTML = `👏 算得太準了！（+50 元）<br><small>${q.explain}</small>`;
+    fb.innerText = "👏 答對了！+50 元";
+    mathAdvanceTimer = setTimeout(advanceMathQuestion, 350);
   } else {
     clickedBtn.classList.add("wrong");
     const rightBtn = allBtns.find(b => b.innerText === `${q.ans} 元`);
@@ -1662,21 +1868,26 @@ function checkMathAnswer(clickedBtn, val, q) {
     playTone("bad");
     fb.style.color = "#b45309";
     fb.innerHTML = `差一點～正確答案是 <b>${q.ans} 元</b><br><small>${q.explain}</small>`;
+    const nextBtn = document.getElementById("mathNextBtn");
+    nextBtn.innerText = (mathIndex + 1 < mathQuestions.length) ? "👉 我知道了，下一題" : "👉 我知道了，看成績結算";
+    nextBtn.style.display = "block";
   }
+}
 
-  setTimeout(() => {
-    mathIndex++;
-    if (mathIndex < mathQuestions.length) showMathQuestion();
-    else endRoundResult();
-  }, 1900);
+function advanceMathQuestion() {
+  playTone("tap");
+  clearTimeout(mathAdvanceTimer);
+  mathIndex++;
+  if (mathIndex < mathQuestions.length) showMathQuestion();
+  else endRoundResult();
 }
 
 // =======================================================
 // 🏆 結算、今日最高分與導流
 // =======================================================
 function endRoundResult() {
-  playTone("finish");
   const passed = score >= activeCfg.targetScore;
+  playTone(passed ? "finish" : "fail");
   const todayBest = updateTodayBest(score);
 
   if (score > bestScore) {
@@ -1698,6 +1909,7 @@ function endRoundResult() {
   else if (score >= 280) badge = "🌟 神級挑菜大廚";
   else if (score >= 150) badge = "🧺 精打細算好媽媽";
 
+  const pickOnly = score - memoryBonusTotal - speedBonusTotal - mathBonusTotal;
   document.getElementById("resultBadge").innerText = badge;
   document.getElementById("resultLevelStatus").innerText = passed
     ? (activeCfg.level === 5 ? "🎊 恭喜全破 5 大關卡！本輪一共獲得" : `🎉 ${activeCfg.title} 過關成功！本輪獲得`)
@@ -1706,7 +1918,7 @@ function endRoundResult() {
   document.getElementById("resTodayBest").innerText = `${todayBest} 元`;
   document.getElementById("resAllBest").innerText = `${bestScore} 元`;
   document.getElementById("resultBreakdown").innerText =
-    `挑菜 ${score - memoryBonusTotal - mathBonusTotal} 元 ＋ 記憶獎金 ${memoryBonusTotal} 元 ＋ 腦力題 ${mathBonusTotal} 元`;
+    `挑菜 ${pickOnly} 元 ＋ 記憶 ${memoryBonusTotal} 元 ＋ 省時 ${speedBonusTotal} 元 ＋ 腦力題 ${mathBonusTotal} 元`;
   document.getElementById("resultMsg").innerText = passed
     ? (activeCfg.level === 5
         ? `太厲害啦！您已經全破 ${clearedCount} 關！現在去「${SITE_CONFIG.mallName}」逛逛看今天有什麼超值生鮮吧！`
@@ -1734,6 +1946,7 @@ function playNextOrRetry() {
 }
 
 function shareToSisters() {
+  playTone("tap");
   const shareUrl = window.location.href;
   const todayBest = getTodayBest();
   const text = `🥬 姐妹們來挑戰《菜市場聰明挑菜王》！有5關還要算斤兩跟比價超好玩～我今日最高分拿到 ${todayBest} 元，加入「${SITE_CONFIG.oaName}」好友就能免費玩還能逛團購商城喔 👉 ${shareUrl}`;
@@ -1757,6 +1970,7 @@ function renderLedgerUI() {
     b.className = "cat-chip" + (selectedLedgerCat === c.label ? " active" : "");
     b.innerText = c.label;
     b.onclick = () => {
+      playTone("tap");
       selectedLedgerCat = c.label;
       document.getElementById("ledgerItemInput").value = c.defaultItem;
       document.getElementById("ledgerAmtInput").focus();
@@ -1804,6 +2018,7 @@ function addLedgerRecord() {
   const item = itemEl.value.trim() || "買菜雜支";
   const amount = Math.round(Number(amtEl.value));
   if (!amount || amount <= 0) {
+    playTone("bad");
     showToast("⚠️ 請輸入大於 0 的金額喔！");
     amtEl.focus();
     return;
@@ -1822,13 +2037,13 @@ function addLedgerRecord() {
   });
   saveLedger(list);
   amtEl.value = "";
-  initAudio();
-  playTone("good");
+  playTone("target");
   showToast(`✅ 已記帳：${item} $${amount}`);
   renderLedgerUI();
 }
 
 function deleteLedgerRecord(id) {
+  playTone("tap");
   saveLedger(getLedger().filter(r => r.id !== id));
   renderLedgerUI();
   showToast("已刪除該筆紀錄");
@@ -1836,6 +2051,7 @@ function deleteLedgerRecord(id) {
 
 function clearOldLedger() {
   if (!getLedger().length || !confirm("確定要清空所有買菜記帳紀錄嗎？")) return;
+  playTone("tap");
   saveLedger([]);
   renderLedgerUI();
   showToast("已清空記帳本");
@@ -1844,7 +2060,12 @@ function clearOldLedger() {
 function copyLedgerToLine() {
   const today = getTodayStr();
   const todayItems = getLedger().filter(r => r.date === today);
-  if (!todayItems.length) { showToast("今天還沒有記帳紀錄可以複製喔！"); return; }
+  if (!todayItems.length) {
+    playTone("bad");
+    showToast("今天還沒有記帳紀錄可以複製喔！");
+    return;
+  }
+  playTone("tap");
   const sum = todayItems.reduce((acc, r) => acc + (Number(r.amount) || 0), 0);
   const lines = todayItems.map(r => `• ${r.category} ${r.item}：${r.amount} 元`);
   const text = `📒 ${today} 買菜流水帳\n${lines.join("\n")}\n——————\n今日合計：${sum} 元\n🛒 ${SITE_CONFIG.mallName}：${SITE_CONFIG.shoppingUrl}`;
