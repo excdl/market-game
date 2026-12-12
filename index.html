@@ -98,15 +98,17 @@
     gap: 6px;
     border-bottom: 2px solid #ffe0b2;
   }
+  .mode-tabs.three-cols { grid-template-columns: 1fr 1fr 1fr; }
   body.theme-cny .mode-tabs { background: #ffebee; border-bottom-color: #ffcdd2; }
   .mode-tab-btn {
-    padding: 10px 8px;
+    padding: 10px 4px;
     border: none;
     border-radius: 10px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 900;
     background: transparent;
     color: #795548;
+    white-space: nowrap;
   }
   .mode-tab-btn.active {
     background: #fff;
@@ -151,6 +153,33 @@
   .hero-card h1 { margin: 0 0 6px; font-size: 21px; color: #bf360c; }
   body.theme-cny .hero-card h1 { color: #b71c1c; }
   .hero-card p { margin: 0; font-size: 14px; line-height: 1.5; color: #5d4037; }
+
+  .cny-mj-home-card {
+    display: none;
+    background: linear-gradient(135deg, #fff8e1, #ffebee);
+    border: 2.5px solid #d32f2f;
+    border-radius: 16px;
+    padding: 11px 12px;
+    margin-bottom: 12px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(183, 28, 28, 0.12);
+  }
+  body.theme-cny .cny-mj-home-card { display: flex; }
+  .cny-mj-home-txt b { display: block; font-size: 15px; color: #b71c1c; margin-bottom: 2px; }
+  .cny-mj-home-txt span { font-size: 12px; color: #6d4c41; }
+  .cny-mj-go-btn {
+    background: linear-gradient(180deg, #e53935, #b71c1c);
+    color: #ffd54f;
+    border: 2px solid #ffd54f;
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-weight: 900;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
 
   .gate-card { border-radius: 16px; padding: 13px; margin-bottom: 12px; text-align: center; }
   .gate-card.locked { background: #fff8e1; border: 2.5px solid #ffb300; }
@@ -280,42 +309,82 @@
     margin-bottom: 6px;
   }
   body.theme-cny .lvl-banner { color: #b71c1c; }
-  .hud-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
-  .hud-box { background: #fff; border: 2.5px solid #ffe0b2; border-radius: 14px; padding: 7px 10px; text-align: center; }
+  .double-badge {
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+    color: #fff;
+    padding: 2px 9px;
+    border-radius: 99px;
+    font-size: 12px;
+    animation: pulse 0.45s infinite alternate;
+  }
+
+  .hud-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 7px; }
+  .hud-box { background: #fff; border: 2.5px solid #ffe0b2; border-radius: 14px; padding: 6px 10px; text-align: center; }
   body.theme-cny .hud-box { border-color: #fbc02d; }
-  .hud-lbl { font-size: 13px; color: #795548; font-weight: bold; }
-  .hud-val { font-size: 24px; font-weight: 900; color: #e65100; line-height: 1.2; }
+  .hud-lbl { font-size: 12px; color: #795548; font-weight: bold; }
+  .hud-val { font-size: 23px; font-weight: 900; color: #e65100; line-height: 1.2; }
   body.theme-cny .hud-val { color: #c62828; }
   .hud-val.urgent { color: #d50000; animation: pulse 0.45s infinite alternate; }
-  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.1); } }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
 
-  .memory-bar { background: #f1f8e9; border: 2px solid #81c784; border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; }
+  .memory-bar { background: #f1f8e9; border: 2px solid #81c784; border-radius: 12px; padding: 7px 10px; margin-bottom: 7px; }
   body.theme-cny .memory-bar { background: #fff8e1; border-color: #fbc02d; }
-  .memory-bar-top { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 900; color: #2e7d32; margin-bottom: 6px; }
+  .memory-bar-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; color: #2e7d32; margin-bottom: 5px; }
   body.theme-cny .memory-bar-top { color: #b71c1c; }
-  .peek-btn { background: #fff; border: 1.5px solid #66bb6a; color: #2e7d32; border-radius: 99px; padding: 3px 10px; font-size: 12px; font-weight: bold; }
+  .peek-btn { background: #fff; border: 1.5px solid #66bb6a; color: #2e7d32; border-radius: 99px; padding: 2px 9px; font-size: 12px; font-weight: bold; }
   .memory-slots { display: flex; flex-wrap: wrap; gap: 6px; }
   .memory-slot {
     flex: 1; min-width: 72px; background: #fff; border: 2px dashed #a5d6a7;
-    border-radius: 8px; padding: 5px 4px; text-align: center; font-size: 13px; font-weight: 900; color: #558b2f;
+    border-radius: 8px; padding: 4px 4px; text-align: center; font-size: 13px; font-weight: 900; color: #558b2f;
   }
   .memory-slot.found { background: #c8e6c9; border-style: solid; border-color: #2e7d32; color: #1b5e20; }
 
-  .comment-banner { text-align: center; font-size: 15px; font-weight: 900; color: #bf360c; min-height: 24px; margin-bottom: 8px; }
+  .order-strip {
+    min-height: 36px;
+    border-radius: 10px;
+    padding: 6px 10px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    background: #fff3e0;
+    border: 1.5px solid #ffe0b2;
+    color: #8d6e63;
+    transition: all 0.2s;
+  }
+  .order-strip.active {
+    background: linear-gradient(90deg, #fff1f2, #ffe4e6);
+    border: 2px solid #f43f5e;
+    color: #be123c;
+    box-shadow: 0 3px 10px rgba(244, 63, 94, 0.18);
+  }
+
+  .comment-banner { text-align: center; font-size: 14px; font-weight: 900; color: #bf360c; min-height: 22px; margin-bottom: 6px; }
   body.theme-cny .comment-banner { color: #b71c1c; }
 
-  .stall-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; flex: 1; align-content: start; }
+  .stall-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; align-content: start;
+    padding: 4px; border-radius: 18px; transition: box-shadow 0.25s, background 0.25s;
+  }
+  .stall-grid.double-rush {
+    background: rgba(254, 243, 199, 0.72);
+    box-shadow: 0 0 0 3px #f59e0b, 0 0 18px rgba(245, 158, 11, 0.45);
+  }
   .stall-cell {
-    aspect-ratio: 1 / 1.04; background: #f5ebd6; border: 3px solid #d7ccc8; border-radius: 16px;
+    aspect-ratio: 1 / 1.02; background: #f5ebd6; border: 3px solid #d7ccc8; border-radius: 15px;
     position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
     box-shadow: inset 0 -5px 0 rgba(141, 110, 99, 0.18);
   }
   body.theme-cny .stall-cell { background: #ffe8e5; border-color: #ef9a9a; }
   .stall-cell.has-good { background: #fff; border-color: #66bb6a; }
   .stall-cell.has-target { background: #fffde7; border-color: #fbc02d; box-shadow: 0 4px 10px rgba(251, 192, 45, 0.35); }
+  .stall-cell.has-order { background: #fff1f2; border-color: #f43f5e; box-shadow: 0 4px 12px rgba(244, 63, 94, 0.35); }
   .stall-cell.has-flash { background: #fff0f6; border-color: #ec407a; box-shadow: 0 4px 12px rgba(236, 64, 122, 0.25); }
   .stall-cell.has-bonus { background: #e8f9ee; border-color: #06c755; box-shadow: 0 4px 12px rgba(6, 199, 85, 0.28); }
   body.theme-cny .stall-cell.has-bonus { background: #ffebee; border-color: #d32f2f; box-shadow: 0 4px 12px rgba(211, 47, 47, 0.3); }
+  .stall-cell.has-magic { background: #e0f2fe; border-color: #0284c7; box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3); }
   .stall-cell.has-bad { background: #ffebee; border-color: #ef5350; }
 
   .item-btn {
@@ -324,13 +393,15 @@
     padding: 3px; animation: popUp 0.14s ease-out;
   }
   @keyframes popUp { from { transform: scale(0.55); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }
-  .item-emoji { font-size: 36px; line-height: 1.05; }
+  .item-emoji { font-size: 35px; line-height: 1.05; }
   .item-name { font-size: 13px; font-weight: 900; color: #3e2723; margin-top: 2px; }
-  .item-pts { font-size: 12px; font-weight: 900; padding: 1px 7px; border-radius: 99px; margin-top: 2px; }
+  .item-pts { font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 99px; margin-top: 2px; }
   .pts-good { background: #e8f5e9; color: #2e7d32; }
+  .pts-order { background: #f43f5e; color: #fff; }
   .pts-flash { background: #ec407a; color: #fff; }
   .pts-bonus { background: #06c755; color: #fff; }
   body.theme-cny .pts-bonus { background: #d32f2f; color: #ffd54f; }
+  .pts-magic { background: #0284c7; color: #fff; }
   .pts-bad { background: #ffcdd2; color: #b71c1c; }
 
   .float-tip {
@@ -339,30 +410,594 @@
   }
   @keyframes floatUp { 0% { transform: translateY(6px) scale(0.9); opacity: 1; } 100% { transform: translateY(-28px) scale(1.1); opacity: 0; } }
 
-  /* ===== 婆媽市場腦力題 ===== */
-  .math-card {
+  /* ===== 🎮 6大多元互動益智舞台 ===== */
+  .puzzle-card {
     background: #fff; border: 3px solid #ffcc80; border-radius: 20px;
-    padding: 18px 15px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); margin: auto 0;
+    padding: 16px 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); margin: auto 0;
+    position: relative;
   }
-  body.theme-cny .math-card { border-color: #fbc02d; }
-  .math-step {
+  body.theme-cny .puzzle-card { border-color: #fbc02d; }
+  .puzzle-step {
     display: inline-block; background: #fff3e0; color: #e65100;
     font-size: 13px; font-weight: 900; padding: 4px 12px; border-radius: 99px; margin-bottom: 10px;
   }
-  body.theme-cny .math-step { background: #ffebee; color: #b71c1c; }
-  .math-question {
-    font-size: 18px; font-weight: 900; line-height: 1.55; color: #3e2723;
-    margin: 0 0 16px; background: #fffaf0; padding: 14px; border-radius: 14px; border: 2px dashed #ffb74d;
+  body.theme-cny .puzzle-step { background: #ffebee; color: #b71c1c; }
+  .puzzle-headline {
+    font-size: 19px; font-weight: 900; color: #3e2723; margin: 0 0 12px; line-height: 1.4; text-align: center;
   }
-  .math-question .mall-hi { color: #008a38; background: #e8f9ee; padding: 1px 5px; border-radius: 6px; }
-  .math-options { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-  .math-opt-btn {
-    padding: 15px 8px; font-size: 21px; font-weight: 900; border: 2.5px solid #cbd5e1;
-    border-radius: 14px; background: #fff; color: #1e293b;
+  .puzzle-feedback {
+    margin-top: 12px; font-size: 15px; font-weight: 900; text-align: center; min-height: 26px; line-height: 1.5;
   }
-  .math-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
-  .math-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
-  .math-feedback { margin-top: 14px; font-size: 15px; font-weight: 900; text-align: center; min-height: 28px; line-height: 1.45; }
+
+  /* 🎁 置於題目正中央的超醒目大彈跳視窗 */
+  .promo-popup-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 12, 4, 0.56);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 600;
+    padding: 18px;
+  }
+  .promo-popup-overlay.open { display: flex; }
+  .promo-modal {
+    width: 100%;
+    max-width: 390px;
+    background: #fffdf8;
+    border: 4px solid #f59e0b;
+    border-radius: 24px;
+    padding: 20px 16px 18px;
+    text-align: center;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
+    animation: promoBounce 0.26s cubic-bezier(0.2, 1.32, 0.4, 1);
+  }
+  body.theme-cny .promo-modal {
+    border-color: #d32f2f;
+    background: linear-gradient(180deg, #fffdf9, #fff5ee);
+  }
+  @keyframes promoBounce {
+    0% { transform: scale(0.58); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .promo-modal-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    border: 2px solid #22c55e;
+    border-radius: 99px;
+    padding: 4px 14px;
+    font-size: 15px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .promo-hero-callout {
+    background: linear-gradient(135deg, #06c755, #15803d);
+    color: #fff;
+    border-radius: 18px;
+    padding: 14px 12px;
+    margin: 4px 0 12px;
+    box-shadow: 0 6px 16px rgba(21, 128, 61, 0.28);
+  }
+  body.theme-cny .promo-hero-callout {
+    background: linear-gradient(135deg, #e53935, #b71c1c);
+    color: #ffd54f;
+    border: 2px solid #ffd54f;
+    box-shadow: 0 6px 16px rgba(183, 28, 28, 0.3);
+  }
+  .promo-hero-icon { font-size: 36px; line-height: 1.1; margin-bottom: 4px; }
+  .promo-hero-main { font-size: 24px; font-weight: 900; letter-spacing: 0.5px; line-height: 1.25; }
+  .promo-hero-sub { font-size: 14px; font-weight: bold; opacity: 0.96; margin-top: 5px; }
+  .promo-modal-detail {
+    background: #fffbeb;
+    border: 2px dashed #f59e0b;
+    border-radius: 12px;
+    padding: 10px 10px;
+    font-size: 14px;
+    font-weight: 900;
+    color: #78350f;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .promo-modal-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+    background: linear-gradient(180deg, #ff8f00, #ef6c00);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+  }
+  body.theme-cny .promo-modal-btn {
+    background: linear-gradient(180deg, #e53935, #b71c1c);
+    border: 2px solid #ffd54f;
+  }
+
+  /* 1. 視覺比價 PK 台 */
+  .vs-board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; }
+  .vs-card {
+    background: #fffaf0; border: 3px solid #ffb74d; border-radius: 16px;
+    padding: 13px 8px; text-align: center; display: flex; flex-direction: column;
+    justify-content: space-between; align-items: center; gap: 6px;
+    transition: transform 0.12s, border-color 0.15s;
+  }
+  .vs-card:active:not(:disabled) { transform: scale(0.97); }
+  .vs-card.winner { background: #dcfce7 !important; border-color: #16a34a !important; box-shadow: 0 0 0 3px rgba(22,163,74,0.22); }
+  .vs-card.loser { background: #fee2e2 !important; border-color: #ef4444 !important; opacity: 0.78; }
+  .vs-store-tag {
+    font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 99px;
+    background: #ffedd5; color: #c2410c;
+  }
+  .vs-card.winner .vs-store-tag { background: #16a34a; color: #fff; }
+  .vs-emoji { font-size: 36px; line-height: 1.1; }
+  .vs-item-title { font-size: 14px; font-weight: 900; color: #2d241e; }
+  .vs-price-main { font-size: 14px; font-weight: 900; color: #78716c; }
+  .vs-promo-pill {
+    font-size: 16px; font-weight: 900; padding: 7px 6px; border-radius: 10px;
+    background: #fef3c7; border: 1.5px solid #f59e0b; color: #92400e; width: 100%;
+  }
+  .vs-tap-hint { font-size: 12px; color: #64748b; font-weight: bold; }
+  .vs-tip-box {
+    margin-top: 6px;
+    padding: 7px 10px;
+    background: #fffbeb;
+    border: 1.5px dashed #f59e0b;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #92400e;
+    font-weight: 900;
+  }
+
+  /* 2. 湊剛剛好買菜籃 */
+  .basket-meter {
+    background: #fffaf0; border: 2.5px dashed #ffb74d; border-radius: 14px;
+    padding: 10px 12px; margin-bottom: 12px; text-align: center;
+  }
+  .basket-nums { display: flex; justify-content: space-around; align-items: baseline; margin-bottom: 6px; }
+  .basket-nums span { font-size: 14px; font-weight: 900; color: #6d4c41; }
+  .basket-nums b { font-size: 24px; color: #e65100; }
+  .basket-nums b.over { color: #dc2626; }
+  .basket-nums b.exact { color: #16a34a; }
+  .basket-bar-bg { height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+  .basket-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #fb923c, #22c55e); transition: width 0.2s; }
+  .basket-bar-fill.over { background: #ef4444; }
+  .basket-items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 10px; }
+  .basket-item-btn {
+    background: #fff; border: 2.5px solid #cbd5e1; border-radius: 14px;
+    padding: 10px 8px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 16px; font-weight: 900; color: #1e293b;
+  }
+  .basket-item-btn.selected { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 3px 0 #86efac; }
+  .basket-item-btn.hinted { border-color: #f59e0b; background: #fef3c7; }
+  .basket-item-btn .be { font-size: 28px; }
+  .basket-tools { display: flex; gap: 8px; }
+  .basket-tool-btn {
+    flex: 1; padding: 8px; border-radius: 10px; border: 1.5px solid #cbd5e1;
+    background: #f8fafc; font-size: 13px; font-weight: 900; color: #475569;
+  }
+
+  /* 3. 抓包！老闆帳單核對 */
+  .receipt-slip {
+    background: #fffef5; border: 2px dashed #a1887f; border-radius: 12px;
+    padding: 12px 14px; margin-bottom: 12px; box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+  }
+  .receipt-row {
+    display: flex; justify-content: space-between; font-size: 17px; font-weight: 900;
+    padding: 5px 0; border-bottom: 1px dotted #d7ccc8; color: #3e2723;
+  }
+  .receipt-total {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 20px; font-weight: 900; padding-top: 8px; margin-top: 4px; color: #b71c1c;
+  }
+  .receipt-btns { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .receipt-act-btn {
+    padding: 13px 10px; border-radius: 13px; border: 2.5px solid #cbd5e1;
+    background: #fff; font-size: 18px; font-weight: 900; color: #1e293b;
+  }
+  .receipt-act-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .receipt-act-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+  /* 4. 買菜翻翻樂 */
+  .flip-status { text-align: center; font-size: 15px; font-weight: 900; color: #e65100; margin-bottom: 10px; }
+  .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 8px; }
+  .flip-card {
+    aspect-ratio: 1 / 1.08; border-radius: 14px; border: 3px solid #cbd5e1;
+    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 900; color: #bf360c; padding: 4px;
+    transition: transform 0.14s, background 0.14s;
+  }
+  .flip-card.open { background: #fff; border-color: #fb923c; }
+  .flip-card.matched { background: #dcfce7; border-color: #22c55e; }
+  .flip-card .fn { font-size: 12px; color: #3e2723; margin-top: 3px; }
+
+  /* 5. 挑菜小百科 ⭕❌ */
+  .tf-box {
+    background: #fffaf0; border: 2.5px dashed #ffb74d; border-radius: 14px;
+    padding: 16px 14px; font-size: 19px; font-weight: 900; line-height: 1.5;
+    color: #3e2723; text-align: center; margin-bottom: 14px;
+  }
+  .tf-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tf-btn {
+    padding: 16px 8px; border-radius: 14px; border: 2.5px solid #cbd5e1;
+    background: #fff; font-size: 21px; font-weight: 900; color: #1e293b;
+  }
+  .tf-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .tf-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+  /* 6. 🍳 媽媽廚房：看食材猜家常菜 */
+  .pot-box {
+    background: linear-gradient(180deg, #fffaf0, #fff3e0);
+    border: 2.5px solid #ffb74d;
+    border-radius: 16px;
+    padding: 14px 10px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .pot-label { font-size: 13px; font-weight: 900; color: #c2410c; margin-bottom: 8px; }
+  .pot-ings { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .pot-chip {
+    background: #fff; border: 2px solid #fdba74; border-radius: 12px;
+    padding: 6px 10px; font-size: 15px; font-weight: 900; color: #3e2723;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .pot-plus { font-size: 18px; font-weight: 900; color: #ea580c; }
+  .recipe-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .recipe-btn {
+    padding: 14px 6px; border-radius: 14px; border: 2.5px solid #cbd5e1;
+    background: #fff; font-size: 17px; font-weight: 900; color: #1e293b;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .recipe-btn .re { font-size: 32px; line-height: 1.05; }
+  .recipe-btn.correct { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .recipe-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+  /* ===== 🀄 過年版：生鮮麻將小遊戲（真實排列數量＋放大字體） ===== */
+  .mj-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .mj-stat-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mj-pill {
+    background: #ffebee;
+    border: 1.5px solid #ef9a9a;
+    color: #b71c1c;
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .mj-dex-btn {
+    background: #fff8e1;
+    border: 1.5px solid #fbc02d;
+    color: #8e0000;
+    border-radius: 99px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 900;
+    white-space: nowrap;
+  }
+  .mj-dex-box {
+    display: none;
+    background: #fff;
+    border: 2.5px solid #fbc02d;
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .mj-dex-box.open { display: block; }
+  .mj-dex-title { font-size: 13px; font-weight: 900; color: #b71c1c; margin-bottom: 8px; text-align: center; line-height: 1.4; }
+  .mj-dex-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .mj-dex-legend {
+    grid-column: span 2;
+    background: #fff8e1;
+    border: 1.5px dashed #f59e0b;
+    border-radius: 8px;
+    padding: 4px 6px;
+    font-size: 11px;
+    font-weight: 900;
+    color: #78350f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .mj-table {
+    background: radial-gradient(circle at center, #15803d, #0f5c2e);
+    border: 4px solid #b71c1c;
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.28), 0 4px 14px rgba(183,28,28,0.16);
+    border-radius: 18px;
+    padding: 10px 7px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mj-opp-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+  .mj-opp-card {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1.5px solid rgba(255, 213, 79, 0.35);
+    border-radius: 10px;
+    padding: 5px 4px;
+    text-align: center;
+    color: #fff;
+    font-size: 11px;
+    transition: all 0.2s;
+  }
+  .mj-opp-card.turn {
+    background: rgba(183, 28, 28, 0.72);
+    border-color: #ffd54f;
+    box-shadow: 0 0 8px rgba(255, 213, 79, 0.5);
+  }
+  .mj-opp-name { font-weight: 900; color: #ffd54f; font-size: 12px; }
+  .mj-opp-melds { font-size: 11px; color: #dcfce7; margin-top: 2px; min-height: 14px; font-weight: bold; }
+
+  .mj-center-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.22);
+    border-radius: 10px;
+    padding: 5px 10px;
+    color: #fef3c7;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .mj-sea {
+    background: rgba(0, 0, 0, 0.18);
+    border: 1.5px dashed rgba(255, 255, 255, 0.28);
+    border-radius: 12px;
+    padding: 7px;
+    min-height: 112px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-content: flex-start;
+  }
+
+  .mj-status-bar {
+    background: #fff8e1;
+    border: 2px solid #fbc02d;
+    border-radius: 10px;
+    padding: 7px 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: #8e0000;
+  }
+
+  .mj-wait-hint {
+    background: rgba(254, 243, 199, 0.96);
+    border: 2px solid #f59e0b;
+    border-radius: 10px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: #92400e;
+    display: none;
+  }
+
+  .mj-action-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .mj-act-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 15px;
+    font-weight: 900;
+    color: #fff;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.22);
+  }
+  .mj-act-btn:active { transform: translateY(2px); }
+  .mj-act-hu { background: linear-gradient(180deg, #f59e0b, #d97706); border: 2px solid #fff; font-size: 16px; animation: pulse 0.45s infinite alternate; }
+  .mj-act-pong { background: linear-gradient(180deg, #ef4444, #b91c1c); }
+  .mj-act-chi { background: linear-gradient(180deg, #0284c7, #0369a1); }
+  .mj-act-pass { background: #64748b; }
+
+  .mj-my-melds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .mj-meld-group {
+    display: flex;
+    gap: 3px;
+    background: rgba(255,255,255,0.16);
+    padding: 4px 5px;
+    border-radius: 8px;
+  }
+
+  .mj-hand-wrap {
+    background: rgba(0, 0, 0, 0.24);
+    border-radius: 12px;
+    padding: 8px 3px 7px;
+  }
+  .mj-hand-tip {
+    font-size: 12px;
+    color: #fef08a;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  .mj-hand-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 3px;
+    flex-wrap: nowrap;
+  }
+
+  /* 🀄 麻將牌面本體（文字放大＋真實 1～5 排列數量） */
+  .mj-tile {
+    background: linear-gradient(180deg, #fffef9, #f5efe0);
+    border: 1.5px solid #d6d3d1;
+    border-bottom: 5px solid #15803d;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 2px 3px;
+    position: relative;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.24);
+    flex-shrink: 0;
+  }
+  .mj-tile.suit-orange { color: #c2410c; }
+  .mj-tile.suit-chicken { color: #15803d; }
+  .mj-tile.suit-fish { color: #0369a1; }
+  .mj-tile.suit-honor {
+    color: #991b1b;
+    background: linear-gradient(180deg, #fffbeb, #fef3c7);
+    border-bottom-color: #d97706;
+  }
+
+  /* 牌頂端大數字／字樣 */
+  .mj-rank {
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+  }
+
+  /* 排列數量容器（1～5 如真麻將） */
+  .mj-pips {
+    width: 100%;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .mj-pips.pips-1 { display: flex; align-items: center; justify-content: center; }
+  .mj-pips.pips-2 { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
+  .mj-pips.pips-3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+  .mj-pips.pips-3 span:nth-child(1) { grid-area: 1 / 1; }
+  .mj-pips.pips-3 span:nth-child(2) { grid-area: 2 / 2; }
+  .mj-pips.pips-3 span:nth-child(3) { grid-area: 3 / 3; }
+  .mj-pips.pips-4 { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); }
+  .mj-pips.pips-5 { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+  .mj-pips.pips-5 span:nth-child(1) { grid-area: 1 / 1; }
+  .mj-pips.pips-5 span:nth-child(2) { grid-area: 1 / 3; }
+  .mj-pips.pips-5 span:nth-child(3) { grid-area: 2 / 2; }
+  .mj-pips.pips-5 span:nth-child(4) { grid-area: 3 / 1; }
+  .mj-pips.pips-5 span:nth-child(5) { grid-area: 3 / 3; }
+  .mj-pips span { line-height: 1; display: block; }
+
+  /* 大字牌中央排版 */
+  .mj-honor-body {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .mj-honor-word { font-weight: 900; line-height: 1.05; }
+
+  /* 手牌大張尺寸 */
+  .mj-tile.hand {
+    width: 47px;
+    height: 74px;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .mj-tile.hand.selected {
+    transform: translateY(-10px);
+    box-shadow: 0 0 0 2.5px #fbbf24, 0 8px 14px rgba(0,0,0,0.35);
+    z-index: 2;
+  }
+  .mj-tile.hand.just-drawn {
+    margin-left: 5px;
+    box-shadow: 0 0 0 2px #fde047, 0 3px 6px rgba(0,0,0,0.28);
+  }
+  .mj-tile.hand .mj-rank { font-size: 13px; }
+  .mj-tile.hand .pips-1 span { font-size: 29px; }
+  .mj-tile.hand .pips-2 span { font-size: 18px; }
+  .mj-tile.hand .pips-3 span { font-size: 13px; }
+  .mj-tile.hand .pips-4 span { font-size: 16px; }
+  .mj-tile.hand .pips-5 span { font-size: 12px; }
+  .mj-tile.hand .mj-honor-emo { font-size: 28px; line-height: 1; }
+  .mj-tile.hand .mj-honor-word { font-size: 15px; }
+
+  /* 棄牌海 & 吃碰小牌尺寸 */
+  .mj-tile.mini {
+    width: 40px;
+    height: 58px;
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    padding: 2px 1px;
+  }
+  .mj-tile.mini.latest {
+    box-shadow: 0 0 0 2.5px #fbbf24;
+    transform: scale(1.06);
+  }
+  .mj-tile.mini .mj-rank { font-size: 11px; }
+  .mj-tile.mini .pips-1 span { font-size: 21px; }
+  .mj-tile.mini .pips-2 span { font-size: 13px; }
+  .mj-tile.mini .pips-3 span { font-size: 10px; }
+  .mj-tile.mini .pips-4 span { font-size: 12px; }
+  .mj-tile.mini .pips-5 span { font-size: 9px; }
+  .mj-tile.mini .mj-honor-emo { font-size: 21px; line-height: 1; }
+  .mj-tile.mini .mj-honor-word { font-size: 12px; }
+
+  /* 圖鑑大格尺寸（5欄展示 1～5） */
+  .mj-tile.dex {
+    width: 100%;
+    height: 76px;
+    border-bottom-width: 4px;
+    border-radius: 8px;
+  }
+  .mj-tile.dex .mj-rank { font-size: 14px; }
+  .mj-tile.dex .pips-1 span { font-size: 30px; }
+  .mj-tile.dex .pips-2 span { font-size: 19px; }
+  .mj-tile.dex .pips-3 span { font-size: 14px; }
+  .mj-tile.dex .pips-4 span { font-size: 16px; }
+  .mj-tile.dex .pips-5 span { font-size: 13px; }
+  .mj-tile.dex .mj-honor-emo { font-size: 28px; line-height: 1; }
+  .mj-tile.dex .mj-honor-word { font-size: 16px; }
+
+  .mj-drawn-badge {
+    position: absolute;
+    top: -6px;
+    right: -4px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 1px 4px;
+    border-radius: 99px;
+  }
+
+  .mj-result-box {
+    display: none;
+    background: #fff;
+    border: 3px solid #fbc02d;
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 10px;
+    text-align: center;
+    box-shadow: 0 6px 16px rgba(183, 28, 28, 0.14);
+  }
+  .mj-result-box.open { display: block; }
+  .mj-res-title { font-size: 20px; font-weight: 900; color: #b71c1c; margin: 0 0 6px; }
+  .mj-res-detail { font-size: 14px; color: #4e342e; line-height: 1.5; margin-bottom: 8px; }
 
   /* ===== 結算與導流頁 ===== */
   .result-card {
@@ -445,9 +1080,10 @@
     </div>
   </header>
 
-  <nav class="mode-tabs">
-    <button class="mode-tab-btn active" id="tabGameBtn" onclick="switchMode('game')">🎮 腦力闖關 (5關)</button>
-    <button class="mode-tab-btn" id="tabLedgerBtn" onclick="switchMode('ledger')">📒 買菜記帳本</button>
+  <nav id="modeTabs" class="mode-tabs">
+    <button class="mode-tab-btn active" id="tabGameBtn" onclick="switchMode('game')">🎮 腦力闖關</button>
+    <button class="mode-tab-btn" id="tabMahjongBtn" onclick="switchMode('mahjong')" style="display:none;">🀄 生鮮麻將</button>
+    <button class="mode-tab-btn" id="tabLedgerBtn" onclick="switchMode('ledger')">📒 買菜記帳</button>
   </nav>
 
   <!-- 1️⃣ 首頁 -->
@@ -458,9 +1094,17 @@
     </div>
 
     <div class="hero-card">
-      <div id="heroEmoji" class="hero-emoji">🧠🥬⚖️</div>
-      <h1 id="heroTitle">記菜單・搶爆品・比價算找零</h1>
-      <p id="heroDesc">五大關卡由簡單到燒腦！挑齊清單馬上晉級、剩餘秒數再換獎金，快來挑戰！</p>
+      <div id="heroEmoji" class="hero-emoji">🧠🥬🍳</div>
+      <h1 id="heroTitle">接急單・搶雙倍・6種趣味益智</h1>
+      <p id="heroDesc">接鄰居急單＋黃金雙倍時段，再玩「配菜猜料理／翻翻樂／抓包算錯錢／湊免運／超市優惠PK」，好玩又實用！</p>
+    </div>
+
+    <div id="cnyMahjongHomeCard" class="cny-mj-home-card">
+      <div class="cny-mj-home-txt">
+        <b>🀄 過年版限定｜生鮮麻將開桌啦！</b>
+        <span>用橘子(筒)、雞(條)、魚(萬)排數製成的 72 張麻將牌，快來摸一圈！</span>
+      </div>
+      <button class="cny-mj-go-btn" onclick="switchMode('mahjong')">🧧 馬上開打</button>
     </div>
 
     <div id="friendGateCard" class="gate-card locked">
@@ -519,18 +1163,19 @@
       <div id="memorySlots" class="memory-slots"></div>
     </div>
 
+    <div id="orderStrip" class="order-strip">📣 攤位開張囉！注意待會可能有鄰居急單～</div>
     <div id="commentBanner" class="comment-banner">老闆剛補貨，快挑新鮮的！</div>
     <div id="stallGrid" class="stall-grid"></div>
   </section>
 
-  <!-- 3️⃣ 婆媽生活腦力題 -->
+  <!-- 3️⃣ 🎮 6大多元互動趣味益智關 -->
   <section id="screenMath" class="screen">
-    <div class="math-card">
-      <div id="mathStepTag" class="math-step">🧮 菜市場腦力題第 1 / 2 題（答對 +50 元）</div>
-      <p id="mathQuestion" class="math-question"></p>
-      <div id="mathOptions" class="math-options"></div>
-      <div id="mathFeedback" class="math-feedback"></div>
-      <button id="mathNextBtn" class="big-btn btn-start" style="display:none;margin-top:12px;" onclick="advanceMathQuestion()">👉 我知道了，繼續</button>
+    <div class="puzzle-card">
+      <div id="mathStepTag" class="puzzle-step">🎲 趣味益智第 1 / 2 關</div>
+      <div id="puzzleHeadline" class="puzzle-headline"></div>
+      <div id="puzzleBody"></div>
+      <div id="mathFeedback" class="puzzle-feedback"></div>
+      <button id="mathNextBtn" class="big-btn btn-start" style="display:none;margin-top:12px;" onclick="advanceMathQuestion()">👉 繼續下一關</button>
     </div>
   </section>
 
@@ -592,6 +1237,65 @@
       <button id="ledgerOaBtn" class="big-btn btn-line" style="padding:11px;font-size:16px;" onclick="openShoppingSite()">🛍️ 前往「生鮮美食團購商城」</button>
     </div>
   </section>
+
+  <!-- 6️⃣ 🀄 過年版限定：生鮮麻將桌 -->
+  <section id="screenMahjong" class="screen">
+    <div class="mj-top-bar">
+      <div class="mj-stat-pills">
+        <div class="mj-pill">🏆 胡牌 <span id="mjWinCountTxt">0</span> 局</div>
+        <div class="mj-pill">🧧 累計 <span id="mjTotalScoreTxt">0</span> 元</div>
+      </div>
+      <button class="mj-dex-btn" onclick="toggleMahjongDex()">📖 生鮮牌組 (18種)</button>
+    </div>
+
+    <div id="mjDexBox" class="mj-dex-box">
+      <div class="mj-dex-title">🀄 仿照真實麻將排列數量（72張）：🍊橘代筒、🐔雞代鳥(條)、🐟魚代萬</div>
+      <div id="mjDexGrid" class="mj-dex-grid"></div>
+    </div>
+
+    <div class="mj-table">
+      <div id="mjOppRow" class="mj-opp-row"></div>
+
+      <div class="mj-center-meta">
+        <span>🀄 簡易 8 張生鮮麻將</span>
+        <span>牌山剩：<b id="mjWallLeftTxt">44</b> 張</span>
+      </div>
+
+      <div id="mjSeaGrid" class="mj-sea"></div>
+
+      <div id="mjStatusBar" class="mj-status-bar">點擊下方「開一桌生鮮麻將」開始摸牌！</div>
+      <div id="mjWaitHint" class="mj-wait-hint"></div>
+      <div id="mjActionRow" class="mj-action-row"></div>
+      <div id="mjMyMelds" class="mj-my-melds"></div>
+
+      <div class="mj-hand-wrap">
+        <div id="mjHandTip" class="mj-hand-tip">💡 規則：湊齊「2組順子(123)或刻子(3張一樣)＋1對將眼」就胡牌！</div>
+        <div id="mjMyHand" class="mj-hand-row"></div>
+      </div>
+    </div>
+
+    <button id="mjStartBtn" class="big-btn btn-start" style="margin-top:10px;" onclick="startMahjongGame()">🀄 開一桌生鮮麻將（重新發牌）</button>
+
+    <div id="mjResultBox" class="mj-result-box">
+      <div id="mjResTitle" class="mj-res-title">🎊 恭喜自摸胡牌！</div>
+      <div id="mjResDetail" class="mj-res-detail"></div>
+      <button class="big-btn btn-line" style="margin-top:10px;padding:11px;font-size:16px;" onclick="openShoppingSite()">🛍️ 去「生鮮美食團購商城」買年菜</button>
+    </div>
+  </section>
+</div>
+
+<!-- 🎁 置於畫面正中央的大彈跳置入視窗（答對／胡牌才跳出） -->
+<div id="promoPopupOverlay" class="promo-popup-overlay">
+  <div class="promo-modal">
+    <div id="promoModalBadge" class="promo-modal-badge">🎉 答對了！+50 元</div>
+    <div class="promo-hero-callout">
+      <div id="promoHeroIcon" class="promo-hero-icon">🛒✨</div>
+      <div id="promoHeroMain" class="promo-hero-main">生鮮團購最划算！</div>
+      <div id="promoHeroSub" class="promo-hero-sub">逛「生鮮美食團購商城」省更多！</div>
+    </div>
+    <div id="promoModalDetail" class="promo-modal-detail"></div>
+    <button id="promoModalBtn" class="promo-modal-btn" onclick="confirmPromoPopup()">👉 繼續下一關</button>
+  </div>
 </div>
 
 <div id="toast" class="toast"></div>
@@ -599,14 +1303,13 @@
 <script>
 const SITE_CONFIG = {
   oaName: "生鮮美食團購",          // 官方帳號名稱
-  mallName: "生鮮美食團購商城",    // 置入行銷於比價題中的商城名稱
+  mallName: "生鮮美食團購商城",    // 導流與答對後才顯示的置入商城名稱
   oaAddFriendUrl: "https://line.me/R/ti/p/@894yfisr",
   shoppingUrl: "https://line.me/R/ti/p/@894yfisr",
   liffId: "",                      // 留空即可直接上線
   themeMode: "auto"                // "auto": 過年前1個月～元宵自動切過年版；"cny": 強制過年版；"normal": 強制一般版
 };
 
-// 2026~2036 農曆正月初一公曆日期（用來精準判斷過年前 30 天～元宵節）
 const CNY_DATES = [
   "2026-02-17", "2027-02-06", "2028-01-26", "2029-02-13", "2030-02-03",
   "2031-01-23", "2032-02-11", "2033-01-31", "2034-02-19", "2035-02-08", "2036-01-28"
@@ -619,7 +1322,7 @@ function isCnySeasonNow() {
     const [y, m, d] = ds.split("-").map(Number);
     const cnyMid = new Date(y, m - 1, d).getTime();
     const diffDays = (cnyMid - todayMid) / 86400000;
-    return diffDays <= 30 && diffDays >= -14; // 春節前 30 天 ~ 正月十五元宵節
+    return diffDays <= 30 && diffDays >= -14;
   });
 }
 
@@ -633,7 +1336,8 @@ const STORAGE_KEYS = {
   todayBest: "cx_mom_today_best_v2",
   unlockedLevel: "cx_mom_unlocked_level_v2",
   clearedLevels: "cx_mom_cleared_levels_v2",
-  ledger: "cx_mom_grocery_ledger_v1"
+  ledger: "cx_mom_grocery_ledger_v1",
+  mjStats: "cx_mom_mj_stats_v1"
 };
 
 const ITEMS_GOOD_NORMAL = [
@@ -666,42 +1370,42 @@ const STAGES = [
   {
     level: 1, short: "早市", cnyShort: "年菜",
     title: "第 1 關｜🌅 早市搶青菜", cnyTitle: "第 1 關｜🧧 採買年菜暖身",
-    desc: "記 2 樣菜＋基礎組合與團購比價，挑齊清單直接晉級！",
+    desc: "記 2 樣菜＋鄰居急單＋最後 8 秒雙倍加碼，再玩 2 種趣味益智！",
     memoCount: 2, memoSeconds: 4.5, roundSeconds: 22,
-    spawnMs: 880, stayMs: 2450, badRate: 0.14, flashRate: 0.10, bonusRate: 0.12,
-    mathCount: 2, targetScore: 140
+    spawnMs: 880, stayMs: 2450, badRate: 0.14, flashRate: 0.10, bonusRate: 0.12, magicRate: 0.08,
+    mathCount: 2, targetScore: 150
   },
   {
     level: 2, short: "漁港", cnyShort: "海味",
     title: "第 2 關｜🐟 漁港搶鮮現撈", cnyTitle: "第 2 關｜🦞 年貨漁港搶鮮",
-    desc: "記 3 樣食材，小心解凍不新鮮！考驗斤兩換算與團購比價。",
+    desc: "記 3 樣食材！會出現「一籃全收」與顧客急單，把握黃金 x2 時段！",
     memoCount: 3, memoSeconds: 3.8, roundSeconds: 24,
-    spawnMs: 750, stayMs: 2050, badRate: 0.24, flashRate: 0.15, bonusRate: 0.12,
-    mathCount: 2, targetScore: 220
+    spawnMs: 750, stayMs: 2050, badRate: 0.24, flashRate: 0.15, bonusRate: 0.12, magicRate: 0.10,
+    mathCount: 2, targetScore: 240
   },
   {
     level: 3, short: "比價", cnyShort: "送禮",
     title: "第 3 關｜⚖️ 精打細算比價王", cnyTitle: "第 3 關｜🎁 過年禮盒比價王",
-    desc: "團購爆品大量上架！考驗商城比價與湊零錢找整數。",
+    desc: "搶限時爆品＋廚房猜料理／抓包帳單／超市優惠比價PK隨機登場！",
     memoCount: 3, memoSeconds: 3.5, roundSeconds: 25,
-    spawnMs: 670, stayMs: 1850, badRate: 0.28, flashRate: 0.20, bonusRate: 0.13,
-    mathCount: 2, targetScore: 280
+    spawnMs: 670, stayMs: 1850, badRate: 0.28, flashRate: 0.20, bonusRate: 0.13, magicRate: 0.10,
+    mathCount: 2, targetScore: 300
   },
   {
     level: 4, short: "團購", cnyShort: "批發",
     title: "第 4 關｜🛒 團購批發大戰", cnyTitle: "第 4 關｜🧨 辦年貨批發大戰",
-    desc: "記 4 樣食材！連對 5 次發動【黃金加倍】，考驗滿額折抵與比價。",
+    desc: "記 4 樣食材！連對 5 次加碼＋3 關不重複趣味益智挑戰！",
     memoCount: 4, memoSeconds: 3.2, roundSeconds: 26,
-    spawnMs: 580, stayMs: 1650, badRate: 0.34, flashRate: 0.20, bonusRate: 0.14,
-    mathCount: 2, targetScore: 340
+    spawnMs: 580, stayMs: 1650, badRate: 0.34, flashRate: 0.20, bonusRate: 0.14, magicRate: 0.12,
+    mathCount: 3, targetScore: 380
   },
   {
     level: 5, short: "決賽", cnyShort: "圍爐",
     title: "第 5 關｜👑 菜市場終極總決賽", cnyTitle: "第 5 關｜👑 除夕圍爐總決賽",
-    desc: "記 4 樣＋極速折價券雨＋3 題綜合魔王腦力題！挑戰傳奇稱號！",
+    desc: "記 4 樣＋雙倍加碼券雨＋急單連發＋3 大隨機益智大考驗！",
     memoCount: 4, memoSeconds: 2.8, roundSeconds: 28,
-    spawnMs: 500, stayMs: 1500, badRate: 0.38, flashRate: 0.22, bonusRate: 0.16,
-    mathCount: 3, targetScore: 420
+    spawnMs: 500, stayMs: 1500, badRate: 0.38, flashRate: 0.22, bonusRate: 0.16, magicRate: 0.12,
+    mathCount: 3, targetScore: 460
   }
 ];
 
@@ -743,10 +1447,17 @@ let activeCfg = STAGES[0];
 let score = 0, memoryBonusTotal = 0, speedBonusTotal = 0, mathBonusTotal = 0;
 let memoryTargets = [], foundTargets = new Set();
 let timeLeft = 22, combo = 0, isPlaying = false, isPeeking = false;
+let doubleRushActive = false;
+let rushOrder = null;
+let nextOrderInSec = 5;
+
 let memoTimer = null, countdownTimer = null, gameLoopTimer = null, peekTimer = null;
 let earlyClearTimer = null, mathAdvanceTimer = null;
-let mathQuestions = [], mathIndex = 0, mathLocked = false;
-let recentCompareIds = []; // 題目防重複記錄
+let flipPeekTimer = null, flipMismatchTimer = null;
+let mjTimer = null;
+let promoPopupTimer = null, promoPopupCallback = null;
+let puzzleQueue = [], mathIndex = 0, mathLocked = false;
+let recentCompareIds = [], recentQuizIds = [], recentRecipeIds = [];
 
 const LEDGER_CATS = [
   { label: "🥬 蔬菜", defaultItem: "青菜" },
@@ -758,22 +1469,91 @@ const LEDGER_CATS = [
 let selectedLedgerCat = LEDGER_CATS[0].label;
 
 // =======================================================
+// 🎁 置於畫面正中央的大彈跳置入視窗控制
+// =======================================================
+function getPromoPair() {
+  const normalPairs = [
+    { icon: "🛒✨", main: "生鮮團購最划算！", sub: `逛「${SITE_CONFIG.mallName}」肉品海鮮省最多！` },
+    { icon: "🏷️💰", main: "生鮮美食跟團買最省！", sub: `聰明媽媽都來「${SITE_CONFIG.oaName}」搶優惠～` },
+    { icon: "🦐🥩", main: "生鮮團購最划算！", sub: `不用逛到大汗淋漓，「${SITE_CONFIG.mallName}」天天有特價！` },
+    { icon: "👑🔥", main: "買菜還是團購最省荷包！", sub: `快加入「${SITE_CONFIG.oaName}」看今日限時爆品！` }
+  ];
+  const cnyPairs = [
+    { icon: "🧧✨", main: "生鮮團購最划算！", sub: `辦年貨找「${SITE_CONFIG.mallName}」，年菜海味一鍵省！` },
+    { icon: "🏮🍲", main: "過年圍爐團購最省錢！", sub: `佛跳牆、干貝、明蝦就在「${SITE_CONFIG.mallName}」！` },
+    { icon: "🧨💰", main: "辦年貨生鮮團購最划算！", sub: `不用去迪化街人擠人，團購直送到家超方便！` }
+  ];
+  const pool = isCnyTheme ? [...cnyPairs, ...normalPairs] : normalPairs;
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function showCenteredPromoPopup({ badgeText, detailHtml, btnText = "👉 繼續下一關", onConfirm, autoMs = 0 }) {
+  clearTimeout(promoPopupTimer);
+  promoPopupCallback = onConfirm || null;
+
+  const promo = getPromoPair();
+  document.getElementById("promoModalBadge").innerText = badgeText;
+  document.getElementById("promoHeroIcon").innerText = promo.icon;
+  document.getElementById("promoHeroMain").innerText = promo.main;
+  document.getElementById("promoHeroSub").innerText = promo.sub;
+  document.getElementById("promoModalDetail").innerHTML = detailHtml;
+  document.getElementById("promoModalBtn").innerText = btnText;
+
+  document.getElementById("promoPopupOverlay").classList.add("open");
+
+  if (autoMs > 0) {
+    promoPopupTimer = setTimeout(() => {
+      confirmPromoPopup();
+    }, autoMs);
+  }
+}
+
+function confirmPromoPopup() {
+  clearTimeout(promoPopupTimer);
+  const overlay = document.getElementById("promoPopupOverlay");
+  if (!overlay.classList.contains("open")) return;
+  overlay.classList.remove("open");
+  const cb = promoPopupCallback;
+  promoPopupCallback = null;
+  if (typeof cb === "function") cb();
+}
+
+function hidePromoPopupImmediate() {
+  clearTimeout(promoPopupTimer);
+  promoPopupCallback = null;
+  document.getElementById("promoPopupOverlay").classList.remove("open");
+}
+
+// =======================================================
 // 🏮 雙版面主題套用
 // =======================================================
 function applyThemeUI() {
   document.body.classList.toggle("theme-cny", isCnyTheme);
   document.getElementById("headerTitle").innerText = isCnyTheme ? "🏮 辦年貨聰明挑菜王" : "🥬 菜市場聰明挑菜王";
   document.getElementById("themeToggleBtn").innerText = isCnyTheme ? "🥬 一般版" : "🏮 過年版";
-  document.getElementById("heroEmoji").innerText = isCnyTheme ? "🧧🏮🍲" : "🧠🥬⚖️";
-  document.getElementById("heroTitle").innerText = isCnyTheme ? "迎新春・搶年貨・算優惠" : "記菜單・搶爆品・比價算找零";
+  document.getElementById("heroEmoji").innerText = isCnyTheme ? "🧧🏮🍲" : "🧠🥬🍳";
+  document.getElementById("heroTitle").innerText = isCnyTheme ? "迎新春・打生鮮麻將・6種益智" : "接急單・搶雙倍・6種趣味益智";
   document.getElementById("heroDesc").innerText = isCnyTheme
-    ? "過年辦年貨動動腦！記年菜清單、比價年貨禮盒、算找零紅包，喜氣滿滿省荷包！"
-    : "五大關卡由簡單到燒腦！挑齊清單馬上晉級、剩餘秒數再換獎金，快來挑戰！";
+    ? "過年辦年貨動動腦！新增「生鮮麻將」摸一圈，還有搶年菜＋猜年菜／翻翻樂／超市比價PK，喜氣又省錢！"
+    : "接鄰居急單＋黃金雙倍時段，再玩「配菜猜料理／翻翻樂／抓包算錯錢／湊免運／超市優惠PK」，好玩又實用！";
+
+  const tabsEl = document.getElementById("modeTabs");
+  const mjTabBtn = document.getElementById("tabMahjongBtn");
+  if (isCnyTheme) {
+    tabsEl.classList.add("three-cols");
+    mjTabBtn.style.display = "block";
+  } else {
+    tabsEl.classList.remove("three-cols");
+    mjTabBtn.style.display = "none";
+    if (document.getElementById("screenMahjong").classList.contains("active")) {
+      switchMode("game");
+    }
+  }
 
   const safeMall = escHtml(SITE_CONFIG.mallName);
   document.getElementById("resultQuestBox").innerHTML = isCnyTheme
-    ? `🧨 <b>過年辦年貨這樣買最省！</b><br>剛剛比價算出來，在「<b>${safeMall}</b>」買年菜跟伴手禮盒真的省超多！快進商城搶新春好康吧！`
-    : `🔥 <b>精明媽媽都這樣買！</b><br>剛剛比價算出來，在「<b>${safeMall}</b>」買生鮮與團購美食真的省超多！快進去看看今日限時優惠吧！`;
+    ? `🧨 <b>過年辦年貨這樣買最省！</b><br>剛剛算得這麼精準，實際採買年菜與禮盒時，「<b>${safeMall}</b>」生鮮團購最划算！快進去搶新春優惠吧！`
+    : `🔥 <b>精明媽媽都這樣買！</b><br>剛剛學會超市怎麼算折扣最省，想買便宜又新鮮的肉品海鮮，「<b>${safeMall}</b>」生鮮團購最划算！快進去看看今日優惠吧！`;
   document.getElementById("resultShopBtn").innerText = isCnyTheme
     ? `🧨 立即逛「${SITE_CONFIG.mallName}」辦年貨`
     : `🛍️ 立即逛「${SITE_CONFIG.mallName}」搶好康`;
@@ -791,8 +1571,8 @@ function toggleThemeManual() {
   isCnyTheme = !isCnyTheme;
   playTone("target");
   applyThemeUI();
-  if (isPlaying && soundEnabled) startBgBeat(timeLeft <= 8);
-  showToast(isCnyTheme ? "🏮 已切換為【過年喜慶版】" : "🥬 已切換為【一般市集版】");
+  if (isPlaying && soundEnabled) startBgBeat(doubleRushActive);
+  showToast(isCnyTheme ? "🏮 已切換【過年版】！上方新增「🀄 生鮮麻將」可開桌！" : "🥬 已切換為【一般市集版】");
 }
 
 function getStageTitle(st) {
@@ -926,7 +1706,6 @@ function playShaker(vol = 0.09, dur = 0.04) {
   src.stop(t + dur + 0.01);
 }
 
-// 一般版早市五聲旋律 vs 過年版喜氣迎春五聲旋律
 const MARKET_MELODY = [
   523.25, 0, 659.25, 783.99, 659.25, 0, 587.33, 523.25,
   659.25, 0, 783.99, 880.00, 783.99, 0, 659.25, 587.33
@@ -1032,7 +1811,7 @@ function toggleSound() {
   if (soundEnabled) {
     ensureAudioReady();
     playTone("target");
-    if (isPlaying) startBgBeat(timeLeft <= 8);
+    if (isPlaying) startBgBeat(doubleRushActive);
   } else {
     stopBgBeat();
   }
@@ -1198,7 +1977,7 @@ window.addEventListener("pageshow", () => {
 });
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { stopBgBeat(); return; }
-  if (isPlaying && soundEnabled) startBgBeat(timeLeft <= 8);
+  if (isPlaying && soundEnabled) startBgBeat(doubleRushActive);
   if (document.getElementById("screenStart").classList.contains("active")) {
     if (isLiffReady) initFriendGate();
     else refreshStartScreenUI(false);
@@ -1218,6 +1997,7 @@ function backToGameHome() {
   clearAllGameTimers();
   isPlaying = false;
   document.getElementById("tabGameBtn").classList.add("active");
+  document.getElementById("tabMahjongBtn").classList.remove("active");
   document.getElementById("tabLedgerBtn").classList.remove("active");
   refreshStartScreenUI(false);
   showScreen("screenStart");
@@ -1228,11 +2008,15 @@ function switchMode(mode) {
   clearAllGameTimers();
   isPlaying = false;
   document.getElementById("tabGameBtn").classList.toggle("active", mode === "game");
+  document.getElementById("tabMahjongBtn").classList.toggle("active", mode === "mahjong");
   document.getElementById("tabLedgerBtn").classList.toggle("active", mode === "ledger");
 
   if (mode === "ledger") {
     renderLedgerUI();
     showScreen("screenLedger");
+  } else if (mode === "mahjong") {
+    initMahjongScreen();
+    showScreen("screenMahjong");
   } else {
     refreshStartScreenUI(false);
     showScreen("screenStart");
@@ -1248,7 +2032,7 @@ function showToast(msg) {
 }
 
 // =======================================================
-// 🧠 關卡進行：記憶清單 -> 挑菜九宮格 -> 隨機腦力題庫
+// 🧠 關卡進行：記憶清單 -> 九宮格（含急單 + 雙倍時段 + 魔法道具）
 // =======================================================
 function clearAllGameTimers() {
   stopBgBeat();
@@ -1258,6 +2042,10 @@ function clearAllGameTimers() {
   clearTimeout(peekTimer);
   clearTimeout(earlyClearTimer);
   clearTimeout(mathAdvanceTimer);
+  clearInterval(flipPeekTimer);
+  clearTimeout(flipMismatchTimer);
+  clearTimeout(mjTimer);
+  hidePromoPopupImmediate();
   document.querySelectorAll(".stall-cell").forEach(c => {
     if (c._hideTimer) clearTimeout(c._hideTimer);
     c.className = "stall-cell";
@@ -1284,6 +2072,9 @@ function startLevel(lvl) {
   activeCfg = STAGES[safeLvl - 1];
   score = 0; memoryBonusTotal = 0; speedBonusTotal = 0; mathBonusTotal = 0;
   combo = 0; isPlaying = false; isPeeking = false;
+  doubleRushActive = false;
+  rushOrder = null;
+  nextOrderInSec = 4;
   foundTargets = new Set();
 
   const goodPool = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
@@ -1292,7 +2083,7 @@ function startLevel(lvl) {
 
   document.getElementById("memoLevelPill").innerText = getStageTitle(activeCfg);
   document.getElementById("memoSubText").innerHTML =
-    `挑齊這 <b>${activeCfg.memoCount} 樣</b> 馬上過關進下一階段，剩餘秒數每秒再賺 <b>+5 元</b>！`;
+    `挑齊這 <b>${activeCfg.memoCount} 樣</b> 馬上過關進益智遊戲，剩餘秒數再賺 <b>+5 元</b>！`;
 
   const grid = document.getElementById("memoItemsGrid");
   grid.style.gridTemplateColumns = activeCfg.memoCount === 3 ? "repeat(3, 1fr)" : "repeat(2, 1fr)";
@@ -1329,19 +2120,49 @@ function skipMemoCountdown() {
   beginPickingPhase();
 }
 
+function updateOrderStripUI() {
+  const strip = document.getElementById("orderStrip");
+  if (!rushOrder) {
+    strip.className = "order-strip";
+    strip.innerHTML = doubleRushActive
+      ? "⚡ <b>黃金雙倍加碼中！</b>場上所有好貨分數 <b>× 2 倍</b>！"
+      : "📣 攤位熱賣中！小心待會鄰居媽媽會來喊急單喔～";
+    return;
+  }
+  strip.className = "order-strip active";
+  strip.innerHTML = `🗣️ <b>${rushOrder.customer}</b>急點【${rushOrder.item.emoji}${rushOrder.item.name}】剩 <b>${rushOrder.timeLeft}秒</b>（+${rushOrder.bonus}元）`;
+}
+
+function triggerCustomerOrder() {
+  if (!isPlaying || timeLeft <= 3) return;
+  const goodPool = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
+  const customers = ["鄰居陳媽媽", "巷口林阿姨", "樓上張婆婆", "團購主王媽", "美玲姐"];
+  const item = pickOne(goodPool);
+  const customer = pickOne(customers);
+  rushOrder = { customer, item, timeLeft: 6, bonus: 45 };
+  playTone("target");
+  updateOrderStripUI();
+  setTimeout(() => { if (isPlaying && rushOrder) spawnItem(false, true); }, 180);
+}
+
 function beginPickingPhase() {
   buildGrid();
   timeLeft = activeCfg.roundSeconds;
   beatStep = 0;
   isPlaying = true;
+  doubleRushActive = false;
+  rushOrder = null;
+  nextOrderInSec = 4;
 
   document.getElementById("gameLevelTitle").innerText = getStageTitle(activeCfg);
   document.getElementById("gameTargetGoal").innerText = `目標：${activeCfg.targetScore} 元`;
   document.getElementById("timeDisplay").classList.remove("urgent");
+  document.getElementById("stallGrid").classList.remove("double-rush");
   document.getElementById("commentBanner").innerText = isCnyTheme
     ? "🏮 開始辦年貨！快找出剛剛記住的食材！"
     : "開始！快找出剛剛記住的食材！";
 
+  updateOrderStripUI();
   renderMemorySlots(false);
   updateHud();
   showScreen("screenGame");
@@ -1355,25 +2176,48 @@ function beginPickingPhase() {
   countdownTimer = setInterval(() => {
     timeLeft--;
     updateHud();
-    if (timeLeft === 8) {
+
+    if (rushOrder) {
+      rushOrder.timeLeft--;
+      if (rushOrder.timeLeft <= 0) {
+        document.getElementById("commentBanner").innerText = `😅 ${rushOrder.customer}等太久先去別攤買了～`;
+        rushOrder = null;
+        nextOrderInSec = 4;
+      }
+      updateOrderStripUI();
+    } else if (timeLeft > 4) {
+      nextOrderInSec--;
+      if (nextOrderInSec <= 0) {
+        triggerCustomerOrder();
+      }
+    }
+
+    if (timeLeft <= 8 && !doubleRushActive) {
+      doubleRushActive = true;
       playTone("warning");
       startBgBeat(true);
-      document.getElementById("commentBanner").innerText = isCnyTheme
-        ? "🧨 最後 8 秒！開運紅包跟年貨大放送！"
-        : (activeCfg.level === 5 ? "🎟️ 最後 8 秒！團購折價券跟爆品大放送！" : "🔥 最後 8 秒！衝刺搶爆品！");
+      document.getElementById("stallGrid").classList.add("double-rush");
       document.getElementById("timeDisplay").classList.add("urgent");
+      document.getElementById("gameTargetGoal").innerHTML = `<span class="double-badge">⚡ 雙倍加碼 ×2</span>`;
+      document.getElementById("commentBanner").innerText = isCnyTheme
+        ? "🧨 黃金 ×2 加碼開始！紅包年貨通通雙倍算！"
+        : "🔥 黃金 ×2 加碼時段！所有好貨雙倍跳！";
+      updateOrderStripUI();
     } else if (timeLeft > 0 && timeLeft <= 3) {
       playTone("tick");
     }
+
     if (timeLeft <= 0) finishPickingPhase();
   }, 1000);
 
   gameLoopTimer = setInterval(() => {
     if (!isPlaying) return;
-    const forceTarget = foundTargets.size < memoryTargets.length && Math.random() < 0.42;
-    spawnItem(forceTarget);
-    if (timeLeft <= 8 && activeCfg.level >= 2 && Math.random() < 0.72) {
-      setTimeout(() => { if (isPlaying) spawnItem(false); }, 230);
+    const forceOrder = Boolean(rushOrder && Math.random() < 0.45);
+    const forceTarget = !forceOrder && foundTargets.size < memoryTargets.length && Math.random() < 0.42;
+    spawnItem(forceTarget, forceOrder);
+
+    if (doubleRushActive && Math.random() < 0.8) {
+      setTimeout(() => { if (isPlaying) spawnItem(false, false); }, 210);
     }
   }, activeCfg.spawnMs);
 }
@@ -1413,53 +2257,78 @@ function peekMemoryHint() {
   }, 1600);
 }
 
-function spawnItem(preferTarget = false) {
+function spawnItem(preferTarget = false, preferOrder = false) {
   const cells = Array.from(document.querySelectorAll(".stall-cell")).filter(c => c.dataset.active === "0");
   if (!cells.length) return;
 
   const cell = cells[Math.floor(Math.random() * cells.length)];
   const r = Math.random();
-  let kind = "good", itemData, isTarget = false;
+  let kind = "good", itemData, isTarget = false, isOrderItem = false, magicType = "";
 
   const goodPool = isCnyTheme ? ITEMS_GOOD_CNY : ITEMS_GOOD_NORMAL;
   const flashItem = isCnyTheme
-    ? { emoji: "🧧", name: "年貨爆品", pts: 40, msg: `🔥 搶到「${SITE_CONFIG.mallName}」年貨爆品！超省！` }
-    : { emoji: "🛒", name: "團購爆品", pts: 40, msg: `🔥 搶到「${SITE_CONFIG.mallName}」今日爆品！超省！` };
+    ? { emoji: "🧧", name: "限時年貨", pts: 40, msg: "🔥 搶到今日限時年貨爆品！超省！" }
+    : { emoji: "🛒", name: "限時爆品", pts: 40, msg: "🔥 搶到今日限時特價爆品！超省！" };
   const bonusItem = isCnyTheme
-    ? { emoji: "🧨", name: "開運紅包", pts: 55, msg: `🎉 搶到「${SITE_CONFIG.mallName}」新春加碼紅包！` }
-    : { emoji: "🎟️", name: "團購折價券", pts: 55, msg: `🎉 搶到「${SITE_CONFIG.mallName}」加碼折價券！` };
+    ? { emoji: "🧨", name: "開運紅包", pts: 55, msg: "🎉 搶到加碼開運紅包！" }
+    : { emoji: "🎟️", name: "加碼折價券", pts: 55, msg: "🎉 搶到加碼折價券！" };
 
   const unfound = memoryTargets.filter(t => !foundTargets.has(t.name));
-  const rushBonus = (timeLeft <= 8 && activeCfg.level === 5) ? 0.14 : 0;
+  const rushBonus = (doubleRushActive && activeCfg.level === 5) ? 0.14 : 0;
+  const magicRate = activeCfg.magicRate || 0.09;
 
-  if (preferTarget && unfound.length) {
+  if (preferOrder && rushOrder) {
+    itemData = rushOrder.item;
+    isOrderItem = true;
+    isTarget = memoryTargets.some(t => t.name === itemData.name);
+  } else if (preferTarget && unfound.length) {
     itemData = unfound[Math.floor(Math.random() * unfound.length)];
     isTarget = true;
-  } else if (r < activeCfg.bonusRate + rushBonus) {
+    isOrderItem = Boolean(rushOrder && rushOrder.item.name === itemData.name);
+  } else if (r < magicRate) {
+    kind = "magic";
+    if (Math.random() < 0.5) {
+      magicType = "sweep";
+      itemData = { emoji: "🧺", name: "一籃全收", pts: 20, msg: "🧺 神奇買菜籃！場上好菜通通掃進來！" };
+    } else {
+      magicType = "time";
+      itemData = { emoji: "⏰", name: "加時3秒", pts: 15, msg: "⏰ 搶到神秘沙漏！時間 +3 秒！" };
+    }
+  } else if (r < magicRate + activeCfg.bonusRate + rushBonus) {
     kind = "bonus"; itemData = bonusItem;
-  } else if (r < activeCfg.bonusRate + rushBonus + activeCfg.flashRate) {
+  } else if (r < magicRate + activeCfg.bonusRate + rushBonus + activeCfg.flashRate) {
     kind = "flash"; itemData = flashItem;
-  } else if (r < activeCfg.bonusRate + rushBonus + activeCfg.flashRate + activeCfg.badRate) {
+  } else if (r < magicRate + activeCfg.bonusRate + rushBonus + activeCfg.flashRate + activeCfg.badRate) {
     kind = "bad";
     const badPool = activeCfg.level === 1 ? ITEMS_BAD.slice(0, 2) : ITEMS_BAD;
     itemData = badPool[Math.floor(Math.random() * badPool.length)];
   } else {
     itemData = goodPool[Math.floor(Math.random() * goodPool.length)];
     isTarget = memoryTargets.some(t => t.name === itemData.name);
+    isOrderItem = Boolean(rushOrder && rushOrder.item.name === itemData.name);
   }
 
   let pts = (kind === "good" && isTarget) ? itemData.pts * 2 : itemData.pts;
-  const feverActive = activeCfg.level >= 4 && combo >= 5 && kind !== "bad";
-  if (feverActive) pts += 15;
+  const feverActive = (activeCfg.level >= 4 && combo >= 5) || (combo >= 6);
+  if (feverActive && kind !== "bad") pts += 15;
+  if (doubleRushActive && kind !== "bad") pts *= 2;
 
   cell.dataset.active = "1";
-  const clsSuffix = (kind === "good" && isTarget) ? "target" : kind;
+  cell.dataset.kind = kind;
+  cell.dataset.itemName = itemData.name;
+  cell.dataset.pts = String(pts);
+  cell.dataset.isTarget = isTarget ? "1" : "0";
+
+  const clsSuffix = isOrderItem ? "order" : ((kind === "good" && isTarget) ? "target" : kind);
   cell.className = `stall-cell has-${clsSuffix}`;
 
   const btn = document.createElement("button");
   btn.className = "item-btn";
-  const ptsCls = kind === "bonus" ? "pts-bonus" : (kind === "flash" ? "pts-flash" : (kind === "bad" ? "pts-bad" : "pts-good"));
-  const ptsText = pts > 0 ? (isTarget ? `2倍 +${pts}` : `+${pts}元`) : `${pts}元`;
+  const ptsCls = isOrderItem ? "pts-order"
+    : (kind === "magic" ? "pts-magic" : (kind === "bonus" ? "pts-bonus" : (kind === "flash" ? "pts-flash" : (kind === "bad" ? "pts-bad" : "pts-good"))));
+  const ptsText = kind === "magic"
+    ? (magicType === "time" ? "+3秒" : "全收!")
+    : (isOrderItem ? `急單 +${pts + (rushOrder ? rushOrder.bonus : 45)}` : (pts > 0 ? (doubleRushActive ? `×2 +${pts}` : (isTarget ? `2倍 +${pts}` : `+${pts}元`)) : `${pts}元`));
 
   btn.innerHTML = `
     <div class="item-emoji">${itemData.emoji}</div>
@@ -1472,15 +2341,84 @@ function spawnItem(preferTarget = false) {
     cell.dataset.active = "0";
     if (cell._hideTimer) clearTimeout(cell._hideTimer);
 
-    score = Math.max(0, score + pts);
+    let gainedPts = pts;
     let completedMemoryNow = false;
 
-    if (kind === "bad") {
+    const hitActiveOrder = Boolean(kind !== "bad" && rushOrder && rushOrder.item.name === itemData.name);
+    let orderBonusEarned = 0;
+    if (hitActiveOrder) {
+      orderBonusEarned = rushOrder.bonus;
+      gainedPts += orderBonusEarned;
+    }
+
+    if (kind === "magic") {
+      combo++;
+      score = Math.max(0, score + pts);
+      if (magicType === "time") {
+        timeLeft += 3;
+        playTone("bonus");
+        document.getElementById("commentBanner").innerText = itemData.msg;
+      } else {
+        let sweptPts = 0;
+        let sweptCount = 0;
+        document.querySelectorAll(".stall-cell").forEach(other => {
+          if (other === cell || other.dataset.active !== "1") return;
+          const oKind = other.dataset.kind;
+          if (oKind === "bad") return;
+          const oPts = Number(other.dataset.pts) || 15;
+          const oName = other.dataset.itemName;
+          const oIsTarget = other.dataset.isTarget === "1";
+
+          other.dataset.active = "0";
+          if (other._hideTimer) clearTimeout(other._hideTimer);
+          other.className = "stall-cell";
+          other.innerHTML = "";
+          sweptPts += oPts;
+          sweptCount++;
+
+          if (oIsTarget && !foundTargets.has(oName)) foundTargets.add(oName);
+          if (rushOrder && rushOrder.item.name === oName) {
+            score += rushOrder.bonus;
+            gainedPts += rushOrder.bonus;
+            rushOrder = null;
+            nextOrderInSec = 5;
+            updateOrderStripUI();
+          }
+          spawnFloatTip(other, `+${oPts}`, "#0284c7");
+        });
+        score += sweptPts;
+        gainedPts += sweptPts;
+        renderMemorySlots(isPeeking);
+        playTone("fever");
+        document.getElementById("commentBanner").innerText =
+          sweptCount > 0 ? `🧺 一籃全收掃進 ${sweptCount} 樣好貨 (+${gainedPts}元)！` : itemData.msg;
+
+        if (foundTargets.size === memoryTargets.length) {
+          completedMemoryNow = true;
+          memoryBonusTotal += 50;
+          const speedBonus = Math.max(0, timeLeft) * 5;
+          speedBonusTotal += speedBonus;
+          score += 50 + speedBonus;
+        }
+      }
+    } else if (kind === "bad") {
+      score = Math.max(0, score + pts);
       combo = 0;
       playTone("bad");
       document.getElementById("commentBanner").innerText = itemData.msg;
     } else {
+      score = Math.max(0, score + gainedPts);
       combo++;
+
+      if (hitActiveOrder) {
+        const cust = rushOrder.customer;
+        rushOrder = null;
+        nextOrderInSec = 4;
+        updateOrderStripUI();
+        playTone("bonus");
+        document.getElementById("commentBanner").innerText = `🙋 完成「${cust}」急單！額外賺 +${orderBonusEarned} 元！`;
+      }
+
       if (isTarget && !foundTargets.has(itemData.name)) {
         foundTargets.add(itemData.name);
         renderMemorySlots(isPeeking);
@@ -1492,26 +2430,31 @@ function spawnItem(preferTarget = false) {
           score += 50 + speedBonus;
           playTone("bonus");
           document.getElementById("commentBanner").innerText =
-            `🎉 清單全挑齊！省時獎勵 +${speedBonus} 元，直接進入下一階段！`;
-        } else {
+            `🎉 清單全挑齊！省時獎勵 +${speedBonus} 元，進入趣味益智關！`;
+        } else if (!hitActiveOrder) {
           playTone("target");
-          document.getElementById("commentBanner").innerText = `🎯 找到「${itemData.name}」！雙倍 +${pts} 元！`;
+          document.getElementById("commentBanner").innerText = `🎯 找到「${itemData.name}」！+${gainedPts} 元！`;
         }
-      } else {
-        if (activeCfg.level >= 4 && combo === 5) playTone("fever");
+      } else if (!hitActiveOrder) {
+        if ((activeCfg.level >= 4 && combo === 5) || combo === 6) playTone("fever");
         else if (kind === "bonus" || kind === "flash") playTone("bonus");
         else playComboNote(combo);
 
-        document.getElementById("commentBanner").innerText =
-          (activeCfg.level >= 4 && combo >= 5)
-            ? `🔥 ${combo} 連擊黃金時刻！每樣加碼 +15 元！`
-            : (combo >= 3 && kind === "good" ? `👏 連續挑對 ${combo} 樣，媽媽好眼力！` : itemData.msg);
+        document.getElementById("commentBanner").innerText = doubleRushActive
+          ? `⚡ 黃金雙倍 +${gainedPts} 元！快繼續搶！`
+          : (feverActive
+              ? `🔥 ${combo} 連擊黃金時刻！每樣加碼 +15 元！`
+              : (combo >= 3 && kind === "good" ? `👏 連續挑對 ${combo} 樣，媽媽好眼力！` : itemData.msg));
       }
     }
 
     cell.className = "stall-cell";
     cell.innerHTML = "";
-    spawnFloatTip(cell, pts > 0 ? `+${pts}` : `${pts}`, kind === "bad" ? "#d50000" : "#06c755");
+    spawnFloatTip(
+      cell,
+      kind === "magic" ? (magicType === "time" ? "+3秒" : `+${gainedPts}`) : (gainedPts > 0 ? `+${gainedPts}` : `${gainedPts}`),
+      kind === "bad" ? "#d50000" : (hitActiveOrder ? "#f43f5e" : (kind === "magic" ? "#0284c7" : "#06c755"))
+    );
     updateHud();
 
     if (completedMemoryNow) {
@@ -1525,7 +2468,9 @@ function spawnItem(preferTarget = false) {
   cell.innerHTML = "";
   cell.appendChild(btn);
 
-  const stay = (kind === "bonus" || kind === "flash") ? Math.max(1150, activeCfg.stayMs - 300) : activeCfg.stayMs;
+  const stay = (isOrderItem || kind === "bonus" || kind === "flash" || kind === "magic")
+    ? Math.max(1250, activeCfg.stayMs - 200)
+    : activeCfg.stayMs;
   cell._hideTimer = setTimeout(() => {
     if (cell.dataset.active === "1") {
       cell.dataset.active = "0";
@@ -1539,7 +2484,7 @@ function spawnFloatTip(cell, text, color) {
   const tip = document.createElement("div");
   tip.className = "float-tip";
   tip.style.color = color;
-  tip.innerText = text + "元";
+  tip.innerText = (text.includes("秒")) ? text : text + "元";
   cell.appendChild(tip);
   setTimeout(() => tip.remove(), 650);
 }
@@ -1550,14 +2495,14 @@ function updateHud() {
 }
 
 // =======================================================
-// 🧮 多組隨機＋防重複腦力題庫（置入「生鮮美食團購商城」）
+// 🎲 6 大多元互動益智關引擎（超市同金額不同折扣 PK + 正中央彈跳置入）
 // =======================================================
 function finishPickingPhase() {
   isPlaying = false;
   clearAllGameTimers();
-  mathQuestions = generateMarketBrainQuestions(activeCfg.level, activeCfg.mathCount);
+  puzzleQueue = buildPuzzleQueue(activeCfg.level, activeCfg.mathCount);
   mathIndex = 0;
-  showMathQuestion();
+  renderCurrentPuzzle();
   showScreen("screenMath");
 }
 
@@ -1565,291 +2510,677 @@ function pickOne(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-function generateMarketBrainQuestions(lvl, count) {
-  const mall = `<span class="mall-hi">${escHtml(SITE_CONFIG.mallName)}</span>`;
-  const mallRaw = SITE_CONFIG.mallName;
+function buildPuzzleQueue(lvl, count) {
+  const otherTypes = ["recipe_cook", "basket_exact", "receipt_check", "memory_flip", "market_quiz"]
+    .sort(() => Math.random() - 0.5);
 
-  const poolByType = {
-    // 類型1：多組隨機買菜組合（隨機替換不同食材組與單價）
-    combo: () => {
-      const sets = [
-        { n1: "高麗菜 1 顆", p1: [35, 45, 55, 65], q1: 2, n2: "甜玉米 3 支", p2: [40, 50, 60], m2: 2, q2Label: "6 支玉米" },
-        { n1: "牛番茄 1 袋", p1: [45, 55, 65], q1: 2, n2: "新鮮雞蛋 1 盒", p2: [55, 65, 75], m2: 2, q2Label: "2 盒雞蛋" },
-        { n1: "手工水餃 1 包", p1: [95, 110, 125], q1: 2, n2: "貢丸 1 斤", p2: [110, 120, 130], m2: 1, q2Label: "1 斤貢丸" },
-        { n1: "有機青菜 1 把", p1: [25, 30, 35], q1: 3, n2: "板豆腐 1 盒", p2: [20, 25, 30], m2: 2, q2Label: "2 盒豆腐" }
-      ];
-      const s = pickOne(sets);
-      const v1 = pickOne(s.p1);
-      const v2 = pickOne(s.p2);
-      const ans = v1 * s.q1 + v2 * s.m2;
-      return {
-        tag: "🛒 買菜組合計算",
-        text: `${s.n1} <b>${v1} 元</b>、${s.n2} <b>${v2} 元</b>，媽媽買了 <b>${s.q1} 份 ${s.n1.split(" ")[0]}</b> 和 <b>${s.q2Label}</b>，一共多少元？`,
-        ans, trap: v1 + v2 * s.m2,
-        explain: `${s.q1}份 ${v1 * s.q1} 元 ＋ ${s.q2Label} ${v2 * s.m2} 元 ＝ ${ans} 元`
-      };
-    },
+  const selectedTypes = ["compare_vs", ...otherTypes.slice(0, Math.max(1, count - 1))];
+  return selectedTypes.sort(() => Math.random() - 0.5).map(t => createPuzzleData(t, lvl));
+}
 
-    // 類型2：多組隨機斤兩換算（半斤／1斤半／2斤組）
-    jinLiang: () => {
-      const mode = Math.floor(Math.random() * 3);
-      if (mode === 0) {
-        const items = ["現撈鮭魚", "鮮甜大白蝦", "透抽花枝", "台灣松阪豬"];
-        const vegs = ["青蔥", "九層塔", "蒜頭", "嫩薑"];
-        const p = pickOne([240, 280, 320, 360]);
-        const veg = pickOne([35, 45, 55]);
-        const ans = p / 2 + veg;
-        return {
-          tag: "⚖️ 斤兩換算題",
-          text: `${pickOne(items)} <b>1 斤 ${p} 元</b>，買了 <b>半斤</b> 再加 1 把 <b>${veg} 元</b> 的${pickOne(vegs)}，總共要付多少元？`,
-          ans, trap: p + veg,
-          explain: `半斤是 ${p} ÷ 2 ＝ ${p / 2} 元，再加 ${veg} 元 ＝ ${ans} 元`
-        };
+function createPuzzleData(type, lvl) {
+  if (type === "compare_vs") {
+    const normalBank = [
+      {
+        id: "v_plus1", emoji: "🦐", item: "冷凍鮮甜白蝦", qty: 2, unit: "盒", unitPrice: 200,
+        aPromo: "加 1 元多 1 盒", aTotal: 201,
+        bPromo: "2 盒打 55 折", bTotal: 220,
+        tip: "「加 1 元多 1 件」幾乎等於對半 5 折 ($201)，比「2 件 55 折」($220) 更便宜！"
+      },
+      {
+        id: "v_thousand", emoji: "🥩", item: "採買生鮮肉品組", qty: 1, unit: "組", unitPrice: 1200,
+        aPromo: "滿千折百（折$100）", aTotal: 1100,
+        bPromo: "全組直接打 9 折", bTotal: 1080,
+        tip: "超過 1000 元時，「滿千折百」只扣 $100，直接「打 9 折」現省 $120 更划算！"
+      },
+      {
+        id: "v_one10off", emoji: "🥛", item: "家庭號鮮奶", qty: 2, unit: "瓶", unitPrice: 100,
+        aPromo: "第 2 瓶 1 折", aTotal: 110,
+        bPromo: "2 瓶打 6 折", bTotal: 120,
+        tip: "「第 2 件 1 折」等於兩件 55 折 ($110)，比「2 件 6 折」($120) 省更多！"
+      },
+      {
+        id: "v_half", emoji: "🐟", item: "挪威厚切鮭魚", qty: 2, unit: "片", unitPrice: 200,
+        aPromo: "第 2 片半價", aTotal: 300,
+        bPromo: "2 片打 7 折", bTotal: 280,
+        tip: "「第 2 件半價」等於打 75 折，直接「打 7 折」更便宜！"
+      },
+      {
+        id: "v_buy2get1", emoji: "🥟", item: "冷凍手工水餃", qty: 3, unit: "包", unitPrice: 120,
+        aPromo: "買 2 送 1", aTotal: 240,
+        bPromo: "3 包打 7 折", bTotal: 252,
+        tip: "「買 2 送 1」大約等於打 67 折，比「打 7 折」還省喔！"
+      },
+      {
+        id: "v_buy3get1", emoji: "🥓", item: "精選五花肉片", qty: 4, unit: "盒", unitPrice: 150,
+        aPromo: "買 3 送 1", aTotal: 450,
+        bPromo: "4 盒打 7 折", bTotal: 420,
+        tip: "「買 3 送 1」等於打 75 折，看到「打 7 折」就直接拿 7 折！"
+      },
+      {
+        id: "v_60off", emoji: "🍗", item: "去骨雞腿排", qty: 2, unit: "包", unitPrice: 150,
+        aPromo: "第 2 包 6 折", aTotal: 240,
+        bPromo: "2 包現折 $70", bTotal: 230,
+        tip: "「第 2 件 6 折」其實等於兩件打 8 折（只省 $60），「現折 $70」比較划算！"
+      },
+      {
+        id: "v_coupon", emoji: "🧻", item: "抽取式衛生紙", qty: 2, unit: "串", unitPrice: 200,
+        aPromo: "2 串 8 折再折 $30", aTotal: 290,
+        bPromo: "2 串直接打 75 折", bTotal: 300,
+        tip: "8 折 ($320) 再扣折價券 $30 ＝ $290，比直接打 75 折 ($300) 省！"
       }
-      if (mode === 1) {
-        const meats = ["黑豬梅花肉", "去骨雞腿肉", "特選五花肉", "頂級牛腱"];
-        const p = pickOne([160, 180, 220, 240, 260]);
-        const ans = p * 1.5;
-        return {
-          tag: "⚖️ 斤兩換算題",
-          text: `${pickOne(meats)} <b>1 斤 ${p} 元</b>，老闆切了 <b>1 斤又 8 兩（1 斤半）</b>，一共多少元？`,
-          ans, trap: p + 80,
-          explain: `1 斤 ${p} 元 ＋ 半斤 ${p / 2} 元 ＝ ${ans} 元`
-        };
-      }
-      const p = pickOne([120, 140, 160, 200]);
-      const cnt = pickOne([2, 3]);
-      const veg = pickOne([20, 30, 40]);
-      const ans = (p / 2) * cnt + veg;
-      return {
-        tag: "⚖️ 斤兩換算題",
-        text: `蛤蜊 <b>1 斤 ${p} 元</b>，買了 <b>${cnt} 份半斤裝</b> 再加 1 份 <b>${veg} 元</b>絲瓜，共要多少元？`,
-        ans, trap: p * cnt + veg,
-        explain: `每半斤 ${p / 2} 元 × ${cnt} ＝ ${(p / 2) * cnt} 元，再加 ${veg} 元 ＝ ${ans} 元`
-      };
-    },
-
-    // 類型3：🔥 多組隨機團購商城比價題（含過年年貨題＋不重複抽取）
-    compare: () => {
-      const normalBank = [
-        {
-          id: "c_shrimp",
-          text: `【哪攤較划算】買 2 盒鮮甜大白蝦：<br>A 傳統早市：1 盒 240 元（買 2 盒）<br>B ${mall}：2 盒組特價 <b>410 元</b>，好友券再折 <b>30 元</b><br>選<b>比較便宜</b>那邊只要多少元？`,
-          ans: 380, trap: 480,
-          explain: `早市 480 元 vs ${mallRaw} 410－30 ＝ 380 元，在「${mallRaw}」買現省 100 元！`
-        },
-        {
-          id: "c_salmon",
-          text: `【哪攤較划算】買 2 片厚切鮭魚：<br>A ${mall}：1 片 150 元「<b>第 2 片半價</b>」<br>B 一般量販店：2 片合購特價 <b>260 元</b><br>選<b>比較划算</b>那邊共要多少元？`,
-          ans: 225, trap: 260,
-          explain: `${mallRaw} 150＋75 ＝ 225 元，比量販店 260 元現省 35 元！`
-        },
-        {
-          id: "c_dumpling",
-          text: `【哪攤較划算】買 2 包手工高麗菜水餃：<br>A 一般超市：1 包 135 元「<b>第 2 包 8 折</b>」<br>B ${mall}：2 包團購價 <b>215 元</b><br>選<b>比較便宜</b>那家只要多少元？`,
-          ans: 215, trap: 243,
-          explain: `超市 135＋108 ＝ 243 元，「${mallRaw}」2 包只要 215 元更划算！`
-        },
-        {
-          id: "c_mango",
-          text: `【哪攤較划算】買 3 斤產地愛文芒果：<br>A ${mall}：3 斤箱裝 <b>240 元</b>，領券再折 <b>20 元</b><br>B 路邊攤販：1 斤 85 元（買 3 斤）<br>選<b>比較便宜</b>那邊只要多少元？`,
-          ans: 220, trap: 255,
-          explain: `${mallRaw} 240－20 ＝ 220 元，比路邊攤 255 元省 35 元！`
-        },
-        {
-          id: "c_pork",
-          text: `【哪攤較划算】買 2 斤台灣梅花豬：<br>A 傳統肉攤：1 斤 190 元（買 2 斤）<br>B ${mall}：2 斤家庭組 <b>350 元再打 9 折</b><br>選<b>比較省</b>那邊總共多少元？`,
-          ans: 315, trap: 380,
-          explain: `傳統肉攤 380 元 vs ${mallRaw} 350×0.9 ＝ 315 元，現省 65 元！`
-        },
-        {
-          id: "c_steak",
-          text: `【哪攤較划算】買 3 盒特選骰子牛：<br>A ${mall}：1 盒 180 元「<b>買 2 送 1</b>」<br>B 連鎖超市：1 盒 140 元（買 3 盒）<br>選<b>比較便宜</b>那邊共幾元？`,
-          ans: 360, trap: 420,
-          explain: `${mallRaw} 買 2 送 1 ＝ 180×2 ＝ 360 元，比超市 420 元現省 60 元！`
-        },
-        {
-          id: "c_chicken",
-          text: `【哪攤較划算】買 4 包滴雞精禮盒：<br>A 藥妝門市：1 包 130 元（買 4 包）<br>B ${mall}：4 包組合 <b>480 元再折 50 元</b><br>選<b>比較省</b>那邊只要幾元？`,
-          ans: 430, trap: 520,
-          explain: `門市 520 元 vs ${mallRaw} 480－50 ＝ 430 元，現省 90 元！`
-        }
-      ];
-
-      const cnyBank = [
-        {
-          id: "cny_ftq",
-          text: `【年貨比價】買 2 盅干貝佛跳牆：<br>A 傳統年貨街：1 盅 590 元（買 2 盅）<br>B ${mall}：2 盅團圓組 <b>1080 元再折 100 元</b><br>選<b>比較便宜</b>那邊只要多少元？`,
-          ans: 980, trap: 1180,
-          explain: `年貨街 1180 元 vs ${mallRaw} 1080－100 ＝ 980 元，現省 200 元！`
-        },
-        {
-          id: "cny_scallop",
-          text: `【年貨比價】買 2 盒日本生食干貝：<br>A ${mall}：1 盒 460 元「<b>第 2 盒半價</b>」<br>B 百貨超市：2 盒新春特價 <b>780 元</b><br>選<b>比較划算</b>那邊要付幾元？`,
-          ans: 690, trap: 780,
-          explain: `${mallRaw} 460＋230 ＝ 690 元，比百貨省了 90 元！`
-        },
-        {
-          id: "cny_sausage",
-          text: `【年貨比價】買 3 包古早味香腸：<br>A 一般賣場：1 包 165 元（買 3 包）<br>B ${mall}：1 包 210 元「<b>買 2 送 1</b>」<br>選<b>比較便宜</b>那家共幾元？`,
-          ans: 420, trap: 495,
-          explain: `${mallRaw} 買 2 送 1 ＝ 210×2 ＝ 420 元，比賣場 495 元省 75 元！`
-        }
-      ];
-
-      const bank = isCnyTheme ? [...cnyBank, ...normalBank] : normalBank;
-      let candidates = bank.filter(b => !recentCompareIds.includes(b.id));
-      if (!candidates.length) {
-        recentCompareIds = [];
-        candidates = bank;
-      }
-      const item = pickOne(candidates);
-      recentCompareIds.push(item.id);
-      if (recentCompareIds.length > 5) recentCompareIds.shift();
-
-      return { tag: isCnyTheme ? "🏮 年貨團購比價" : "🆚 團購比價挑戰", text: item.text, ans: item.ans, trap: item.trap, explain: item.explain };
-    },
-
-    // 類型4：動態隨機湊零錢找整數
-    smartChange: () => {
-      const pay = pickOne([500, 1000]);
-      const tens = pay === 500 ? pickOne([2, 3, 4]) : pickOne([6, 7, 8]);
-      const ones = pickOne([12, 14, 18, 24, 26, 35, 38, 45]);
-      const cost = tens * 100 + ones;
-      const ans = (pay + ones) - cost;
-      const scene = isCnyTheme
-        ? pickOne(["採購年貨禮盒", "買圍爐生鮮", "挑年菜乾貨"])
-        : pickOne(["菜市場買菜", "買新鮮魚肉", "挑選當季水果"]);
-      return {
-        tag: "🪙 湊零錢找整數",
-        text: `${scene}總共 <b>${cost} 元</b>，媽媽拿出 <b>${pay} 元</b> 並多給 <b>${ones} 元零錢</b>，老闆應找回多少整數？`,
-        ans, trap: pay - cost,
-        explain: `共付 ${pay + ones} 元 － ${cost} 元 ＝ 找回 ${ans} 元`
-      };
-    },
-
-    // 類型5：多組隨機團購商城折扣／滿額折
-    discount: () => {
-      if (Math.random() < 0.5) {
-        const cases = [
-          { item: "海鮮拼盤", orig: 400, rate: 0.85, label: "85 折", coupon: 30 },
-          { item: "干貝烏魚子組", orig: 800, rate: 0.85, label: "85 折", coupon: 60 },
-          { item: "嚴選牛排組", orig: 600, rate: 0.85, label: "85 折", coupon: 50 },
-          { item: "產地鮮果禮盒", orig: 500, rate: 0.8,  label: "8 折",  coupon: 40 },
-          { item: "海陸火鍋組", orig: 480, rate: 0.85, label: "85 折", coupon: 28 }
-        ];
-        const c = pickOne(cases);
-        const ans = Math.round(c.orig * c.rate) - c.coupon;
-        return {
-          tag: "🎟️ 團購折上折",
-          text: `${mall}${c.item}原價 <b>${c.orig} 元</b>，團購價打 <b>${c.label}</b>，再折好友券 <b>${c.coupon} 元</b>，實付多少元？`,
-          ans, trap: Math.round(c.orig * c.rate),
-          explain: `${c.orig} × ${c.rate} ＝ ${Math.round(c.orig * c.rate)} 元，再減 ${c.coupon} ＝ ${ans} 元`
-        };
-      }
-      const cases = [
-        { n1: "雪花牛排", s: 180, n2: "手工水餃", d: 170 },
-        { n1: "挪威鯖魚", s: 210, n2: "花枝丸", d: 140 },
-        { n1: "無骨雞腿排", s: 195, n2: "海鮮煎餅", d: 155 },
-        { n1: "鮮甜白蝦", s: 225, n2: "手工貢丸", d: 135 }
-      ];
-      const c = pickOne(cases);
-      const raw = c.s * 2 + c.d;
-      const ans = raw - 60;
-      return {
-        tag: "🛒 團購滿額折抵",
-        text: `${mall}「<b>滿 500 折 60</b>」！買了 <b>2 盒 ${c.s} 元</b>${c.n1}和 <b>1 包 ${c.d} 元</b>${c.n2}，折抵後實付多少元？`,
-        ans, trap: raw,
-        explain: `原總價 ${c.s * 2}＋${c.d} ＝ ${raw} 元，滿500折60 ＝ ${ans} 元`
-      };
-    }
-  };
-
-  // 每關也加入隨機變化，確保每次進同一關都有不同驚喜
-  let generators = [];
-  if (lvl === 1) {
-    generators = [pickOne([poolByType.combo, poolByType.smartChange]), poolByType.compare];
-  } else if (lvl === 2) {
-    generators = [pickOne([poolByType.jinLiang, poolByType.combo]), poolByType.compare];
-  } else if (lvl === 3) {
-    generators = [poolByType.compare, pickOne([poolByType.smartChange, poolByType.jinLiang])];
-  } else if (lvl === 4) {
-    generators = [pickOne([poolByType.discount, poolByType.smartChange]), poolByType.compare];
-  } else {
-    generators = [
-      poolByType.jinLiang,
-      poolByType.compare,
-      pickOne([poolByType.discount, poolByType.smartChange])
     ];
+    const cnyBank = [
+      {
+        id: "vc_ftq", emoji: "🍲", item: "干貝佛跳牆", qty: 3, unit: "盅", unitPrice: 500,
+        aPromo: "買 2 送 1", aTotal: 1000,
+        bPromo: "3 盅打 7 折", bTotal: 1050,
+        tip: "「買 2 送 1」約等於打 67 折，比「打 7 折」更省荷包！"
+      },
+      {
+        id: "vc_scallop", emoji: "🦪", item: "日本生食干貝", qty: 2, unit: "盒", unitPrice: 400,
+        aPromo: "加 1 元多 1 盒", aTotal: 401,
+        bPromo: "2 盒打 55 折", bTotal: 440,
+        tip: "「加 1 元多 1 件」幾乎對半 5 折 ($401)，比「打 55 折」($440) 超值太多！"
+      },
+      {
+        id: "vc_hamper", emoji: "🎁", item: "新春年菜禮盒", qty: 1, unit: "組", unitPrice: 1500,
+        aPromo: "滿千折百（折$100）", aTotal: 1400,
+        bPromo: "全組直接打 9 折", bTotal: 1350,
+        tip: "買到 $1500 時，「滿千折百」只少 $100，「全組 9 折」直接少 $150 最省！"
+      },
+      {
+        id: "vc_sausage", emoji: "🍖", item: "古早味香腸", qty: 4, unit: "包", unitPrice: 150,
+        aPromo: "買 3 送 1", aTotal: 450,
+        bPromo: "4 包現折 $180", bTotal: 420,
+        tip: "「買 3 送 1」只折 1 包 ($150)，直接「現折 $180」比較便宜！"
+      }
+    ];
+
+    const bank = isCnyTheme ? [...cnyBank, ...normalBank] : normalBank;
+    let candidates = bank.filter(b => !recentCompareIds.includes(b.id));
+    if (!candidates.length) { recentCompareIds = []; candidates = bank; }
+    const pick = pickOne(candidates);
+    recentCompareIds.push(pick.id);
+    if (recentCompareIds.length > 6) recentCompareIds.shift();
+
+    const origTotal = pick.unitPrice * pick.qty;
+    const baseSub = pick.qty === 1
+      ? `原價 1${pick.unit} $${pick.unitPrice}`
+      : `1${pick.unit} $${pick.unitPrice}（${pick.qty}${pick.unit}原價 $${origTotal}）`;
+    const opt1 = { promo: pick.aPromo, total: pick.aTotal, baseSub };
+    const opt2 = { promo: pick.bPromo, total: pick.bTotal, baseSub };
+    const swap = Math.random() < 0.5;
+    const leftOpt = swap ? opt2 : opt1;
+    const rightOpt = swap ? opt1 : opt2;
+    const cards = [
+      { label: "🅰️ 優惠 A", ...leftOpt },
+      { label: "🅱️ 優惠 B", ...rightOpt }
+    ];
+    return {
+      type: "compare_vs",
+      tag: "🆚 超市優惠比價 PK 台",
+      emoji: pick.emoji,
+      item: pick.item,
+      qty: pick.qty,
+      unit: pick.unit,
+      unitPrice: pick.unitPrice,
+      origTotal,
+      tip: pick.tip,
+      cards
+    };
   }
 
-  return generators.slice(0, count).sort(() => Math.random() - 0.5).map(fn => fn());
-}
+  if (type === "recipe_cook") {
+    const normalRecipes = [
+      { id: "r1", ings: ["🍅 牛番茄", "🥚 土雞蛋"], ans: { e: "🍳", n: "番茄炒蛋" }, wrongs: [{ e: "🍲", n: "麻油雞" }, { e: "🥗", n: "涼拌小黃瓜" }, { e: "🥟", n: "玉米濃湯" }] },
+      { id: "r2", ings: ["🌽 甜玉米", "🥕 紅蘿蔔", "🍖 豬排骨"], ans: { e: "🍲", n: "玉米排骨湯" }, wrongs: [{ e: "🍳", n: "菜脯蛋" }, { e: "🍝", n: "炒米粉" }, { e: "🐟", n: "清蒸鱸魚" }] },
+      { id: "r3", ings: ["🍍 鳳梨", "🦐 新鮮蝦仁"], ans: { e: "🍤", n: "鳳梨蝦球" }, wrongs: [{ e: "🍖", n: "紅燒肉" }, { e: "🍲", n: "酸菜白肉鍋" }, { e: "🥬", n: "炒高麗菜" }] },
+      { id: "r4", ings: ["🌿 九層塔", "🍆 紫茄子"], ans: { e: "🍆", n: "塔香茄子" }, wrongs: [{ e: "🍲", n: "薑母鴨" }, { e: "🥚", n: "蒸蛋" }, { e: "🐟", n: "紅燒魚" }] },
+      { id: "r5", ings: ["🐟 鮮魚塊", "🥣 味噌", "🧈 板豆腐"], ans: { e: "🍲", n: "味噌鮮魚湯" }, wrongs: [{ e: "🍛", n: "咖哩雞" }, { e: "🥩", n: "滷牛腱" }, { e: "🥬", n: "蒜炒空心菜" }] },
+      { id: "r6", ings: ["🦪 鮮蚵", "🥬 小白菜", "🥚 雞蛋"], ans: { e: "🥞", n: "台式蚵仔煎" }, wrongs: [{ e: "🍲", n: "羊肉爐" }, { e: "🍗", n: "三杯雞" }, { e: "🥟", n: "紅油抄手" }] }
+    ];
+    const cnyRecipes = [
+      { id: "rc1", ings: ["🥬 蒜苗", "🥓 臘肉"], ans: { e: "🥓", n: "蒜苗炒臘肉" }, wrongs: [{ e: "🍲", n: "四神湯" }, { e: "🍤", n: "鳳梨蝦球" }, { e: "🥚", n: "番茄炒蛋" }] },
+      { id: "rc2", ings: ["🦪 乾干貝", "🐷 豬腳", "🌰 栗子"], ans: { e: "🍲", n: "富貴佛跳牆" }, wrongs: [{ e: "🥬", n: "燙青菜" }, { e: "🍳", n: "蔥花蛋" }, { e: "🍝", n: "炒麵" }] },
+      { id: "rc3", ings: ["🥬 大白菜", "🍖 紅燒肉丸"], ans: { e: "🥘", n: "紅燒獅子頭" }, wrongs: [{ e: "🐟", n: "煎白帶魚" }, { e: "🥞", n: "蘿蔔糕" }, { e: "🥗", n: "和風沙拉" }] }
+    ];
+    const bank = isCnyTheme ? [...cnyRecipes, ...normalRecipes] : normalRecipes;
+    let candidates = bank.filter(r => !recentRecipeIds.includes(r.id));
+    if (!candidates.length) { recentRecipeIds = []; candidates = bank; }
+    const pick = pickOne(candidates);
+    recentRecipeIds.push(pick.id);
+    if (recentRecipeIds.length > 5) recentRecipeIds.shift();
 
-function buildOptions(q) {
-  const set = new Set([q.ans]);
-  if (q.trap && q.trap > 0 && q.trap !== q.ans) set.add(q.trap);
-  const offsets = [-15, -10, -5, 5, 10, 15, 20, -20, 30];
-  while (set.size < 4) {
-    const candidate = q.ans + offsets[Math.floor(Math.random() * offsets.length)];
-    if (candidate > 0) set.add(candidate);
+    const options = [{ ...pick.ans, isRight: true }, ...pick.wrongs.map(w => ({ ...w, isRight: false }))]
+      .sort(() => Math.random() - 0.5);
+    return { type: "recipe_cook", tag: "🍳 媽媽廚房配對", ings: pick.ings, ansName: pick.ans.n, options };
   }
-  return Array.from(set).sort(() => Math.random() - 0.5);
+
+  if (type === "basket_exact") {
+    const goods = isCnyTheme
+      ? [
+          { e: "🍊", n: "大吉柑", p: 35 }, { e: "🥟", n: "金元寶", p: 45 },
+          { e: "🥬", n: "長年菜", p: 25 }, { e: "🍖", n: "香腸", p: 65 },
+          { e: "🐟", n: "鮮魚", p: 80 },   { e: "🍬", n: "牛軋糖", p: 50 },
+          { e: "🍄", n: "香菇", p: 40 },   { e: "🦐", n: "明蝦", p: 95 }
+        ]
+      : [
+          { e: "🥬", n: "高麗菜", p: 35 }, { e: "🍅", n: "牛番茄", p: 45 },
+          { e: "🌽", n: "甜玉米", p: 25 }, { e: "🥚", n: "雞蛋", p: 55 },
+          { e: "🐟", n: "鮮魚", p: 80 },   { e: "🥩", n: "梅花肉", p: 65 },
+          { e: "🥕", n: "紅蘿蔔", p: 20 }, { e: "🦐", n: "白蝦", p: 90 }
+        ];
+    const pool = [...goods].sort(() => Math.random() - 0.5).slice(0, 6);
+    const pickCount = lvl >= 3 ? 3 : 2;
+    const solutionIndices = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5).slice(0, pickCount);
+    const target = solutionIndices.reduce((s, idx) => s + pool[idx].p, 0);
+    return { type: "basket_exact", tag: "🧺 湊剛剛好買菜籃", target, items: pool, solutionIndices };
+  }
+
+  if (type === "receipt_check") {
+    const names = isCnyTheme
+      ? [["🥬", "長年菜"], ["🐟", "黃金鯧"], ["🍖", "臘肉香腸"], ["🍊", "吉利桶柑"], ["🍄", "乾香菇"]]
+      : [["🥬", "高麗菜"], ["🐟", "現撈鮮魚"], ["🥚", "土雞蛋"], ["🥩", "梅花肉"], ["🌽", "甜玉米"]];
+    const picked = [...names].sort(() => Math.random() - 0.5).slice(0, 3);
+    const rows = picked.map(([e, n]) => ({
+      e, n, p: pickOne([25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 110, 120])
+    }));
+    const realSum = rows.reduce((s, r) => s + r.p, 0);
+    const mode = pickOne(["over", "exact", "under"]);
+    const diff = mode === "exact" ? 0 : (mode === "over" ? pickOne([10, 20, 30]) : -pickOne([10, 20]));
+    return {
+      type: "receipt_check",
+      tag: "🧾 抓包！老闆有沒有算錯？",
+      rows,
+      realSum,
+      bossTotal: realSum + diff,
+      answerMode: mode
+    };
+  }
+
+  if (type === "memory_flip") {
+    const pool = isCnyTheme
+      ? [["🧧", "紅包"], ["🍲", "佛跳牆"], ["🍊", "大吉柑"], ["🥟", "金元寶"], ["🐟", "年年有餘"]]
+      : [["🥬", "高麗菜"], ["🍅", "牛番茄"], ["🦐", "大白蝦"], ["🐟", "現撈魚"], ["🌽", "甜玉米"]];
+    const chosen = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+    const cards = [...chosen, ...chosen]
+      .map(([e, n], idx) => ({ id: idx, pairKey: n, e, n }))
+      .sort(() => Math.random() - 0.5);
+    return { type: "memory_flip", tag: "🃏 買菜記憶翻翻樂", cards };
+  }
+
+  // market_quiz
+  const quizNormal = [
+    { id: "q1", text: "挑鮮魚時，魚眼「清澈透亮」、魚鰓鮮紅才新鮮！", ans: true, exp: "沒錯！眼珠混濁代表放比較久囉！" },
+    { id: "q2", text: "同體積的高麗菜，拿起來「越輕」代表裡面越飽滿扎實！", ans: false, exp: "相反喔！挑高麗菜要選「沉甸甸」的才清脆多汁！" },
+    { id: "q3", text: "買商品看到「買 2 送 1」，大約等於打 67 折！", ans: true, exp: "沒錯！付 2 份錢拿 3 份，2 ÷ 3 ≈ 0.67 折超划算！" },
+    { id: "q4", text: "挑選紅蘿蔔時，表皮「越光滑無鬚根、拿起來有重量」較甜！", ans: true, exp: "沒錯！有太多鬚根的通常偏老或纖維粗。" },
+    { id: "q5", text: "雞蛋表面洗得越光滑發亮，代表在常溫下可以放越久！", ans: false, exp: "洗選蛋保護膜洗掉了，買回家記得要冰冰箱喔！" }
+  ];
+  const quizCny = [
+    { id: "qc1", text: "除夕圍爐吃「長年菜（芥菜）」，象徵長命百歲、苦盡甘來！", ans: true, exp: "沒錯！整株不切斷咬著吃最吉祥！" },
+    { id: "qc2", text: "過年拜拜或吃年夜飯，魚要留一點不能全吃完，象徵「年年有餘」！", ans: true, exp: "答對了！留頭留尾代表年年有餘！" },
+    { id: "qc3", text: "送給長輩的伴手禮盒，選「4 樣單數」比雙數更討喜！", ans: false, exp: "傳統習俗「好事成雙」，送禮盒盡量選雙數避開 4 喔！" }
+  ];
+  const bank = isCnyTheme ? [...quizCny, ...quizNormal] : quizNormal;
+  let candidates = bank.filter(q => !recentQuizIds.includes(q.id));
+  if (!candidates.length) { recentQuizIds = []; candidates = bank; }
+  const q = pickOne(candidates);
+  recentQuizIds.push(q.id);
+  if (recentQuizIds.length > 5) recentQuizIds.shift();
+  return { type: "market_quiz", tag: "💡 挑菜生活快問快答", ...q };
 }
 
-function showMathQuestion() {
+function getNextMathBtnLabel() {
+  return (mathIndex + 1 < puzzleQueue.length) ? "👉 立即進入下一關" : "👉 立即看成績結算";
+}
+
+function renderCurrentPuzzle() {
   mathLocked = false;
   clearTimeout(mathAdvanceTimer);
-  const q = mathQuestions[mathIndex];
-  document.getElementById("mathStepTag").innerText = `${q.tag}｜第 ${mathIndex + 1} / ${mathQuestions.length} 題（答對 +50 元）`;
-  document.getElementById("mathQuestion").innerHTML = q.text;
+  clearInterval(flipPeekTimer);
+  clearTimeout(flipMismatchTimer);
+  hidePromoPopupImmediate();
+
+  const p = puzzleQueue[mathIndex];
+  document.getElementById("mathStepTag").innerText = `${p.tag}｜第 ${mathIndex + 1} / ${puzzleQueue.length} 關（過關 +50 元）`;
   document.getElementById("mathFeedback").innerText = "";
   document.getElementById("mathNextBtn").style.display = "none";
 
-  const opts = buildOptions(q);
-  const optBox = document.getElementById("mathOptions");
-  optBox.innerHTML = "";
-  opts.forEach(val => {
+  const headline = document.getElementById("puzzleHeadline");
+  const body = document.getElementById("puzzleBody");
+  body.innerHTML = "";
+
+  if (p.type === "compare_vs") {
+    headline.innerHTML = `【${escHtml(p.item)}】${p.qty}${p.unit}（原價共 <b>$${p.origTotal}</b>），選哪種優惠最省？`;
+    const board = document.createElement("div");
+    board.className = "vs-board";
+    p.cards.forEach((c, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "vs-card";
+      btn.innerHTML = `
+        <div class="vs-store-tag">${escHtml(c.label)}</div>
+        <div class="vs-emoji">${p.emoji}</div>
+        <div class="vs-item-title">${escHtml(p.item)}</div>
+        <div class="vs-price-main">${escHtml(c.baseSub)}</div>
+        <div class="vs-promo-pill">${escHtml(c.promo)}</div>
+        <div class="vs-tap-hint">👆 算算看點這張</div>
+      `;
+      btn.onclick = () => handleVsPick(idx, p, board);
+      board.appendChild(btn);
+    });
+    body.appendChild(board);
+    return;
+  }
+
+  if (p.type === "recipe_cook") {
+    headline.innerHTML = `這些食材下鍋，可以煮出哪道好菜？`;
+    const pot = document.createElement("div");
+    pot.className = "pot-box";
+    pot.innerHTML = `
+      <div class="pot-label">🔥 鍋子裡放了這些好料：</div>
+      <div class="pot-ings">${p.ings.map(ing => `<span class="pot-chip">${ing}</span>`).join('<span class="pot-plus">＋</span>')}</div>
+    `;
+    body.appendChild(pot);
+
+    const grid = document.createElement("div");
+    grid.className = "recipe-opts";
+    p.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.className = "recipe-btn";
+      btn.dataset.right = opt.isRight ? "1" : "0";
+      btn.innerHTML = `<span class="re">${opt.e}</span><span>${opt.n}</span>`;
+      btn.onclick = () => handleRecipePick(btn, opt, p, grid);
+      grid.appendChild(btn);
+    });
+    body.appendChild(grid);
+    return;
+  }
+
+  if (p.type === "basket_exact") {
+    headline.innerHTML = `請放進菜籃湊出 <b>剛好 ${p.target} 元</b>！`;
+    const selectedSet = new Set();
+
+    const meter = document.createElement("div");
+    meter.className = "basket-meter";
+    meter.innerHTML = `
+      <div class="basket-nums">
+        <span>目前：<b id="basketCurTxt">0 元</b></span>
+        <span>目標：<b style="color:#16a34a;">${p.target} 元</b></span>
+      </div>
+      <div class="basket-bar-bg"><div id="basketBarFill" class="basket-bar-fill"></div></div>
+    `;
+    body.appendChild(meter);
+
+    const grid = document.createElement("div");
+    grid.className = "basket-items-grid";
+    const btns = [];
+
+    const refreshBasket = () => {
+      let cur = 0;
+      selectedSet.forEach(i => cur += p.items[i].p);
+      const curEl = document.getElementById("basketCurTxt");
+      const fillEl = document.getElementById("basketBarFill");
+      const fb = document.getElementById("mathFeedback");
+
+      curEl.innerText = `${cur} 元`;
+      curEl.className = cur > p.target ? "over" : (cur === p.target ? "exact" : "");
+      fillEl.style.width = `${Math.min(100, Math.round((cur / p.target) * 100))}%`;
+      fillEl.className = "basket-bar-fill" + (cur > p.target ? " over" : "");
+
+      if (cur === p.target && !mathLocked) {
+        mathLocked = true;
+        btns.forEach(b => b.disabled = true);
+        mathBonusTotal += 50;
+        score += 50;
+        playTone("bonus");
+        fb.style.color = "#166534";
+        fb.innerText = `🎉 剛剛好 ${p.target} 元！神準買菜手！+50 元`;
+        showCenteredPromoPopup({
+          badgeText: `🎉 湊出剛好 ${p.target} 元！+50 元`,
+          detailHtml: `精打細算神準買菜手！把荷包算得剛剛好～`,
+          btnText: getNextMathBtnLabel(),
+          onConfirm: advanceMathQuestion,
+          autoMs: 2800
+        });
+      } else if (cur > p.target) {
+        playTone("bad");
+        fb.style.color = "#dc2626";
+        fb.innerText = `超過 ${cur - p.target} 元囉！再點一下已選的菜拿出來～`;
+      } else {
+        fb.style.color = "#64748b";
+        fb.innerText = cur === 0 ? "點下方食材放進菜籃" : `還差 ${p.target - cur} 元！`;
+      }
+    };
+
+    p.items.forEach((it, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "basket-item-btn";
+      btn.innerHTML = `<span class="be">${it.e}</span><span>${it.n}<br><small style="color:#d84315;">$${it.p}</small></span>`;
+      btn.onclick = () => {
+        if (mathLocked) return;
+        playTone("tap");
+        btn.classList.remove("hinted");
+        if (selectedSet.has(idx)) {
+          selectedSet.delete(idx);
+          btn.classList.remove("selected");
+        } else {
+          selectedSet.add(idx);
+          btn.classList.add("selected");
+        }
+        refreshBasket();
+      };
+      btns.push(btn);
+      grid.appendChild(btn);
+    });
+    body.appendChild(grid);
+
+    const tools = document.createElement("div");
+    tools.className = "basket-tools";
+    tools.innerHTML = `
+      <button class="basket-tool-btn" id="basketResetBtn">🔄 全部清空</button>
+      <button class="basket-tool-btn" id="basketHintBtn">💡 提示一個</button>
+    `;
+    body.appendChild(tools);
+    document.getElementById("basketResetBtn").onclick = () => {
+      if (mathLocked) return;
+      playTone("tap");
+      selectedSet.clear();
+      btns.forEach(b => b.classList.remove("selected"));
+      refreshBasket();
+    };
+    document.getElementById("basketHintBtn").onclick = () => {
+      if (mathLocked) return;
+      playTone("target");
+      const missingSol = p.solutionIndices.find(i => !selectedSet.has(i));
+      if (missingSol !== undefined) {
+        btns[missingSol].classList.add("hinted");
+        showToast(`💡 試試看選「${p.items[missingSol].n}」喔！`);
+      }
+    };
+    refreshBasket();
+    return;
+  }
+
+  if (p.type === "receipt_check") {
+    headline.innerHTML = `老闆這樣算對嗎？幫媽媽抓包！`;
+    const slip = document.createElement("div");
+    slip.className = "receipt-slip";
+    slip.innerHTML = p.rows.map(r => `
+      <div class="receipt-row"><span>${r.e} ${r.n}</span><span>$${r.p}</span></div>
+    `).join("") + `
+      <div class="receipt-total"><span>老闆結帳收：</span><span>$${p.bossTotal} 元</span></div>
+    `;
+    body.appendChild(slip);
+
+    const btnsBox = document.createElement("div");
+    btnsBox.className = "receipt-btns";
+    const choices = [
+      { key: "over", label: "🚨 抓到了！老闆多算錢了！" },
+      { key: "exact", label: "✅ 帳單剛剛好，沒算錯！" },
+      { key: "under", label: "🤭 哈哈！老闆少算錢了！" }
+    ];
+    choices.forEach(ch => {
+      const btn = document.createElement("button");
+      btn.className = "receipt-act-btn";
+      btn.dataset.key = ch.key;
+      btn.innerText = ch.label;
+      btn.onclick = () => handleReceiptAnswer(btn, ch.key, p, btnsBox);
+      btnsBox.appendChild(btn);
+    });
+    body.appendChild(btnsBox);
+    return;
+  }
+
+  if (p.type === "memory_flip") {
+    headline.innerHTML = `記住位置！翻出 <b>3 對一樣的食材</b>`;
+    const status = document.createElement("div");
+    status.className = "flip-status";
+    status.innerText = "👀 快記住！3 秒後蓋牌...";
+    body.appendChild(status);
+
+    const grid = document.createElement("div");
+    grid.className = "flip-grid";
+    const cardEls = [];
+    let isPeekingPhase = true;
+    let firstIdx = null;
+    let flipLocked = false;
+    let matchedCount = 0;
+
+    p.cards.forEach((c, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "flip-card open";
+      btn.innerHTML = `<div>${c.e}</div><div class="fn">${c.n}</div>`;
+      btn.onclick = () => {
+        if (isPeekingPhase || flipLocked || mathLocked) return;
+        if (btn.classList.contains("matched") || idx === firstIdx) return;
+
+        playTone("tap");
+        btn.classList.add("open");
+        btn.innerHTML = `<div>${c.e}</div><div class="fn">${c.n}</div>`;
+
+        if (firstIdx === null) {
+          firstIdx = idx;
+          return;
+        }
+
+        const prevIdx = firstIdx;
+        firstIdx = null;
+        if (p.cards[prevIdx].pairKey === c.pairKey) {
+          btn.classList.add("matched");
+          cardEls[prevIdx].classList.add("matched");
+          matchedCount++;
+          playTone("target");
+          status.innerText = `✨ 配對成功 ${matchedCount} / 3 對！`;
+          if (matchedCount === 3) {
+            mathLocked = true;
+            mathBonusTotal += 50;
+            score += 50;
+            playTone("bonus");
+            showCenteredPromoPopup({
+              badgeText: `🎉 記憶力超群！全數配對 +50 元`,
+              detailHtml: `3 對新鮮食材全部一秒找齊，媽媽腦力 100 分！`,
+              btnText: getNextMathBtnLabel(),
+              onConfirm: advanceMathQuestion,
+              autoMs: 2800
+            });
+          }
+        } else {
+          flipLocked = true;
+          flipMismatchTimer = setTimeout(() => {
+            [btn, cardEls[prevIdx]].forEach(el => {
+              el.classList.remove("open");
+              el.innerHTML = `<div>🧺</div>`;
+            });
+            flipLocked = false;
+          }, 520);
+        }
+      };
+      cardEls.push(btn);
+      grid.appendChild(btn);
+    });
+    body.appendChild(grid);
+
+    let leftSec = 3;
+    flipPeekTimer = setInterval(() => {
+      leftSec--;
+      if (leftSec > 0) {
+        status.innerText = `👀 快記住！${leftSec} 秒後蓋牌...`;
+      } else {
+        clearInterval(flipPeekTimer);
+        isPeekingPhase = false;
+        status.innerText = "👇 蓋牌囉！請找出 3 對相同食材！";
+        cardEls.forEach(el => {
+          el.classList.remove("open");
+          el.innerHTML = `<div>🧺</div>`;
+        });
+      }
+    }, 850);
+    return;
+  }
+
+  // market_quiz (⭕❌)
+  headline.innerHTML = `下面這句話對不對？`;
+  const box = document.createElement("div");
+  box.className = "tf-box";
+  box.innerText = p.text;
+  body.appendChild(box);
+
+  const btns = document.createElement("div");
+  btns.className = "tf-btns";
+  [
+    { val: true, label: "⭕ 對！沒錯" },
+    { val: false, label: "❌ 錯！不對" }
+  ].forEach(opt => {
     const btn = document.createElement("button");
-    btn.className = "math-opt-btn";
-    btn.innerText = `${val} 元`;
-    btn.onclick = () => checkMathAnswer(btn, val, q);
-    optBox.appendChild(btn);
+    btn.className = "tf-btn";
+    btn.innerText = opt.label;
+    btn.onclick = () => handleQuizAnswer(btn, opt.val, p, btns);
+    btns.appendChild(btn);
   });
+  body.appendChild(btns);
 }
 
-function checkMathAnswer(clickedBtn, val, q) {
+function handleRecipePick(clickedBtn, opt, p, grid) {
   if (mathLocked) return;
   mathLocked = true;
-  const allBtns = Array.from(document.querySelectorAll(".math-opt-btn"));
+  const allBtns = Array.from(grid.querySelectorAll(".recipe-btn"));
   const fb = document.getElementById("mathFeedback");
 
-  if (val === q.ans) {
+  if (opt.isRight) {
     clickedBtn.classList.add("correct");
     mathBonusTotal += 50;
     score += 50;
     playTone("bonus");
-    fb.style.color = "#166534";
-    fb.innerText = "👏 答對了！+50 元";
-    mathAdvanceTimer = setTimeout(advanceMathQuestion, 350);
+    showCenteredPromoPopup({
+      badgeText: `👨‍🍳 答對了！上菜「${p.ansName}」+50 元`,
+      detailHtml: `好手藝！買對新鮮食材就能輕鬆端出香噴噴的家常好菜～`,
+      btnText: getNextMathBtnLabel(),
+      onConfirm: advanceMathQuestion,
+      autoMs: 2800
+    });
   } else {
     clickedBtn.classList.add("wrong");
-    const rightBtn = allBtns.find(b => b.innerText === `${q.ans} 元`);
+    const rightBtn = allBtns.find(b => b.dataset.right === "1");
     if (rightBtn) rightBtn.classList.add("correct");
     playTone("bad");
     fb.style.color = "#b45309";
-    fb.innerHTML = `差一點～正確答案是 <b>${q.ans} 元</b><br><small>${q.explain}</small>`;
-    const nextBtn = document.getElementById("mathNextBtn");
-    nextBtn.innerText = (mathIndex + 1 < mathQuestions.length) ? "👉 我知道了，下一題" : "👉 我知道了，看成績結算";
-    nextBtn.style.display = "block";
+    fb.innerHTML = `差一點～這些食材煮出來是「<b>${p.ansName}</b>」喔！`;
+    showMathNextBtn(false);
   }
+}
+
+function handleVsPick(pickedIdx, p, board) {
+  if (mathLocked) return;
+  mathLocked = true;
+  const cardBtns = Array.from(board.querySelectorAll(".vs-card"));
+  cardBtns.forEach(b => b.disabled = true);
+
+  const picked = p.cards[pickedIdx];
+  const otherIdx = pickedIdx === 0 ? 1 : 0;
+  const other = p.cards[otherIdx];
+  const isRight = picked.total <= other.total;
+  const save = Math.abs(picked.total - other.total);
+  const cheaperCard = picked.total <= other.total ? picked : other;
+  const fb = document.getElementById("mathFeedback");
+  const tipHtml = `<div class="vs-tip-box">💡 超市口訣：${escHtml(p.tip)}</div>`;
+
+  if (isRight) {
+    cardBtns[pickedIdx].classList.add("winner");
+    mathBonusTotal += 50;
+    score += 50;
+    playTone("bonus");
+    showCenteredPromoPopup({
+      badgeText: `👏 算太準啦！現省 $${save}（+50 元）`,
+      detailHtml: `「${escHtml(cheaperCard.promo)}」只要 <b>$${cheaperCard.total}</b>！<br>💡 超市口訣：${escHtml(p.tip)}`,
+      btnText: getNextMathBtnLabel(),
+      onConfirm: advanceMathQuestion,
+      autoMs: 3200
+    });
+  } else {
+    cardBtns[pickedIdx].classList.add("loser");
+    cardBtns[otherIdx].classList.add("winner");
+    playTone("bad");
+    fb.style.color = "#b45309";
+    fb.innerHTML = `差一點～「${escHtml(cheaperCard.promo)}」只要 <b>$${other.total}</b>（${escHtml(picked.promo)}要 $${picked.total}），比較省 <b>$${save}</b> 喔！${tipHtml}`;
+    showMathNextBtn(false);
+  }
+}
+
+function handleReceiptAnswer(clickedBtn, key, p, btnsBox) {
+  if (mathLocked) return;
+  mathLocked = true;
+  const allBtns = Array.from(btnsBox.querySelectorAll(".receipt-act-btn"));
+  const fb = document.getElementById("mathFeedback");
+
+  if (key === p.answerMode) {
+    clickedBtn.classList.add("correct");
+    mathBonusTotal += 50;
+    score += 50;
+    playTone("bonus");
+    showCenteredPromoPopup({
+      badgeText: `👏 眼力太準啦！+50 元`,
+      detailHtml: `3 樣加起來實際是 <b>$${p.realSum} 元</b>，完全沒被算錯！`,
+      btnText: getNextMathBtnLabel(),
+      onConfirm: advanceMathQuestion,
+      autoMs: 2800
+    });
+  } else {
+    clickedBtn.classList.add("wrong");
+    const rightBtn = allBtns.find(b => b.dataset.key === p.answerMode);
+    if (rightBtn) rightBtn.classList.add("correct");
+    playTone("bad");
+    fb.style.color = "#b45309";
+    fb.innerHTML = `其實 3 樣加起來是 <b>$${p.realSum} 元</b>，老闆寫 $${p.bossTotal} 元！`;
+    showMathNextBtn(false);
+  }
+}
+
+function handleQuizAnswer(clickedBtn, val, p, btnsBox) {
+  if (mathLocked) return;
+  mathLocked = true;
+  const allBtns = Array.from(btnsBox.querySelectorAll(".tf-btn"));
+  const fb = document.getElementById("mathFeedback");
+
+  if (val === p.ans) {
+    clickedBtn.classList.add("correct");
+    mathBonusTotal += 50;
+    score += 50;
+    playTone("bonus");
+    showCenteredPromoPopup({
+      badgeText: `👏 答對了！挑菜專家 +50 元`,
+      detailHtml: `💡 ${escHtml(p.exp)}`,
+      btnText: getNextMathBtnLabel(),
+      onConfirm: advanceMathQuestion,
+      autoMs: 2900
+    });
+  } else {
+    clickedBtn.classList.add("wrong");
+    const rightBtn = allBtns[p.ans ? 0 : 1];
+    if (rightBtn) rightBtn.classList.add("correct");
+    playTone("bad");
+    fb.style.color = "#b45309";
+    fb.innerHTML = `差一點～答案是「${p.ans ? "⭕ 對" : "❌ 錯"}」<br><small>${p.exp}</small>`;
+    showMathNextBtn(false);
+  }
+}
+
+function showMathNextBtn(isRight = false) {
+  const nextBtn = document.getElementById("mathNextBtn");
+  const hasMore = mathIndex + 1 < puzzleQueue.length;
+  nextBtn.innerText = isRight
+    ? (hasMore ? "👉 立即進入下一關" : "👉 立即看成績結算")
+    : (hasMore ? "👉 我知道了，下一關" : "👉 我知道了，看成績結算");
+  nextBtn.style.display = "block";
 }
 
 function advanceMathQuestion() {
   playTone("tap");
   clearTimeout(mathAdvanceTimer);
+  hidePromoPopupImmediate();
   mathIndex++;
-  if (mathIndex < mathQuestions.length) showMathQuestion();
+  if (mathIndex < puzzleQueue.length) renderCurrentPuzzle();
   else endRoundResult();
 }
 
@@ -1889,11 +3220,11 @@ function endRoundResult() {
   document.getElementById("resTodayBest").innerText = `${todayBest} 元`;
   document.getElementById("resAllBest").innerText = `${bestScore} 元`;
   document.getElementById("resultBreakdown").innerText =
-    `挑菜 ${pickOnly} 元 ＋ 記憶 ${memoryBonusTotal} 元 ＋ 省時 ${speedBonusTotal} 元 ＋ 腦力題 ${mathBonusTotal} 元`;
+    `挑菜 ${pickOnly} 元 ＋ 記憶 ${memoryBonusTotal} 元 ＋ 省時 ${speedBonusTotal} 元 ＋ 益智關 ${mathBonusTotal} 元`;
   document.getElementById("resultMsg").innerText = passed
     ? (activeCfg.level === 5
         ? `太厲害啦！您已經全破 ${clearedCount} 關！現在去「${SITE_CONFIG.mallName}」逛逛看今天有什麼超值好康吧！`
-        : `眼力跟算數都是一流的！繼續挑戰下一關，或先逛逛「${SITE_CONFIG.mallName}」撿便宜喔！`)
+        : `眼力跟反應都是一流的！繼續挑戰下一關，或先逛逛「${SITE_CONFIG.mallName}」撿便宜喔！`)
     : `別氣餒～再試一次一定過關！也歡迎先到「${SITE_CONFIG.mallName}」看看今日特價！`;
 
   const nextBtn = document.getElementById("nextLevelBtn");
@@ -1921,8 +3252,727 @@ function shareToSisters() {
   const shareUrl = window.location.href;
   const todayBest = getTodayBest();
   const titleName = isCnyTheme ? "《辦年貨聰明挑菜王》" : "《菜市場聰明挑菜王》";
-  const text = `🥬 姐妹們來挑戰${titleName}！有5關還要算斤兩跟比價超好玩～我今日最高分拿到 ${todayBest} 元，加入「${SITE_CONFIG.oaName}」好友就能免費玩還能逛團購商城喔 👉 ${shareUrl}`;
+  const text = `🥬 姐妹們來挑戰${titleName}！有接急單、雙倍搶菜，還有橘子/雞/魚生鮮麻將跟超市比價超好玩～我今日最高分拿到 ${todayBest} 元，加入「${SITE_CONFIG.oaName}」好友就能免費玩還能逛團購商城喔 👉 ${shareUrl}`;
   copyText(text, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！");
+}
+
+// =======================================================
+// 🀄 過年版限定：生鮮麻將（橘子代筒、雞代鳥、魚代萬，仿原版排列數量！）
+// =======================================================
+const MJ_TILE_DEFS = [
+  // 🍊 橘子門（代替筒子 1~5）
+  { id: "orange_1", suit: "orange", rank: 1, label: "1橘", emoji: "🍊", fullName: "一橘", order: 1 },
+  { id: "orange_2", suit: "orange", rank: 2, label: "2橘", emoji: "🍊", fullName: "二橘", order: 2 },
+  { id: "orange_3", suit: "orange", rank: 3, label: "3橘", emoji: "🍊", fullName: "三橘", order: 3 },
+  { id: "orange_4", suit: "orange", rank: 4, label: "4橘", emoji: "🍊", fullName: "四橘", order: 4 },
+  { id: "orange_5", suit: "orange", rank: 5, label: "5橘", emoji: "🍊", fullName: "五橘", order: 5 },
+
+  // 🐔 雞門（代替條子/鳥 1~5，1雞用大公雞🐓呼應么雞！）
+  { id: "chicken_1", suit: "chicken", rank: 1, label: "1雞", emoji: "🐓", fullName: "一雞", order: 11 },
+  { id: "chicken_2", suit: "chicken", rank: 2, label: "2雞", emoji: "🐔", fullName: "二雞", order: 12 },
+  { id: "chicken_3", suit: "chicken", rank: 3, label: "3雞", emoji: "🐔", fullName: "三雞", order: 13 },
+  { id: "chicken_4", suit: "chicken", rank: 4, label: "4雞", emoji: "🐔", fullName: "四雞", order: 14 },
+  { id: "chicken_5", suit: "chicken", rank: 5, label: "5雞", emoji: "🐔", fullName: "五雞", order: 15 },
+
+  // 🐟 鮮魚門（代替萬子 1~5）
+  { id: "fish_1", suit: "fish", rank: 1, label: "1魚", emoji: "🐟", fullName: "一魚", order: 21 },
+  { id: "fish_2", suit: "fish", rank: 2, label: "2魚", emoji: "🐟", fullName: "二魚", order: 22 },
+  { id: "fish_3", suit: "fish", rank: 3, label: "3魚", emoji: "🐟", fullName: "三魚", order: 23 },
+  { id: "fish_4", suit: "fish", rank: 4, label: "4魚", emoji: "🐟", fullName: "四魚", order: 24 },
+  { id: "fish_5", suit: "fish", rank: 5, label: "5魚", emoji: "🐟", fullName: "五魚", order: 25 },
+
+  // 🧧 年菜大字牌（代替三元牌 中發白）
+  { id: "hon_1", suit: "honor", rank: 0, label: "大字", emoji: "🥟", word: "發財", fullName: "發財元寶", order: 31 },
+  { id: "hon_2", suit: "honor", rank: 0, label: "大字", emoji: "🍲", word: "佛跳", fullName: "團圓佛跳牆", order: 32 },
+  { id: "hon_3", suit: "honor", rank: 0, label: "大字", emoji: "🥬", word: "長年", fullName: "長壽長年菜", order: 33 }
+];
+
+const MJ_DEF_MAP = Object.fromEntries(MJ_TILE_DEFS.map(d => [d.id, d]));
+
+let mjState = {
+  active: false,
+  finished: false,
+  wall: [],
+  players: [],
+  discards: [],
+  turn: 0,
+  phase: "idle",
+  selectedUid: null,
+  lastDrawnUid: null,
+  pendingDiscard: null,
+  chiChoosing: false
+};
+
+function getMjStats() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.mjStats) || '{"wins":0,"score":0}'); }
+  catch { return { wins: 0, score: 0 }; }
+}
+function saveMjStats(st) {
+  localStorage.setItem(STORAGE_KEYS.mjStats, JSON.stringify(st));
+}
+function updateMjStatsUI() {
+  const st = getMjStats();
+  document.getElementById("mjWinCountTxt").innerText = st.wins || 0;
+  document.getElementById("mjTotalScoreTxt").innerText = (st.score || 0).toLocaleString("zh-TW");
+}
+
+function toggleMahjongDex() {
+  playTone("tap");
+  document.getElementById("mjDexBox").classList.toggle("open");
+}
+
+function renderMahjongDex() {
+  const grid = document.getElementById("mjDexGrid");
+  if (grid.children.length > 0) return;
+  grid.innerHTML = MJ_TILE_DEFS.map(d => renderMjTileHtml(d, "dex")).join("")
+    + `<div class="mj-dex-legend">8張即胡牌！<br>2組順子/刻子＋1對眼</div>`;
+}
+
+function initMahjongScreen() {
+  renderMahjongDex();
+  updateMjStatsUI();
+  if (!mjState.active && !mjState.finished) {
+    renderMahjongBoard();
+  }
+}
+
+function createMahjongDeck() {
+  const deck = [];
+  MJ_TILE_DEFS.forEach(def => {
+    for (let i = 0; i < 4; i++) {
+      deck.push({ ...def, uid: `${def.id}_${i}` });
+    }
+  });
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
+
+function sortMjHand(hand) {
+  return [...hand].sort((a, b) => (a.order - b.order) || a.uid.localeCompare(b.uid));
+}
+
+function startMahjongGame() {
+  ensureAudioReady();
+  clearTimeout(mjTimer);
+  hidePromoPopupImmediate();
+  playTone("target");
+
+  const deck = createMahjongDeck();
+  const names = ["我（玩家）", "陳媽(下家)", "王姐(對家)", "林嬸(上家)"];
+  const players = names.map(name => ({
+    name,
+    hand: sortMjHand(deck.splice(0, 7)),
+    melds: []
+  }));
+
+  mjState = {
+    active: true,
+    finished: false,
+    wall: deck,
+    players,
+    discards: [],
+    turn: 0,
+    phase: "discard",
+    selectedUid: null,
+    lastDrawnUid: null,
+    pendingDiscard: null,
+    chiChoosing: false
+  };
+
+  document.getElementById("mjResultBox").classList.remove("open");
+  document.getElementById("mjStartBtn").innerText = "🔄 重新開一桌生鮮麻將";
+
+  drawTileForPlayer(0);
+}
+
+function canFormAllMelds(counts) {
+  let firstId = null;
+  for (const def of MJ_TILE_DEFS) {
+    if ((counts[def.id] || 0) > 0) {
+      firstId = def.id;
+      break;
+    }
+  }
+  if (!firstId) return true;
+
+  const def = MJ_DEF_MAP[firstId];
+  if (counts[firstId] >= 3) {
+    counts[firstId] -= 3;
+    if (canFormAllMelds(counts)) { counts[firstId] += 3; return true; }
+    counts[firstId] += 3;
+  }
+  if (def.suit !== "honor" && def.rank <= 3) {
+    const id2 = `${def.suit}_${def.rank + 1}`;
+    const id3 = `${def.suit}_${def.rank + 2}`;
+    if ((counts[id2] || 0) >= 1 && (counts[id3] || 0) >= 1) {
+      counts[firstId]--; counts[id2]--; counts[id3]--;
+      if (canFormAllMelds(counts)) {
+        counts[firstId]++; counts[id2]++; counts[id3]++;
+        return true;
+      }
+      counts[firstId]++; counts[id2]++; counts[id3]++;
+    }
+  }
+  return false;
+}
+
+function canMjWin(handTiles, meldsCount) {
+  const neededLen = (2 - meldsCount) * 3 + 2;
+  if (handTiles.length !== neededLen) return false;
+  const counts = {};
+  handTiles.forEach(t => { counts[t.id] = (counts[t.id] || 0) + 1; });
+  for (const id of Object.keys(counts)) {
+    if (counts[id] >= 2) {
+      counts[id] -= 2;
+      if (canFormAllMelds(counts)) return true;
+      counts[id] += 2;
+    }
+  }
+  return false;
+}
+
+function extractHandMelds(counts, acc) {
+  let firstId = null;
+  for (const def of MJ_TILE_DEFS) {
+    if ((counts[def.id] || 0) > 0) { firstId = def.id; break; }
+  }
+  if (!firstId) return acc;
+  const def = MJ_DEF_MAP[firstId];
+
+  if (counts[firstId] >= 3) {
+    counts[firstId] -= 3;
+    const res = extractHandMelds(counts, [...acc, { kind: "triplet", suit: def.suit, id: firstId }]);
+    counts[firstId] += 3;
+    if (res) return res;
+  }
+  if (def.suit !== "honor" && def.rank <= 3) {
+    const id2 = `${def.suit}_${def.rank + 1}`;
+    const id3 = `${def.suit}_${def.rank + 2}`;
+    if ((counts[id2] || 0) >= 1 && (counts[id3] || 0) >= 1) {
+      counts[firstId]--; counts[id2]--; counts[id3]--;
+      const res = extractHandMelds(counts, [...acc, { kind: "seq", suit: def.suit, id: firstId }]);
+      counts[firstId]++; counts[id2]++; counts[id3]++;
+      if (res) return res;
+    }
+  }
+  return null;
+}
+
+function evaluateWinBonus(handTiles, melds, isSelfDraw) {
+  const counts = {};
+  handTiles.forEach(t => { counts[t.id] = (counts[t.id] || 0) + 1; });
+
+  let handMelds = [];
+  for (const id of Object.keys(counts)) {
+    if (counts[id] >= 2) {
+      counts[id] -= 2;
+      const res = extractHandMelds(counts, []);
+      counts[id] += 2;
+      if (res) { handMelds = res; break; }
+    }
+  }
+
+  const allMelds = [
+    ...melds.map(m => ({ kind: m.type === "pong" ? "triplet" : "seq", suit: m.tiles[0].suit, id: m.tiles[0].id })),
+    ...handMelds
+  ];
+
+  const allTiles = [...handTiles, ...melds.flatMap(m => m.tiles)];
+  const suits = new Set(allTiles.map(t => t.suit));
+  const isFlush = suits.size === 1 && !suits.has("honor");
+  const isAllTriplets = allMelds.length === 2 && allMelds.every(m => m.kind === "triplet");
+  const honorTriplets = allMelds.filter(m => m.kind === "triplet" && m.suit === "honor").length;
+
+  let prize = 100;
+  const tags = ["底台 +100元"];
+  if (isSelfDraw) { prize += 50; tags.push("自摸 +50元"); }
+  if (melds.length === 0) { prize += 50; tags.push("門清 +50元"); }
+  if (isAllTriplets) { prize += 80; tags.push("碰碰胡 +80元"); }
+  if (isFlush) { prize += 120; tags.push("清一色 +120元"); }
+  if (honorTriplets > 0) {
+    const hBonus = honorTriplets * 40;
+    prize += hBonus;
+    tags.push(`年菜大字(${honorTriplets}組) +${hBonus}元`);
+  }
+  return { prize, tags };
+}
+
+function getWaitingTiles(handTiles, meldsCount) {
+  if (handTiles.length !== (2 - meldsCount) * 3 + 1) return [];
+  const waits = [];
+  MJ_TILE_DEFS.forEach(def => {
+    if (canMjWin([...handTiles, def], meldsCount)) waits.push(def);
+  });
+  return waits;
+}
+
+function getChiOptions(handTiles, dTile) {
+  if (dTile.suit === "honor") return [];
+  const s = dTile.suit;
+  const r = dTile.rank;
+  const findTile = (rank) => handTiles.find(t => t.suit === s && t.rank === rank);
+  const opts = [];
+
+  const m2 = findTile(r - 2), m1 = findTile(r - 1);
+  if (m2 && m1) opts.push([m2, m1]);
+
+  const p1 = findTile(r + 1);
+  if (m1 && p1) opts.push([m1, p1]);
+
+  const p2 = findTile(r + 2);
+  if (p1 && p2) opts.push([p1, p2]);
+
+  return opts;
+}
+
+function drawTileForPlayer(pIdx) {
+  if (!mjState.active || mjState.finished) return;
+  if (mjState.wall.length === 0) {
+    finishMahjongDraw();
+    return;
+  }
+
+  const tile = mjState.wall.shift();
+  const pl = mjState.players[pIdx];
+  pl.hand.push(tile);
+
+  if (pIdx === 0) {
+    mjState.turn = 0;
+    mjState.phase = "discard";
+    mjState.lastDrawnUid = tile.uid;
+    mjState.selectedUid = tile.uid;
+    mjState.pendingDiscard = null;
+    mjState.chiChoosing = false;
+
+    const canSelfHu = canMjWin(pl.hand, pl.melds.length);
+    if (canSelfHu) {
+      playTone("fever");
+      setMjStatus(`🔥 摸到【${tile.emoji}${tile.fullName}】，可以自摸胡牌啦！！`);
+    } else {
+      playTone("tap");
+      setMjStatus(`輪到你了！摸到【${tile.emoji}${tile.fullName}】，點選 1 張牌打出`);
+    }
+    renderMahjongBoard();
+  } else {
+    mjState.turn = pIdx;
+    mjState.phase = "ai";
+    setMjStatus(`輪到 ${pl.name} 摸牌思考中...`);
+    renderMahjongBoard();
+
+    mjTimer = setTimeout(() => {
+      if (!mjState.active || mjState.finished) return;
+      if (canMjWin(pl.hand, pl.melds.length)) {
+        finishMahjongAiWin(pIdx, tile, true);
+        return;
+      }
+      const discard = aiChooseDiscard(pl.hand);
+      pl.hand = pl.hand.filter(t => t.uid !== discard.uid);
+      handleDiscardResolved(pIdx, discard);
+    }, 620);
+  }
+}
+
+function aiChooseDiscard(hand) {
+  const counts = {};
+  hand.forEach(t => { counts[t.id] = (counts[t.id] || 0) + 1; });
+
+  let bestTile = hand[0];
+  let lowestScore = 999;
+
+  hand.forEach(t => {
+    let keepScore = 0;
+    const c = counts[t.id] || 0;
+    if (c >= 3) keepScore += 40;
+    else if (c === 2) keepScore += 22;
+
+    if (t.suit !== "honor") {
+      const hasPrev = hand.some(x => x.suit === t.suit && x.rank === t.rank - 1);
+      const hasNext = hand.some(x => x.suit === t.suit && x.rank === t.rank + 1);
+      const hasGapPrev = hand.some(x => x.suit === t.suit && x.rank === t.rank - 2);
+      const hasGapNext = hand.some(x => x.suit === t.suit && x.rank === t.rank + 2);
+      if (hasPrev && hasNext) keepScore += 35;
+      else if (hasPrev || hasNext) keepScore += 16;
+      else if (hasGapPrev || hasGapNext) keepScore += 6;
+    } else if (c === 1) {
+      keepScore -= 4;
+    }
+
+    keepScore += Math.random() * 2;
+    if (keepScore < lowestScore) {
+      lowestScore = keepScore;
+      bestTile = t;
+    }
+  });
+  return bestTile;
+}
+
+function handleDiscardResolved(fromIdx, dTile) {
+  if (!mjState.active || mjState.finished) return;
+  mjState.discards.push({ ...dTile, fromIdx });
+
+  const p0 = mjState.players[0];
+  const fromName = mjState.players[fromIdx].name;
+
+  if (fromIdx !== 0) {
+    const canHu = canMjWin([...p0.hand, dTile], p0.melds.length);
+    const pongMatches = p0.hand.filter(t => t.id === dTile.id);
+    const canPong = pongMatches.length >= 2;
+    const chiOpts = (fromIdx === 3) ? getChiOptions(p0.hand, dTile) : [];
+    const canChi = chiOpts.length > 0;
+
+    if (canHu || canPong || canChi) {
+      mjState.phase = "claim";
+      mjState.pendingDiscard = { tile: dTile, fromIdx };
+      mjState.chiChoosing = false;
+      playTone(canHu ? "fever" : "target");
+      setMjStatus(`📣 ${fromName}打出【${dTile.emoji}${dTile.fullName}】！你要動作嗎？`);
+      renderMahjongBoard();
+      return;
+    }
+  }
+
+  for (let offset = 1; offset <= 3; offset++) {
+    const idx = (fromIdx + offset) % 4;
+    if (idx === 0) continue;
+    const aiPl = mjState.players[idx];
+    if (canMjWin([...aiPl.hand, dTile], aiPl.melds.length)) {
+      finishMahjongAiWin(idx, dTile, false);
+      return;
+    }
+  }
+  for (let offset = 1; offset <= 3; offset++) {
+    const idx = (fromIdx + offset) % 4;
+    if (idx === 0) continue;
+    const aiPl = mjState.players[idx];
+    const matches = aiPl.hand.filter(t => t.id === dTile.id);
+    if (matches.length >= 2 && aiPl.melds.length < 2 && Math.random() < 0.6) {
+      const used = matches.slice(0, 2);
+      aiPl.hand = aiPl.hand.filter(t => t.uid !== used[0].uid && t.uid !== used[1].uid);
+      aiPl.melds.push({ type: "pong", tiles: [...used, dTile] });
+      mjState.discards.pop();
+      playTone("tap");
+      setMjStatus(`🔥 ${aiPl.name}喊碰！【${dTile.emoji}${dTile.fullName}】`);
+      mjState.turn = idx;
+      mjState.phase = "ai";
+      renderMahjongBoard();
+      mjTimer = setTimeout(() => {
+        if (!mjState.active || mjState.finished) return;
+        const discard = aiChooseDiscard(aiPl.hand);
+        aiPl.hand = aiPl.hand.filter(t => t.uid !== discard.uid);
+        handleDiscardResolved(idx, discard);
+      }, 650);
+      return;
+    }
+  }
+
+  const nextIdx = (fromIdx + 1) % 4;
+  setMjStatus(`${fromName}打出了【${dTile.emoji}${dTile.fullName}】`);
+  renderMahjongBoard();
+  mjTimer = setTimeout(() => drawTileForPlayer(nextIdx), 450);
+}
+
+function onMjTileClick(uid) {
+  if (!mjState.active || mjState.finished || mjState.turn !== 0 || mjState.phase !== "discard") return;
+
+  if (mjState.selectedUid !== uid) {
+    playTone("tap");
+    mjState.selectedUid = uid;
+    renderMahjongBoard();
+    return;
+  }
+
+  const p0 = mjState.players[0];
+  const tile = p0.hand.find(t => t.uid === uid);
+  if (!tile) return;
+
+  p0.hand = sortMjHand(p0.hand.filter(t => t.uid !== uid));
+  mjState.selectedUid = null;
+  mjState.lastDrawnUid = null;
+  mjState.phase = "ai";
+  playTone("tap");
+  handleDiscardResolved(0, tile);
+}
+
+function onMjAction(act, chiIdx = 0) {
+  if (!mjState.active || mjState.finished) return;
+  const p0 = mjState.players[0];
+
+  if (act === "self_hu") {
+    const lastTile = p0.hand.find(t => t.uid === mjState.lastDrawnUid) || p0.hand[p0.hand.length - 1];
+    finishMahjongPlayerWin(p0.hand, p0.melds, true, lastTile);
+    return;
+  }
+
+  if (mjState.phase !== "claim" || !mjState.pendingDiscard) return;
+  const { tile: dTile, fromIdx } = mjState.pendingDiscard;
+
+  if (act === "hu") {
+    mjState.discards.pop();
+    const winHand = sortMjHand([...p0.hand, dTile]);
+    finishMahjongPlayerWin(winHand, p0.melds, false, dTile);
+    return;
+  }
+
+  if (act === "pong") {
+    const matches = p0.hand.filter(t => t.id === dTile.id).slice(0, 2);
+    if (matches.length < 2) return;
+    p0.hand = sortMjHand(p0.hand.filter(t => t.uid !== matches[0].uid && t.uid !== matches[1].uid));
+    p0.melds.push({ type: "pong", tiles: [...matches, dTile] });
+    mjState.discards.pop();
+    mjState.pendingDiscard = null;
+    mjState.turn = 0;
+    mjState.phase = "discard";
+    mjState.selectedUid = p0.hand[p0.hand.length - 1]?.uid || null;
+    playTone("bonus");
+    setMjStatus(`🔥 碰到了【${dTile.emoji}${dTile.fullName}】！請打出一張牌`);
+    renderMahjongBoard();
+    return;
+  }
+
+  if (act === "chi") {
+    const opts = getChiOptions(p0.hand, dTile);
+    if (!opts.length) return;
+    if (opts.length > 1 && !mjState.chiChoosing) {
+      mjState.chiChoosing = true;
+      playTone("tap");
+      renderMahjongBoard();
+      return;
+    }
+    const pair = opts[chiIdx] || opts[0];
+    p0.hand = sortMjHand(p0.hand.filter(t => t.uid !== pair[0].uid && t.uid !== pair[1].uid));
+    const meldTiles = sortMjHand([pair[0], pair[1], dTile]);
+    p0.melds.push({ type: "chi", tiles: meldTiles });
+    mjState.discards.pop();
+    mjState.pendingDiscard = null;
+    mjState.chiChoosing = false;
+    mjState.turn = 0;
+    mjState.phase = "discard";
+    mjState.selectedUid = p0.hand[p0.hand.length - 1]?.uid || null;
+    playTone("target");
+    setMjStatus(`🥢 吃到了【${dTile.emoji}${dTile.fullName}】！請打出一張牌`);
+    renderMahjongBoard();
+    return;
+  }
+
+  if (act === "pass") {
+    playTone("tap");
+    mjState.pendingDiscard = null;
+    mjState.chiChoosing = false;
+    mjState.phase = "ai";
+    const nextIdx = (fromIdx + 1) % 4;
+    setMjStatus(`你選擇了過牌，輪到 ${mjState.players[nextIdx].name}...`);
+    renderMahjongBoard();
+    mjTimer = setTimeout(() => drawTileForPlayer(nextIdx), 350);
+  }
+}
+
+function finishMahjongPlayerWin(winHand, melds, isSelfDraw, winTile) {
+  mjState.active = false;
+  mjState.finished = true;
+  mjState.players[0].hand = sortMjHand(winHand);
+  clearTimeout(mjTimer);
+  playTone("finish");
+
+  const { prize, tags } = evaluateWinBonus(winHand, melds, isSelfDraw);
+  const st = getMjStats();
+  st.wins = (st.wins || 0) + 1;
+  st.score = (st.score || 0) + prize;
+  saveMjStats(st);
+  updateMjStatsUI();
+
+  const resBox = document.getElementById("mjResultBox");
+  document.getElementById("mjResTitle").innerText = isSelfDraw
+    ? `🎊 自摸【${winTile.emoji}${winTile.fullName}】大胡！`
+    : `🎉 恭喜胡牌【${winTile.emoji}${winTile.fullName}】！`;
+  document.getElementById("mjResDetail").innerHTML =
+    `${tags.join(" ＋ ")}<br><b style="font-size:19px;color:#b71c1c;">本局贏得 NT$ ${prize} 元！</b>`;
+  resBox.classList.add("open");
+
+  setMjStatus(`🏆 恭喜胡牌！本局贏得 ${prize} 元！`);
+  renderMahjongBoard();
+
+  showCenteredPromoPopup({
+    badgeText: isSelfDraw ? `🎊 自摸大胡！贏得 $${prize} 元` : `🎉 恭喜胡牌！贏得 $${prize} 元`,
+    detailHtml: `${tags.join(" ＋ ")}<br>手氣旺到擋不住！圍爐加菜快逛團購商城～`,
+    btnText: "🧧 太讚了！查看結果",
+    autoMs: 0
+  });
+}
+
+function finishMahjongAiWin(winnerIdx, winTile, isSelfDraw) {
+  mjState.active = false;
+  mjState.finished = true;
+  clearTimeout(mjTimer);
+  playTone("fail");
+
+  const winner = mjState.players[winnerIdx];
+  const resBox = document.getElementById("mjResultBox");
+  document.getElementById("mjResTitle").innerText = isSelfDraw
+    ? `😅 ${winner.name} 自摸胡牌了！`
+    : `😅 ${winner.name} 胡牌了（${winTile.emoji}${winTile.fullName}）`;
+  document.getElementById("mjResDetail").innerHTML =
+    `沒關係！過年打牌講究好手氣，再摸一局換你開胡把紅包贏回來！`;
+  resBox.classList.add("open");
+
+  setMjStatus(`📢 ${winner.name}搶先胡牌啦！點下方按鈕再開一局～`);
+  renderMahjongBoard();
+}
+
+function finishMahjongDraw() {
+  mjState.active = false;
+  mjState.finished = true;
+  clearTimeout(mjTimer);
+  playTone("tap");
+
+  const resBox = document.getElementById("mjResultBox");
+  document.getElementById("mjResTitle").innerText = `🤝 本局流局啦！`;
+  document.getElementById("mjResDetail").innerHTML = `牌山摸完囉～大家手氣旗鼓相當，再來開一桌！`;
+  resBox.classList.add("open");
+
+  setMjStatus("🤝 牌山摸完流局！再點下方再開一局吧～");
+  renderMahjongBoard();
+}
+
+function setMjStatus(msg) {
+  document.getElementById("mjStatusBar").innerText = msg;
+}
+
+// 🀄 產生真實麻將排列數量（1~5）與放大文字的牌面
+function renderMjTileHtml(t, sizeCls, extraCls = "", onClickAttr = "", badge = "") {
+  let centerHtml = "";
+  if (t.suit === "honor") {
+    centerHtml = `
+      <div class="mj-honor-body">
+        <div class="mj-honor-emo">${t.emoji}</div>
+        <div class="mj-honor-word">${escHtml(t.word)}</div>
+      </div>
+    `;
+  } else {
+    const pips = Array.from({ length: t.rank }, () => `<span>${t.emoji}</span>`).join("");
+    centerHtml = `
+      <div class="mj-rank">${escHtml(t.label)}</div>
+      <div class="mj-pips pips-${t.rank}">${pips}</div>
+    `;
+  }
+
+  return `
+    <div class="mj-tile ${sizeCls} suit-${t.suit} ${extraCls}" ${onClickAttr}>
+      ${badge ? `<span class="mj-drawn-badge">${badge}</span>` : ""}
+      ${centerHtml}
+    </div>
+  `;
+}
+
+function renderMahjongBoard() {
+  const oppRow = document.getElementById("mjOppRow");
+  const seaGrid = document.getElementById("mjSeaGrid");
+  const myMeldsEl = document.getElementById("mjMyMelds");
+  const myHandEl = document.getElementById("mjMyHand");
+  const actionRow = document.getElementById("mjActionRow");
+  const waitHintEl = document.getElementById("mjWaitHint");
+
+  document.getElementById("mjWallLeftTxt").innerText = mjState.players.length ? mjState.wall.length : 44;
+
+  if (!mjState.players.length) {
+    oppRow.innerHTML = [
+      { n: "林嬸(上家)", t: "7張" },
+      { n: "王姐(對家)", t: "7張" },
+      { n: "陳媽(下家)", t: "7張" }
+    ].map(o => `<div class="mj-opp-card"><div class="mj-opp-name">${o.n}</div><div>手牌 ${o.t}</div></div>`).join("");
+    seaGrid.innerHTML = `<div style="color:rgba(255,255,255,0.72);font-size:13px;margin:auto;text-align:center;line-height:1.5;">🀄 橘子＝筒子｜公雞＝條子(鳥)｜鮮魚＝萬子<br>點下方「開一桌生鮮麻將」即可發牌開打！</div>`;
+    myMeldsEl.innerHTML = "";
+    const previewTiles = [
+      MJ_TILE_DEFS[0], MJ_TILE_DEFS[1], MJ_TILE_DEFS[2],
+      MJ_TILE_DEFS[5], MJ_TILE_DEFS[8],
+      MJ_TILE_DEFS[14], MJ_TILE_DEFS[15]
+    ];
+    myHandEl.innerHTML = previewTiles.map(d => renderMjTileHtml(d, "hand")).join("");
+    actionRow.innerHTML = "";
+    waitHintEl.style.display = "none";
+    return;
+  }
+
+  const oppOrder = [3, 2, 1];
+  oppRow.innerHTML = oppOrder.map(idx => {
+    const opp = mjState.players[idx];
+    const isTurn = mjState.active && mjState.turn === idx;
+    const meldsTxt = opp.melds.map(m => `碰${m.tiles[0].word || m.tiles[0].label}`).join(" ");
+    return `
+      <div class="mj-opp-card ${isTurn ? "turn" : ""}">
+        <div class="mj-opp-name">${escHtml(opp.name)}</div>
+        <div>剩 ${opp.hand.length} 張</div>
+        <div class="mj-opp-melds">${meldsTxt || "暗牌中"}</div>
+      </div>
+    `;
+  }).join("");
+
+  if (!mjState.discards.length) {
+    seaGrid.innerHTML = `<div style="color:rgba(255,255,255,0.68);font-size:13px;margin:auto;">尚未有人打出牌</div>`;
+  } else {
+    const visibleDiscards = mjState.discards.slice(-16);
+    seaGrid.innerHTML = visibleDiscards.map((d, idx) =>
+      renderMjTileHtml(d, "mini", idx === visibleDiscards.length - 1 ? "latest" : "")
+    ).join("");
+  }
+
+  const p0 = mjState.players[0];
+  myMeldsEl.innerHTML = p0.melds.map(m => `
+    <div class="mj-meld-group">
+      ${m.tiles.map(t => renderMjTileHtml(t, "mini")).join("")}
+    </div>
+  `).join("");
+
+  const orderedHand = (() => {
+    if (mjState.phase === "discard" && mjState.lastDrawnUid) {
+      const rest = sortMjHand(p0.hand.filter(t => t.uid !== mjState.lastDrawnUid));
+      const drawn = p0.hand.find(t => t.uid === mjState.lastDrawnUid);
+      return drawn ? [...rest, drawn] : sortMjHand(p0.hand);
+    }
+    return sortMjHand(p0.hand);
+  })();
+
+  myHandEl.innerHTML = orderedHand.map(t => {
+    const isSel = mjState.selectedUid === t.uid;
+    const isDrawn = mjState.lastDrawnUid === t.uid && mjState.phase === "discard";
+    const cls = (isSel ? "selected " : "") + (isDrawn ? "just-drawn" : "");
+    return renderMjTileHtml(t, "hand", cls, `onclick="onMjTileClick('${t.uid}')"`, isDrawn ? "新" : "");
+  }).join("");
+
+  const waits = getWaitingTiles(p0.hand, p0.melds.length);
+  if (mjState.active && waits.length > 0) {
+    waitHintEl.style.display = "block";
+    waitHintEl.innerHTML = `🎯 聽牌中！胡：${waits.map(w => `【${w.emoji}${w.word || w.label}】`).join(" ")}`;
+  } else {
+    waitHintEl.style.display = "none";
+  }
+
+  actionRow.innerHTML = "";
+  if (mjState.active && mjState.phase === "discard" && canMjWin(p0.hand, p0.melds.length)) {
+    actionRow.innerHTML = `<button class="mj-act-btn mj-act-hu" onclick="onMjAction('self_hu')">🀄 自摸胡牌！</button>`;
+  } else if (mjState.active && mjState.phase === "claim" && mjState.pendingDiscard) {
+    const { tile: dTile, fromIdx } = mjState.pendingDiscard;
+    const canHu = canMjWin([...p0.hand, dTile], p0.melds.length);
+    const canPong = p0.hand.filter(t => t.id === dTile.id).length >= 2;
+    const chiOpts = (fromIdx === 3) ? getChiOptions(p0.hand, dTile) : [];
+    const dLabel = `${dTile.emoji}${dTile.word || dTile.label}`;
+
+    let html = "";
+    if (mjState.chiChoosing && chiOpts.length > 1) {
+      html += chiOpts.map((pair, idx) =>
+        `<button class="mj-act-btn mj-act-chi" onclick="onMjAction('chi', ${idx})">🥢 用 ${pair[0].label}+${pair[1].label} 吃</button>`
+      ).join("");
+      html += `<button class="mj-act-btn mj-act-pass" onclick="onMjAction('pass')">⏭️ 過</button>`;
+    } else {
+      if (canHu) html += `<button class="mj-act-btn mj-act-hu" onclick="onMjAction('hu')">🀄 胡牌！</button>`;
+      if (canPong) html += `<button class="mj-act-btn mj-act-pong" onclick="onMjAction('pong')">🔥 碰 ${dLabel}</button>`;
+      if (chiOpts.length > 0) html += `<button class="mj-act-btn mj-act-chi" onclick="onMjAction('chi', 0)">🥢 吃 ${dLabel}</button>`;
+      html += `<button class="mj-act-btn mj-act-pass" onclick="onMjAction('pass')">⏭️ 過</button>`;
+    }
+    actionRow.innerHTML = html;
+  }
 }
 
 // =======================================================
