@@ -353,7 +353,6 @@
   <header class="header-bar">
     <div id="headerTitle" class="header-title">🥬 菜市場聰明挑菜王</div>
     <div class="header-actions">
-      <button id="themeToggleBtn" class="pill-btn theme-btn" onclick="openFestivalModal()">🎨 換節日</button>
       <button id="soundToggleBtn" class="pill-btn" onclick="toggleSound()">🔊 開</button>
     </div>
   </header>
@@ -613,8 +612,9 @@ function detectFestivalByDate() {
   for (const ds of LUNAR_FESTIVAL_DATES.moon) { const df=(todayMid-p(ds))/86400000; if(df>=-14&&df<=2) return "moon"; }
   if (m===5 && d>=1 && d<=14) return "mother"; if (m===12 && d>=10 && d<=27) return "xmas"; return "normal";
 }
-let activeThemeMode = localStorage.getItem("cx_mom_theme_override_v1") || SITE_CONFIG.themeMode;
-let currentTheme = (activeThemeMode === "auto") ? detectFestivalByDate() : (FESTIVAL_THEMES[activeThemeMode] ? activeThemeMode : "normal");
+const urlTheme = new URLSearchParams(window.location.search).get("theme");
+let activeThemeMode = (urlTheme && FESTIVAL_THEMES[urlTheme]) ? urlTheme : "auto";
+let currentTheme = (activeThemeMode === "auto") ? detectFestivalByDate() : activeThemeMode;
 
 const STORAGE_KEYS = { unlocked:"cx_mom_oa_friend_894yfisr", bestScore:"cx_mom_best_score_v4", todayBest:"cx_mom_today_best_v4", unlockedLevel:"cx_mom_unlocked_level_v4", clearedLevels:"cx_mom_cleared_levels_v4", ledger:"cx_mom_grocery_ledger_v1", mjStats:"cx_mom_mj_stats_v1", mjVoiceMode:"cx_mom_mj_voice_mode_v3", mjDeckKey:"cx_mom_mj_deck_key_v2", kidsStars:"cx_mom_kids_stars_v1" };
 const parseGoods = str => str.split("|").map(s => { const [en, p] = s.split(":"); const cp = [...en]; return { emoji:cp[0], name:cp.slice(1).join(""), pts:Number(p) }; });
@@ -667,7 +667,7 @@ function applyThemeUI() {
   const th = getThemeObj();
   document.body.className = currentTheme === "normal" ? "" : `theme-${currentTheme}`;
   document.getElementById("headerTitle").innerText = th.headerTitle;
-  document.getElementById("themeToggleBtn").innerText = `🎨 ${th.short} ▾`;
+  const tb = document.getElementById("themeToggleBtn"); if (tb) tb.innerText = `🎨 ${th.short} ▾`;
   document.getElementById("heroEmoji").innerText = th.heroEmoji;
   document.getElementById("heroTitle").innerText = th.heroTitle;
   document.getElementById("heroDesc").innerText = th.heroDesc;
