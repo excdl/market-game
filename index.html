@@ -119,16 +119,17 @@
   .sort-act-btn:active { transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.18); }
   .sort-act-good { background:linear-gradient(180deg,#22c55e,#15803d); } .sort-act-bad { background:linear-gradient(180deg,#ef4444,#b91c1c); }
 
-  /* 第2關：消消樂 */
+  /* 第2關：消消樂（保留文字且圖片與文字完美留白不壓邊線） */
   .blast-meta { display:flex; justify-content:space-between; align-items:center; background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:7px 10px; font-size:15px; font-weight:900; color:#4e342e; }
   .blast-shuffle-btn { background:#eff6ff; border:2px solid #60a5fa; color:#1d4ed8; border-radius:99px; padding:5px 11px; font-size:14px; font-weight:900; }
   .blast-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; background:#fff3e0; padding:6px; border-radius:16px; border:2.5px solid var(--card-border); }
-  .blast-cell { min-height:86px; aspect-ratio:1/1; border-radius:13px; border:2.5px solid #cbd5e1; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:52px; font-size:clamp(46px,12.5vw,60px); box-shadow:0 3px 0 rgba(0,0,0,.09); animation:popUp .16s ease-out; padding:3px 2px; }
+  .blast-cell { min-height:88px; aspect-ratio:1/1.14; border-radius:13px; border:2.5px solid #cbd5e1; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 3px 0 rgba(0,0,0,.09); animation:popUp .16s ease-out; padding:5px 2px 6px; overflow:hidden; }
+  .blast-cell > span { display:flex; align-items:center; justify-content:center; font-size:42px; font-size:clamp(38px,10.5vw,50px); line-height:1; flex-shrink:0; }
   .blast-cell:active { transform:scale(.92); }
   .blast-cell.c-0 { background:#f0fdf4; border-color:#4ade80; } .blast-cell.c-1 { background:#fff7ed; border-color:#fb923c; } .blast-cell.c-2 { background:#eff6ff; border-color:#60a5fa; } .blast-cell.c-3 { background:#fefce8; border-color:#facc15; }
   .blast-cell.c-bomb { background:linear-gradient(135deg,#fee2e2,#fef08a); border-color:#ef4444; animation:pulse .45s infinite alternate; }
   .blast-cell.c-bad { background:#f1f5f9; border-color:#94a3b8; opacity:.92; }
-  .blast-cell small { font-size:12.5px; font-weight:900; color:#334155; margin-top:2px; line-height:1.1; }
+  .blast-cell small { font-size:12px; font-weight:900; color:#334155; margin-top:4px; line-height:1.15; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; flex-shrink:0; }
 
   /* 第3關：熱炒台 */
   .cook-orders-row { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
@@ -415,7 +416,9 @@
     .stage-btn { font-size:15px; min-height:66px; }
     .sort-card-arena { min-height:265px; max-height:365px; }
     .sort-emoji { font-size:160px; }
-    .blast-cell { min-height:124px; font-size:76px; }
+    .blast-cell { min-height:132px; aspect-ratio:1/1.1; padding:8px 4px; }
+    .blast-cell > span { font-size:72px; }
+    .blast-cell small { font-size:14.5px; margin-top:5px; }
     .cook-ing-btn { min-height:120px; }
     .cook-ing-btn .ce { font-size:76px; }
     .memo-card .e { font-size:88px; }
