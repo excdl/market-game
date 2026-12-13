@@ -19,13 +19,11 @@
   button:disabled { opacity:.55; cursor:not-allowed; }
   input { font-family:inherit; }
 
-  /* 高清實拍照＋3D立體圖通用尺寸控制 */
-  .pic-img { width:1em; height:1em; object-fit:contain; display:inline-block; vertical-align:middle; pointer-events:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,.15)); }
-  .pic-img.pic-photo { border-radius:20%; object-fit:contain; background:radial-gradient(circle,#ffffff 62%,#f1f5f9 100%); padding:3px; box-shadow:0 3px 8px rgba(0,0,0,.16); border:1.5px solid rgba(226,232,240,.9); filter:none; }
-  .pic-img.pic-custom { object-fit:cover; padding:0; }
-  .mj-pips .pic-img.pic-photo { padding:1px; border:none; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.15); border-radius:22%; }
+  /* 統一 3D 立體高光圖（清晰貼近實物＋立體陰影） */
+  .pic-img { width:1em; height:1em; object-fit:contain; display:inline-block; vertical-align:middle; pointer-events:none; filter:drop-shadow(0 3px 5px rgba(0,0,0,.18)); }
+  .mj-pips .pic-img { filter:drop-shadow(0 1px 2px rgba(0,0,0,.14)); }
   .pic-svg { width:1em; height:1em; display:inline-block; vertical-align:middle; flex-shrink:0; pointer-events:none; }
-  .pic-inline { display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; margin-right:4px; font-size:1.4em; }
+  .pic-inline { display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; margin-right:4px; font-size:1.38em; }
 
   .app-wrap { width:100%; max-width:480px; min-height:100vh; background:var(--bg-wrap); display:flex; flex-direction:column; box-shadow:0 0 24px rgba(80,50,20,.14); position:relative; overflow-x:hidden; }
   .awning { background:repeating-linear-gradient(90deg,var(--awning-a) 0px,var(--awning-a) 28px,var(--awning-b) 28px,var(--awning-b) 56px); height:14px; width:100%; flex-shrink:0; }
@@ -105,15 +103,15 @@
   .arcade-stage { flex:1; display:flex; flex-direction:column; min-height:0; }
   .arcade-stage > * + * { margin-top:7px; }
 
-  /* 第1關：快手分菜王（主圖大幅放大至 96~136px） */
+  /* 第1關：快手分菜王 */
   .sort-queue-bar { display:flex; align-items:center; justify-content:center; background:#fff; border:2px solid var(--card-border); border-radius:11px; padding:5px 8px; font-size:14.5px; font-weight:900; color:#6d4c41; flex-shrink:0; }
   .sort-queue-bar > * + * { margin-left:7px; }
-  .sort-next-chip { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:3px 8px; font-size:32px; line-height:1.1; display:inline-flex; align-items:center; justify-content:center; }
-  .sort-card-arena { flex:1 1 auto; min-height:215px; max-height:330px; background:#fff; border:3px solid var(--card-border); border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; box-shadow:0 6px 16px rgba(0,0,0,.07); transition:transform .14s,background .14s; touch-action:pan-y; overflow:hidden; }
+  .sort-next-chip { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:3px 8px; font-size:34px; line-height:1.1; display:inline-flex; align-items:center; justify-content:center; }
+  .sort-card-arena { flex:1 1 auto; min-height:220px; max-height:335px; background:#fff; border:3px solid var(--card-border); border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; box-shadow:0 6px 16px rgba(0,0,0,.07); transition:transform .14s,background .14s; touch-action:pan-y; overflow:hidden; }
   .sort-card-arena.fever { background:linear-gradient(180deg,#fffbeb,#fef3c7); border-color:#f59e0b; box-shadow:0 0 0 3px rgba(245,158,11,.3); }
   .sort-tag { padding:3px 11px; border-radius:99px; font-size:14px; font-weight:900; background:#f1f5f9; color:#475569; flex-shrink:0; margin-bottom:4px; }
   .sort-tag.special { background:#fef08a; color:#92400e; border:1.5px solid #f59e0b; }
-  .sort-emoji { font-size:112px; font-size:clamp(96px,27vw,136px); line-height:1.05; margin:4px 0; animation:popUp .14s ease-out; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .sort-emoji { font-size:116px; font-size:clamp(102px,28vw,138px); line-height:1.05; margin:4px 0; animation:popUp .14s ease-out; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
   .sort-name { font-size:25px; font-size:clamp(23px,6vw,29px); font-weight:900; color:#1e293b; text-align:center; line-height:1.2; margin-top:3px; }
   .sort-sub { font-size:14.5px; color:#64748b; font-weight:bold; text-align:center; line-height:1.3; margin-top:4px; }
   .sort-btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; flex-shrink:0; }
@@ -121,25 +119,25 @@
   .sort-act-btn:active { transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.18); }
   .sort-act-good { background:linear-gradient(180deg,#22c55e,#15803d); } .sort-act-bad { background:linear-gradient(180deg,#ef4444,#b91c1c); }
 
-  /* 第2關：消消樂（圖案放大至 52~66px） */
+  /* 第2關：消消樂 */
   .blast-meta { display:flex; justify-content:space-between; align-items:center; background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:7px 10px; font-size:15px; font-weight:900; color:#4e342e; }
   .blast-shuffle-btn { background:#eff6ff; border:2px solid #60a5fa; color:#1d4ed8; border-radius:99px; padding:5px 11px; font-size:14px; font-weight:900; }
   .blast-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; background:#fff3e0; padding:6px; border-radius:16px; border:2.5px solid var(--card-border); }
-  .blast-cell { min-height:88px; aspect-ratio:1/1; border-radius:13px; border:2.5px solid #cbd5e1; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:56px; font-size:clamp(50px,13.5vw,66px); box-shadow:0 3px 0 rgba(0,0,0,.09); animation:popUp .16s ease-out; padding:3px 2px; }
+  .blast-cell { min-height:86px; aspect-ratio:1/1; border-radius:13px; border:2.5px solid #cbd5e1; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:52px; font-size:clamp(46px,12.5vw,60px); box-shadow:0 3px 0 rgba(0,0,0,.09); animation:popUp .16s ease-out; padding:3px 2px; }
   .blast-cell:active { transform:scale(.92); }
   .blast-cell.c-0 { background:#f0fdf4; border-color:#4ade80; } .blast-cell.c-1 { background:#fff7ed; border-color:#fb923c; } .blast-cell.c-2 { background:#eff6ff; border-color:#60a5fa; } .blast-cell.c-3 { background:#fefce8; border-color:#facc15; }
   .blast-cell.c-bomb { background:linear-gradient(135deg,#fee2e2,#fef08a); border-color:#ef4444; animation:pulse .45s infinite alternate; }
   .blast-cell.c-bad { background:#f1f5f9; border-color:#94a3b8; opacity:.92; }
   .blast-cell small { font-size:12.5px; font-weight:900; color:#334155; margin-top:2px; line-height:1.1; }
 
-  /* 第3關：熱炒台（食材圖案放大至 48~62px） */
+  /* 第3關：熱炒台 */
   .cook-orders-row { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
   .cook-order-card { background:#fff; border:2.5px solid #cbd5e1; border-radius:14px; padding:7px; text-align:center; }
   .cook-order-card.primary { border-color:#f59e0b; background:#fffbeb; box-shadow:0 4px 10px rgba(245,158,11,.2); }
   .cook-cust { font-size:13.5px; font-weight:900; color:#b45309; margin-bottom:2px; }
   .cook-dish-title { font-size:16.5px; font-weight:900; color:#1e293b; margin-bottom:4px; }
   .cook-req-row { display:flex; justify-content:center; flex-wrap:wrap; }
-  .cook-req-chip { background:#fff; border:2px solid #e2e8f0; border-radius:10px; padding:3px 7px; font-size:32px; font-weight:900; margin:2px; display:inline-flex; align-items:center; }
+  .cook-req-chip { background:#fff; border:2px solid #e2e8f0; border-radius:10px; padding:3px 7px; font-size:34px; font-weight:900; margin:2px; display:inline-flex; align-items:center; }
   .cook-req-chip.done { background:#dcfce7; border-color:#16a34a; color:#166534; }
   .cook-wok-box { background:linear-gradient(180deg,#334155,#1e293b); border:3px solid #f59e0b; border-radius:15px; padding:8px; color:#fff; text-align:center; }
   .cook-wok-label { font-size:14.5px; font-weight:900; color:#fde047; margin-bottom:5px; }
@@ -148,15 +146,15 @@
   .cook-ings-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
   .cook-ing-btn { background:#fff; border:2.5px solid var(--card-border); border-radius:14px; padding:8px 4px; display:flex; flex-direction:column; align-items:center; font-size:15.5px; font-weight:900; color:#1e293b; box-shadow:0 3px 0 rgba(0,0,0,.08); min-height:98px; justify-content:center; }
   .cook-ing-btn:active { transform:translateY(2px); box-shadow:none; }
-  .cook-ing-btn .ce { font-size:54px; font-size:clamp(48px,13vw,62px); line-height:1.05; margin-bottom:4px; }
+  .cook-ing-btn .ce { font-size:56px; font-size:clamp(50px,13vw,62px); line-height:1.05; margin-bottom:4px; }
 
-  /* 第4關：推車接接樂（掉落物放大至 52~66px） */
+  /* 第4關：推車接接樂 */
   .runner-aura-bar { background:#e0f2fe; border:2px solid #0284c7; color:#0369a1; border-radius:10px; padding:6px 8px; text-align:center; font-size:14.5px; font-weight:900; }
   .runner-field { position:relative; height:365px; background:linear-gradient(180deg,#fffaf0,#fef3c7); border:3px solid var(--card-border); border-radius:18px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab; }
   .runner-field:active { cursor:grabbing; }
   .runner-track-guide { position:absolute; left:18px; right:18px; bottom:30px; height:8px; border-radius:99px; background:rgba(217,119,6,.22); pointer-events:none; }
   .runner-item { position:absolute; width:96px; text-align:center; pointer-events:none; transform:translate(-50%,-50%); }
-  .runner-item .ri-e { font-size:58px; font-size:clamp(52px,14vw,66px); line-height:1; display:inline-flex; align-items:center; justify-content:center; }
+  .runner-item .ri-e { font-size:60px; font-size:clamp(54px,14vw,66px); line-height:1; display:inline-flex; align-items:center; justify-content:center; }
   .runner-item .ri-t { display:block; margin:2px auto 0; width:fit-content; font-size:13px; font-weight:900; padding:2px 8px; border-radius:99px; background:rgba(255,255,255,.95); color:#1e293b; box-shadow:0 1px 3px rgba(0,0,0,.15); }
   .runner-item.bad .ri-t { background:#fee2e2; color:#b91c1c; } .runner-item.magnet .ri-t { background:#dbeafe; color:#1d4ed8; }
   .runner-cart { position:absolute; bottom:8px; left:50%; transform:translateX(-50%); text-align:center; pointer-events:none; will-change:left; }
@@ -164,12 +162,12 @@
   .runner-cart.magnet-on .runner-cart-inner { border-color:#0284c7; box-shadow:0 0 18px rgba(2,132,199,.6); }
   .runner-slide-hint { text-align:center; font-size:14.5px; font-weight:900; color:var(--accent-dark); background:#fffaf0; border:2px dashed var(--card-border); border-radius:12px; padding:7px; }
 
-  /* 第5關：記憶清單與九宮格（圖片放大至 56~72px） */
+  /* 第5關：記憶與九宮格 */
   .memo-box { background:#fff; border:3px solid var(--card-border); border-radius:20px; padding:18px 13px; text-align:center; margin:auto 0; box-shadow:0 8px 20px rgba(46,125,50,.12); }
   .lvl-pill { display:inline-block; background:var(--accent); color:#fff; font-size:15.5px; font-weight:900; padding:5px 14px; border-radius:99px; margin-bottom:8px; }
   .memo-items { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; margin:12px 0; }
   .memo-card { background:#f1f8e9; border:2.5px solid #66bb6a; border-radius:14px; padding:12px 6px; }
-  .memo-card .e { font-size:68px; line-height:1.1; } .memo-card .n { font-size:19px; font-weight:900; color:#1b5e20; margin-top:5px; }
+  .memo-card .e { font-size:72px; line-height:1.1; } .memo-card .n { font-size:19px; font-weight:900; color:#1b5e20; margin-top:5px; }
   .memo-countdown { font-size:21px; font-weight:900; color:var(--accent); }
   .memory-bar { background:#f1f8e9; border:2px solid #81c784; border-radius:12px; padding:7px 9px; margin-bottom:6px; }
   .memory-bar-top { display:flex; justify-content:space-between; align-items:center; font-size:14.5px; font-weight:900; color:#2e7d32; margin-bottom:5px; }
@@ -185,12 +183,11 @@
   .stall-cell.has-good { background:#fff; border-color:#66bb6a; } .stall-cell.has-target { background:#fffde7; border-color:#fbc02d; } .stall-cell.has-order { background:#fff1f2; border-color:#f43f5e; } .stall-cell.has-bonus { background:#e8f9ee; border-color:#06c755; } .stall-cell.has-magic { background:#e0f2fe; border-color:#0284c7; } .stall-cell.has-bad { background:#ffebee; border-color:#ef5350; }
   .item-btn { width:100%; height:100%; border:none; background:transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3px; animation:popUp .14s ease-out; }
   @keyframes popUp { from{transform:scale(.55);opacity:.4;} to{transform:scale(1);opacity:1;} }
-  .item-emoji { font-size:62px; font-size:clamp(56px,15vw,72px); line-height:1.05; }
+  .item-emoji { font-size:64px; font-size:clamp(56px,15vw,72px); line-height:1.05; }
   .item-name { font-size:15.5px; font-weight:900; color:#2d241e; margin-top:2px; line-height:1.1; }
   .item-pts { font-size:12.5px; font-weight:900; padding:2px 7px; border-radius:99px; margin-top:2px; }
   .pts-good { background:#e8f5e9; color:#1b5e20; } .pts-order { background:#f43f5e; color:#fff; } .pts-bonus { background:#06c755; color:#fff; } .pts-magic { background:#0284c7; color:#fff; } .pts-bad { background:#ffcdd2; color:#b71c1c; }
 
-  /* 益智中場挑戰 */
   .puzzle-card { background:#fff; border:3px solid var(--card-border); border-radius:20px; padding:16px 13px; box-shadow:0 6px 18px rgba(0,0,0,.08); margin:auto 0; }
   .puzzle-step { display:inline-block; background:var(--tabs-bg); color:var(--accent-dark); font-size:15px; font-weight:900; padding:5px 12px; border-radius:99px; margin-bottom:9px; }
   .puzzle-headline { font-size:19.5px; font-weight:900; color:#2d241e; margin:0 0 12px; line-height:1.45; text-align:center; }
@@ -211,7 +208,7 @@
   .math-opt-btn.correct { background:#dcfce7; border-color:#16a34a; color:#166534; } .math-opt-btn.wrong { background:#fee2e2; border-color:#dc2626; color:#991b1b; }
   .tf-box { background:#fffaf0; border:2.5px dashed #ffb74d; border-radius:14px; padding:13px 11px; font-size:18.5px; font-weight:900; line-height:1.48; text-align:center; margin-bottom:12px; color:#2d241e; }
 
-  /* 親子 6 大模式（全面大圖優化） */
+  /* 親子 6 大模式 */
   .kids-header-card { background:linear-gradient(135deg,#fdf2f8,#fef9c3); border:3px solid #ec4899; border-radius:18px; padding:11px; margin-bottom:10px; text-align:center; }
   .kids-stars-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:7px; }
   .kids-star-chip { background:#fff; border:2px solid #f9a8d4; border-radius:12px; padding:5px; font-size:14px; font-weight:900; color:#9d174d; }
@@ -225,27 +222,27 @@
   .kids-q-txt { font-size:19.5px; font-weight:900; color:#500724; line-height:1.48; }
   .kids-speak-btn { margin-top:8px; background:#fff; border:2px solid #ec4899; color:#be185d; border-radius:99px; padding:7px 15px; font-size:15px; font-weight:900; }
   .kids-opts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-  .kids-opt-btn { padding:12px 8px; border-radius:16px; border:3px solid #f9a8d4; background:#fff; font-size:18.5px; font-weight:900; color:#1e293b; display:flex; flex-direction:column; align-items:center; box-shadow:0 3px 0 #fbcfe8; min-height:114px; justify-content:center; }
-  .kids-opt-btn .ke { font-size:62px; line-height:1.05; margin-bottom:6px; }
+  .kids-opt-btn { padding:12px 8px; border-radius:16px; border:3px solid #f9a8d4; background:#fff; font-size:18.5px; font-weight:900; color:#1e293b; display:flex; flex-direction:column; align-items:center; box-shadow:0 3px 0 #fbcfe8; min-height:116px; justify-content:center; }
+  .kids-opt-btn .ke { font-size:64px; line-height:1.05; margin-bottom:6px; }
   .kids-opt-btn.correct { background:#dcfce7; border-color:#16a34a; color:#166534; } .kids-opt-btn.wrong { background:#fee2e2; border-color:#dc2626; color:#991b1b; }
   .kids-sort6 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-  .kids-sort-card { padding:10px 4px; border-radius:15px; border:2.5px solid #f9a8d4; background:#fff; display:flex; flex-direction:column; align-items:center; font-size:15.5px; font-weight:900; color:#1e293b; min-height:110px; justify-content:center; }
-  .kids-sort-card .se { font-size:60px; line-height:1.05; margin-bottom:5px; }
+  .kids-sort-card { padding:10px 4px; border-radius:15px; border:2.5px solid #f9a8d4; background:#fff; display:flex; flex-direction:column; align-items:center; font-size:15.5px; font-weight:900; color:#1e293b; min-height:112px; justify-content:center; }
+  .kids-sort-card .se { font-size:62px; line-height:1.05; margin-bottom:5px; }
   .kids-sort-card.picked { background:#dcfce7; border-color:#16a34a; color:#166534; transform:scale(.97); }
   .kids-sort-card.wrong { background:#fee2e2; border-color:#dc2626; }
   .flip-status { text-align:center; font-size:16.5px; font-weight:900; color:var(--accent); margin-bottom:8px; }
   .flip-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:8px; }
   .flip-grid.cols-4 { grid-template-columns:repeat(4,1fr); gap:6px; }
-  .flip-card { min-height:104px; aspect-ratio:1/1.08; border-radius:14px; border:3px solid #cbd5e1; background:linear-gradient(135deg,#fff3e0,#ffe0b2); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:44px; font-weight:900; color:#bf360c; padding:3px; }
-  .flip-card .flip-pic { font-size:58px; line-height:1; }
-  .flip-grid.cols-4 .flip-card .flip-pic { font-size:48px; }
+  .flip-card { min-height:106px; aspect-ratio:1/1.08; border-radius:14px; border:3px solid #cbd5e1; background:linear-gradient(135deg,#fff3e0,#ffe0b2); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:44px; font-weight:900; color:#bf360c; padding:3px; }
+  .flip-card .flip-pic { font-size:60px; line-height:1; }
+  .flip-grid.cols-4 .flip-card .flip-pic { font-size:50px; }
   .flip-card.open { background:#fff; border-color:#fb923c; } .flip-card.matched { background:#dcfce7; border-color:#22c55e; }
   .flip-card .fn { font-size:14px; color:#3e2723; margin-top:4px; font-weight:900; line-height:1.15; }
   .story-picker { display:flex; overflow-x:auto; padding-bottom:6px; margin-bottom:8px; }
   .story-picker > button + button { margin-left:6px; }
   .story-chip { flex-shrink:0; border:2px solid #fbcfe8; background:#fff; border-radius:99px; padding:6px 11px; font-size:14px; font-weight:900; color:#831843; }
   .story-chip.active { background:#ec4899; border-color:#be185d; color:#fff; }
-  .story-theater { position:relative; height:205px; border-radius:18px; border:3px solid #f472b6; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:9px; }
+  .story-theater { position:relative; height:210px; border-radius:18px; border:3px solid #f472b6; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:9px; }
   .story-sky-day { background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 65%,#bbf7d0 65%,#86efac 100%); }
   .story-sky-sea { background:linear-gradient(180deg,#e0f2fe 0%,#7dd3fc 52%,#0284c7 52%,#0369a1 100%); }
   .story-sky-warm { background:linear-gradient(180deg,#fef3c7 0%,#fde68a 65%,#fca5a5 65%,#f87171 100%); }
@@ -254,8 +251,8 @@
   .story-bg-deco2 { position:absolute; top:16px; left:16px; font-size:34px; animation:storyFloat 3.4s ease-in-out infinite reverse; }
   .story-actors { display:flex; align-items:flex-end; justify-content:center; z-index:2; margin-top:16px; }
   .story-actors > * + * { margin-left:20px; }
-  .story-hero { font-size:88px; line-height:1; animation:storyHop 1.4s ease-in-out infinite; }
-  .story-prop { font-size:74px; line-height:1; animation:storyBob 2s ease-in-out infinite; }
+  .story-hero { font-size:90px; line-height:1; animation:storyHop 1.4s ease-in-out infinite; }
+  .story-prop { font-size:76px; line-height:1; animation:storyBob 2s ease-in-out infinite; }
   .story-prop.tap-me { cursor:pointer; filter:drop-shadow(0 0 12px #fde047); animation:pulse .55s infinite alternate; }
   .story-sparkles { position:absolute; bottom:9px; font-size:17px; color:#fff; text-shadow:0 1px 4px rgba(0,0,0,.55); font-weight:900; padding:0 8px; text-align:center; }
   @keyframes storyHop { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-13px) rotate(3deg);} }
@@ -266,7 +263,7 @@
   .story-ctrl-row > button + button { margin-left:8px; }
   .story-ctrl-row button { flex:1; padding:11px 6px; border-radius:12px; border:none; font-size:16px; font-weight:900; min-height:46px; }
 
-  /* 麻將牌桌（牌面加高放大更清晰） */
+  /* 麻將牌桌 */
   .mj-top-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; flex-wrap:wrap; }
   .mj-stat-pills { display:flex; flex-wrap:wrap; margin-bottom:3px; }
   .mj-stat-pills > div + div { margin-left:5px; }
@@ -341,12 +338,12 @@
   .mj-pips span { line-height:1; display:flex; align-items:center; justify-content:center; }
   .mj-honor-body { flex:1; min-height:0; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; }
   .mj-honor-word { font-weight:900; line-height:1.05; letter-spacing:-.5px; white-space:nowrap; margin-top:2px; }
-  .mj-tile.hand { flex:1 1 0; min-width:0; max-width:58px; height:96px; cursor:pointer; transition:transform .12s; }
+  .mj-tile.hand { flex:1 1 0; min-width:0; max-width:58px; height:98px; cursor:pointer; transition:transform .12s; }
   .mj-tile.hand.selected { transform:translateY(-10px); box-shadow:0 0 0 2.5px #fbbf24,0 8px 14px rgba(0,0,0,.35); z-index:2; }
   .mj-tile.hand.just-drawn { margin-left:5px !important; box-shadow:0 0 0 2px #fde047,0 3px 6px rgba(0,0,0,.28); }
   .mj-tile.hand .mj-rank { font-size:14px; font-size:clamp(13px,3.6vw,15px); }
-  .mj-tile.hand .pips-1 span{font-size:36px;font-size:clamp(32px,8.5vw,40px);} .mj-tile.hand .pips-2 span{font-size:23px;font-size:clamp(21px,5.8vw,26px);} .mj-tile.hand .pips-3 span{font-size:18px;font-size:clamp(16px,4.5vw,20px);} .mj-tile.hand .pips-4 span{font-size:17px;font-size:clamp(15px,4.2vw,19px);} .mj-tile.hand .pips-5 span{font-size:15.5px;font-size:clamp(14px,3.8vw,17.5px);}
-  .mj-tile.hand .mj-honor-emo{font-size:34px;font-size:clamp(30px,8vw,38px);line-height:1;} .mj-tile.hand .mj-honor-word{font-size:15px;font-size:clamp(14px,3.8vw,16.5px);}
+  .mj-tile.hand .pips-1 span{font-size:38px;font-size:clamp(34px,9vw,42px);} .mj-tile.hand .pips-2 span{font-size:24px;font-size:clamp(22px,6vw,27px);} .mj-tile.hand .pips-3 span{font-size:18.5px;font-size:clamp(16.5px,4.6vw,20.5px);} .mj-tile.hand .pips-4 span{font-size:17.5px;font-size:clamp(15.5px,4.3vw,19.5px);} .mj-tile.hand .pips-5 span{font-size:16px;font-size:clamp(14.5px,3.9vw,18px);}
+  .mj-tile.hand .mj-honor-emo{font-size:36px;font-size:clamp(32px,8.2vw,40px);line-height:1;} .mj-tile.hand .mj-honor-word{font-size:15px;font-size:clamp(14px,3.8vw,16.5px);}
   .mj-tile.mini { width:52px; height:74px; border-bottom-width:4px; border-radius:7px; padding:2px 1px; flex-shrink:0; } .mj-tile.mini.latest{box-shadow:0 0 0 2.5px #fbbf24;transform:scale(1.06);}
   .mj-tile.mini .mj-rank{font-size:13px;} .mj-tile.mini .mj-pips{min-height:40px;} .mj-tile.mini .trad-svg-wrap{min-height:34px;} .mj-tile.mini .pips-1 span{font-size:30px;} .mj-tile.mini .pips-2 span{font-size:18.5px;} .mj-tile.mini .pips-3 span{font-size:13.5px;} .mj-tile.mini .pips-4 span{font-size:15px;} .mj-tile.mini .pips-5 span{font-size:12.5px;} .mj-tile.mini .mj-honor-emo{font-size:28px;line-height:1;} .mj-tile.mini .mj-honor-word{font-size:14.5px;}
   .mj-tile.dex { width:100%; height:92px; border-bottom-width:4px; border-radius:8px; }
@@ -405,7 +402,6 @@
 
   .toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:rgba(30,41,59,.94); color:#fff; padding:11px 18px; border-radius:16px; font-size:16px; font-weight:900; display:none; z-index:999; max-width:90%; text-align:center; line-height:1.4; }
 
-  /* 平板大畫面響應式優化 */
   @media (min-width: 600px) {
     body { font-size:19px; padding:14px 0; }
     .app-wrap { max-width:680px; min-height:calc(100vh - 28px); border-radius:22px; overflow:hidden; border:3px solid var(--card-border); }
@@ -417,28 +413,28 @@
     .hero-card h1 { font-size:24px; }
     .hero-card p, .gate-desc, .stage-preview { font-size:17px; }
     .stage-btn { font-size:15px; min-height:66px; }
-    .sort-card-arena { min-height:260px; max-height:360px; }
-    .sort-emoji { font-size:155px; }
-    .blast-cell { min-height:128px; font-size:80px; }
+    .sort-card-arena { min-height:265px; max-height:365px; }
+    .sort-emoji { font-size:160px; }
+    .blast-cell { min-height:124px; font-size:76px; }
     .cook-ing-btn { min-height:120px; }
-    .cook-ing-btn .ce { font-size:74px; }
-    .memo-card .e { font-size:86px; }
+    .cook-ing-btn .ce { font-size:76px; }
+    .memo-card .e { font-size:88px; }
     .stall-cell { min-height:148px; }
     .item-emoji { font-size:88px; }
     .item-name { font-size:18px; }
     .runner-field { height:440px; }
     .runner-item { width:110px; }
-    .runner-item .ri-e { font-size:76px; }
-    .story-theater { height:260px; }
-    .story-hero { font-size:112px; }
-    .story-prop { font-size:94px; }
-    .kids-opt-btn { min-height:142px; }
-    .kids-opt-btn .ke { font-size:80px; }
+    .runner-item .ri-e { font-size:78px; }
+    .story-theater { height:265px; }
+    .story-hero { font-size:116px; }
+    .story-prop { font-size:96px; }
+    .kids-opt-btn { min-height:144px; }
+    .kids-opt-btn .ke { font-size:82px; }
     .kids-sort-card { min-height:136px; }
-    .kids-sort-card .se { font-size:78px; }
+    .kids-sort-card .se { font-size:80px; }
     .flip-card { min-height:132px; }
-    .flip-card .flip-pic { font-size:76px; }
-    .mj-tile.hand { max-width:72px; height:118px; }
+    .flip-card .flip-pic { font-size:78px; }
+    .mj-tile.hand { max-width:72px; height:120px; }
     .mj-tile.hand .pips-1 span { font-size:48px; }
     .mj-tile.hand .pips-2 span { font-size:30px; }
     .mj-tile.hand .pips-3 span { font-size:24px; }
@@ -723,57 +719,7 @@ const SITE_CONFIG = {
   voicePackUrl:""
 };
 
-// ★ 您也可以在這裡填入自己的真實商品實拍照片（如 "./images/shrimp.jpg"），系統會最優先顯示！
-const REAL_PHOTO_MAP = {
-  // "🦐": "./images/shrimp.jpg",
-  // "🥬": "./images/cabbage.jpg"
-};
-
-// ===== 📸 4層真實生鮮圖片引擎：自家商品實拍 ➜ TheMealDB真實食材攝影 ➜ 微軟Fluent 3D高光圖 ➜ Google Noto高清圖 ➜ 斷網保底 =====
-const MEALDB_ALIASES = {
-  "🥬":["Cabbage","Savoy Cabbage","Bok Choy","Pak Choi","Lettuce"],
-  "🍅":["Tomatoes","Tomato","Plum Tomatoes","Cherry Tomatoes"],
-  "🥕":["Carrots","Carrot"],
-  "🌽":["Sweetcorn","Corn"],
-  "🥦":["Broccoli"],
-  "🍎":["Apples","Apple","Braeburn Apples"],
-  "🐟":["Salmon","Cod","Sea Bass","Mackerel","Haddock"],
-  "🦐":["Prawns","King Prawns","Tiger Prawns","Shrimp"],
-  "🦪":["Oysters","Scallops","Mussels","Clams"],
-  "🥩":["Pork","Beef","Sirloin Steak","Beef Fillet"],
-  "🍗":["Chicken Legs","Chicken","Chicken Thighs","Turkey"],
-  "🥚":["Eggs","Egg"],
-  "🍄":["Mushrooms","Shiitake Mushrooms","Chestnut Mushrooms"],
-  "🦞":["Lobster"],
-  "🍓":["Strawberries","Strawberry"],
-  "🧀":["Cheddar Cheese","Cheese"],
-  "🍫":["Dark Chocolate","Milk Chocolate","Chocolate"],
-  "🍊":["Orange","Oranges","Clementine"],
-  "🍍":["Pineapple"],
-  "🦀":["Crab"],
-  "🍖":["Pork Chops","Bacon","Gammon"],
-  "🥜":["Peanuts","Peanut"],
-  "🍯":["Honey"],
-  "🥛":["Milk","Whole Milk"],
-  "🌰":["Walnuts","Chestnuts","Hazelnuts"],
-  "🍉":["Watermelon"],
-  "🥭":["Mango"],
-  "🦑":["Squid","Calamari"],
-  "🫑":["Green Pepper","Red Pepper","Yellow Pepper"],
-  "🍌":["Banana","Bananas"],
-  "🍈":["Melon","Cantaloupe"],
-  "🍇":["Grapes"],
-  "🍑":["Peach","Peaches"],
-  "🍆":["Aubergine","Eggplant"],
-  "🌶":["Red Chilli","Chilli","Green Chilli"],
-  "🧄":["Garlic"],
-  "🧅":["Onion","Onions","Red Onions"],
-  "🥔":["Potatoes","Potato"],
-  "🍋":["Lemon","Lemons"],
-  "🧈":["Tofu","Bean Curd","Butter"],
-  "🫘":["Soy Beans","Soya Beans"],
-  "🍞":["Bread","White Bread"]
-};
+// ===== 🎨 統一高解析 3D 立體圖示引擎：Fluent 3D (256px) ➜ Apple Glossy 3D ➜ Google Noto (128px) ➜ 離線SVG保底 =====
 const VALID_PIC_KEYS = {
   "🥬":1,"🍅":1,"🥕":1,"🌽":1,"🥦":1,"🍎":1,"🐟":1,"🦐":1,"🦪":1,"🥩":1,"🍗":1,"🥚":1,"🍄":1,"🥟":1,
   "🦞":1,"🍓":1,"🍰":1,"🎂":1,"🧀":1,"🍪":1,"🍫":1,"🍊":1,"🍍":1,"🦀":1,"🍲":1,"🍖":1,"🥮":1,"🍡":1,
@@ -784,7 +730,6 @@ const VALID_PIC_KEYS = {
   "🐔":1,"🐮":1,"🐝":1,"💧":1,"❄️":1,"🕯":1,"🔔":1,"🎆":1,"🌙":1,"🌕":1,"✨":1,"🌱":1,"🌼":1,"🌊":1,
   "⛵":1,"🎈":1,"☀️":1,"☁️":1,"🌈":1,"🎀":1,"🌸":1,"🌿":1,"🔥":1,"🌅":1,"⚡":1,"💥":1,"🍳":1,"👑":1
 };
-let MEALDB_RESOLVED = {};
 
 function normIconKey(k) { return String(k || "").replace(/\uFE0F/g, ""); }
 
@@ -806,29 +751,17 @@ function makeOfflineSvg(emoji, extraClass) {
 
 window.__picErr = function(img) {
   const step = img.getAttribute("data-step") || "0";
-  if (step === "p" && img.getAttribute("data-meal")) {
-    img.setAttribute("data-step", "m");
-    img.className = "pic-img pic-photo";
-    img.src = img.getAttribute("data-meal");
-    return;
-  }
-  if ((step === "p" || step === "m") && img.getAttribute("data-3d")) {
-    img.setAttribute("data-step", "0");
-    img.className = "pic-img";
-    img.src = img.getAttribute("data-3d");
-    return;
-  }
   if (step === "0" && img.getAttribute("data-3df") && img.getAttribute("data-3df") !== img.getAttribute("data-3d")) {
-    img.setAttribute("data-step", "1");
-    img.className = "pic-img";
-    img.src = img.getAttribute("data-3df");
-    return;
+    img.setAttribute("data-step", "1"); img.src = img.getAttribute("data-3df"); return;
   }
-  if ((step === "0" || step === "1") && img.getAttribute("data-noto")) {
-    img.setAttribute("data-step", "2");
-    img.className = "pic-img";
-    img.src = img.getAttribute("data-noto");
-    return;
+  if ((step === "0" || step === "1") && img.getAttribute("data-apple")) {
+    img.setAttribute("data-step", "2"); img.src = img.getAttribute("data-apple"); return;
+  }
+  if (step === "2" && img.getAttribute("data-applec") && img.getAttribute("data-applec") !== img.getAttribute("data-apple")) {
+    img.setAttribute("data-step", "3"); img.src = img.getAttribute("data-applec"); return;
+  }
+  if ((step === "2" || step === "3") && img.getAttribute("data-noto")) {
+    img.setAttribute("data-step", "4"); img.src = img.getAttribute("data-noto"); return;
   }
   img.onerror = null;
   img.style.display = "none";
@@ -836,87 +769,24 @@ window.__picErr = function(img) {
 };
 
 function renderPic(key, extraClass) {
-  const raw = String(key || "");
-  const k = normIconKey(raw);
-  if (!VALID_PIC_KEYS[k] && !VALID_PIC_KEYS[raw] && !REAL_PHOTO_MAP[k] && !MEALDB_RESOLVED[k]) {
-    return escHtml(raw);
-  }
-  const hexClean = emojiToHex(raw, true);
-  const hexRaw = emojiToHex(raw, false);
-  const realUrl = REAL_PHOTO_MAP[k] || REAL_PHOTO_MAP[raw] || "";
-  const mealUrl = MEALDB_RESOLVED[k] || "";
+  const raw = String(key || ""), k = normIconKey(raw);
+  if (!VALID_PIC_KEYS[k] && !VALID_PIC_KEYS[raw]) return escHtml(raw);
+  const hexClean = emojiToHex(raw, true), hexRaw = emojiToHex(raw, false);
   const url3d = "https://cdn.jsdelivr.net/gh/shuding/fluentui-emoji-unicode/assets/" + hexClean + "_3d.png";
   const url3df = "https://cdn.jsdelivr.net/gh/shuding/fluentui-emoji-unicode/assets/" + hexRaw + "_3d.png";
+  const urlApple = "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/" + hexRaw + ".png";
+  const urlAppleC = "https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.2/img/apple/64/" + hexClean + ".png";
   const urlNoto = "https://cdn.jsdelivr.net/gh/googlefonts/noto-emoji@main/png/128/emoji_u" + hexClean.replace(/-/g, "_") + ".png";
-
-  let startUrl = url3d, startStep = "0", cls = "pic-img";
-  if (realUrl) { startUrl = realUrl; startStep = "p"; cls = "pic-img pic-photo pic-custom"; }
-  else if (mealUrl) { startUrl = mealUrl; startStep = "m"; cls = "pic-img pic-photo"; }
-  if (extraClass) cls += " " + extraClass;
-
-  return '<img class="' + cls + '" src="' + escHtml(startUrl) + '" data-step="' + startStep + '" data-meal="' + escHtml(mealUrl) + '" data-3d="' + escHtml(url3d) + '" data-3df="' + escHtml(url3df) + '" data-noto="' + escHtml(urlNoto) + '" onerror="window.__picErr(this)" alt=""><span style="display:none;">' + makeOfflineSvg(raw, extraClass) + '</span>';
+  const cls = "pic-img" + (extraClass ? " " + extraClass : "");
+  return '<img class="' + cls + '" src="' + escHtml(url3d) + '" data-step="0" data-3d="' + escHtml(url3d) + '" data-3df="' + escHtml(url3df) + '" data-apple="' + escHtml(urlApple) + '" data-applec="' + escHtml(urlAppleC) + '" data-noto="' + escHtml(urlNoto) + '" onerror="window.__picErr(this)" alt=""><span style="display:none;">' + makeOfflineSvg(raw, extraClass) + '</span>';
 }
-function renderPicInline(key) {
-  return '<span class="pic-inline">' + renderPic(key) + '</span>';
-}
-
-function initRealPhotoCache() {
-  const CK = "cx_mom_mealdb_map_v1";
-  try {
-    const cached = JSON.parse(localStorage.getItem(CK) || "null");
-    if (cached && cached.ts && (Date.now() - cached.ts) < 604800000 && cached.map) {
-      MEALDB_RESOLVED = cached.map;
-      preloadThemePics();
-      return;
-    }
-  } catch(e) {}
-  try {
-    const xhr = new XMLHttpRequest();
-    xhr.open("GET", "https://www.themealdb.com/api/json/v1/1/list.php?i=list", true);
-    xhr.timeout = 4500;
-    xhr.onload = function() {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        try {
-          const data = JSON.parse(xhr.responseText);
-          if (data && data.meals && data.meals.length) {
-            const byLower = {};
-            for (let i=0; i<data.meals.length; i++) {
-              const nm = data.meals[i].strIngredient;
-              if (nm) byLower[String(nm).toLowerCase()] = nm;
-            }
-            const resolved = {};
-            Object.keys(MEALDB_ALIASES).forEach(function(em) {
-              const cands = MEALDB_ALIASES[em];
-              for (let j=0; j<cands.length; j++) {
-                const hit = byLower[cands[j].toLowerCase()];
-                if (hit) {
-                  resolved[em] = "https://www.themealdb.com/images/ingredients/" + encodeURIComponent(hit) + "-Small.png";
-                  break;
-                }
-              }
-            });
-            MEALDB_RESOLVED = resolved;
-            try { localStorage.setItem(CK, JSON.stringify({ ts: Date.now(), map: resolved })); } catch(err) {}
-            preloadThemePics();
-            // 若目前停在非計時靜態展示畫面，自動更新成剛抓到的真實食材照片
-            if (!isPlaying) {
-              if (document.getElementById("screenKids").classList.contains("active") && kidsMode !== "catch") renderKidsStage();
-              if (document.getElementById("screenMahjong").classList.contains("active")) { renderMahjongDex(); renderMahjongBoard(); }
-            }
-          }
-        } catch(err) {}
-      }
-    };
-    xhr.send();
-  } catch(e) {}
-}
+function renderPicInline(key) { return '<span class="pic-inline">' + renderPic(key) + '</span>'; }
 
 function preloadThemePics() {
   const pool = getActiveGoodsPool().concat(ITEMS_BAD);
   for (let i=0; i<pool.length; i++) {
-    const raw = pool[i].emoji, k = normIconKey(raw);
     const img = new Image();
-    img.src = REAL_PHOTO_MAP[k] || MEALDB_RESOLVED[k] || ("https://cdn.jsdelivr.net/gh/shuding/fluentui-emoji-unicode/assets/" + emojiToHex(raw, true) + "_3d.png");
+    img.src = "https://cdn.jsdelivr.net/gh/shuding/fluentui-emoji-unicode/assets/" + emojiToHex(pool[i].emoji, true) + "_3d.png";
   }
 }
 
@@ -950,8 +820,7 @@ const STORAGE_KEYS = { unlocked:"cx_mom_oa_friend_894yfisr", bestScore:"cx_mom_b
 
 function parseGoods(str) {
   return str.split("|").map(function(s) {
-    const parts = s.split(":"), en = parts[0], p = Number(parts[1]);
-    const idx = en.search(/[\u4e00-\u9fa5A-Za-z0-9]/);
+    const parts = s.split(":"), en = parts[0], p = Number(parts[1]), idx = en.search(/[\u4e00-\u9fa5A-Za-z0-9]/);
     return { emoji: idx > 0 ? en.slice(0, idx) : en.slice(0, 2), name: idx > 0 ? en.slice(idx) : en.slice(2), pts: p };
   });
 }
@@ -993,9 +862,7 @@ let kidsCatchTimer = null, kidsCatchAnim = null, mjTimer = null, mjCallTimer = n
 
 let uiGuardUntil = 0;
 function lockUi(ms) { uiGuardUntil = Date.now() + (ms || 480); }
-document.addEventListener("click", function(e) {
-  if (Date.now() < uiGuardUntil) { e.stopPropagation(); e.preventDefault(); }
-}, true);
+document.addEventListener("click", function(e) { if (Date.now() < uiGuardUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
 
 const getThemeObj = function() { return FESTIVAL_THEMES[currentTheme] || FESTIVAL_THEMES.normal; };
 const getActiveGoodsPool = function() { return GOODS_BY_THEME[currentTheme] || GOODS_BY_THEME.normal; };
@@ -1026,17 +893,10 @@ function openFestivalModal() {
   playTone("tap"); lockUi(300);
   const grid = document.getElementById("festGrid"), autoDet = detectFestivalByDate();
   let html = '<button class="fest-opt-btn ' + (activeThemeMode==="auto"?"active":"") + '" style="grid-column:span 2;" onclick="selectFestivalTheme(\'auto\')">🗓️ 依今日日期自動切換（目前偵測：' + FESTIVAL_THEMES[autoDet].name + '）</button>';
-  Object.keys(FESTIVAL_THEMES).forEach(function(k) {
-    const th = FESTIVAL_THEMES[k];
-    html += '<button class="fest-opt-btn ' + (activeThemeMode===th.key?"active":"") + '" onclick="selectFestivalTheme(\'' + th.key + '\')">' + th.icon + ' ' + escHtml(th.name) + '</button>';
-  });
+  Object.keys(FESTIVAL_THEMES).forEach(function(k) { const th = FESTIVAL_THEMES[k]; html += '<button class="fest-opt-btn ' + (activeThemeMode===th.key?"active":"") + '" onclick="selectFestivalTheme(\'' + th.key + '\')">' + th.icon + ' ' + escHtml(th.name) + '</button>'; });
   grid.innerHTML = html; document.getElementById("festivalModalOverlay").classList.add("open");
 }
-function selectFestivalTheme(mode) {
-  playTone("target"); activeThemeMode = mode; localStorage.setItem("cx_mom_theme_override_v1", mode);
-  currentTheme = (mode === "auto") ? detectFestivalByDate() : mode; applyThemeUI(); openFestivalModal(); preloadThemePics();
-  showToast("已切換為【" + getThemeObj().name + "】！");
-}
+function selectFestivalTheme(mode) { playTone("target"); activeThemeMode = mode; localStorage.setItem("cx_mom_theme_override_v1", mode); currentTheme = (mode === "auto") ? detectFestivalByDate() : mode; applyThemeUI(); openFestivalModal(); preloadThemePics(); showToast("已切換為【" + getThemeObj().name + "】！"); }
 function closeFestivalModal() { playTone("tap"); lockUi(300); document.getElementById("festivalModalOverlay").classList.remove("open"); }
 
 function getPromoPair() {
@@ -1060,25 +920,20 @@ function hidePromoPopupImmediate() { clearTimeout(promoPopupTimer); promoPopupCa
 
 // ===== 🎵 音效 ＋ 純台灣女聲語音引擎 ＋ LINE 實戰支援 =====
 let soundEnabled = true, audioCtx = null, masterGain = null, noiseBuffer = null, isAudioUnlocked = false, beatTimer = null, beatStep = 0;
-const UA = navigator.userAgent || "";
-const IS_LINE_WEBVIEW = /\bLine\//i.test(UA);
-const IS_ANDROID = /Android/i.test(UA);
+const UA = navigator.userAgent || "", IS_LINE_WEBVIEW = /\bLine\//i.test(UA), IS_ANDROID = /Android/i.test(UA);
 let cachedTwVoice = null, userPreferredVoiceName = localStorage.getItem(STORAGE_KEYS.preferredVoice) || "";
 let voiceRetryTimer = null, speechWarmedUp = false, realAudioEl = null, lineBannerDismissed = false, warnedNoTwOnce = false;
 window.__activeUtterance = null;
 
 function scoreZhVoice(v) {
   if (!v) return -9999;
-  const lang = String(v.lang || "").replace(/_/g, "-").toLowerCase();
-  const meta = (String(v.name || "") + " " + String(v.voiceURI || "")).toLowerCase();
+  const lang = String(v.lang || "").replace(/_/g, "-").toLowerCase(), meta = (String(v.name || "") + " " + String(v.voiceURI || "")).toLowerCase();
   if (/\b(hk|mo|yue)\b|zh-hk|zh-hant-hk|cmn-hk|canton|hong\s*kong|hongkong|macau|香港|粵|廣東|廣州|hiugaai|hiumaan|wanlung|tracy|sin[-_]?ji|sinji|lanny/.test(lang + " " + meta)) return -9999;
   if (/\bcn\b|zh-cn|zh-hans|cmn-cn|cmn-hans|china|mainland|putonghua|普通話|普通话|大陸|中国|xiaoxiao|xiaoyi|yunjian|yunxi|yunyang|yunxia|yunfeng|ting[-_]?ting|tingting|yu[-_]?shu|yushu|yaoyao|huihui|kangkang|lili/.test(lang + " " + meta)) return -9999;
   const isTwLang = /^(zh-tw|zh-hant-tw|cmn-tw|cmn-hant-tw)$/i.test(lang);
   const isTwMeta = /(taiwan|臺灣|台灣|國語|zh-tw|cmn-tw|hsiaochen|hsiaoyu|mei[-_]?jia|meijia|yating|hanhan|zhiwei|yunjhe|google\s*國語)/.test(meta);
   if (!isTwLang && !isTwMeta) return -9999;
-  let sc = 100;
-  if (isTwLang) sc += 200;
-  if (/natural|online|neural|enhanced|premium|wavenet|studio/.test(meta)) sc += 90;
+  let sc = 100; if (isTwLang) sc += 200; if (/natural|online|neural|enhanced|premium|wavenet|studio/.test(meta)) sc += 90;
   if (/zhiwei|yunjhe|danny|ctd|cte|ctb|\bmale\b|\bman\b|男/.test(meta)) sc -= 80;
   if (/hsiaochen|hsiaoyu|mei[-_]?jia|meijia|yating|hanhan|ctc|ctf|google\s*國語|zh-tw-language|female|女/.test(meta)) sc += 500;
   if (isTwLang && !/zhiwei|yunjhe|danny|male|男/.test(meta)) sc += 150;
@@ -1086,20 +941,13 @@ function scoreZhVoice(v) {
 }
 function getAllTaiwanVoices() {
   if (!("speechSynthesis" in window)) return [];
-  const raw = window.speechSynthesis.getVoices() || [];
-  return raw.map(function(v) { return { v: v, s: scoreZhVoice(v) }; })
-            .filter(function(x) { return x.s > -500; })
-            .sort(function(a, b) { return b.s - a.s; });
+  return (window.speechSynthesis.getVoices() || []).map(function(v) { return { v: v, s: scoreZhVoice(v) }; }).filter(function(x) { return x.s > -500; }).sort(function(a, b) { return b.s - a.s; });
 }
 function loadTwVoice() {
   if (!("speechSynthesis" in window)) return null;
   const twList = getAllTaiwanVoices();
-  if (userPreferredVoiceName) {
-    for (let i=0; i<twList.length; i++) if (twList[i].v.name === userPreferredVoiceName) { cachedTwVoice = twList[i].v; return cachedTwVoice; }
-  }
-  cachedTwVoice = twList.length ? twList[0].v : null;
-  checkLineVoiceBanner();
-  return cachedTwVoice;
+  if (userPreferredVoiceName) for (let i=0; i<twList.length; i++) if (twList[i].v.name === userPreferredVoiceName) { cachedTwVoice = twList[i].v; return cachedTwVoice; }
+  cachedTwVoice = twList.length ? twList[0].v : null; checkLineVoiceBanner(); return cachedTwVoice;
 }
 function ensureVoicesLoadedPoll() {
   if (!("speechSynthesis" in window)) return;
@@ -1116,8 +964,7 @@ function checkLineVoiceBanner() {
 }
 function dismissLineBanner() { lineBannerDismissed = true; document.getElementById("lineExtBanner").classList.remove("show"); }
 function openInExternalBrowser() {
-  playTone("tap");
-  let url = window.location.href;
+  playTone("tap"); let url = window.location.href;
   try { const u = new URL(url); u.searchParams.set("openExternalBrowser", "1"); url = u.toString(); }
   catch(e) { url += (url.indexOf("?") >= 0 ? "&" : "?") + "openExternalBrowser=1"; }
   if (isLiffReady && typeof liff !== "undefined" && liff.isInClient()) { try { liff.openWindow({ url: url, external: true }); return; } catch(e) {} }
@@ -1129,24 +976,14 @@ function stopAllZhSpeech() {
 }
 function playVoicePackFile(audioKey) {
   if (!SITE_CONFIG.voicePackUrl || !audioKey) return false;
-  try {
-    const base = SITE_CONFIG.voicePackUrl.replace(/\/+$/, "");
-    if (!realAudioEl) realAudioEl = new Audio();
-    realAudioEl.src = base + "/" + encodeURIComponent(audioKey) + ".mp3";
-    realAudioEl.play().catch(function(){});
-    return true;
-  } catch(e) { return false; }
+  try { const base = SITE_CONFIG.voicePackUrl.replace(/\/+$/, ""); if (!realAudioEl) realAudioEl = new Audio(); realAudioEl.src = base + "/" + encodeURIComponent(audioKey) + ".mp3"; realAudioEl.play().catch(function(){}); return true; } catch(e) { return false; }
 }
-
 function speakCleanZh(txt, opts) {
-  if (!soundEnabled) return;
-  opts = opts || {};
+  if (!soundEnabled) return; opts = opts || {};
   if (opts.audioKey && playVoicePackFile(opts.audioKey)) return;
   if (!("speechSynthesis" in window) || !txt) return;
-  const clean = String(txt).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F]/g, "").trim();
-  if (!clean) return;
-  const rawVoices = window.speechSynthesis.getVoices() || [];
-  const v = loadTwVoice();
+  const clean = String(txt).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF\uFE0F]/g, "").trim(); if (!clean) return;
+  const rawVoices = window.speechSynthesis.getVoices() || [], v = loadTwVoice();
   if (rawVoices.length === 0 && IS_LINE_WEBVIEW && IS_ANDROID) { checkLineVoiceBanner(); return; }
   if (rawVoices.length > 0 && !v) {
     if (!warnedNoTwOnce) { warnedNoTwOnce = true; showToast("⚠️ 手機未偵測到「中文(台灣)」語音，已保留清脆音效避免變成粵語；可點右上「🎙️語音」確認"); }
@@ -1155,8 +992,7 @@ function speakCleanZh(txt, opts) {
   try {
     if (window.speechSynthesis.paused) window.speechSynthesis.resume();
     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) window.speechSynthesis.cancel();
-    const ut = new SpeechSynthesisUtterance(clean);
-    window.__activeUtterance = ut;
+    const ut = new SpeechSynthesisUtterance(clean); window.__activeUtterance = ut;
     if (v) { ut.voice = v; ut.lang = String(v.lang || "zh-TW").replace("_", "-"); } else ut.lang = "zh-TW";
     const isNeural = v && /natural|online|neural|enhanced|premium/i.test(v.name || "");
     ut.rate = opts.mode === "story" ? (isNeural ? 0.94 : 0.90) : (isNeural ? 1.02 : 0.96);
@@ -1169,8 +1005,7 @@ function speakCleanZh(txt, opts) {
 function openVoiceModal() { playTone("tap"); lockUi(300); ensureVoicesLoadedPoll(); renderVoiceModalContent(); document.getElementById("voiceModalOverlay").classList.add("open"); }
 function closeVoiceModal() { playTone("tap"); lockUi(250); document.getElementById("voiceModalOverlay").classList.remove("open"); }
 function testTwVoiceNow() {
-  ensureAudioReady();
-  const v = loadTwVoice(), rawVoices = ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : [];
+  ensureAudioReady(); const v = loadTwVoice(), rawVoices = ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : [];
   if (IS_LINE_WEBVIEW && IS_ANDROID && !SITE_CONFIG.voicePackUrl) { playTone("bonus"); showToast("📢 Android LINE 內建視窗無法語音，請點「改用手機瀏覽器開啟」就能聽到台灣女聲！"); return; }
   if (rawVoices.length > 0 && !v) { playTone("bad"); showToast("⚠️ 找不到台灣中文語音，請到手機「設定 → 文字轉語音」下載中文(台灣)語音包"); return; }
   speakCleanZh("你好！我是菜市場挑菜王，碰！紅中！祝你大吉大利、自摸胡牌！", { mode: "mj", audioKey: "test" });
@@ -1201,10 +1036,7 @@ function ensureAudioReady() {
   if (audioCtx.state === "suspended") audioCtx.resume().then(function() { if (audioCtx.state === "running") isAudioUnlocked = true; }).catch(function(){});
   else if (audioCtx.state === "running") isAudioUnlocked = true;
   if (!isAudioUnlocked) { try { const s=audioCtx.createBufferSource(); s.buffer=audioCtx.createBuffer(1,1,22050); s.connect(audioCtx.destination); s.start(0); } catch(e) {} }
-  if (!speechWarmedUp && "speechSynthesis" in window) {
-    speechWarmedUp = true; ensureVoicesLoadedPoll();
-    try { if (!window.speechSynthesis.speaking) { const w=new SpeechSynthesisUtterance(""); w.volume=0; window.speechSynthesis.speak(w); } } catch(e) {}
-  }
+  if (!speechWarmedUp && "speechSynthesis" in window) { speechWarmedUp = true; ensureVoicesLoadedPoll(); try { if (!window.speechSynthesis.speaking) { const w=new SpeechSynthesisUtterance(""); w.volume=0; window.speechSynthesis.speak(w); } } catch(e) {} }
   return audioCtx;
 }
 ["touchstart","pointerdown","click"].forEach(function(ev) { window.addEventListener(ev, function() { if (soundEnabled) ensureAudioReady(); }, { passive:true, capture:true }); });
@@ -1263,7 +1095,7 @@ function toggleSound() {
 }
 
 async function initFriendGate() {
-  applyThemeUI(); checkLineVoiceBanner(); initRealPhotoCache();
+  applyThemeUI(); checkLineVoiceBanner(); preloadThemePics();
   if (SITE_CONFIG.liffId && typeof liff !== "undefined") {
     try {
       await liff.init({ liffId: SITE_CONFIG.liffId }); isLiffReady = true;
@@ -1479,8 +1311,7 @@ function startCookLevel() {
   const DISHES = ALL_DISHES.filter(function(d){ return d.req.length >= activePhaseCfg.minIng && d.req.length <= activePhaseCfg.maxIng; });
   const CUSTS = ["鄰居陳媽","王大姐","林婆婆","張阿公","團購主"];
   const mkOrder = function() { const d=pickOne(DISHES); return {cust:pickOne(CUSTS),name:d.name,req:d.req,pts:d.pts,done:[]}; };
-  let orders = [mkOrder(), mkOrder()];
-  const ingMap = arrToMap(ING, "id");
+  let orders = [mkOrder(), mkOrder()]; const ingMap = arrToMap(ING, "id");
   const renderCookUI = function() {
     const cur = orders[0], next = orders[1];
     const reqHtml = function(o) { return o.req.map(function(id){ const isD=o.done.indexOf(id)>=0; return '<span class="cook-req-chip ' + (isD?"done":"") + '">' + (isD?"✅":"") + renderPic(ingMap[id].e) + '</span>'; }).join(""); };
@@ -1535,7 +1366,7 @@ function startRunnerLevel() {
   let cartX = 50, magnetSec = 0, falling = [], spawnTimer = 0, lastTs = performance.now(); const th = getThemeObj();
   document.getElementById("arcadeBody").innerHTML =
     '<div id="runnerAuraBar" class="runner-aura-bar">👆 手指在黃色框內「左右滑動」，菜籃車就會跟著跑！</div>' +
-    '<div id="runnerField" class="runner-field"><div class="runner-track-guide"></div><div id="runnerEntities"></div><div id="runnerCart" class="runner-cart" style="left:50%;"><div class="runner-cart-inner"><span style="font-size:46px;line-height:1;">' + renderPic("🛒") + '</span><small style="font-size:12px;font-weight:900;color:#bf360c;">◀ 左右滑 ▶</small></div></div></div>' +
+    '<div id="runnerField" class="runner-field"><div class="runner-track-guide"></div><div id="runnerEntities"></div><div id="runnerCart" class="runner-cart" style="left:50%;"><div class="runner-cart-inner"><span style="font-size:48px;line-height:1;">' + renderPic("🛒") + '</span><small style="font-size:12px;font-weight:900;color:#bf360c;">◀ 左右滑 ▶</small></div></div></div>' +
     '<div class="runner-slide-hint">🧲 接到磁鐵後，好菜會自動吸進菜籃 5 秒喔！</div>';
   const fieldEl = document.getElementById("runnerField"), cartEl = document.getElementById("runnerCart");
   const syncCartUI = function() {
@@ -1558,7 +1389,7 @@ function startRunnerLevel() {
     const fieldH = fieldEl ? fieldEl.clientHeight : 365;
     if (spawnTimer >= (doubleRushActive ? activePhaseCfg.spawnSec*0.8 : activePhaseCfg.spawnSec)) { spawnTimer = 0; spawnFalling(); }
     const nextList = [], entBox = document.getElementById("runnerEntities"); let html = "";
-    const catchTop = fieldH - 92, catchBot = fieldH - 12;
+    const catchTop = fieldH - 94, catchBot = fieldH - 12;
     for (let idx=0; idx<falling.length; idx++) {
       const it = falling[idx];
       it.y += it.speed * (doubleRushActive ? 1.12 : 1) * dt;
@@ -1719,7 +1550,7 @@ function makeFourNumericOpts(ans, step) {
 function generateMentalMathChallenge() {
   const kind = pickOne(["change","jin_half","jin_15","combo_sum"]);
   if (kind==="change") { const p1=pickOne([25,35,45,55]),p2=pickOne([20,30,40]),p3=pickOne([35,45,65]),total=p1+p2+p3,paid=total<=100?100:(total<=200?200:500),ans=paid-total; return {q:"買高麗菜 <b>"+p1+" 元</b>、豆腐 <b>"+p2+" 元</b>、紅蘿蔔 <b>"+p3+" 元</b>，拿 <b>"+paid+" 元</b> 給老闆，應該找回多少元？",opts:makeFourNumericOpts(ans,5),ans:ans,exp:"總共花了 "+p1+"+"+p2+"+"+p3+" ＝ <b>"+total+" 元</b>，"+paid+" － "+total+" ＝ 找回 <b>"+ans+" 元</b>！"}; }
-if (kind==="jin_half") { const jp=pickOne([120,140,160,180,220,240]),veg=pickOne([25,35,45]),ans=jp/2+veg; return {q:"梅花豬肉一斤 <b>"+jp+" 元</b>，媽媽買了「<b>半斤</b>」，再加一把 <b>"+veg+" 元</b> 的青蔥，一共要付多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"半斤是 "+jp+" ÷ 2 ＝ "+(jp/2)+" 元，再加上 "+veg+" 元青蔥 ＝ <b>"+ans+" 元</b>！"}; }
+  if (kind==="jin_half") { const jp=pickOne([120,140,160,180,220,240]),veg=pickOne([25,35,45]),ans=jp/2+veg; return {q:"梅花豬肉一斤 <b>"+jp+" 元</b>，媽媽買了「<b>半斤</b>」，再加一把 <b>"+veg+" 元</b> 的青蔥，一共要付多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"半斤是 "+jp+" ÷ 2 ＝ "+(jp/2)+" 元，再加上 "+veg+" 元青蔥 ＝ <b>"+ans+" 元</b>！"}; }
   if (kind==="jin_15") { const jp=pickOne([160,180,200,240,260]),ans=jp+jp/2; return {q:"現撈鮮蝦一斤 <b>"+jp+" 元</b>，買「<b>一斤半（1.5斤）</b>」一共要多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"1 斤 "+jp+" 元 ＋ 半斤 "+(jp/2)+" 元 ＝ <b>"+ans+" 元</b>！"}; }
   const u=pickOne([25,35,45]),q=pickOne([3,4]),ex=pickOne([40,50,65]),ans=u*q+ex; return {q:"甜玉米 1 條 <b>"+u+" 元</b> 買了 <b>"+q+" 條</b>，加上 1 盒 <b>"+ex+" 元</b>的雞蛋，一共是多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:u+" × "+q+" ＝ "+(u*q)+" 元，再加上 "+ex+" 元 ＝ <b>"+ans+" 元</b>！"};
 }
@@ -1796,7 +1627,7 @@ function endRoundResult() {
 function playNextOrRetry() { startLevel(Number(document.getElementById("nextLevelBtn").dataset.targetLevel || selectedLevel)); }
 function shareToSisters() { playTone("tap"); const th = getThemeObj(); copyText("姐妹們來挑戰《" + th.headerTitle + "》！每關 3 階段由簡入難超好玩，還有 6 種親子互動跟傳統萬條筒麻將～我今日最高分拿到 " + getTodayBest() + " 元，加入「" + SITE_CONFIG.oaName + "」好友免費玩 👉 " + window.location.href, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！"); }
 
-// ===== 🎈 親子同樂專區（大圖實拍/3D渲染＋純台灣女聲朗讀） =====
+// ===== 🎈 親子同樂專區（統一 3D 立體圖示＋純台灣女聲朗讀） =====
 let kidsMode = "story", recentKidsQIds = [], activeStoryIdx = 0, activeStoryStep = 0, storySolved = false, storyMidActed = false;
 function getKidsStarsData() { const t=getTodayStr(); try { const d=JSON.parse(localStorage.getItem(STORAGE_KEYS.kidsStars)||"{}"); return {total:Number(d.total)||0,today:d.date===t?(Number(d.today)||0):0,date:t}; } catch(e) { return {total:0,today:0,date:t}; } }
 function addKidsStar(n) { const st=getKidsStarsData(); st.total+=(n||1); st.today+=(n||1); localStorage.setItem(STORAGE_KEYS.kidsStars, JSON.stringify(st)); renderKidsStarsUI(); }
@@ -2028,8 +1859,7 @@ function renderKidsStage() {
       }
       const next = []; let html = "";
       for (let i=0;i<falling.length;i++) {
-        const f = falling[i];
-        f.y += 84 * dt;
+        const f = falling[i]; f.y += 84 * dt;
         if (f.y >= kcH - 88 && f.y <= kcH - 12 && Math.abs(f.x - cartX) <= 18) {
           if (f.isBad) { playTone("bad"); document.getElementById("kcBanner").innerText = "哎呀！閃開 " + f.n + " 喔～"; }
           else {
@@ -2049,7 +1879,6 @@ function renderKidsStage() {
     return;
   }
 
-  // 🃏 快樂記憶翻牌
   const pairCount = Math.random() < 0.5 ? 3 : 4;
   const chosen = getActiveGoodsPool().slice().sort(function(){return Math.random()-0.5;}).slice(0, pairCount);
   const cards = chosen.concat(chosen).map(function(it){return {e:it.emoji,n:it.name};}).sort(function(){return Math.random()-0.5;});
@@ -2078,16 +1907,14 @@ function renderKidsStage() {
 function buildDeckTiles(s1, s2, s3, honors, tileStyle) {
   tileStyle = tileStyle || "fresh";
   const list = [], cnNums = ["","一","二","三","四","五"];
-  const makeSuit = function(k, cfg, base) {
-    for (let r=1;r<=5;r++) list.push({id:k+"_"+r,suit:k,rank:r,tileStyle:tileStyle,label:r+cfg.unit,emoji:cfg.emoji,cnNum:cnNums[r],unitChar:cfg.unit,fullName:cnNums[r]+cfg.unit,order:base+r});
-  };
+  const makeSuit = function(k, cfg, base) { for (let r=1;r<=5;r++) list.push({id:k+"_"+r,suit:k,rank:r,tileStyle:tileStyle,label:r+cfg.unit,emoji:cfg.emoji,cnNum:cnNums[r],unitChar:cfg.unit,fullName:cnNums[r]+cfg.unit,order:base+r}); };
   makeSuit("s1",s1,0); makeSuit("s2",s2,10); makeSuit("s3",s3,20);
   honors.forEach(function(h,i) { list.push({id:"hon_"+(i+1),suit:"honor",rank:0,tileStyle:tileStyle,label:"大字",emoji:h.emoji,word:h.word,honorKind:h.honorKind||"",fullName:h.fullName,order:31+i}); });
   return list;
 }
 const MJ_DECK_PRESETS = {
   traditional:{ key:"traditional", icon:"🀄", shortName:"萬條筒", name:"傳統萬條筒", desc:"經典萬子(紅字)、條子(綠竹)、筒子(藍圓)＋中發白大字！", tiles:buildDeckTiles({unit:"萬",emoji:"萬"},{unit:"條",emoji:"條"},{unit:"筒",emoji:"筒"},[{emoji:"中",word:"紅中",fullName:"紅中",honorKind:"zhong"},{emoji:"發",word:"青發",fullName:"發財",honorKind:"fa"},{emoji:"⬜",word:"白板",fullName:"白板",honorKind:"baiban"}],"traditional") },
-  seafood:{ key:"seafood", icon:"🦐", shortName:"蝦魚貝", name:"海鮮高對比組", desc:"橘蝦、藍魚、紫干貝（實拍海鮮不撞色！）", tiles:buildDeckTiles({unit:"蝦",emoji:"🦐"},{unit:"魚",emoji:"🐟"},{unit:"貝",emoji:"🦪"},[{emoji:"🦀",word:"帝蟹",fullName:"帝王蟹"},{emoji:"🦞",word:"龍蝦",fullName:"大龍蝦"},{emoji:"🍲",word:"海味",fullName:"海鮮鍋"}]) },
+  seafood:{ key:"seafood", icon:"🦐", shortName:"蝦魚貝", name:"海鮮高對比組", desc:"橘蝦、藍魚、紫干貝（3D立體海鮮不撞色！）", tiles:buildDeckTiles({unit:"蝦",emoji:"🦐"},{unit:"魚",emoji:"🐟"},{unit:"貝",emoji:"🦪"},[{emoji:"🦀",word:"帝蟹",fullName:"帝王蟹"},{emoji:"🦞",word:"龍蝦",fullName:"大龍蝦"},{emoji:"🍲",word:"海味",fullName:"海鮮鍋"}]) },
   classic:{ key:"classic", icon:"🍊", shortName:"橘魚茄", name:"橘魚茄經典組", desc:"橘子、藍魚、紫茄（3色高對比！）", tiles:buildDeckTiles({unit:"橘",emoji:"🍊"},{unit:"魚",emoji:"🐟"},{unit:"茄",emoji:"🍆"},[{emoji:"🥟",word:"發財",fullName:"金元寶"},{emoji:"🍲",word:"佛跳",fullName:"佛跳牆"},{emoji:"🥬",word:"長年",fullName:"長年菜"}]) },
   fruit:{ key:"fruit", icon:"🍎", shortName:"蘋瓜葡", name:"鮮果三色組", desc:"紅蘋、綠瓜、紫葡（一眼分清！）", tiles:buildDeckTiles({unit:"蘋",emoji:"🍎"},{unit:"瓜",emoji:"🍈"},{unit:"葡",emoji:"🍇"},[{emoji:"🍍",word:"旺來",fullName:"鳳梨旺來"},{emoji:"🍊",word:"大吉",fullName:"大吉大利"},{emoji:"🍑",word:"壽桃",fullName:"福壽桃"}]) },
   hotpot:{ key:"hotpot", icon:"🥩", shortName:"肉魚菇", name:"圍爐肉魚組", desc:"紅肉、鮮魚、香菇（底色明確區分！）", tiles:buildDeckTiles({unit:"肉",emoji:"🥩"},{unit:"魚",emoji:"🐟"},{unit:"菇",emoji:"🍄"},[{emoji:"🥟",word:"元寶",fullName:"金元寶"},{emoji:"🥬",word:"青菜",fullName:"長年菜"},{emoji:"🍲",word:"圍爐",fullName:"圍爐鍋"}]) }
@@ -2190,10 +2017,7 @@ function canMjWin(hand, mCnt) {
   if (hand.length !== (2-mCnt)*3+2) return false;
   const cnt = {}; hand.forEach(function(t){cnt[t.id]=(cnt[t.id]||0)+1;});
   const keys = Object.keys(cnt);
-  for (let i=0;i<keys.length;i++) {
-    const id = keys[i];
-    if (cnt[id]>=2) { cnt[id]-=2; if (canFormAllMelds(cnt)) return true; cnt[id]+=2; }
-  }
+  for (let i=0;i<keys.length;i++) { const id = keys[i]; if (cnt[id]>=2) { cnt[id]-=2; if (canFormAllMelds(cnt)) return true; cnt[id]+=2; } }
   return false;
 }
 function extractHandMelds(cnt, acc) {
@@ -2255,10 +2079,8 @@ function aiChooseDiscard(hand) {
   const cnt = {}; hand.forEach(function(t){cnt[t.id]=(cnt[t.id]||0)+1;}); let best = hand[0], low = 999;
   hand.forEach(function(t) {
     let k = (cnt[t.id]>=3?40:(cnt[t.id]===2?22:0)) + Math.random()*2;
-    if (t.suit!=="honor") {
-      const hp=hand.some(function(x){return x.suit===t.suit&&x.rank===t.rank-1;}), hn=hand.some(function(x){return x.suit===t.suit&&x.rank===t.rank+1;});
-      k += (hp&&hn?35:(hp||hn?16:0));
-    } else if (cnt[t.id]===1) k -= 4;
+    if (t.suit!=="honor") { const hp=hand.some(function(x){return x.suit===t.suit&&x.rank===t.rank-1;}), hn=hand.some(function(x){return x.suit===t.suit&&x.rank===t.rank+1;}); k += (hp&&hn?35:(hp||hn?16:0)); }
+    else if (cnt[t.id]===1) k -= 4;
     if (k < low) { low = k; best = t; }
   });
   return best;
@@ -2276,10 +2098,7 @@ function handleDiscardResolved(fromIdx, dTile) {
       renderMahjongBoard(); return;
     }
   }
-  for (let o=1; o<=3; o++) {
-    const i=(fromIdx+o)%4;
-    if (i!==0 && canMjWin(mjState.players[i].hand.concat([dTile]), mjState.players[i].melds.length)) { finishMahjongAiWin(i, dTile, false); return; }
-  }
+  for (let o=1; o<=3; o++) { const i=(fromIdx+o)%4; if (i!==0 && canMjWin(mjState.players[i].hand.concat([dTile]), mjState.players[i].melds.length)) { finishMahjongAiWin(i, dTile, false); return; } }
   for (let o=1; o<=3; o++) {
     const i=(fromIdx+o)%4; if (i===0) continue;
     const ai = mjState.players[i], m = ai.hand.filter(function(t){return t.id===dTile.id;});
@@ -2307,8 +2126,7 @@ function onMjAction(act, chiIdx) {
   chiIdx = chiIdx || 0;
   if (!mjState.active || mjState.finished) return; const p0 = mjState.players[0];
   if (act === "self_hu") {
-    let winT = p0.hand[p0.hand.length-1];
-    for(let i=0;i<p0.hand.length;i++) if(p0.hand[i].uid===mjState.lastDrawnUid) winT=p0.hand[i];
+    let winT = p0.hand[p0.hand.length-1]; for(let i=0;i<p0.hand.length;i++) if(p0.hand[i].uid===mjState.lastDrawnUid) winT=p0.hand[i];
     finishMahjongPlayerWin(p0.hand, p0.melds, true, winT); return;
   }
   if (mjState.phase!=="claim" || !mjState.pendingDiscard) return;
@@ -2388,8 +2206,7 @@ function renderMjTileHtml(t, sizeCls, extraCls, onClickAttr, badge) {
     return '<div class="mj-tile ' + sizeCls + ' ' + tradSuitCls + ' ' + extraCls + '" ' + onClickAttr + '>' + (badge?'<span class="mj-drawn-badge">'+badge+'</span>':"") + inner + '</div>';
   }
   const pipSvg = renderPic(t.emoji);
-  let pipsHtml = "";
-  for (let i=0;i<t.rank;i++) pipsHtml += '<span>' + pipSvg + '</span>';
+  let pipsHtml = ""; for (let i=0;i<t.rank;i++) pipsHtml += '<span>' + pipSvg + '</span>';
   const c = t.suit==="honor"
     ? '<div class="mj-honor-body"><div class="mj-honor-emo">' + pipSvg + '</div><div class="mj-honor-word">' + escHtml(t.word) + '</div></div>'
     : '<div class="mj-rank">' + escHtml(t.label) + '</div><div class="mj-pips pips-' + t.rank + '">' + pipsHtml + '</div>';
@@ -2412,8 +2229,7 @@ function renderMahjongBoard() {
   seaGrid.innerHTML = !mjState.discards.length ? '<div style="color:rgba(255,255,255,.85);font-size:15.5px;font-weight:bold;margin:auto;">尚未有人打出牌</div>' : mjState.discards.slice(-14).map(function(d,i,a){return renderMjTileHtml(d,"mini",i===a.length-1?"latest":"");}).join("");
   const p0 = mjState.players[0];
   myMeldsEl.innerHTML = p0.melds.map(function(m){return '<div class="mj-meld-group">' + m.tiles.map(function(t){return renderMjTileHtml(t,"mini");}).join("") + '</div>';}).join("");
-  let drawnTile = null;
-  for(let i=0;i<p0.hand.length;i++) if(p0.hand[i].uid===mjState.lastDrawnUid) drawnTile = p0.hand[i];
+  let drawnTile = null; for(let i=0;i<p0.hand.length;i++) if(p0.hand[i].uid===mjState.lastDrawnUid) drawnTile = p0.hand[i];
   const ord = (mjState.phase==="discard"&&drawnTile) ? sortMjHand(p0.hand.filter(function(t){return t.uid!==mjState.lastDrawnUid;})).concat([drawnTile]) : sortMjHand(p0.hand);
   myHandEl.innerHTML = ord.map(function(t) { const sel=mjState.selectedUid===t.uid, dr=mjState.lastDrawnUid===t.uid&&mjState.phase==="discard"; return renderMjTileHtml(t,"hand",(sel?"selected ":"")+(dr?"just-drawn":""),'onclick="onMjTileClick(\''+t.uid+'\')"',dr?"新":""); }).join("");
   const waits = getWaitingTiles(p0.hand, p0.melds.length);
@@ -2459,8 +2275,7 @@ function renderLedgerUI() {
 function addLedgerRecord() {
   const item = document.getElementById("ledgerItemInput").value.trim()||"買菜雜支", amtEl = document.getElementById("ledgerAmtInput"), amount = Math.round(Number(amtEl.value));
   if (!amount || amount <= 0) { playTone("bad"); showToast("⚠️ 請輸入大於 0 的金額喔！"); amtEl.focus(); return; }
-  const now = new Date(), list = getLedger();
-  const pad2 = function(n) { return n < 10 ? "0"+n : String(n); };
+  const now = new Date(), list = getLedger(), pad2 = function(n) { return n < 10 ? "0"+n : String(n); };
   list.unshift({ id:"L"+Date.now()+Math.random().toString(36).slice(2,5), date:getTodayStr(), time:pad2(now.getHours())+":"+pad2(now.getMinutes()), category:selectedLedgerCat, item:item, amount:amount });
   saveLedger(list); amtEl.value = ""; playTone("target"); showToast("✅ 已記帳：" + item + " $" + amount); renderLedgerUI();
 }
