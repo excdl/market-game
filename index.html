@@ -1218,7 +1218,7 @@ function refreshStartScreenUI(needLiffLogin) {
   if (needLiffLogin && isLiffReady) {
     card.className = "gate-card locked"; title.innerText = "💚 請先登入 LINE 確認好友身分";
     desc.innerText = "系統會自動確認您是否已加入「" + SITE_CONFIG.oaName + "」好友，確認後立即免費開玩！";
-    area.innerHTML = '<button class="big-btn btn-line" onclick="liff.login({redirectUri:window.location.href})">💚 登入 LINE 驗證好友</button>';
+    area.innerHTML = '<button class="big-btn btn-line" onclick="liff.login()">💚 登入 LINE 驗證好友</button>';
     startBtn.disabled = true; startBtn.innerText = "🔒 請先登入並加入好友"; return;
   }
   if (isFriendVerified) {
