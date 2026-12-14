@@ -307,19 +307,31 @@
   .story-picker { display:flex; overflow-x:auto; padding-bottom:6px; margin-bottom:8px; } .story-picker > button + button { margin-left:6px; }
   .story-chip { flex-shrink:0; border:2px solid #fbcfe8; background:#fff; border-radius:99px; padding:6px 11px; font-size:14px; font-weight:900; color:#831843; }
   .story-chip.active { background:#ec4899; border-color:#be185d; color:#fff; }
-  .story-theater { position:relative; height:242px; border-radius:18px; border:3px solid #f472b6; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:9px; }
+  .story-theater { position:relative; height:242px; border-radius:18px; border:3px solid #f472b6; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:9px; touch-action:pan-y; }
   .story-scene-bg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
-  .story-bg-deco { position:absolute; top:12px; right:14px; font-size:50px; animation:storyFloat 2.8s ease-in-out infinite; cursor:pointer; z-index:3; }
-  .story-bg-deco2 { position:absolute; top:14px; left:14px; font-size:44px; animation:storyFloat 3.4s ease-in-out infinite reverse; cursor:pointer; z-index:3; }
-  .story-task-pill { position:absolute; top:8px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,.94); border:2px solid #f472b6; border-radius:99px; padding:2px 11px; font-size:12.5px; font-weight:900; color:#9d174d; z-index:4; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.12); }
-  .story-actors { display:flex; align-items:flex-end; justify-content:center; z-index:2; margin-top:24px; } .story-actors > * + * { margin-left:18px; }
-  .story-hero { font-size:104px; line-height:1; animation:storyHop 1.4s ease-in-out infinite; cursor:pointer; }
+  .story-bg-deco { position:absolute; top:12px; right:14px; font-size:48px; animation:storyFloat 2.8s ease-in-out infinite; cursor:pointer; z-index:3; }
+  .story-bg-deco2 { position:absolute; top:14px; left:14px; font-size:42px; animation:storyFloat 3.4s ease-in-out infinite reverse; cursor:pointer; z-index:3; }
+  .story-task-pill { position:absolute; top:8px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,.95); border:2px solid #f472b6; border-radius:99px; padding:2px 11px; font-size:12.5px; font-weight:900; color:#9d174d; z-index:4; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.14); }
+  .story-actors { display:flex; align-items:flex-end; justify-content:center; z-index:2; margin-top:24px; gap:14px; }
+  .story-hero { font-size:96px; line-height:1; animation:storyHop 1.4s ease-in-out infinite; cursor:pointer; }
   .story-prop { font-size:88px; line-height:1; animation:storyBob 2s ease-in-out infinite; cursor:pointer; }
   .story-prop.tap-me, .story-hero.tap-me { filter:drop-shadow(0 0 12px #fde047); animation:pulse .55s infinite alternate; }
-  .story-sparkles { position:absolute; bottom:8px; left:8px; right:8px; font-size:14.5px; color:#fff; background:rgba(15,23,42,.52); border-radius:99px; font-weight:900; padding:3px 10px; text-align:center; pointer-events:none; z-index:4; }
+  .story-find-row { display:flex; align-items:center; justify-content:center; gap:10px; z-index:3; margin-top:16px; }
+  .story-find-item { background:rgba(255,255,255,.92); border:3px solid #f472b6; border-radius:18px; padding:7px 9px; font-size:60px; line-height:1; display:flex; flex-direction:column; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,.18); cursor:pointer; transition:transform .15s; }
+  .story-find-item:active { transform:scale(.92); }
+  .story-find-item small { font-size:13px; font-weight:900; color:#831843; margin-top:3px; }
+  .story-find-item.ok { background:#dcfce7; border-color:#16a34a; transform:scale(1.06); }
+  .story-find-item.no { background:#fee2e2; border-color:#dc2626; opacity:.65; }
+  .story-meter-box { background:#fff; border:2.5px solid #ec4899; border-radius:14px; padding:8px 10px; margin-bottom:8px; text-align:center; }
+  .story-meter-track { height:16px; background:#fce7f3; border-radius:99px; overflow:hidden; margin:6px 0; border:1.5px solid #f9a8d4; }
+  .story-meter-fill { height:100%; width:0%; background:linear-gradient(90deg,#ec4899,#f59e0b,#22c55e); transition:width .1s; border-radius:99px; }
+  .story-hold-btn { width:100%; padding:12px; border:none; border-radius:12px; background:linear-gradient(180deg,#ec4899,#be185d); color:#fff; font-size:16.5px; font-weight:900; box-shadow:0 3px 0 #831843; touch-action:none; }
+  .story-hold-btn:active { transform:translateY(2px); box-shadow:none; }
+  .story-sparkles { position:absolute; bottom:8px; left:8px; right:8px; font-size:14px; color:#fff; background:rgba(15,23,42,.56); border-radius:99px; font-weight:900; padding:3px 10px; text-align:center; pointer-events:none; z-index:4; }
   .story-toy-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px; }
   .story-toy-btn { background:#fff; border:2px solid #f9a8d4; border-radius:12px; padding:6px 4px; font-size:13.5px; font-weight:900; color:#9d174d; box-shadow:0 2px 0 #fbcfe8; }
   .story-toy-btn:active { transform:translateY(2px); box-shadow:none; }
+  .story-end-box { background:linear-gradient(135deg,#dcfce7,#fef9c3); border:2.5px solid #22c55e; border-radius:16px; padding:12px; text-align:center; margin-top:10px; }
   @keyframes storyHop { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-13px) rotate(3deg);} }
   @keyframes storyBob { 0%,100%{transform:scale(1);} 50%{transform:scale(1.12);} }
   @keyframes storyFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
@@ -470,7 +482,7 @@
     .cook-ing-btn { min-height:124px; } .cook-ing-btn .ce { font-size:88px; }
     .memo-card .e { font-size:102px; } .stall-cell { min-height:152px; } .item-emoji { font-size:98px; } .item-name { font-size:17.5px; }
     .runner-field { height:380px; } .runner-item { width:114px; } .runner-item .ri-e { font-size:82px; }
-    .story-theater { height:285px; } .story-hero { font-size:128px; } .story-prop { font-size:106px; }
+    .story-theater { height:285px; } .story-hero { font-size:120px; } .story-prop { font-size:106px; }
     .kids-opt-btn { min-height:148px; } .kids-opt-btn .ke { font-size:94px; }
     .kids-sort-card { min-height:140px; } .kids-sort-card .se { font-size:90px; }
     .flip-card { min-height:136px; } .flip-card .flip-pic { font-size:88px; }
@@ -499,7 +511,7 @@
     <radialGradient id="gBad" cx="32%" cy="26%" r="76%"><stop offset="0%" stop-color="#e7e5e4"/><stop offset="55%" stop-color="#a8a29e"/><stop offset="100%" stop-color="#44403c"/></radialGradient>
     <linearGradient id="gWilt" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d9f99d"/><stop offset="42%" stop-color="#a16207"/><stop offset="82%" stop-color="#713f12"/><stop offset="100%" stop-color="#3f2b11"/></linearGradient>
     <linearGradient id="gBone" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#94a3b8"/></linearGradient>
-    <linearGradient id="gFishBad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="55%" stop-color="#64748b"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+    <linearGradient id="gFishBad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient>
     <linearGradient id="gCan" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#78716c"/><stop offset="35%" stop-color="#d6d3d1"/><stop offset="70%" stop-color="#78350f"/><stop offset="100%" stop-color="#44403c"/></linearGradient>
   </defs>
 </svg>
@@ -536,7 +548,7 @@
     <div class="hero-card">
       <div id="heroEmoji" class="hero-emoji"></div>
       <h1 id="heroTitle">五大漸進關卡・每關三階段挑戰</h1>
-      <p id="heroDesc">3D立體精緻食材＋繪本互動故事＋食安放大鏡比價，加入好友免費暢玩！</p>
+      <p id="heroDesc">3D立體仿真食材＋繪本多樣互動故事＋食安放大鏡比價，加入好友免費暢玩！</p>
       <button class="hero-theme-btn" onclick="openFestivalModal()">🎨 切換節慶主題裝扮</button>
     </div>
     <div class="quick-launch-grid">
@@ -796,72 +808,75 @@ function kawaiiFace(mood, cx, cy, sc) {
 function wrapSvg(inner, ec) { return '<svg class="pic-svg'+(ec?" "+ec:"")+'" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">'+inner+'</svg>'; }
 function dShadow(rx, cy) { return '<ellipse cx="32" cy="'+(cy||58)+'" rx="'+(rx||20)+'" ry="4" fill="rgba(45,25,10,.17)"/>'; }
 
-// 3D 立體漸層＋細節高仿真圖庫（含第1關 10 種逼真廚餘／臭掉魚頭＋單一禮物盒）
+// 全面檢視升級：一眼辨識＋3D立體光影＋Q萌表情圖庫
 const REAL_DRAWERS = {
-  "🥬": function(ec){ return wrapSvg(dShadow(21,58)+'<path d="M7 42 C2 28,9 12,24 10 C28 5,36 5,40 10 C55 12,62 28,57 42 C52 54,40 58,32 58 C24 58,12 54,7 42 Z" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><path d="M9 31 Q16 25 22 33 M55 31 Q48 25 42 33 M15 47 Q22 40 27 48 M49 47 Q42 40 37 48 M12 21 Q18 18 21 25 M52 21 Q46 18 43 25" fill="none" stroke="#dcfce7" stroke-width="1.8" stroke-linecap="round"/><path d="M16 42 C13 24,23 13,34 15 C45 17,50 28,47 44 C43 52,21 53,16 42 Z" fill="url(#gLeafIn)" stroke="#15803d" stroke-width="2"/><path d="M21 46 C20 31,26 22,35 23 C43 24,45 36,41 48" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><ellipse cx="22" cy="18" rx="6" ry="2.5" transform="rotate(-22 22 18)" fill="#fff" opacity=".45"/><circle cx="14" cy="19" r="2.2" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/><circle cx="49" cy="23" r="1.8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/><path d="M24 58 L32 45 L40 58 Q32 61 24 58 Z" fill="#f7fee7" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>'+kawaiiFace("happy",32,35,.8), ec); },
+  "🥬": function(ec){ return wrapSvg(dShadow(21,58)+'<path d="M7 42 C2 28,9 12,24 10 C28 5,36 5,40 10 C55 12,62 28,57 42 C52 54,40 58,32 58 C24 58,12 54,7 42 Z" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><path d="M9 31 Q16 25 22 33 M55 31 Q48 25 42 33 M15 47 Q22 40 27 48 M49 47 Q42 40 37 48 M12 21 Q18 18 21 25 M52 21 Q46 18 43 25" fill="none" stroke="#dcfce7" stroke-width="1.8" stroke-linecap="round"/><path d="M16 42 C13 24,23 13,34 15 C45 17,50 28,47 44 C43 52,21 53,16 42 Z" fill="url(#gLeafIn)" stroke="#15803d" stroke-width="2"/><path d="M21 46 C20 31,26 22,35 23 C43 24,45 36,41 48" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><circle cx="14" cy="19" r="2.2" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/><circle cx="49" cy="23" r="1.8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/><path d="M24 58 L32 45 L40 58 Q32 61 24 58 Z" fill="#f7fee7" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>'+kawaiiFace("happy",32,35,.8), ec); },
   "🥦": function(ec){ return wrapSvg(dShadow(17,59)+'<path d="M24 33 L21 55 C21 59,43 59,43 55 L40 33 Z" fill="url(#gLeafIn)" stroke="#3f6212" stroke-width="2.2"/><path d="M25 44 L17 34 M39 44 L47 34 M32 36 L32 54" stroke="#65a30d" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="27" r="12" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><circle cx="48" cy="27" r="12" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><circle cx="24" cy="17" r="12" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><circle cx="40" cy="17" r="12" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><circle cx="32" cy="23" r="14" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><g fill="#bbf7d0" opacity=".85"><circle cx="14" cy="21" r="2.2"/><circle cx="22" cy="12" r="2.3"/><circle cx="31" cy="11" r="2.1"/><circle cx="41" cy="13" r="2.3"/><circle cx="49" cy="21" r="2"/></g>'+kawaiiFace("happy",32,27,.78), ec); },
   "🫑": function(ec){ return wrapSvg(dShadow(19,58)+'<path d="M32 16 L32 7 Q38 4 42 8" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round"/><path d="M13 22 C7 30,10 53,23 57 C28 59,32 56,32 56 C32 56,36 59,41 57 C54 53,57 30,51 22 C45 14,19 14,13 22 Z" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><path d="M25 18 Q21 36 25 55 M39 18 Q43 36 39 55" fill="none" stroke="#052e16" stroke-width="1.6" opacity=".38"/><ellipse cx="18" cy="27" rx="3.4" ry="9" transform="rotate(-10 18 27)" fill="#fff" opacity=".55"/>'+kawaiiFace("wink",32,37,.84), ec); },
-  "🍅": function(ec){ return wrapSvg(dShadow(20,58)+'<path d="M10 35 C8 20,21 12,32 14 C43 12,56 20,54 35 C54 51,43 59,32 59 C21 59,10 51,10 35 Z" fill="url(#gRed)" stroke="#7f1d1d" stroke-width="2.2"/><path d="M16 49 Q32 57 48 48" fill="none" stroke="#fca5a5" stroke-width="2" stroke-linecap="round" opacity=".55"/><path d="M32 6 L29 14 L17 11 L24 18 L18 25 L32 20 L46 25 L40 18 L47 11 L35 14 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="19" cy="26" rx="6" ry="3.1" transform="rotate(-32 19 26)" fill="#fff" opacity=".68"/><circle cx="14" cy="34" r="1.9" fill="#fff" opacity=".5"/>'+kawaiiFace("happy",32,40,.88), ec); },
+  "🍅": function(ec){ return wrapSvg(dShadow(20,58)+'<path d="M9 36 C7 21,20 13,32 15 C44 13,57 21,55 36 C55 51,43 58,32 58 C21 58,9 51,9 36 Z" fill="url(#gRed)" stroke="#7f1d1d" stroke-width="2.2"/><path d="M20 19 Q15 36 21 54 M44 19 Q49 36 43 54" fill="none" stroke="#991b1b" stroke-width="1.5" opacity=".35"/><path d="M32 6 L29 14 L17 11 L24 18 L18 25 L32 20 L46 25 L40 18 L47 11 L35 14 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="18" cy="26" rx="5.8" ry="3" transform="rotate(-32 18 26)" fill="#fff" opacity=".68"/>'+kawaiiFace("happy",32,40,.88), ec); },
   "🍎": function(ec){ return wrapSvg(dShadow(18,58)+'<path d="M32 16 C31 10,33 6,36 5" stroke="#78350f" stroke-width="3.2" stroke-linecap="round"/><path d="M34 10 C42 4,50 9,46 16 C41 18,36 15,34 10 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="1.8"/><path d="M32 18 C20 12,8 23,11 39 C13 53,24 60,32 57 C40 60,51 53,53 39 C56 23,44 12,32 18 Z" fill="url(#gApple)" stroke="#7f1d1d" stroke-width="2.2"/><ellipse cx="18" cy="27" rx="5" ry="2.8" transform="rotate(-32 18 27)" fill="#fff" opacity=".65"/><circle cx="44" cy="46" r="1.8" fill="#fef08a" opacity=".75"/>'+kawaiiFace("wink",32,38,.88), ec); },
   "🍓": function(ec){ return wrapSvg(dShadow(17,59)+'<path d="M12 22 C8 35,20 57,32 60 C44 57,56 35,52 22 C47 14,17 14,12 22 Z" fill="url(#gRed)" stroke="#881337" stroke-width="2.2"/><path d="M17 15 L26 20 L32 8 L38 20 L47 15 L42 23 L22 23 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="1.8" stroke-linejoin="round"/><g fill="#fde047"><circle cx="19" cy="28" r="1.6"/><circle cx="45" cy="28" r="1.6"/><circle cx="21" cy="43" r="1.6"/><circle cx="43" cy="43" r="1.6"/><circle cx="32" cy="52" r="1.6"/><circle cx="26" cy="49" r="1.5"/><circle cx="38" cy="49" r="1.5"/></g><ellipse cx="18" cy="26" rx="3.4" ry="1.9" transform="rotate(-28 18 26)" fill="#fff" opacity=".52"/>'+kawaiiFace("happy",32,35,.84), ec); },
-  "🍉": function(ec){ return wrapSvg(dShadow(20,52)+'<path d="M5 23 A28 28 0 0 0 59 23 L54 20 A22 22 0 0 1 10 20 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2.2"/><path d="M9 22 A24 24 0 0 0 55 22 L51 21 A20 20 0 0 1 13 21 Z" fill="#ecfccb"/><path d="M11 21 A21 21 0 0 0 53 21 Z" fill="url(#gRed)" stroke="#991b1b" stroke-width="1.8"/><g fill="#1e293b"><ellipse cx="20" cy="28" rx="1.4" ry="2.2"/><ellipse cx="44" cy="28" rx="1.4" ry="2.2"/><ellipse cx="26" cy="36" rx="1.4" ry="2.1"/><ellipse cx="38" cy="36" rx="1.4" ry="2.1"/></g>'+kawaiiFace("happy",32,27,.7), ec); },
+  "🍉": function(ec){ return wrapSvg(dShadow(20,52)+'<path d="M5 23 A28 28 0 0 0 59 23 L54 20 A22 22 0 0 1 10 20 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2.2"/><path d="M14 38 L17 44 M25 46 L27 51 M39 46 L37 51 M50 38 L47 44" stroke="#052e16" stroke-width="2.2" stroke-linecap="round"/><path d="M9 22 A24 24 0 0 0 55 22 L51 21 A20 20 0 0 1 13 21 Z" fill="#ecfccb"/><path d="M11 21 A21 21 0 0 0 53 21 Z" fill="url(#gRed)" stroke="#991b1b" stroke-width="1.8"/><g fill="#1e293b"><ellipse cx="20" cy="28" rx="1.4" ry="2.2"/><ellipse cx="44" cy="28" rx="1.4" ry="2.2"/><ellipse cx="26" cy="36" rx="1.4" ry="2.1"/><ellipse cx="38" cy="36" rx="1.4" ry="2.1"/></g>'+kawaiiFace("happy",32,27,.7), ec); },
   "🌶": function(ec){ return wrapSvg(dShadow(16,58)+'<path d="M44 10 C50 5,55 9,50 16" fill="none" stroke="#15803d" stroke-width="3.6" stroke-linecap="round"/><path d="M40 13 C52 18,52 42,32 54 C19 61,10 56,17 47 C27 40,31 23,40 13 Z" fill="url(#gRed)" stroke="#7f1d1d" stroke-width="2.2"/><ellipse cx="42" cy="24" rx="2.4" ry="5.5" transform="rotate(14 42 24)" fill="#fff" opacity=".55"/>'+kawaiiFace("wink",35,36,.72), ec); },
   "🥕": function(ec){ return wrapSvg(dShadow(15,59)+'<path d="M39 17 C36 6,42 3,45 14 C50 6,57 10,48 19 C56 17,58 24,47 24 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="1.9" stroke-linejoin="round"/><path d="M27 16 C37 10,50 22,44 33 L18 57 C13 61,8 56,12 50 Z" fill="url(#gOrg)" stroke="#9a3412" stroke-width="2.2"/><path d="M28 24 L34 29 M21 34 L27 39 M16 44 L21 48 M34 19 L39 24" stroke="#9a3412" stroke-width="2" stroke-linecap="round"/><ellipse cx="26" cy="23" rx="4" ry="1.8" transform="rotate(-40 26 23)" fill="#fff" opacity=".48"/>'+kawaiiFace("happy",31,31,.74), ec); },
   "🍊": function(ec){ return wrapSvg(dShadow(20,59)+'<circle cx="32" cy="36" r="24" fill="url(#gOrg)" stroke="#9a3412" stroke-width="2.2"/><path d="M32 13 L32 6" stroke="#15803d" stroke-width="3.4" stroke-linecap="round"/><path d="M34 9 C42 4,50 9,45 15 C40 17,35 14,34 9 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="1.8"/><g fill="#7c2d12" opacity=".32"><circle cx="17" cy="43" r="1.2"/><circle cx="47" cy="44" r="1.2"/><circle cx="24" cy="52" r="1.2"/><circle cx="40" cy="52" r="1.2"/></g><ellipse cx="20" cy="24" rx="5.2" ry="2.7" transform="rotate(-25 20 24)" fill="#fff" opacity=".6"/>'+kawaiiFace("happy",32,37,.9), ec); },
-  "🌽": function(ec){ return wrapSvg(dShadow(19,58)+'<rect x="20" y="6" width="24" height="47" rx="12" fill="url(#gYel)" stroke="#a16207" stroke-width="2.2"/><path d="M21 13 L43 13 M21 20 L43 20 M21 27 L43 27 M21 43 L43 43 M27 7 L27 28 M37 7 L37 28" stroke="#ca8a04" stroke-width="1.4" opacity=".65"/><path d="M25 6 Q26 1 29 5 M33 6 Q36 1 38 5" fill="none" stroke="#fde047" stroke-width="1.8" stroke-linecap="round"/><path d="M18 28 C7 38,14 58,32 58 C24 47,21 36,18 28 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2.2"/><path d="M46 28 C57 38,50 58,32 58 C40 47,43 36,46 28 Z" fill="url(#gLeafIn)" stroke="#14532d" stroke-width="2.2"/>'+kawaiiFace("happy",32,33,.76), ec); },
-  "🍍": function(ec){ return wrapSvg(dShadow(18,59)+'<path d="M21 20 L13 7 L26 15 L32 4 L38 15 L51 7 L43 20 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="39" rx="19" ry="21" fill="url(#gYel)" stroke="#92400e" stroke-width="2.2"/><path d="M16 28 L48 50 M48 28 L16 50 M15 39 L32 57 M49 39 L32 57" stroke="#b45309" stroke-width="1.5" opacity=".45"/>'+kawaiiFace("wink",32,39,.84), ec); },
+  "🌽": function(ec){ return wrapSvg(dShadow(19,58)+'<path d="M25 8 Q26 2 29 6 M32 7 Q34 1 36 6 M38 8 Q40 3 41 7" fill="none" stroke="#facc15" stroke-width="1.8" stroke-linecap="round"/><rect x="20" y="7" width="24" height="46" rx="12" fill="url(#gYel)" stroke="#a16207" stroke-width="2.2"/><g fill="#fef08a" stroke="#ca8a04" stroke-width="1"><circle cx="25" cy="14" r="3"/><circle cx="32" cy="14" r="3"/><circle cx="39" cy="14" r="3"/><circle cx="25" cy="21" r="3"/><circle cx="32" cy="21" r="3"/><circle cx="39" cy="21" r="3"/><circle cx="25" cy="42" r="3"/><circle cx="32" cy="42" r="3"/><circle cx="39" cy="42" r="3"/></g><path d="M18 28 C7 38,14 58,32 58 C24 47,21 36,18 28 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2.2"/><path d="M46 28 C57 38,50 58,32 58 C40 47,43 36,46 28 Z" fill="url(#gLeafIn)" stroke="#14532d" stroke-width="2.2"/>'+kawaiiFace("happy",32,32,.76), ec); },
+  "🍍": function(ec){ return wrapSvg(dShadow(18,59)+'<path d="M21 20 L13 7 L26 15 L32 4 L38 15 L51 7 L43 20 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="39" rx="19" ry="21" fill="url(#gYel)" stroke="#92400e" stroke-width="2.2"/><path d="M16 28 L48 50 M48 28 L16 50 M15 39 L32 57 M49 39 L32 57" stroke="#b45309" stroke-width="1.5" opacity=".48"/><circle cx="22" cy="30" r="1.2" fill="#92400e"/><circle cx="42" cy="30" r="1.2" fill="#92400e"/><circle cx="22" cy="49" r="1.2" fill="#92400e"/><circle cx="42" cy="49" r="1.2" fill="#92400e"/>'+kawaiiFace("wink",32,39,.84), ec); },
   "🍌": function(ec){ return wrapSvg(dShadow(19,56)+'<path d="M48 8 C54 27,42 54,13 55 C8 55,8 49,15 46 C33 42,41 26,42 8 Z" fill="url(#gYel)" stroke="#a16207" stroke-width="2.2" stroke-linejoin="round"/><path d="M44 13 Q42 36 18 49" fill="none" stroke="#fefce8" stroke-width="2.8" stroke-linecap="round" opacity=".8"/><rect x="41" y="4" width="7" height="6" rx="2" fill="#78350f"/>'+kawaiiFace("happy",36,35,.72), ec); },
   "🍋": function(ec){ return wrapSvg(dShadow(18,54)+'<path d="M9 34 C9 20,20 14,32 14 C44 14,55 20,55 34 C55 48,44 54,32 54 C20 54,9 48,9 34 Z" fill="url(#gYel)" stroke="#a16207" stroke-width="2.2"/><circle cx="8" cy="34" r="4" fill="#facc15" stroke="#a16207" stroke-width="2"/><circle cx="56" cy="34" r="4" fill="#facc15" stroke="#a16207" stroke-width="2"/><ellipse cx="22" cy="22" rx="5.5" ry="2.4" transform="rotate(-18 22 22)" fill="#fff" opacity=".62"/>'+kawaiiFace("wink",32,35,.86), ec); },
   "🥭": function(ec){ return wrapSvg(dShadow(18,57)+'<path d="M35 10 C49 10,56 24,49 41 C44 55,23 59,15 50 C9 42,17 10,35 10 Z" fill="url(#gOrg)" stroke="#9a3412" stroke-width="2.2"/><path d="M36 10 C46 11,52 19,50 31 C39 27,31 18,36 10 Z" fill="#f43f5e" opacity=".72"/><path d="M34 9 C38 3,45 5,40 11" fill="#22c55e" stroke="#14532d" stroke-width="2"/>'+kawaiiFace("happy",32,36,.84), ec); },
   "🍈": function(ec){ return wrapSvg(dShadow(19,58)+'<circle cx="32" cy="36" r="22" fill="url(#gLeafIn)" stroke="#4d7c0f" stroke-width="2.2"/><path d="M32 14 L32 7 Q38 4 42 8" fill="none" stroke="#4d7c0f" stroke-width="3.2" stroke-linecap="round"/><path d="M13 28 Q32 20 51 28 M14 44 Q32 52 50 44 M24 16 Q18 36 24 56 M40 16 Q46 36 40 56" fill="none" stroke="#65a30d" stroke-width="1.4" opacity=".45"/>'+kawaiiFace("happy",32,37,.86), ec); },
-  "🍇": function(ec){ return wrapSvg(dShadow(16,58)+'<path d="M32 6 L32 15" stroke="#78350f" stroke-width="3.4" stroke-linecap="round"/><path d="M33 9 C41 4,47 8,43 14 C39 15,34 13,33 9 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="1.7"/><circle cx="21" cy="22" r="8.5" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="43" cy="22" r="8.5" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="32" cy="22" r="8.5" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="25" cy="35" r="8.5" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="39" cy="35" r="8.5" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="32" cy="48" r="8.5" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="22" cy="32" r="2.2" fill="#fff" opacity=".48"/><circle cx="29" cy="45" r="2.2" fill="#fff" opacity=".48"/>'+kawaiiFace("wink",32,24,.7), ec); },
+  "🍇": function(ec){ return wrapSvg(dShadow(16,59)+'<path d="M32 5 L32 14" stroke="#78350f" stroke-width="3.4" stroke-linecap="round"/><path d="M33 9 C41 4,47 8,43 14 C39 15,34 13,33 9 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="1.7"/><circle cx="19" cy="22" r="8" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="45" cy="22" r="8" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="32" cy="20" r="8.5" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="24" cy="34" r="8" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="40" cy="34" r="8" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="32" cy="35" r="8.5" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="27" cy="46" r="7.5" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="37" cy="46" r="7.5" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="32" cy="51" r="7" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2"/><circle cx="21" cy="31" r="2" fill="#fff" opacity=".48"/><circle cx="30" cy="47" r="2" fill="#fff" opacity=".48"/>'+kawaiiFace("wink",32,22,.68), ec); },
   "🍆": function(ec){ return wrapSvg(dShadow(15,58)+'<path d="M27 15 C18 27,12 48,26 56 C40 63,52 46,44 23 C41 15,34 12,27 15 Z" fill="url(#gPurp)" stroke="#3b0764" stroke-width="2.2"/><path d="M23 19 L29 9 L39 9 L44 19 L36 16 L31 20 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/><ellipse cx="22" cy="35" rx="2.7" ry="7.5" transform="rotate(14 22 35)" fill="#fff" opacity=".46"/>'+kawaiiFace("happy",32,39,.82), ec); },
-  "🧅": function(ec){ return wrapSvg(dShadow(18,58)+'<path d="M32 6 C36 16,52 24,52 40 C52 53,42 58,32 58 C22 58,12 53,12 40 C12 24,28 16,32 6 Z" fill="url(#gPurp)" stroke="#701a75" stroke-width="2.2"/><path d="M22 24 Q18 39 24 54 M42 24 Q46 39 40 54" fill="none" stroke="#f3e8ff" stroke-width="1.5" opacity=".55"/>'+kawaiiFace("happy",32,41,.84), ec); },
+  "🧅": function(ec){ return wrapSvg(dShadow(18,58)+'<path d="M32 6 C36 16,52 24,52 40 C52 53,42 58,32 58 C22 58,12 53,12 40 C12 24,28 16,32 6 Z" fill="url(#gPurp)" stroke="#701a75" stroke-width="2.2"/><path d="M22 24 Q18 39 24 54 M42 24 Q46 39 40 54 M32 13 L32 27" fill="none" stroke="#f3e8ff" stroke-width="1.5" opacity=".55"/>'+kawaiiFace("happy",32,41,.84), ec); },
   "🍑": function(ec){ return wrapSvg(dShadow(18,58)+'<path d="M32 17 C19 9,9 23,13 38 C16 50,26 57,32 58 C38 57,48 50,51 38 C55 23,45 9,32 17 Z" fill="#fb7185" stroke="#be123c" stroke-width="2.2"/><path d="M33 13 C41 7,49 11,44 17" fill="#22c55e" stroke="#14532d" stroke-width="2"/><ellipse cx="20" cy="28" rx="4" ry="2.3" transform="rotate(-25 20 28)" fill="#fff" opacity=".55"/>'+kawaiiFace("happy",32,39,.86), ec); },
   "🐟": function(ec){ return wrapSvg(dShadow(21,54)+'<path d="M46 33 L61 18 L57 33 L61 48 Z" fill="url(#gFish)" stroke="#0c4a6e" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 16 L34 6 L40 19 Z" fill="#0ea5e9" stroke="#0c4a6e" stroke-width="2"/><path d="M26 47 L35 56 L38 46 Z" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.8"/><ellipse cx="28" cy="33" rx="23" ry="16" fill="url(#gFish)" stroke="#0c4a6e" stroke-width="2.2"/><ellipse cx="29" cy="41" rx="17" ry="6" fill="#e0f2fe" opacity=".52"/><path d="M25 22 Q29 33 25 44" fill="none" stroke="#0369a1" stroke-width="2" stroke-linecap="round"/><path d="M31 24 Q35 28 31 32 M36 27 Q40 31 36 35 M31 35 Q35 39 31 43 M41 30 Q45 34 41 38" fill="none" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="29" r="4" fill="#fff" stroke="#0c4a6e" stroke-width="1.4"/><circle cx="16.5" cy="29" r="2.2" fill="#0f172a"/><circle cx="15.7" cy="27.8" r="1" fill="#fff"/><ellipse cx="19" cy="36" rx="3.2" ry="1.8" fill="#ff758f" opacity=".82"/><path d="M9 35 Q14 40 20 37" fill="none" stroke="#0c4a6e" stroke-width="2" stroke-linecap="round"/>', ec); },
   "🦐": function(ec){ return wrapSvg(dShadow(19,56)+'<path d="M16 44 C7 32,12 13,29 12 C44 11,55 22,50 36 C46 46,35 46,33 38 C39 34,38 24,29 24 C21 24,22 35,27 42 Z" fill="url(#gOrg)" stroke="#9a3412" stroke-width="2.2" stroke-linejoin="round"/><path d="M24 14 L26 24 M34 13 L33 24 M44 19 L38 28 M17 30 L24 31" stroke="#7c2d12" stroke-width="1.9" stroke-linecap="round"/><path d="M16 44 L8 55 L21 51 Z" fill="#fb923c" stroke="#9a3412" stroke-width="2"/><path d="M49 23 Q59 15 61 9 M51 27 Q60 24 62 20" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="22" r="3" fill="#0f172a"/><circle cx="41" cy="21" r="1.1" fill="#fff"/><ellipse cx="39" cy="27" rx="2.6" ry="1.5" fill="#ff758f"/>', ec); },
-  "🦪": function(ec){ return wrapSvg(dShadow(21,51)+'<path d="M7 40 C5 21,17 10,32 10 C47 10,59 21,57 40 C51 50,13 50,7 40 Z" fill="#ddd6fe" stroke="#5b21b6" stroke-width="2.2"/><path d="M32 11 L32 45 M21 13 L25 45 M43 13 L39 45" stroke="#8b5cf6" stroke-width="1.6"/><ellipse cx="32" cy="39" rx="14" ry="11" fill="url(#gCream)" stroke="#b45309" stroke-width="2"/><rect x="37" y="31" width="9" height="8" rx="1.5" fill="#fde047" stroke="#ca8a04" stroke-width="1.4"/>'+kawaiiFace("happy",30,41,.68), ec); },
-  "🦀": function(ec){ return wrapSvg(dShadow(21,54)+'<path d="M14 23 C6 15,10 6,19 11 L22 20 Z M50 23 C58 15,54 6,45 11 L42 20 Z" fill="url(#gRed)" stroke="#7f1d1d" stroke-width="2.2"/><path d="M12 37 L4 43 M13 44 L7 52 M52 37 L60 43 M51 44 L57 52" stroke="#991b1b" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="37" rx="21" ry="16" fill="url(#gRed)" stroke="#7f1d1d" stroke-width="2.2"/><ellipse cx="22" cy="27" rx="4.5" ry="2.2" transform="rotate(-20 22 27)" fill="#fff" opacity=".42"/>'+kawaiiFace("wink",32,38,.86), ec); },
-  "🦞": function(ec){ return wrapSvg(dShadow(18,59)+'<path d="M22 22 C8 14,7 3,18 6 C23 8,24 14,22 19 Z M42 22 C56 14,57 3,46 6 C41 8,40 14,42 19 Z" fill="url(#gOrg)" stroke="#7c2d12" stroke-width="2.1"/><path d="M26 18 Q18 6 12 4 M38 18 Q46 6 52 4" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="32" cy="35" rx="13" ry="19" fill="url(#gOrg)" stroke="#7c2d12" stroke-width="2.2"/><path d="M20 32 Q32 29 44 32 M21 39 Q32 36 43 39 M23 46 Q32 43 41 46" fill="none" stroke="#7c2d12" stroke-width="1.8"/><path d="M22 52 L14 61 L32 57 L50 61 L42 52 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>'+kawaiiFace("happy",32,25,.72), ec); },
-  "🦑": function(ec){ return wrapSvg(dShadow(17,59)+'<path d="M32 5 L47 26 L42 40 L22 40 L17 26 Z" fill="#fb7185" stroke="#be123c" stroke-width="2.2" stroke-linejoin="round"/><path d="M23 40 Q19 53 16 57 M29 40 Q29 54 28 58 M35 40 Q36 54 37 58 M41 40 Q46 53 48 57" fill="none" stroke="#be123c" stroke-width="3" stroke-linecap="round"/>'+kawaiiFace("happy",32,29,.8), ec); },
+  "🦪": function(ec){ return wrapSvg(dShadow(21,53)+'<path d="M7 40 C5 21,17 10,32 10 C47 10,59 21,57 40 C51 50,13 50,7 40 Z" fill="#ddd6fe" stroke="#5b21b6" stroke-width="2.2"/><path d="M32 11 L32 45 M21 13 L25 45 M43 13 L39 45 M13 20 L19 44 M51 20 L45 44" stroke="#8b5cf6" stroke-width="1.5"/><ellipse cx="32" cy="40" rx="15" ry="11" fill="url(#gCream)" stroke="#b45309" stroke-width="2"/><path d="M41 33 A7 7 0 0 1 51 41 L41 41 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>'+kawaiiFace("happy",30,41,.66), ec); },
+  "🦀": function(ec){ return wrapSvg(dShadow(21,55)+'<path d="M14 23 C6 15,10 6,19 11 L22 20 Z M50 23 C58 15,54 6,45 11 L42 20 Z" fill="url(#gRed)" stroke="#7f1d1d" stroke-width="2.2"/><path d="M12 34 L3 34 M12 40 L4 44 M14 46 L8 53 M52 34 L61 34 M52 40 L60 44 M50 46 L56 53" stroke="#991b1b" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="32" cy="37" rx="21" ry="16" fill="url(#gRed)" stroke="#7f1d1d" stroke-width="2.2"/><ellipse cx="22" cy="27" rx="4.5" ry="2.2" transform="rotate(-20 22 27)" fill="#fff" opacity=".42"/>'+kawaiiFace("wink",32,38,.86), ec); },
+  "🦞": function(ec){ return wrapSvg(dShadow(18,59)+'<path d="M22 22 C8 14,7 3,18 6 C23 8,24 14,22 19 Z M42 22 C56 14,57 3,46 6 C41 8,40 14,42 19 Z" fill="url(#gOrg)" stroke="#7c2d12" stroke-width="2.1"/><path d="M26 18 Q18 6 12 4 M38 18 Q46 6 52 4" fill="none" stroke="#c2410c" stroke-width="1.8" stroke-linecap="round"/><path d="M19 32 L11 33 M19 39 L11 41 M45 32 L53 33 M45 39 L53 41" stroke="#9a3412" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="32" cy="35" rx="13" ry="19" fill="url(#gOrg)" stroke="#7c2d12" stroke-width="2.2"/><path d="M20 32 Q32 29 44 32 M21 39 Q32 36 43 39 M23 46 Q32 43 41 46" fill="none" stroke="#7c2d12" stroke-width="1.8"/><path d="M22 52 L14 61 L32 57 L50 61 L42 52 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>'+kawaiiFace("happy",32,25,.72), ec); },
+  "🦑": function(ec){ return wrapSvg(dShadow(17,59)+'<polygon points="32,4 44,16 20,16" fill="#f43f5e" stroke="#be123c" stroke-width="2" stroke-linejoin="round"/><path d="M22 13 L42 13 L45 38 L19 38 Z" fill="#fb7185" stroke="#be123c" stroke-width="2.2" stroke-linejoin="round"/><path d="M22 38 Q18 53 15 57 M28 38 Q28 54 27 58 M36 38 Q37 54 38 58 M42 38 Q47 53 49 57" fill="none" stroke="#be123c" stroke-width="3" stroke-linecap="round"/>'+kawaiiFace("happy",32,28,.78), ec); },
   "🥩": function(ec){ return wrapSvg(dShadow(25,57)+'<ellipse cx="32" cy="36" rx="28" ry="22" fill="#d1fae5" stroke="#059669" stroke-width="2.2"/><ellipse cx="32" cy="35" rx="24" ry="18" fill="none" stroke="#a7f3d0" stroke-width="1.5"/><path d="M11 33 C7 19,22 11,42 14 C57 17,59 35,47 47 C35 56,14 50,11 33 Z" fill="#fff1f2" stroke="#881337" stroke-width="2.3"/><path d="M16 33 C13 22,25 16,41 18 C52 21,54 34,44 43 C34 50,18 45,16 33 Z" fill="url(#gSteak)"/><path d="M21 25 Q30 21 39 27 M19 35 Q28 40 37 35 M34 19 Q32 30 37 42 M42 26 Q47 32 42 38" fill="none" stroke="#ffe4e6" stroke-width="2.5" stroke-linecap="round" opacity=".92"/><ellipse cx="45" cy="27" rx="4.2" ry="3.2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/><path d="M10 46 Q17 41 23 48 Q16 52 10 46 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.6"/>', ec); },
   "🍗": function(ec){ return wrapSvg(dShadow(25,58)+'<ellipse cx="32" cy="45" rx="28" ry="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/><path d="M10 44 Q18 36 28 43 Q36 37 44 43 Q52 38 56 44 Q42 52 10 44 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.5"/><ellipse cx="31" cy="34" rx="19" ry="14" fill="url(#gRoast)" stroke="#78350f" stroke-width="2.2"/><path d="M36 32 C41 22,50 21,52 28 C53 34,45 41,37 39 Z" fill="url(#gRoast)" stroke="#78350f" stroke-width="2"/><path d="M49 23 L56 16 L60 21 L52 27 Z" fill="#ffffff" stroke="#78350f" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 32 C12 23,19 17,24 23 C26 28,22 36,16 32 Z" fill="url(#gRoast)" stroke="#78350f" stroke-width="1.9"/><path d="M16 20 L11 13 L17 11 L20 18 Z" fill="#ffffff" stroke="#78350f" stroke-width="1.7" stroke-linejoin="round"/><ellipse cx="29" cy="25" rx="6.5" ry="2.8" transform="rotate(-10 29 25)" fill="#fff" opacity=".55"/>', ec); },
   "🍖": function(ec){ return wrapSvg(dShadow(20,52)+'<rect x="6" y="26" width="52" height="12" rx="6" fill="url(#gCream)" stroke="#78350f" stroke-width="2.3"/><ellipse cx="32" cy="32" rx="19" ry="16" fill="url(#gRoast)" stroke="#78350f" stroke-width="2.4"/><path d="M22 25 L26 39 M32 23 L36 41 M41 26 L44 37" stroke="#78350f" stroke-width="1.8" opacity=".45"/>', ec); },
   "🥚": function(ec){ return wrapSvg(dShadow(17,59)+'<path d="M32 6 C45 6,53 26,53 40 C53 53,44 59,32 59 C20 59,11 53,11 40 C11 26,19 6,32 6 Z" fill="url(#gEgg)" stroke="#9a3412" stroke-width="2.2"/><circle cx="21" cy="21" r="1.4" fill="#9a3412" opacity=".5"/><circle cx="43" cy="28" r="1.6" fill="#9a3412" opacity=".45"/><ellipse cx="23" cy="19" rx="3.8" ry="6.5" transform="rotate(15 23 19)" fill="#fff" opacity=".68"/>'+kawaiiFace("happy",32,39,.88), ec); },
-  "🍄": function(ec){ return wrapSvg(dShadow(17,59)+'<rect x="23" y="34" width="18" height="24" rx="8" fill="url(#gCream)" stroke="#78350f" stroke-width="2.2"/><path d="M7 38 C7 13,57 13,57 38 Z" fill="url(#gBrn)" stroke="#451a03" stroke-width="2.3"/><path d="M26 23 L38 23 M32 17 L32 29" stroke="#fef3c7" stroke-width="3.2" stroke-linecap="round"/>'+kawaiiFace("happy",32,46,.66), ec); },
-  "🥟": function(ec){ return wrapSvg(dShadow(23,55)+'<ellipse cx="32" cy="48" rx="26" ry="9" fill="#d1fae5" stroke="#15803d" stroke-width="1.8"/><path d="M8 40 C8 20,20 12,32 12 C44 12,56 20,56 40 C56 50,45 54,32 54 C19 54,8 50,8 40 Z" fill="url(#gCream)" stroke="#b45309" stroke-width="2.2"/><path d="M16 19 Q21 25 26 16 Q32 25 38 16 Q43 25 48 19" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>'+kawaiiFace("wink",32,38,.86), ec); },
-  "🍲": function(ec){ return wrapSvg(dShadow(21,57)+'<rect x="5" y="29" width="54" height="7" rx="3.5" fill="#991b1b"/><path d="M9 32 L55 32 C55 49,44 56,32 56 C20 56,9 49,9 32 Z" fill="url(#gRed)" stroke="#7f1d1d" stroke-width="2.2"/><ellipse cx="32" cy="31" rx="22" ry="7" fill="#fde047" stroke="#991b1b" stroke-width="2"/><circle cx="22" cy="30" r="4" fill="#22c55e"/><circle cx="38" cy="30" r="4" fill="#fb923c"/><path d="M21 17 Q24 11 21 7 M32 15 Q35 9 32 5 M43 17 Q46 11 43 7" fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linecap="round"/>'+kawaiiFace("happy",32,45,.74), ec); },
-  "🍰": function(ec){ return wrapSvg(dShadow(22,56)+'<path d="M9 31 L54 20 L54 53 L9 53 Z" fill="#fef08a" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/><rect x="9" y="38" width="45" height="6" fill="#ffffff"/><path d="M9 31 L54 20 L54 29 L9 39 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/><circle cx="33" cy="18" r="7" fill="url(#gRed)" stroke="#9f1239" stroke-width="1.8"/><path d="M25 14 Q28 9 33 13" fill="#22c55e" stroke="#14532d" stroke-width="1.4"/>'+kawaiiFace("happy",32,44,.74), ec); },
-  "🎂": function(ec){ return wrapSvg(dShadow(21,55)+'<rect x="10" y="29" width="44" height="24" rx="6" fill="#fbcfe8" stroke="#be185d" stroke-width="2.2"/><rect x="29" y="12" width="6" height="17" fill="#fde047" stroke="#b45309" stroke-width="1.6"/><path d="M32 4 C36 8,36 12,32 13 C28 12,28 8,32 4 Z" fill="#ef4444"/>'+kawaiiFace("wink",32,41,.8), ec); },
-  "🧀": function(ec){ return wrapSvg(dShadow(22,52)+'<path d="M8 36 L51 14 L56 50 L8 50 Z" fill="url(#gYel)" stroke="#a16207" stroke-width="2.2" stroke-linejoin="round"/><circle cx="46" cy="31" r="3.6" fill="#d97706"/><circle cx="19" cy="44" r="2.8" fill="#d97706"/>'+kawaiiFace("happy",34,40,.78), ec); },
+  "🍄": function(ec){ return wrapSvg(dShadow(17,59)+'<rect x="23" y="34" width="18" height="24" rx="8" fill="url(#gCream)" stroke="#78350f" stroke-width="2.2"/><ellipse cx="32" cy="36" rx="23" ry="7" fill="#fef3c7" stroke="#78350f" stroke-width="1.8"/><path d="M13 36 L23 36 M51 36 L41 36 M18 39 L26 37 M46 39 L38 37" stroke="#d97706" stroke-width="1.4"/><path d="M7 35 C7 11,57 11,57 35 Z" fill="url(#gBrn)" stroke="#451a03" stroke-width="2.3"/><path d="M25 22 L39 22 M32 15 L32 29" stroke="#fef3c7" stroke-width="3.4" stroke-linecap="round"/>'+kawaiiFace("happy",32,47,.66), ec); },
+  "🥟": function(ec){ return wrapSvg(dShadow(23,55)+'<ellipse cx="32" cy="48" rx="26" ry="9" fill="#d1fae5" stroke="#15803d" stroke-width="1.8"/><path d="M8 40 C8 19,20 11,32 11 C44 11,56 19,56 40 C56 50,45 54,32 54 C19 54,8 50,8 40 Z" fill="url(#gCream)" stroke="#b45309" stroke-width="2.2"/><path d="M14 21 Q20 27 25 16 Q32 27 39 16 Q44 27 50 21" fill="none" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/><path d="M24 14 L25 22 M32 12 L32 21 M40 14 L39 22" stroke="#f59e0b" stroke-width="1.5" opacity=".7"/>'+kawaiiFace("wink",32,39,.86), ec); },
+  "🍲": function(ec){ return wrapSvg(dShadow(21,57)+'<rect x="5" y="29" width="54" height="7" rx="3.5" fill="#991b1b"/><path d="M9 32 L55 32 C55 49,44 56,32 56 C20 56,9 49,9 32 Z" fill="url(#gRed)" stroke="#7f1d1d" stroke-width="2.2"/><ellipse cx="32" cy="31" rx="22" ry="7" fill="#fde047" stroke="#991b1b" stroke-width="2"/><circle cx="21" cy="30" r="4.2" fill="#22c55e"/><circle cx="31" cy="31" r="4" fill="#fff7ed" stroke="#d97706" stroke-width="1.2"/><circle cx="42" cy="29" r="4" fill="#fb923c"/><path d="M21 17 Q24 11 21 7 M32 15 Q35 9 32 5 M43 17 Q46 11 43 7" fill="none" stroke="#fb923c" stroke-width="2.4" stroke-linecap="round"/>'+kawaiiFace("happy",32,45,.74), ec); },
+  "🍰": function(ec){ return wrapSvg(dShadow(22,56)+'<path d="M9 30 L53 19 L53 53 L9 53 Z" fill="#fef08a" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/><rect x="9" y="38" width="44" height="5" fill="#f43f5e" opacity=".75"/><rect x="9" y="43" width="44" height="5" fill="#ffffff"/><path d="M9 30 L53 19 L53 28 L9 38 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/><circle cx="33" cy="17" r="7.5" fill="url(#gRed)" stroke="#9f1239" stroke-width="1.8"/><path d="M25 13 Q28 8 33 12" fill="#22c55e" stroke="#14532d" stroke-width="1.4"/>'+kawaiiFace("happy",32,45,.72), ec); },
+  "🎂": function(ec){ return wrapSvg(dShadow(21,56)+'<rect x="10" y="29" width="44" height="25" rx="6" fill="#fbcfe8" stroke="#be185d" stroke-width="2.2"/><path d="M10 34 Q18 40 26 34 Q34 40 42 34 Q48 40 54 34 L54 29 L10 29 Z" fill="#fff"/><rect x="29" y="12" width="6" height="17" fill="#fde047" stroke="#b45309" stroke-width="1.6"/><path d="M32 4 C36 8,36 12,32 13 C28 12,28 8,32 4 Z" fill="#ef4444"/>'+kawaiiFace("wink",32,44,.78), ec); },
+  "🧀": function(ec){ return wrapSvg(dShadow(22,53)+'<polygon points="8,30 46,12 56,28 14,48" fill="#fef08a" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/><polygon points="8,30 56,28 56,50 8,50" fill="url(#gYel)" stroke="#a16207" stroke-width="2.2" stroke-linejoin="round"/><circle cx="46" cy="36" r="3.6" fill="#ca8a04"/><circle cx="19" cy="43" r="2.8" fill="#ca8a04"/>'+kawaiiFace("happy",33,40,.75), ec); },
   "🍪": function(ec){ return wrapSvg(dShadow(17,58)+'<circle cx="32" cy="18" r="11" fill="url(#gBrn)" stroke="#78350f" stroke-width="2.1"/><path d="M12 28 C12 24,52 24,52 28 C56 32,53 38,44 37 L46 54 C46 58,36 58,34 50 L30 50 C28 58,18 58,18 54 L20 37 C11 38,8 32,12 28 Z" fill="url(#gBrn)" stroke="#78350f" stroke-width="2.1"/><circle cx="32" cy="35" r="3" fill="#ef4444"/><circle cx="32" cy="44" r="3" fill="#22c55e"/>'+kawaiiFace("wink",32,18,.68), ec); },
   "🍫": function(ec){ return wrapSvg(dShadow(18,57)+'<path d="M46 28 C56 28,56 44,46 44" fill="none" stroke="#0891b2" stroke-width="4.5" stroke-linecap="round"/><rect x="13" y="21" width="34" height="35" rx="7" fill="#06b6d4" stroke="#0e7490" stroke-width="2.3"/><ellipse cx="30" cy="23" rx="15" ry="5.5" fill="#451a03" stroke="#0e7490" stroke-width="1.8"/><circle cx="24" cy="22" r="4" fill="#fff"/><circle cx="33" cy="21" r="4" fill="#fff"/><path d="M24 13 Q26 8 24 5 M35 13 Q37 8 35 5" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round"/>'+kawaiiFace("happy",30,39,.82), ec); },
-  "🍯": function(ec){ return wrapSvg(dShadow(18,56)+'<rect x="17" y="10" width="30" height="9" rx="3" fill="#92400e" stroke="#451a03" stroke-width="2"/><rect x="12" y="19" width="40" height="36" rx="11" fill="url(#gYel)" stroke="#92400e" stroke-width="2.3"/>'+kawaiiFace("happy",32,37,.88), ec); },
-  "🥛": function(ec){ return wrapSvg(dShadow(14,57)+'<path d="M17 11 L47 11 L43 56 L21 56 Z" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.3" stroke-linejoin="round"/><path d="M20 25 L44 25 L41.5 53 L22.5 53 Z" fill="#e0f2fe"/>'+kawaiiFace("happy",32,38,.84), ec); },
+  "🍯": function(ec){ return wrapSvg(dShadow(18,56)+'<rect x="17" y="10" width="30" height="9" rx="3" fill="#92400e" stroke="#451a03" stroke-width="2"/><rect x="12" y="19" width="40" height="36" rx="11" fill="url(#gYel)" stroke="#92400e" stroke-width="2.3"/><path d="M12 22 Q20 30 28 22 Q36 31 44 22 Q49 27 52 22" fill="#f59e0b" opacity=".65"/>'+kawaiiFace("happy",32,38,.86), ec); },
+  "🥛": function(ec){ return wrapSvg(dShadow(15,57)+'<polygon points="20,10 44,10 48,20 16,20" fill="#e0f2fe" stroke="#1d4ed8" stroke-width="2.1" stroke-linejoin="round"/><rect x="16" y="20" width="32" height="36" rx="3" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.2"/><path d="M17 31 Q25 27 32 31 Q40 35 47 31 L47 54 L17 54 Z" fill="#bae6fd"/>'+kawaiiFace("happy",32,40,.8), ec); },
   "🍵": function(ec){ return wrapSvg(dShadow(19,56)+'<path d="M11 26 L53 26 C53 47,44 55,32 55 C20 55,11 47,11 26 Z" fill="#34d399" stroke="#065f46" stroke-width="2.3"/><path d="M24 16 Q27 10 24 6 M38 16 Q41 10 38 6" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>'+kawaiiFace("happy",32,40,.82), ec); },
-  "🍞": function(ec){ return wrapSvg(dShadow(18,55)+'<path d="M11 25 C6 15,17 9,32 9 C47 9,58 15,53 25 L50 53 L14 53 Z" fill="url(#gCream)" stroke="#b45309" stroke-width="2.3" stroke-linejoin="round"/>'+kawaiiFace("wink",32,35,.88), ec); },
+  "🍞": function(ec){ return wrapSvg(dShadow(19,56)+'<path d="M12 25 C7 14,19 8,32 8 C45 8,57 14,52 25 L49 54 L15 54 Z" fill="#d97706" stroke="#78350f" stroke-width="2.2" stroke-linejoin="round"/><path d="M16 25 C12 17,22 12,32 12 C42 12,52 17,48 25 L45 50 L19 50 Z" fill="#fef3c7"/><rect x="26" y="18" width="12" height="9" rx="2" fill="#facc15" stroke="#ca8a04" stroke-width="1.4"/>'+kawaiiFace("wink",32,37,.84), ec); },
   "🍡": function(ec){ return wrapSvg('<line x1="11" y1="53" x2="53" y2="11" stroke="#92400e" stroke-width="3.5" stroke-linecap="round"/><circle cx="45" cy="19" r="10" fill="#fbcfe8" stroke="#be185d" stroke-width="2.1"/><circle cx="32" cy="32" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2.1"/><circle cx="19" cy="45" r="10" fill="#86efac" stroke="#15803d" stroke-width="2.1"/>'+kawaiiFace("happy",32,32,.62), ec); },
   "🥣": function(ec){ return wrapSvg(dShadow(19,56)+'<path d="M8 29 L56 29 C56 48,45 55,32 55 C19 55,8 48,8 29 Z" fill="url(#gOrg)" stroke="#9a3412" stroke-width="2.3"/><circle cx="24" cy="24" r="8" fill="#fff" stroke="#cbd5e1" stroke-width="1.8"/><circle cx="40" cy="24" r="8" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.8"/>'+kawaiiFace("happy",32,42,.8), ec); },
   "🥮": function(ec){ return wrapSvg(dShadow(19,57)+'<circle cx="32" cy="32" r="24" fill="url(#gBrn)" stroke="#92400e" stroke-width="2.3"/><circle cx="32" cy="32" r="18" fill="#fbbf24" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5 3"/>'+kawaiiFace("wink",32,33,.88), ec); },
   "🫔": function(ec){ return wrapSvg(dShadow(19,53)+'<path d="M32 8 L55 50 L9 50 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2.3" stroke-linejoin="round"/><line x1="20" y1="30" x2="44" y2="30" stroke="#fde047" stroke-width="3"/>'+kawaiiFace("happy",32,39,.8), ec); },
-  "🥜": function(ec){ return wrapSvg(dShadow(17,56)+'<path d="M19 22 C13 11,28 5,37 14 C42 19,40 27,46 32 C54 40,48 56,35 52 C27 50,25 40,21 36 C15 32,15 27,19 22 Z" fill="url(#gBrn)" stroke="#92400e" stroke-width="2.3"/>'+kawaiiFace("happy",34,35,.78), ec); },
+  "🥜": function(ec){ return wrapSvg(dShadow(17,56)+'<path d="M19 22 C13 11,28 5,37 14 C42 19,40 27,46 32 C54 40,48 56,35 52 C27 50,25 40,21 36 C15 32,15 27,19 22 Z" fill="url(#gBrn)" stroke="#92400e" stroke-width="2.3"/><path d="M23 16 L33 26 M26 36 L38 46" stroke="#78350f" stroke-width="1.3" opacity=".45"/>'+kawaiiFace("happy",34,35,.78), ec); },
   "🌰": function(ec){ return wrapSvg(dShadow(18,54)+'<path d="M32 9 C47 12,55 27,51 44 C48 53,16 53,13 44 C9 27,17 12,32 9 Z" fill="#92400e" stroke="#451a03" stroke-width="2.3"/><path d="M14 44 C22 40,42 40,50 44 C46 54,18 54,14 44 Z" fill="#fde68a"/>'+kawaiiFace("happy",32,30,.84), ec); },
-  "🧄": function(ec){ return wrapSvg(dShadow(18,58)+'<path d="M32 6 C37 18,52 24,52 40 C52 53,42 57,32 57 C22 57,12 53,12 40 C12 24,27 18,32 6 Z" fill="#f8fafc" stroke="#64748b" stroke-width="2.3"/><path d="M24 23 Q21 38 25 53 M40 23 Q43 38 39 53" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>'+kawaiiFace("happy",32,40,.86), ec); },
-  "🥔": function(ec){ return wrapSvg(dShadow(20,54)+'<ellipse cx="32" cy="34" rx="24" ry="18" transform="rotate(-12 32 34)" fill="url(#gBrn)" stroke="#78350f" stroke-width="2.3"/><circle cx="18" cy="26" r="1.4" fill="#78350f" opacity=".5"/><circle cx="46" cy="41" r="1.6" fill="#78350f" opacity=".5"/>'+kawaiiFace("happy",32,34,.86), ec); },
+  "🧄": function(ec){ return wrapSvg(dShadow(18,58)+'<path d="M32 6 C37 18,52 24,52 40 C52 53,42 57,32 57 C22 57,12 53,12 40 C12 24,27 18,32 6 Z" fill="#f8fafc" stroke="#64748b" stroke-width="2.3"/><path d="M22 23 Q18 39 24 54 M42 23 Q46 39 40 54 M32 10 L32 25" fill="none" stroke="#cbd5e1" stroke-width="1.6"/>'+kawaiiFace("happy",32,40,.86), ec); },
+  "🥔": function(ec){ return wrapSvg(dShadow(20,54)+'<ellipse cx="32" cy="34" rx="24" ry="18" transform="rotate(-12 32 34)" fill="url(#gBrn)" stroke="#78350f" stroke-width="2.3"/><circle cx="18" cy="26" r="1.5" fill="#78350f" opacity=".55"/><circle cx="46" cy="41" r="1.7" fill="#78350f" opacity=".55"/>'+kawaiiFace("happy",32,34,.86), ec); },
   "🧈": function(ec){ return wrapSvg(dShadow(20,50)+'<rect x="10" y="18" width="44" height="30" rx="6" fill="url(#gCream)" stroke="#ca8a04" stroke-width="2.3"/>'+kawaiiFace("happy",32,33,.86), ec); },
   "🫘": function(ec){ return wrapSvg(dShadow(19,52)+'<ellipse cx="22" cy="34" rx="11" ry="15" transform="rotate(-18 22 34)" fill="#b45309" stroke="#451a03" stroke-width="2.2"/><ellipse cx="42" cy="34" rx="11" ry="15" transform="rotate(18 42 34)" fill="#d97706" stroke="#451a03" stroke-width="2.2"/>'+kawaiiFace("happy",32,34,.72), ec); },
 
-  // ★ 第 1 關廚餘桶 10 大超仿真壞食材（含「臭掉魚頭」）
-  "🦴": function(ec){ return wrapSvg(dShadow(22,57)+
-    '<path d="M8 34 C9 16,28 11,42 18 L51 15 L47 26 L53 33 L46 39 L51 48 L39 46 C26 54,9 49,8 34 Z" fill="url(#gFishBad)" stroke="#1e293b" stroke-width="2.3" stroke-linejoin="round"/>' +
-    '<path d="M40 21 Q35 33 41 44" fill="none" stroke="#1e293b" stroke-width="2.2"/>' +
-    '<path d="M43 27 L55 24 M44 34 L56 35 M43 40 L53 43" stroke="#e2e8f0" stroke-width="2.6" stroke-linecap="round"/>' +
-    '<path d="M10 38 L22 36 L14 43 Z" fill="#1e293b"/>' +
-    '<polygon points="13,38 15,35 17,38" fill="#fff"/><polygon points="17,37 19,34 21,37" fill="#fff"/>' +
-    '<circle cx="23" cy="26" r="4.5" fill="#fef08a" stroke="#1e293b" stroke-width="1.5"/>' +
-    '<path d="M21 24 L25 28 M25 24 L21 28" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round"/>' +
-    '<path d="M19 10 Q21 5 18 2 M32 9 Q34 4 31 1" fill="none" stroke="#84cc16" stroke-width="2" stroke-linecap="round"/>' +
-    '<circle cx="52" cy="11" r="2.2" fill="#0f172a"/><ellipse cx="54" cy="9" rx="2.5" ry="1.3" fill="#cbd5e1"/>', ec); },
+  // ★ 「魚骨頭」＝ 魚頭＋完整脊椎骨刺＋魚尾！＋ 其他 9 種第 1 關廚餘壞菜
+  "🦴": function(ec){ return wrapSvg(dShadow(23,56)+
+    '<path d="M6 33 C7 19,20 14,29 21 L26 33 L29 45 C20 52,7 47,6 33 Z" fill="url(#gFishBad)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>' +
+    '<path d="M8 38 L19 36 L12 43 Z" fill="#1e293b"/>' +
+    '<polygon points="11,38 13,35 15,38" fill="#fff"/><polygon points="15,37 17,34 19,37" fill="#fff"/>' +
+    '<circle cx="16" cy="27" r="3.6" fill="#fef08a" stroke="#1e293b" stroke-width="1.4"/>' +
+    '<path d="M14.5 25.5 L17.5 28.5 M17.5 25.5 L14.5 28.5" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/>' +
+    '<path d="M27 33 Q39 31 51 33" fill="none" stroke="#334155" stroke-width="4.2" stroke-linecap="round"/>' +
+    '<path d="M27 33 Q39 31 51 33" fill="none" stroke="url(#gBone)" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<path d="M33 21 L32 45 M39 20 L38 46 M45 22 L44 44" stroke="#334155" stroke-width="3.6" stroke-linecap="round"/>' +
+    '<path d="M33 21 L32 45 M39 20 L38 46 M45 22 L44 44" stroke="url(#gBone)" stroke-width="1.9" stroke-linecap="round"/>' +
+    '<path d="M50 33 L60 21 L57 33 L60 45 Z" fill="url(#gFishBad)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M17 11 Q19 6 16 3 M36 10 Q38 5 35 2" fill="none" stroke="#84cc16" stroke-width="2" stroke-linecap="round"/>' +
+    '<circle cx="49" cy="12" r="2.1" fill="#0f172a"/><ellipse cx="52" cy="10" rx="2.4" ry="1.2" fill="#cbd5e1"/>', ec); },
   "🥀": function(ec){ return wrapSvg(dShadow(19,58)+
     '<path d="M12 36 C7 22,19 9,33 13 C48 9,59 23,51 39 C47 47,42 53,33 53 C22 54,15 47,12 36 Z" fill="url(#gWilt)" stroke="#451a03" stroke-width="2.2"/>' +
     '<path d="M33 55 L29 44 L36 44 L33 55 Z" fill="#451a03"/>' +
@@ -894,7 +909,7 @@ const REAL_DRAWERS = {
   "🎅": function(ec){ return wrapSvg(dShadow(19,56)+'<circle cx="32" cy="37" r="19" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/><path d="M13 38 C13 55,51 55,51 38 Z" fill="#fff" stroke="#cbd5e1" stroke-width="1.8"/><path d="M12 26 L32 6 L52 26 Z" fill="url(#gRed)" stroke="#991b1b" stroke-width="2"/><circle cx="32" cy="6" r="4.5" fill="#fff"/>'+kawaiiFace("wink",32,34,.88), ec); },
   "👧": function(ec){ return wrapSvg(dShadow(18,57)+'<circle cx="11" cy="25" r="8" fill="#451a03"/><circle cx="53" cy="25" r="8" fill="#451a03"/><circle cx="32" cy="36" r="20" fill="#fed7aa" stroke="#9a3412" stroke-width="2.2"/><path d="M12 31 C12 13,52 13,52 31 Q32 21 12 31 Z" fill="#451a03"/>'+kawaiiFace("happy",32,39,.92), ec); },
   "🐲": function(ec){ return wrapSvg(dShadow(19,58)+'<circle cx="32" cy="37" r="21" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2.3"/><path d="M19 17 L14 7 M45 17 L50 7" stroke="#f59e0b" stroke-width="3.8" stroke-linecap="round"/>'+kawaiiFace("wink",32,37,.92), ec); },
-  "🎁": function(ec){ return wrapSvg(dShadow(20,57)+'<rect x="10" y="19" width="44" height="36" rx="6" fill="url(#gRed)" stroke="#be123c" stroke-width="2.3"/><rect x="28" y="19" width="8" height="36" fill="#fde047"/><rect x="10" y="32" width="44" height="8" fill="#fde047"/><path d="M32 19 C22 8,16 14,26 19 C36 14,42 8,32 19 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>', ec); },
+  "🎁": function(ec){ return wrapSvg(dShadow(20,57)+'<rect x="10" y="21" width="44" height="34" rx="5" fill="url(#gRed)" stroke="#be123c" stroke-width="2.2"/><rect x="8" y="16" width="48" height="9" rx="3" fill="#ef4444" stroke="#9f1239" stroke-width="2"/><rect x="28" y="16" width="8" height="39" fill="#fde047"/><rect x="10" y="33" width="44" height="7" fill="#fde047"/><path d="M32 16 C21 5,15 11,26 16 C37 11,43 5,32 16 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>', ec); },
   "🧧": function(ec){ return wrapSvg(dShadow(18,58)+'<rect x="13" y="7" width="38" height="50" rx="6" fill="url(#gRed)" stroke="#991b1b" stroke-width="2.3"/><path d="M13 17 L32 30 L51 17" fill="none" stroke="#fde047" stroke-width="2.8"/><circle cx="32" cy="31" r="9" fill="#fde047" stroke="#b45309" stroke-width="2"/>', ec); },
   "🏮": function(ec){ return wrapSvg('<line x1="32" y1="3" x2="32" y2="12" stroke="#78350f" stroke-width="2.8"/><ellipse cx="32" cy="33" rx="21" ry="19" fill="url(#gRed)" stroke="#991b1b" stroke-width="2.3"/><rect x="23" y="10" width="18" height="6" rx="2" fill="#fde047" stroke="#991b1b" stroke-width="1.8"/><rect x="23" y="50" width="18" height="6" rx="2" fill="#fde047" stroke="#991b1b" stroke-width="1.8"/>'+kawaiiFace("happy",32,34,.82), ec); },
   "🧨": function(ec){ return wrapSvg(dShadow(14,57)+'<rect x="19" y="14" width="26" height="42" rx="6" fill="url(#gRed)" stroke="#991b1b" stroke-width="2.3"/><path d="M32 14 Q37 5 46 6" fill="none" stroke="#78350f" stroke-width="2.8" stroke-linecap="round"/><circle cx="48" cy="6" r="5" fill="#fde047"/>'+kawaiiFace("wink",32,35,.84), ec); },
@@ -902,8 +917,8 @@ const REAL_DRAWERS = {
   "🎟": function(ec){ return wrapSvg(dShadow(22,50)+'<rect x="7" y="17" width="50" height="30" rx="5" fill="url(#gYel)" stroke="#92400e" stroke-width="2.3"/>'+kawaiiFace("wink",32,32,.84), ec); },
   "🧲": function(ec){ return wrapSvg('<path d="M15 12 L15 34 A17 17 0 0 0 49 34 L49 12" fill="none" stroke="#ef4444" stroke-width="11" stroke-linecap="butt"/><rect x="9.5" y="8" width="11" height="9" fill="#e2e8f0" stroke="#475569" stroke-width="2"/><rect x="43.5" y="8" width="11" height="9" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>', ec); },
   "🛡": function(ec){ return wrapSvg(dShadow(16,59)+'<path d="M32 7 L54 15 L51 37 C48 50,32 58,32 58 C32 58,16 50,13 37 L10 15 Z" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2.3" stroke-linejoin="round"/>'+kawaiiFace("happy",32,32,.82), ec); },
-  "🧺": function(ec){ return wrapSvg(dShadow(19,56)+'<path d="M10 26 L54 26 L48 54 L16 54 Z" fill="url(#gBrn)" stroke="#78350f" stroke-width="2.3" stroke-linejoin="round"/><path d="M18 26 C18 8,46 8,46 26" fill="none" stroke="#78350f" stroke-width="3.5"/>'+kawaiiFace("happy",32,40,.78), ec); },
-  "🛒": function(ec){ return wrapSvg('<path d="M7 13 L16 13 L22 44 L51 44 L56 22 L18 22" fill="#fed7aa" stroke="#c2410c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="25" cy="52" r="5" fill="#334155"/><circle cx="47" cy="52" r="5" fill="#334155"/>', ec); },
+  "🧺": function(ec){ return wrapSvg(dShadow(19,56)+'<path d="M10 26 L54 26 L48 54 L16 54 Z" fill="url(#gBrn)" stroke="#78350f" stroke-width="2.3" stroke-linejoin="round"/><path d="M14 35 L50 35 M16 44 L48 44 M24 26 L26 54 M40 26 L38 54" stroke="#78350f" stroke-width="1.4" opacity=".45"/><path d="M18 26 C18 8,46 8,46 26" fill="none" stroke="#78350f" stroke-width="3.5"/>'+kawaiiFace("happy",32,40,.78), ec); },
+  "🛒": function(ec){ return wrapSvg('<path d="M7 13 L16 13 L22 44 L51 44 L56 22 L18 22" fill="#fed7aa" stroke="#c2410c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><path d="M26 22 L28 44 M38 22 L38 44 M49 22 L46 44 M20 33 L53 33" stroke="#ea580c" stroke-width="1.4" opacity=".55"/><circle cx="25" cy="52" r="5" fill="#334155"/><circle cx="47" cy="52" r="5" fill="#334155"/>', ec); },
   "⏰": function(ec){ return wrapSvg(dShadow(18,58)+'<circle cx="32" cy="36" r="21" fill="#fff" stroke="#ef4444" stroke-width="3.2"/><path d="M32 23 L32 36 L41 41" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><circle cx="15" cy="14" r="6" fill="#f59e0b" stroke="#92400e" stroke-width="2"/><circle cx="49" cy="14" r="6" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>', ec); },
   "🌟": function(ec){ return wrapSvg(dShadow(18,57)+'<polygon points="32,6 40,22 58,25 45,37 48,56 32,47 16,56 19,37 6,25 24,22" fill="url(#gYel)" stroke="#b45309" stroke-width="2.3" stroke-linejoin="round"/>'+kawaiiFace("wink",32,34,.76), ec); },
   "🪙": function(ec){ return wrapSvg(dShadow(20,57)+'<circle cx="32" cy="32" r="24" fill="url(#gYel)" stroke="#92400e" stroke-width="2.3"/><rect x="26" y="26" width="12" height="12" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>', ec); },
@@ -921,7 +936,7 @@ function triggerKawaiiTap(el, burstTxt) { if(!el) return; const svg=el.querySele
 
 const LUNAR_FESTIVAL_DATES = { cny:["2025-01-29","2026-02-17","2027-02-06","2028-01-26","2029-02-13","2030-02-03","2031-01-23","2032-02-11","2033-01-31","2034-02-19","2035-02-08"], dragonboat:["2025-05-31","2026-06-19","2027-06-09","2028-05-28","2029-06-16","2030-06-05","2031-06-24","2032-06-12","2033-06-01","2034-06-20","2035-06-10"], moon:["2025-10-06","2026-09-25","2027-09-15","2028-10-03","2029-09-22","2030-09-12","2031-10-01","2032-09-19","2033-09-08","2034-09-27","2035-09-16"] };
 const FESTIVAL_THEMES = {
-  normal:{key:"normal",icon:"🥬",name:"一般市集版",short:"一般市集",headerTitle:"🥬 菜市場聰明挑菜王",heroIcons:["🥬","🍅","🦐","🥩","🍎"],heroTitle:"五大漸進關卡・每關三階段挑戰",heroDesc:"3D立體精緻食材＋繪本互動故事＋食安放大鏡比價，加入好友免費暢玩！",specialItem:{emoji:"🎟️",name:"加碼折價券",pts:50}},
+  normal:{key:"normal",icon:"🥬",name:"一般市集版",short:"一般市集",headerTitle:"🥬 菜市場聰明挑菜王",heroIcons:["🥬","🍅","🦐","🥩","🍎"],heroTitle:"五大漸進關卡・每關三階段挑戰",heroDesc:"3D立體仿真食材＋繪本多樣互動故事＋食安放大鏡比價，加入好友免費暢玩！",specialItem:{emoji:"🎟️",name:"加碼折價券",pts:50}},
   xmas:{key:"xmas",icon:"🎄",name:"聖誕派對版",short:"聖誕節",headerTitle:"🎄 聖誕生鮮派對採買王",heroIcons:["🎅","🎄","🍗","🍰","🎁"],heroTitle:"聖誕派對大餐・五大三階段關卡",heroDesc:"藍盤烤火雞、雪白蛋糕、厚切沙朗牛與驚喜禮物盒登場！漸進挑戰拿大獎！",specialItem:{emoji:"🎄",name:"聖誕樹好禮",pts:55}},
   cny:{key:"cny",icon:"🧧",name:"春節圍爐版",short:"春節",headerTitle:"🏮 辦年貨聰明挑菜王",heroIcons:["🧧","🏮","🍲","🦞","🍊"],heroTitle:"迎新春・辦年貨・五大喜氣關卡",heroDesc:"佛跳牆、富貴明蝦、長年菜與開運紅包登場！三階段過關過好年！",specialItem:{emoji:"🧧",name:"開運紅包",pts:55}},
   lantern:{key:"lantern",icon:"🏮",name:"元宵燈會版",short:"元宵節",headerTitle:"🏮 元宵賞燈猜謎買菜王",heroIcons:["🏮","🍡","🥣","🌟","🐇"],heroTitle:"鬧元宵・吃湯圓・五大團圓關卡",heroDesc:"芝麻花生湯圓、旺運花燈登場！親子故事屋同步推出元宵特別篇！",specialItem:{emoji:"🏮",name:"旺運花燈",pts:55}},
@@ -953,11 +968,10 @@ const GOODS_BY_THEME = {
   dragonboat:parseGoods("🫔干貝蛋黃粽:32|🍡冰心鹼粽:24|🥚午時立蛋:20|🥩滷五花肉塊:26|🍄埔里乾香菇:24|🥜北港大花生:20|🦐金鉤蝦米:28|🐟午仔鮮魚:26|🍉消暑大西瓜:22|🥭愛文芒果:25"),
   moon:parseGoods("🥩和牛燒肉片:35|🍖炭烤豬肋排:32|🦐烤肉大白蝦:30|🦑整尾大透抽:28|🦪帶殼鮮烤蚵:26|🌽刷醬甜玉米:20|🫑翠玉甜椒:18|🍊老欉文旦:24|🥮金黃蛋黃酥:30|🍄烤杏鮑菇:22")
 };
-// 第 1 關與全遊戲壞菜／廚餘品項（10種豐富品項，含「臭掉魚頭」）
-const ITEMS_BAD = parseGoods("🥀枯黃菜葉:-12|🦴臭掉魚頭:-18|🐛蟲蛀爛果:-15|🥫生鏽膨罐頭:-20|🥐發霉舊麵包:-16|🍳破殼臭雞蛋:-18|🪰臭酸剩菜:-20|🧊退冰變質:-18|🧃過期飲品:-20|🤢發霉食材:-22");
+const ITEMS_BAD = parseGoods("🥀枯黃菜葉:-12|🦴魚頭魚骨:-18|🐛蟲蛀爛果:-15|🥫生鏽膨罐頭:-20|🥐發霉舊麵包:-16|🍳破殼臭雞蛋:-18|🪰臭酸剩菜:-20|🧊退冰變質:-18|🧃過期飲品:-20|🤢發霉食材:-22");
 
 const STAGES = [
-  { level:1, mode:"sort", short:"分菜王", title:"第 1 關｜⚡ 快手分菜王", desc:"分辨鮮貨與 10 種廚餘壞菜（枯黃菜葉、臭掉魚頭、膨罐頭等）！只有一種「🎁 驚喜禮物盒」收下就拿大獎！", phases:[{name:"暖身入門",roundSeconds:20,targetScore:75,badRate:.35,feverAt:5},{name:"熟能生巧",roundSeconds:22,targetScore:110,badRate:.42,feverAt:4},{name:"快手王牌",roundSeconds:24,targetScore:150,badRate:.48,feverAt:4}] },
+  { level:1, mode:"sort", short:"分菜王", title:"第 1 關｜⚡ 快手分菜王", desc:"分辨鮮貨與 10 種廚餘壞菜（枯黃菜葉、魚頭魚骨、膨罐頭等）！只有一種「🎁 驚喜禮物盒」收下就拿大獎！", phases:[{name:"暖身入門",roundSeconds:20,targetScore:75,badRate:.35,feverAt:5},{name:"熟能生巧",roundSeconds:22,targetScore:110,badRate:.42,feverAt:4},{name:"快手王牌",roundSeconds:24,targetScore:150,badRate:.48,feverAt:4}] },
   { level:2, mode:"blast", short:"消消樂", title:"第 2 關｜💥 鮮貨消消樂", desc:"點 2 格以上相連相同鮮貨消除！4連消出炸彈、5連消出「🌈彩虹萬用消」！", phases:[{name:"暖身入門",roundSeconds:22,targetScore:90,typeCount:3,maxBad:0},{name:"熟能生巧",roundSeconds:24,targetScore:140,typeCount:4,maxBad:1},{name:"爆破王牌",roundSeconds:26,targetScore:195,typeCount:4,maxBad:2}] },
   { level:3, mode:"cook", short:"熱炒台", title:"第 3 關｜🍳 主廚熱炒出餐台", desc:"依客人點菜把對的食材放進熱炒鍋！還會遇到 VIP 雙倍小費貴賓喔！", phases:[{name:"暖身入門",roundSeconds:24,targetScore:100,minIng:2,maxIng:2},{name:"熟能生巧",roundSeconds:26,targetScore:155,minIng:2,maxIng:3},{name:"總舖師級",roundSeconds:28,targetScore:215,minIng:3,maxIng:3}] },
   { level:4, mode:"runner", short:"推車接", title:"第 4 關｜🛒 推車極速搶鮮", desc:"滑動下方操控軌道控制菜籃！不擋視線接磁鐵、🛡️護盾、🌟雙倍星！", phases:[{name:"柔和起步",roundSeconds:24,targetScore:100,fallSpeed:92,spawnSec:.78,badRate:.32},{name:"穩健加速",roundSeconds:26,targetScore:155,fallSpeed:114,spawnSec:.65,badRate:.38},{name:"極速搶鮮",roundSeconds:28,targetScore:215,fallSpeed:134,spawnSec:.54,badRate:.42}] },
@@ -1319,7 +1333,7 @@ function refreshStartScreenUI(needLiffLogin) {
 
   if (isFriendVerified) {
     card.className = "gate-card unlocked"; title.innerText = "✅ 已加「" + SITE_CONFIG.oaName + "」好友，全功能已解鎖！";
-    desc.innerText = "5 大漸進關卡（含放大鏡挑菜／超市比價）、繪本親子同樂、生鮮麻將與買菜記帳全部免費暢玩！";
+    desc.innerText = "5 大漸進關卡（含放大鏡挑菜／超市比價）、繪本多樣互動故事、生鮮麻將與買菜記帳全部免費暢玩！";
     area.innerHTML = ""; updateStartBtnText(); return;
   }
 
@@ -1389,7 +1403,7 @@ function switchMode(mode) {
 }
 function showToast(msg) { const el = document.getElementById("toast"); el.innerText = msg; el.style.display = "block"; clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(function() { el.style.display = "none"; }, 3200); }
 function clearAllGameTimers() {
-  clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false;
+  clearTimeout(window.__storyAutoTimer); clearInterval(window.__storyHoldTimer); window.__storyTransitioning = false;
   stopBgBeat(); clearInterval(memoTimer); clearInterval(countdownTimer); clearInterval(gameLoopTimer); clearInterval(arcadeTickTimer);
   cancelAnimationFrame(arcadeAnimFrame); clearInterval(kidsCatchTimer); cancelAnimationFrame(kidsCatchAnim);
   clearTimeout(peekTimer); clearTimeout(earlyClearTimer); clearTimeout(mjTimer); clearTimeout(mjCallTimer);
@@ -1425,7 +1439,6 @@ function updateArcadeHud() {
 }
 function recordComboAchievements(c) { if (c >= 6) { awardMedal("m_combo"); completeDailyMission("combo6"); } }
 
-// ★ 第 1 關：10 種廚餘品項（含臭掉魚頭）＋ 唯一一種「🎁 驚喜禮物盒」
 function startSortLevel() {
   timeLeft = activePhaseCfg.roundSeconds; isPlaying = true; beatStep = 0;
   document.getElementById("arcadeLevelTitle").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
@@ -1769,7 +1782,7 @@ function handleStageFinished() {
     playTone("fail");
     document.getElementById("stageCheckTitle").innerText = "第 " + activeCfg.level + " 關・第 " + activePhaseIdx + " 階段【" + activePhaseCfg.name + "】未達標";
     document.getElementById("stageCheckScore").innerText = stageScore + " 元";
-    const tips = { sort:"提示：看到枯黃菜葉、臭掉魚頭、膨罐頭快丟右邊！收到「🎁 驚喜禮物盒」能拿大獎！", blast:"提示：找 4 格出炸彈、5 格以上出「🌈 彩虹萬用消」一次全場吸光！", cook:"提示：優先搶做「👑 VIP 雙倍貴賓單」，連擊小費越疊越高！", runner:"提示：滑動下方操控條完全不擋視線！開「🛡️ 護盾」＋「🌟 雙倍星」最補！", whack:"提示：優先點黃框的「清單食材」和「🎁 驚喜禮物盒」，記不住可按偷看提示！" };
+    const tips = { sort:"提示：看到枯黃菜葉、魚頭魚骨、膨罐頭快丟右邊！收到「🎁 驚喜禮物盒」能拿大獎！", blast:"提示：找 4 格出炸彈、5 格以上出「🌈 彩虹萬用消」一次全場吸光！", cook:"提示：優先搶做「👑 VIP 雙倍貴賓單」，連擊小費越疊越高！", runner:"提示：滑動下方操控條完全不擋視線！開「🛡️ 護盾」＋「🌟 雙倍星」最補！", whack:"提示：優先點黃框的「清單食材」和「🎁 驚喜禮物盒」，記不住可按偷看提示！" };
     document.getElementById("stageCheckTip").innerHTML = "本階段需達 <b>" + target + " 元</b> 才能進下一階段！<br>" + tips[activeCfg.mode];
     showScreen("screenStageCheck"); return;
   }
@@ -2048,9 +2061,9 @@ function endRoundResult() {
 function playNextOrRetry() { startLevel(Number(document.getElementById("nextLevelBtn").dataset.targetLevel || selectedLevel)); }
 function shareToSisters() { playTone("tap"); const th = getThemeObj(); copyText("姐妹們來挑戰《" + th.headerTitle + "》！3D立體食材超好認，還有 6 種親子互動跟萬條筒麻將～我今日最高分拿到 " + getTodayBest() + " 元，加入「" + SITE_CONFIG.oaName + "」好友免費玩 👉 " + window.location.href, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！"); }
 
-// ★ 親子同樂專區（點開始立即朗讀 ＋ 完成任務自動繼續不用翻頁 ＋ 繪本級背景 ＋ 無「嘿咻」）
+// ★ 親子同樂專區（5種多變化故事互動：tap連點 / swipe左右擦 / hold長按蓄力 / find舞台3選1 / feed二選一 ＋ 篇末停住不連播）
 let kidsMode = "story", recentKidsQIds = [], activeStoryIdx = 0, activeStoryStep = 0, storySolved = false;
-let storySceneTaps = 0, storyHeroDone = false, storyDecoDone = false;
+let storySceneProg = 0;
 
 function getKidsStarsData() { const t=getTodayStr(); try { const d=JSON.parse(localStorage.getItem(STORAGE_KEYS.kidsStars)||"{}"); return {total:Number(d.total)||0,today:d.date===t?(Number(d.today)||0):0,date:t}; } catch(e) { return {total:0,today:0,date:t}; } }
 function addKidsStar(n) { const st=getKidsStarsData(); st.total+=(n||1); st.today+=(n||1); localStorage.setItem(STORAGE_KEYS.kidsStars, JSON.stringify(st)); if (st.total >= 5) awardMedal("m_kids"); renderKidsStarsUI(); }
@@ -2058,11 +2071,11 @@ function renderKidsStarsUI() { const st = getKidsStarsData(); document.getElemen
 function initKidsZone() { if (!enforceFriendLock("親子同樂")) return; renderKidsStarsUI(); selectKidsMode(kidsMode); }
 function selectKidsMode(m) {
   if (!enforceFriendLock("親子同樂")) return;
-  clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false;
+  clearTimeout(window.__storyAutoTimer); clearInterval(window.__storyHoldTimer); window.__storyTransitioning = false;
   clearInterval(kidsCatchTimer); cancelAnimationFrame(kidsCatchAnim); if (kidsKeyHandler) { window.removeEventListener("keydown", kidsKeyHandler); kidsKeyHandler = null; }
   stopAllZhSpeech(); kidsMode = m; lockUi(250);
   ["Story","Quiz","Count","Color","Catch","Flip"].forEach(function(k) { document.getElementById("kidsTab"+k).classList.toggle("active", m === k.toLowerCase()); });
-  if (m === "story") { activeStoryStep = 0; storySolved = false; storySceneTaps = 0; storyHeroDone = false; storyDecoDone = false; }
+  if (m === "story") { activeStoryStep = 0; storySolved = false; storySceneProg = 0; }
   renderKidsStage();
   if (m === "story") {
     const stories = getKidsStoriesList();
@@ -2071,7 +2084,7 @@ function selectKidsMode(m) {
   }
 }
 function speakKidsText(txt) { speakCleanZh(txt, { mode: "story" }); }
-function stopKidsSpeech() { clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false; stopAllZhSpeech(); }
+function stopKidsSpeech() { clearTimeout(window.__storyAutoTimer); clearInterval(window.__storyHoldTimer); window.__storyTransitioning = false; stopAllZhSpeech(); }
 
 function storyBgSvg(sky) {
   if (sky === "story-sky-sea") {
@@ -2087,22 +2100,82 @@ function storyBgSvg(sky) {
 }
 
 function getKidsStoriesList() {
-  const mk = function(title, chip, scs) { return { title:title, chip:chip, scenes:scs.map(function(s) { return { sky:s[0], deco:s[1], deco2:s[2], hero:s[3], prop:s[4], spark:s[5], text:s[6], tapGoal:s[7]||0, midAction:s[8]||null, quiz:s[9]||null }; }) }; };
+  const sc = function(sky, d1, d2, hero, prop, text, task) { return {sky:sky, deco:d1, deco2:d2, hero:hero, prop:prop, text:text, task:task}; };
   const fest = {
-    xmas: mk("🎄 聖誕烤雞平安夜","🎄 聖誕故事",[["story-sky-night","❄️","⭐","🎅","🎄","👆 點一點雪花和聖誕老人打招呼！","下雪的平安夜，聖誕老公公推著雪橇來到菜市場，準備大餐食材！"],["story-sky-warm","🕯","🔔","🎅","🍗","👇 連點 3 下把烤雞端上大餐盤！","聖誕老公公烤好香噴噴的火雞啦！快點 3 下烤雞端上桌～",3,"太香了！烤火雞香噴噴擺好囉！"],["story-sky-warm","🍓","✨","🎅","🎂","👇 點一下蛋糕裝飾紅草莓！","現在要做聖誕蛋糕了，點一下蛋糕加上甜美大湖草莓吧！",1,"草莓擺上去，蛋糕變超漂亮！"],["story-sky-warm","🎁","🌟","🎅","🍓","👇 幫聖誕老公公挑點心！","請寶貝幫聖誕老公公點選「紅通通、酸甜香的草莓」擺上蛋糕！",0,null,{opts:[{e:"🍓",n:"大湖草莓",ok:true},{e:"🌶",n:"朝天椒",ok:false},{e:"🧄",n:"生蒜頭",ok:false}],winText:"太棒了！聖誕草莓蛋糕完成，獲得 2 顆星星！"}]]),
-    cny: mk("🧧 除夕圍爐金元寶","🧧 新年故事",[["story-sky-warm","🏮","✨","🐯","🧧","👆 點紅包和小老虎說新年快樂！","過年到囉！小老虎樂樂跟阿嬤一起去熱鬧的年貨大街辦年貨！"],["story-sky-warm","🍊","🏮","🐯","🥟","👇 連點 3 下把金元寶水餃下鍋！","阿嬤說水餃就像金元寶，快點 3 下把水餃放進熱湯裡煮！",3,"咕嚕咕嚕！3 顆金元寶下鍋囉！"],["story-sky-warm","🧧","✨","🐯","🍲","👇 點一下火鍋攪拌熱湯！","桌上有熱呼呼的火鍋，點一下火鍋讓全家暖呼呼！",1,"哇～圍爐火鍋冒出好香的熱氣！"],["story-sky-warm","🎆","🧧","🐯","🍊","👇 幫阿嬤選好彩頭水果！","哪一個水果圓圓橘橘的，代表過年「大吉大利」呢？",0,null,{opts:[{e:"🍊",n:"大吉柑橘",ok:true},{e:"🍋",n:"酸檸檬",ok:false},{e:"🧅",n:"紫洋蔥",ok:false}],winText:"恭喜答對！大吉大利過好年，獲得 2 顆星星！"}]]),
-    lantern: mk("🏮 花燈與圓圓湯圓","🏮 元宵故事",[["story-sky-night","🌕","🏮","🐇","🏮","👆 點月亮和小兔一起賞燈！","圓圓的大月亮升起來了！小兔妹妹提著亮晶晶的花燈去逛元宵燈會。"],["story-sky-night","✨","🏮","🐇","🌟","👇 連點 3 下把星星花燈點亮！","花燈還沒亮起來呢，快點 3 下星星花燈讓它越照越亮！",3,"哇～花燈閃閃發亮照亮元宵夜！"],["story-sky-warm","🏮","✨","🐇","🥣","👇 點一下湯碗吹涼甜湯圓！","老闆煮好熱呼呼、圓滾滾的桂花湯圓，點一下湯碗呼呼吹涼！",1,"呼～好甜好Q的桂花湯圓！"],["story-sky-night","🌕","✨","🐇","🍡","👇 選出元宵節必吃點心！","寶貝猜猜看，哪一串是代表「全家團圓」的甜甜湯圓呢？",0,null,{opts:[{e:"🍡",n:"圓圓湯圓",ok:true},{e:"🥦",n:"青花菜",ok:false},{e:"🦴",n:"臭掉魚頭",ok:false}],winText:"答對啦！吃了湯圓全家團圓，獲得 2 顆星星！"}]]),
-    mother: mk("💐 獻給媽媽的甜蜜點心","💐 母親節故事",[["story-sky-day","☀️","✨","👧","💐","👆 點太陽和小美一起出發！","母親節早上，小美悄悄帶著零用錢，想給最愛的媽媽一個驚喜！"],["story-sky-warm","🌸","🎀","👧","🌺","👇 連點 3 下幫康乃馨綁蝴蝶結！","小美挑了一束香香的康乃馨，快點 3 下花束把它包裝起來！",3,"康乃馨花束包得好漂亮喔！"],["story-sky-warm","💐","💖","👧","🎁","👇 點一下禮物盒放進愛心卡片！","除了漂亮的花，點一下禮物盒寫一張「媽媽我愛你」卡片！",1,"卡片放好囉，媽媽一定超感動！"],["story-sky-warm","💖","✨","👧","🍰","👇 幫小美把禮物送給媽媽！","請點選「香甜的草莓蛋糕」，祝媽媽母親節快樂！",0,null,{opts:[{e:"🍰",n:"草莓蛋糕",ok:true},{e:"🌶",n:"辣辣椒",ok:false},{e:"🥀",n:"枯黃菜葉",ok:false}],winText:"媽媽笑得好開心！寶貝真孝順，獲得 2 顆星星！"}]]),
-    dragonboat: mk("🐉 小青龍的端午立蛋","🐉 端午故事",[["story-sky-day","☀️","🌿","🐲","🛶","👆 點太陽和小青龍一起划龍舟！","端午節太陽公公好熱情！小青龍划完龍舟，肚子咕嚕咕嚕叫了起來。"],["story-sky-warm","🌿","✨","🐲","🫔","👇 連點 3 下剝開肉粽的竹葉！","龍媽媽拿出香噴噴的干貝肉粽，快點 3 下剝開竹葉吃一口！",3,"哇！肉粽裡面還有大干貝跟蛋黃呢！"],["story-sky-day","☀️","🌿","🐲","⏰","👇 點一下鬧鐘看看現在幾點！","聽說端午節中午十二點把雞蛋立起來，一整年都會有好運喔！",1,"叮咚～中午十二點到了！準備立蛋！"],["story-sky-day","⏰","☀️","🐲","🥚","👇 中午 12 點一起挑戰立蛋！","快幫小青龍點選哪一個東西要「立起來」求好運？",0,null,{opts:[{e:"🥚",n:"生雞蛋",ok:true},{e:"🍌",n:"彎香蕉",ok:false},{e:"🐟",n:"游游魚",ok:false}],winText:"哇！雞蛋真的立起來了！獲得 2 顆星星！"}]]),
-    moon: mk("🌕 玉兔哥哥中秋賞月","🌕 中秋故事",[["story-sky-night","🌕","⭐","🐇","🏮","👆 點月亮和玉兔一起賞月！","中秋節晚上微風涼涼的，玉兔哥哥和家人坐在院子裡準備賞月烤肉！"],["story-sky-warm","🔥","🌕","🐇","🌽","👇 連點 3 下幫甜玉米刷烤肉醬！","烤架上的玉米好香喔！快點 3 下玉米刷滿香甜烤肉醬！",3,"滋滋作響～黃金烤玉米完成囉！"],["story-sky-night","🌕","🍊","🐇","🍵","👇 點一下熱茶幫大家倒烏龍茶！","吃完烤肉配柚子再喝口茶最解膩，點一下茶杯倒好茶！",1,"暖呼呼的高山茶好清香！"],["story-sky-night","🌕","✨","🐇","🥮","👇 選出圓圓的黃金月餅！","看著大圓月亮，快幫玉兔哥哥點選桌上香甜的「金黃蛋黃酥月餅」！",0,null,{opts:[{e:"🥮",n:"金黃蛋黃酥",ok:true},{e:"🧊",n:"冰塊",ok:false},{e:"🐛",n:"小蟲子",ok:false}],winText:"月餅好好吃！中秋快樂，獲得 2 顆星星！"}]])
+    xmas: { title:"🎄 聖誕烤雞平安夜", chip:"🎄 聖誕故事", scenes:[
+      sc("story-sky-night","❄️","⭐","🎅","🎄","下雪的平安夜，聖誕老公公來到菜市場準備大餐！先點亮聖誕樹吧～",{type:"hold",btnTxt:"🎄 按住不放！點亮聖誕樹燈飾",pill:"🎄 長按下方「點亮按鈕」",doneTxt:"聖誕樹閃閃發亮啦！"}),
+      sc("story-sky-warm","🕯","🔔","🎅","🍗","烤火雞剛出爐好燙喔，快左右滑動扇風讓火雞降溫！",{type:"swipe",btnTxt:"🌬️ 在這左右滑動扇風降溫！",pill:"🌬️ 左右滑動幫烤雞吹涼",doneTxt:"香噴噴！烤火雞擺上大餐盤囉！"}),
+      sc("story-sky-warm","🍓","✨","🎅","🎂","要做聖誕蛋糕了！桌上三樣材料，找出紅通通甜草莓！",{type:"find",pill:"👀 點出正確的「大湖草莓」",choices:[{e:"🍓",n:"大湖草莓",ok:true},{e:"🧄",n:"生蒜頭",ok:false},{e:"🌶",n:"辣辣椒",ok:false}],doneTxt:"草莓放上去，蛋糕完成一半囉！"}),
+      sc("story-sky-warm","🎁","🌟","🎅","🍰","聖誕派對快開始了，考考寶貝哪一樣是聖誕老公公裝禮物的盒子？",{type:"quiz",opts:[{e:"🎁",n:"驚喜禮物盒",ok:true},{e:"🥦",n:"青花菜",ok:false},{e:"🦴",n:"魚頭魚骨",ok:false}],winText:"太棒了！聖誕派對大成功，獲得 2 顆星星！"})
+    ]},
+    cny: { title:"🧧 除夕圍爐金元寶", chip:"🧧 新年故事", scenes:[
+      sc("story-sky-warm","🏮","✨","🐯","🧨","過年到囉！小老虎樂樂跟阿嬤辦年貨，點 3 下鞭炮迎新年！",{type:"tap",goal:3,target:"prop",pill:"🧨 連點鞭炮 3 下迎新春",doneTxt:"劈哩啪啦！新年快樂好熱鬧！"}),
+      sc("story-sky-warm","🍊","🏮","🐯","🥟","阿嬤說水餃像金元寶，快在畫面左右滑動包出飽滿水餃！",{type:"swipe",btnTxt:"🥟 左右滑動捏出金元寶水餃！",pill:"🥟 左右滑動包水餃",doneTxt:"咕嚕咕嚕！金元寶水餃下鍋囉！"}),
+      sc("story-sky-warm","🧧","✨","🐯","🍲","圍爐桌上要放代表「大吉大利」的水果，點給小老虎拿！",{type:"feed",pill:"🍊 幫樂樂挑出吉利水果",choices:[{e:"🍊",n:"大吉柑橘",ok:true},{e:"🍋",n:"酸檸檬",ok:false}],doneTxt:"選得好！全家大吉大利！"}),
+      sc("story-sky-warm","🎆","🧧","🐯","🍎","除夕夜吃蘋果代表什麼好兆頭呢？",{type:"quiz",opts:[{e:"🍎",n:"平平安安",ok:true},{e:"🌶",n:"火辣辣",ok:false},{e:"🧊",n:"冷冰冰",ok:false}],winText:"恭喜答對！全家平平安安，獲得 2 顆星星！"})
+    ]},
+    lantern: { title:"🏮 花燈與圓圓湯圓", chip:"🏮 元宵故事", scenes:[
+      sc("story-sky-night","🌕","✨","🐇","🏮","大月亮升起來了！按住不放點亮小兔手中的旺運花燈！",{type:"hold",btnTxt:"🏮 按住不放！讓花燈亮起來",pill:"🏮 長按點亮小花燈",doneTxt:"哇～花燈變得亮晶晶照亮夜晚！"}),
+      sc("story-sky-night","✨","🏮","🐇","🌟","元宵燈會要猜燈謎，找找看天上哪一顆會發光的星星？",{type:"find",pill:"⭐ 點出亮晶晶的星星",choices:[{e:"🌟",n:"閃亮星星",ok:true},{e:"🧄",n:"白蒜頭",ok:false},{e:"🥀",n:"枯黃菜葉",ok:false}],doneTxt:"找對了！獲得元宵小獎品！"}),
+      sc("story-sky-warm","🏮","✨","🐇","🥣","熱呼呼的湯圓出鍋了，連點 3 下湯碗吹涼甜湯圓！",{type:"tap",goal:3,target:"prop",pill:"🥣 輕點湯碗 3 下吹涼",doneTxt:"呼～甜滋滋的桂花湯圓真好吃！"}),
+      sc("story-sky-night","🌕","✨","🐇","🍡","選出元宵節代表「全家團圓」的圓滾滾點心！",{type:"quiz",opts:[{e:"🍡",n:"圓圓湯圓",ok:true},{e:"🥦",n:"青花菜",ok:false},{e:"🦴",n:"魚頭魚骨",ok:false}],winText:"答對啦！吃了湯圓全家團圓，獲得 2 顆星星！"})
+    ]},
+    mother: { title:"💐 獻給媽媽的甜蜜點心", chip:"💐 母親節故事", scenes:[
+      sc("story-sky-day","☀️","✨","👧","💐","母親節早上，小美想送媽媽驚喜，左右滑動把康乃馨綁上蝴蝶結！",{type:"swipe",btnTxt:"🎀 左右滑動包裝康乃馨花束！",pill:"💐 左右滑動包花束",doneTxt:"康乃馨花束包得好漂亮喔！"}),
+      sc("story-sky-warm","🌸","🎀","👧","🎁","還要寫一張秘密愛心卡，按住禮物盒 2 秒放進卡片！",{type:"hold",btnTxt:"💖 按住把愛心卡放進禮物盒",pill:"🎁 長按放入愛心卡片",doneTxt:"愛心卡片放好囉！"}),
+      sc("story-sky-warm","💐","💖","👧","🍰","接下來要挑媽媽最愛的甜點，哪一個才是甜甜的草莓蛋糕？",{type:"feed",pill:"🍰 幫小美挑出甜蜜甜點",choices:[{e:"🍰",n:"草莓蛋糕",ok:true},{e:"🌶",n:"辣辣椒",ok:false}],doneTxt:"媽媽最愛草莓蛋糕了！"}),
+      sc("story-sky-warm","💖","✨","👧","🌺","最後問問寶貝，哪一種花最能代表感謝媽媽的愛？",{type:"quiz",opts:[{e:"💐",n:"康乃馨花束",ok:true},{e:"🧄",n:"大蒜頭",ok:false},{e:"🥀",n:"枯黃菜葉",ok:false}],winText:"媽媽笑得好開心！寶貝真孝順，獲得 2 顆星星！"})
+    ]},
+    dragonboat: { title:"🐉 小青龍的端午立蛋", chip:"🐉 端午故事", scenes:[
+      sc("story-sky-day","☀️","🌿","🐲","🛶","端午節太陽好熱情！連點 3 下小青龍一起用力划龍舟！",{type:"tap",goal:3,target:"hero",pill:"🥁 連點小青龍 3 下划龍舟",doneTxt:"咚咚咚！龍舟衝第一名囉！"}),
+      sc("story-sky-warm","🌿","✨","🐲","🫔","划完好餓喔，左右滑動把干貝肉粽的竹葉剝開！",{type:"swipe",btnTxt:"🫔 左右滑動剝開肉粽竹葉！",pill:"🫔 左右滑動剝肉粽",doneTxt:"哇！肉粽裡面還有大干貝跟蛋黃！"}),
+      sc("story-sky-day","☀️","🌿","🐲","⏰","中午 12 點到了！按住雞蛋屏住呼吸把它立起來！",{type:"hold",btnTxt:"🥚 按住雞蛋！穩穩立起來！",pill:"🥚 長按挑戰端午立蛋",doneTxt:"成功啦！雞蛋穩穩站起來囉！"}),
+      sc("story-sky-day","⏰","☀️","🐲","🥚","端午節除了吃肉粽，中午還會把什麼立起來求好運？",{type:"quiz",opts:[{e:"🥚",n:"生雞蛋",ok:true},{e:"🍌",n:"彎香蕉",ok:false},{e:"🐟",n:"游游魚",ok:false}],winText:"好運一整年！獲得 2 顆星星！"})
+    ]},
+    moon: { title:"🌕 玉兔哥哥中秋賞月", chip:"🌕 中秋故事", scenes:[
+      sc("story-sky-night","🌕","⭐","🐇","🌽","中秋烤肉開始了！左右滑動幫甜玉米刷上香甜烤肉醬！",{type:"swipe",btnTxt:"🔥 左右滑動幫玉米刷烤肉醬！",pill:"🌽 左右滑動刷烤醬",doneTxt:"滋滋作響～黃金烤玉米烤好囉！"}),
+      sc("story-sky-night","🌕","🍊","🐇","🍵","吃完烤肉要喝茶解膩，按住茶壺倒出熱呼呼高山茶！",{type:"hold",btnTxt:"🍵 按住倒出香噴噴烏龍茶",pill:"🍵 長按倒熱茶",doneTxt:"哇～高山茶好清香喔！"}),
+      sc("story-sky-night","🌕","✨","🐇","🥮","桌上擺滿點心，找出圓滾滾香甜的金黃蛋黃酥！",{type:"find",pill:"👀 找出「金黃蛋黃酥月餅」",choices:[{e:"🥮",n:"金黃蛋黃酥",ok:true},{e:"🧊",n:"冷冰塊",ok:false},{e:"🐛",n:"小蟲子",ok:false}],doneTxt:"找到圓滾滾的月餅囉！"}),
+      sc("story-sky-night","🌕","✨","🐇","🐇","中秋節看著大圓月亮，月亮裡住著哪一位可愛小動物？",{type:"quiz",opts:[{e:"🐇",n:"玉兔",ok:true},{e:"🦀",n:"大螃蟹",ok:false},{e:"🐮",n:"乳牛",ok:false}],winText:"中秋節快樂！獲得 2 顆星星！"})
+    ]}
   };
   const base = [
-    mk("🐰 小兔波比買紅蘿蔔","🐰 蔬菜故事",[["story-sky-day","☀️","☁️","🐰","🧺","👆 點太陽和小兔波比打招呼！","今天天氣真好！小兔波比提著小竹籃，蹦蹦跳跳要去菜市場幫媽媽買菜。"],["story-sky-day","✨","🌱","🐰","🥬","👇 連點 3 下幫高麗菜洗香香！","波比挑到翠綠高麗菜，快點 3 下用清水沖洗乾淨放進籃子！",3,"洗得亮晶晶！高麗菜放進籃子囉！"],["story-sky-day","🌼","🐝","🐰","🥕","👇 點一下菜籃看看還缺什麼！","媽媽還交代要買「長在土裡、橘色尖尖的蔬菜」回來熬排骨湯。點籃子檢查！",1,"記起來了！還差橘色的好菜！"],["story-sky-warm","✨","🥕","🐰","🍲","👇 幫波比挑出正確的蔬菜！","寶貝快幫小兔波比點一下！哪一個是橘色又脆甜、保護眼睛的蔬菜呢？",0,null,{opts:[{e:"🥕",n:"紅蘿蔔",ok:true},{e:"🍌",n:"香蕉",ok:false},{e:"🐟",n:"魚",ok:false}],winText:"答對了！波比開心抱著紅蘿蔔回家煮好湯，獲得 2 顆星星！"}]]),
-    mk("🐧 小企鵝圓圓找鮮魚","🐧 海洋故事",[["story-sky-sea","⛵","☁️","🐧","🌊","👆 點帆船和小企鵝一起出發！","小企鵝圓圓最愛吃海裡的魚了！今天他牽著爸爸的手，來到海港魚市場。"],["story-sky-sea","💧","🐟","🐧","🦐","👇 連點 3 下數數有幾隻白蝦！","蝦攤上的白蝦活蹦亂跳，快點 3 下仔細看看蝦頭有沒有亮晶晶！",3,"好青喔！蝦頭緊緊的又透亮！"],["story-sky-sea","🌊","⛵","🐧","🐟","👇 點一下鮮魚摸摸看有沒有彈力！","爸爸教圓圓：新鮮的魚眼要清澈透亮、按下去會彈回來！點魚試試看！",1,"哇～魚肉好Q彈喔！"],["story-sky-sea","💧","⭐","🐧","🧺","👇 幫圓圓挑出最青的鮮魚！","魚攤上有三樣東西，請幫小企鵝點選「眼睛亮晶晶的新鮮魚」放進籃子！",0,null,{opts:[{e:"🐟",n:"現撈鮮魚",ok:true},{e:"🦴",n:"臭掉魚頭",ok:false},{e:"🤢",n:"壞掉魚",ok:false}],winText:"圓圓好聰明！挑到最新鮮的魚，獲得 2 顆星星！"}]]),
-    mk("🐻 小熊貝貝水果野餐","🐻 算數故事",[["story-sky-day","🎈","☀️","🐻","🧺","👆 點氣球和小熊貝貝一起跳！","週末到了！小熊貝貝準備去草地上野餐，他想買甜甜的水果分給好朋友。"],["story-sky-warm","🍎","☀️","🐻","🍎","👇 連點 3 下把蘋果擦得亮晶晶！","貝貝挑了 2 顆又紅又大的蘋果，快點 3 下幫蘋果擦乾淨！",3,"哇！蘋果變得又紅又亮！"],["story-sky-warm","🍎","🍌","🐻","🍓","👇 點一下草莓一起放進野餐籃！","籃子裡已經有 2 顆紅蘋果，再點一下草莓加上 1 份水果！",1,"香甜水果野餐籃準備完成！"],["story-sky-day","🎈","✨","🐻","🎉","👇 考考寶貝一共買了幾份？","2 顆蘋果 ＋ 1 串香蕉，貝貝的籃子裡總共有幾份水果呢？",0,null,{opts:[{e:"3️⃣",n:"一共 3 份",ok:true},{e:"1️⃣",n:"只有 1 份",ok:false},{e:"5️⃣",n:"一共 5 份",ok:false}],winText:"拍拍手！2 加 1 等於 3，貝貝野餐大成功！獲得 2 顆星星！"}]]),
-    mk("🦊 小狐狸阿福學找零","🦊 算錢故事",[["story-sky-day","☀️","☁️","🦊","🪙","👆 點閃亮金幣跟阿福去買菜！","小狐狸阿福今天第一次自己拿著 50 元硬幣去菜市場幫爸爸買豆腐！"],["story-sky-warm","🪙","✨","🦊","🧈","👇 連點 3 下小心捧起嫩豆腐！","豆腐好嫩容易碎，輕輕點 3 下把豆腐安全放進提袋！",3,"太溫柔了！豆腐完好無缺只要 20 元！"],["story-sky-day","🦊","🪙","🧺","☀️","👇 點一下零錢包拿出 50 元付錢！","阿福拿出閃亮亮的 50 元硬幣交給老闆，買這塊 20 元的豆腐。",1,"叮噹！老闆收到 50 元囉！"],["story-sky-warm","🪙","✨","🦊","🌟","👇 幫阿福算算老闆要找回多少？","50 元買 20 元的豆腐，老闆應該找回多少元給阿福呢？",0,null,{opts:[{e:"🪙",n:"找回 30 元",ok:true},{e:"🪙",n:"找回 10 元",ok:false},{e:"🪙",n:"找回 50 元",ok:false}],winText:"太神準了！50 減 20 等於 30 元，阿福變小數學家囉！"}]]),
-    mk("🐥 小雞奇奇的早餐任務","🐥 早餐故事",[["story-sky-day","🌅","🐔","🐥","🥛","👆 點朝陽和小雞奇奇說早安！","小雞奇奇想要做一份營養滿分的健康早餐，讓全家人元氣滿滿！"],["story-sky-warm","🌽","☀️","🐥","🌽","👇 連點 3 下剝開玉米的外葉！","奇奇先在菜籃找到黃澄澄的玉米，快點 3 下剝開葉子煮濃湯！",3,"玉米粒好飽滿喔！好香！"],["story-sky-day","🥛","🥚","🐥","🍞","👇 點一下烤吐司抹上香香奶油！","再點一下香噴噴的吐司，早餐就快大功告成囉！",1,"香脆金黃的早餐吐司好囉！"],["story-sky-warm","🐔","✨","🐥","🥚","👇 考考寶貝早餐從哪裡來！","香噴噴的雞蛋，是哪一位農場好朋友生出來的呢？",0,null,{opts:[{e:"🐔",n:"母雞媽媽",ok:true},{e:"🐮",n:"乳牛伯伯",ok:false},{e:"🐟",n:"海底鮮魚",ok:false}],winText:"答對了！母雞下蛋、乳牛產牛奶，獲得 2 顆星星！"}]]),
-    mk("🐢 烏龜爺爺彩虹菜園","🐢 營養故事",[["story-sky-day","🌈","☁️","🐢","🌱","👆 點彩虹跟烏龜爺爺說哈囉！","烏龜爺爺的菜園裡種了紅、黃、綠、紫各種顏色的營養蔬菜，像彩虹一樣漂亮！"],["story-sky-day","🌈","✨","🐢","🥦","👇 連點 3 下幫青花菜澆水長大！","綠油油的青花菜最能幫助小朋友便便順暢！快點 3 下幫它澆水！",3,"青花菜長得好翠綠喔！"],["story-sky-warm","🍅","🌽","🐢","🍆","👇 點一下紫色茄子摸摸光滑表皮！","紅番茄保護心臟、黃玉米保護眼睛，紫色蔬菜讓人頭好壯壯！",1,"亮晶晶的紫色茄子最健康！"],["story-sky-day","🌈","✨","🐢","🧺","👇 找出菜園裡「紫得發亮」的蔬菜！","哪一種長條形、紫得發亮的蔬菜，也是彩虹菜園的超人呢？",0,null,{opts:[{e:"🍆",n:"紫色茄子",ok:true},{e:"🍅",n:"紅牛番茄",ok:false},{e:"🍌",n:"黃香蕉",ok:false}],winText:"棒極了！集滿五色彩虹蔬果，獲得 2 顆星星！"}]])
+    { title:"🐰 小兔波比買紅蘿蔔", chip:"🐰 蔬菜故事", scenes:[
+      sc("story-sky-day","☀️","☁️","🐰","🧺","早晨陽光真溫暖！連點 2 下小兔波比叫醒他出門買菜！",{type:"tap",goal:2,target:"hero",pill:"🐰 點小兔波比 2 下叫醒他",doneTxt:"波比伸個懶腰，拿好菜籃出發囉！"}),
+      sc("story-sky-day","✨","🌱","🐰","🥬","波比挑到沾滿泥土的高麗菜，左右滑動把菜葉擦洗得亮晶晶！",{type:"swipe",btnTxt:"💧 左右滑動幫高麗菜洗香香！",pill:"🥬 左右滑動洗高麗菜",doneTxt:"洗得亮晶晶！翠綠高麗菜進籃子！"}),
+      sc("story-sky-day","🌼","🐝","🐰","🥕","媽媽交代要買「長在土裡、橘色尖尖的蔬菜」，幫波比挑出來！",{type:"find",pill:"👀 點出真正的「紅蘿蔔」",choices:[{e:"🥕",n:"紅蘿蔔",ok:true},{e:"🍌",n:"黃香蕉",ok:false},{e:"🐟",n:"藍鮮魚",ok:false}],doneTxt:"答對了！波比開心抱著紅蘿蔔！"}),
+      sc("story-sky-warm","✨","🥕","🐰","🍲","媽媽用紅蘿蔔熬好喝的排骨湯，吃紅蘿蔔最保護身體哪裡呢？",{type:"quiz",opts:[{e:"👀",n:"亮晶晶眼睛",ok:true},{e:"🦴",n:"魚骨頭",ok:false},{e:"🧃",n:"過期果汁",ok:false}],winText:"波比回家喝湯囉！獲得 2 顆星星！"})
+    ]},
+    { title:"🐧 小企鵝圓圓找鮮魚", chip:"🐧 海洋故事", scenes:[
+      sc("story-sky-sea","⛵","☁️","🐧","🌊","海港魚市場好熱鬧！在海邊找找看活跳跳的「新鮮大白蝦」在哪裡？",{type:"find",pill:"👀 找出海裡的「新鮮白蝦」",choices:[{e:"🦐",n:"新鮮白蝦",ok:true},{e:"🥕",n:"紅蘿蔔",ok:false},{e:"🍞",n:"香吐司",ok:false}],doneTxt:"找到了！蝦頭跟身體緊密又透亮！"}),
+      sc("story-sky-sea","💧","🐟","🐧","🧊","買好海鮮要保鮮才不會壞掉，按住保冷盒把海鮮冰鎮起來！",{type:"hold",btnTxt:"❄️ 按住不放！幫海鮮冰鎮保鮮",pill:"❄️ 長按啟動保冷保鮮",doneTxt:"冰涼涼！海鮮一直保持超新鮮！"}),
+      sc("story-sky-sea","🌊","⛵","🐧","🐟","爸爸說新鮮的魚很有彈性，輕輕點鮮魚 3 下測試有沒有Q彈！",{type:"tap",goal:3,target:"prop",pill:"🐟 輕點鮮魚 3 下測彈性",doneTxt:"哇～按下去立刻彈回來，太青啦！"}),
+      sc("story-sky-sea","💧","⭐","🐧","🧺","魚攤上有三樣東西，請幫小企鵝選出最新鮮的魚放進籃子！",{type:"quiz",opts:[{e:"🐟",n:"現撈鮮魚",ok:true},{e:"🦴",n:"魚頭魚骨",ok:false},{e:"🤢",n:"壞掉魚",ok:false}],winText:"圓圓好聰明！挑到最青的魚，獲得 2 顆星星！"})
+    ]},
+    { title:"🐻 小熊貝貝水果野餐", chip:"🐻 算數故事", scenes:[
+      sc("story-sky-day","🎈","☀️","🐻","🧺","週末要去草地野餐囉！連點 3 下把野餐氣球打氣吹大！",{type:"tap",goal:3,target:"deco2",pill:"🎈 連點氣球 3 下準備派對",doneTxt:"氣球飄起來囉！派對開始！"}),
+      sc("story-sky-warm","🍎","☀️","🐻","🍎","貝貝挑了 2 顆紅蘋果，左右滑動把蘋果擦得閃閃發亮！",{type:"swipe",btnTxt:"✨ 左右滑動擦亮紅蘋果！",pill:"🍎 左右擦亮蘋果",doneTxt:"蘋果變得又紅又亮！好想咬一口！"}),
+      sc("story-sky-warm","🍎","🍌","🐻","🍓","小熊走得好渴，選一樣香甜水果給他補充水分吧！",{type:"feed",pill:"🍓 選香甜水果分給小熊",choices:[{e:"🍓",n:"香甜大草莓",ok:true},{e:"🧄",n:"生大蒜頭",ok:false}],doneTxt:"小熊吃得笑眯眯，好幸福！"}),
+      sc("story-sky-day","🎈","✨","🐻","🎉","考考寶貝：2 顆紅蘋果 ＋ 1 串黃香蕉，野餐籃共有幾份水果？",{type:"quiz",opts:[{e:"3️⃣",n:"一共 3 份",ok:true},{e:"1️⃣",n:"只有 1 份",ok:false},{e:"5️⃣",n:"一共 5 份",ok:false}],winText:"拍拍手！2 加 1 等於 3，獲得 2 顆星星！"})
+    ]},
+    { title:"🦊 小狐狸阿福學找零", chip:"🦊 算錢故事", scenes:[
+      sc("story-sky-day","☀️","☁️","🦊","🪙","小狐狸阿福第一次自己買豆腐！點 2 下金幣放進小錢包！",{type:"tap",goal:2,target:"prop",pill:"🪙 點金幣 2 下收進錢包",doneTxt:"叮噹！50 元硬幣收好出發！"}),
+      sc("story-sky-warm","🪙","✨","🦊","🧈","板豆腐白白嫩嫩很容易碎，溫柔按住 2 秒輕輕放進提袋！",{type:"hold",btnTxt:"🧈 溫柔按住！小心捧起嫩豆腐",pill:"🧈 長按小心捧豆腐",doneTxt:"太溫柔了！豆腐完好無缺只要 20 元！"}),
+      sc("story-sky-day","🦊","🪙","🧺","💵","阿福給老闆 50 元買 20 元豆腐，哪一張不是錢、要選閃亮硬幣？",{type:"find",pill:"🪙 找出要拿回來的硬幣",choices:[{e:"🪙",n:"找零硬幣",ok:true},{e:"🥀",n:"枯黃菜葉",ok:false},{e:"🐛",n:"毛毛蟲",ok:false}],doneTxt:"拿對了！不能把菜葉當錢喔！"}),
+      sc("story-sky-warm","🪙","✨","🦊","🌟","50 元買 20 元的豆腐，老闆應該找回多少元給阿福呢？",{type:"quiz",opts:[{e:"🪙",n:"找回 30 元",ok:true},{e:"🪙",n:"找回 10 元",ok:false},{e:"🪙",n:"找回 50 元",ok:false}],winText:"太神準了！50 減 20 等於 30 元，獲得 2 顆星星！"})
+    ]},
+    { title:"🐥 小雞奇奇的早餐任務", chip:"🐥 早餐故事", scenes:[
+      sc("story-sky-day","🌅","🐔","🐥","☀️","天亮囉！連點 3 下太陽公公升起來叫大家吃早餐！",{type:"tap",goal:3,target:"prop",pill:"☀️ 點太陽 3 下說早安",doneTxt:"早安！太陽公公笑得好開心！"}),
+      sc("story-sky-warm","🌽","☀️","🐥","🌽","玉米要剝掉綠外葉才能煮濃湯，左右滑動把玉米剝出來！",{type:"swipe",btnTxt:"🌽 左右滑動剝開玉米外葉！",pill:"🌽 左右滑動剝玉米",doneTxt:"玉米粒金黃飽滿！太香了！"}),
+      sc("story-sky-day","🥛","🥚","🐥","🍞","小雞要選健康的早餐飲料，應該喝哪一杯才不會肚子痛？",{type:"feed",pill:"🥛 幫小雞選健康的飲品",choices:[{e:"🥛",n:"新鮮高鈣奶",ok:true},{e:"🧃",n:"過期壞飲料",ok:false}],doneTxt:"喝鮮奶頭好壯壯又安全！"}),
+      sc("story-sky-warm","🐔","✨","🐥","🥚","香噴噴的早餐雞蛋，是哪一位農場好朋友生出來的呢？",{type:"quiz",opts:[{e:"🐔",n:"母雞媽媽",ok:true},{e:"🐮",n:"乳牛伯伯",ok:false},{e:"🐟",n:"海底鮮魚",ok:false}],winText:"答對了！母雞下蛋、乳牛產牛奶，獲得 2 顆星星！"})
+    ]},
+    { title:"🐢 烏龜爺爺彩虹菜園", chip:"🐢 營養故事", scenes:[
+      sc("story-sky-day","🌈","☁️","🐢","🌱","烏龜爺爺的菜園長出小嫩芽了，按住水壺幫菜園澆水長大！",{type:"hold",btnTxt:"💧 按住不放！幫小嫩芽澆水",pill:"💧 長按水壺幫菜園澆水",doneTxt:"小嫩芽喝飽水長成大蔬菜囉！"}),
+      sc("story-sky-day","🌈","✨","🐢","🥦","菜園裡藏著一朵「綠油油像小樹」的蔬菜，快點出來！",{type:"find",pill:"👀 找出「綠油油青花菜」",choices:[{e:"🥦",n:"青花菜",ok:true},{e:"🍰",n:"草莓蛋糕",ok:false},{e:"🥫",n:"膨罐頭",ok:false}],doneTxt:"青花菜讓人便便好順暢！"}),
+      sc("story-sky-warm","🍅","🌽","🐢","🍆","現在要幫彩虹菜園擦亮紫色蔬菜，左右滑動茄子！",{type:"swipe",btnTxt:"🍆 左右滑動把紫茄子擦得亮晶晶！",pill:"🍆 左右滑動擦茄子",doneTxt:"亮晶晶的紫色茄子最健康！"}),
+      sc("story-sky-day","🌈","✨","🐢","🧺","哪一種長條形、紫得發亮的蔬菜，是彩虹菜園的超人呢？",{type:"quiz",opts:[{e:"🍆",n:"紫色茄子",ok:true},{e:"🍅",n:"紅牛番茄",ok:false},{e:"🍌",n:"黃香蕉",ok:false}],winText:"棒極了！集滿五色彩虹蔬果，獲得 2 顆星星！"})
+    ]}
   ];
   return fest[currentTheme] ? [fest[currentTheme]].concat(base) : base;
 }
@@ -2111,165 +2184,199 @@ function renderKidsStage() {
   const card = document.getElementById("kidsStageCard"); card.innerHTML = "";
   if (kidsMode === "story") {
     const stories = getKidsStoriesList(); if (activeStoryIdx >= stories.length) activeStoryIdx = 0;
-    const st = stories[activeStoryIdx], sc = st.scenes[activeStoryStep];
-    const isStep1 = activeStoryStep === 0, hasTapTask = sc.tapGoal > 0;
-    const taskFinished = isStep1 ? (storyHeroDone && storyDecoDone) : (hasTapTask && storySceneTaps >= sc.tapGoal);
-    const taskPillTxt = isStep1
-      ? ("🌟 互動任務：點天空＋點主角 (" + ((storyHeroDone?1:0)+(storyDecoDone?1:0)) + "/2)")
-      : (hasTapTask ? (taskFinished ? "✅ 任務完成！自動繼續..." : "👆 點右邊圖案 (" + storySceneTaps + "/" + sc.tapGoal + ")") : "👇 選出正確答案得星星！");
-    const statusLine = taskFinished && sc.midAction ? ("✅ " + sc.midAction) : (isStep1 && taskFinished ? "🎉 完成！自動進入下一幕..." : sc.spark);
+    const st = stories[activeStoryIdx], sc = st.scenes[activeStoryStep], tk = sc.task;
+    const isFinishedTask = tk.type === "quiz" ? storySolved : (tk.type === "tap" ? storySceneProg >= tk.goal : storySceneProg >= 100);
+    const pillTxt = isFinishedTask ? ("✅ " + (tk.doneTxt || "完成！")) : tk.pill;
+
+    let stageCenter = "";
+    if (tk.type === "find" || tk.type === "feed") {
+      const shuffled = (window.__storyFindCache && window.__storyFindKey === activeStoryIdx+"_"+activeStoryStep)
+        ? window.__storyFindCache
+        : (window.__storyFindKey = activeStoryIdx+"_"+activeStoryStep, window.__storyFindCache = tk.choices.slice().sort(function(){return Math.random()-0.5;}));
+      stageCenter = '<div class="story-find-row">' + shuffled.map(function(c, idx) {
+        return '<button class="story-find-item" id="sFind'+idx+'" onclick="window.__pickStoryFind('+idx+')"><span>' + renderPic(c.e) + '</span><small>' + escHtml(c.n) + '</small></button>';
+      }).join("") + '</div>';
+    } else {
+      const heroCls = (tk.type==="tap"&&tk.target==="hero"&&!isFinishedTask) ? "tap-me" : "";
+      const propCls = (tk.type!=="quiz"&&tk.target!=="hero"&&tk.target!=="deco2"&&!isFinishedTask) ? "tap-me" : "";
+      stageCenter = '<div class="story-actors"><span class="story-hero ' + heroCls + '" onclick="window.__tapStoryHero(this)">' + renderPic(sc.hero) + '</span><span class="story-prop ' + propCls + '" onclick="window.__tapStoryProp(this)">' + renderPic(sc.prop) + '</span></div>';
+    }
+
+    let extraCtrl = "";
+    if (tk.type === "swipe" && !isFinishedTask) {
+      extraCtrl = '<div class="story-meter-box"><div style="font-size:14px;font-weight:900;color:#9d174d;" id="sSwipeLbl">' + escHtml(tk.btnTxt) + ' (' + Math.round(storySceneProg) + '%)</div><div class="story-meter-track"><div class="story-meter-fill" id="sMeterFill" style="width:' + storySceneProg + '%;"></div></div><div id="sSwipePad" class="story-hold-btn" style="background:linear-gradient(90deg,#f472b6,#ec4899,#f472b6);cursor:ew-resize;">◀ 在這左右來回滑動 ▶</div></div>';
+    } else if (tk.type === "hold" && !isFinishedTask) {
+      extraCtrl = '<div class="story-meter-box"><div style="font-size:14px;font-weight:900;color:#9d174d;" id="sHoldLbl">按住下方按鈕不放！(' + Math.round(storySceneProg) + '%)</div><div class="story-meter-track"><div class="story-meter-fill" id="sMeterFill" style="width:' + storySceneProg + '%;"></div></div><button id="sHoldBtn" class="story-hold-btn">' + escHtml(tk.btnTxt) + '</button></div>';
+    }
 
     let html = '<div class="story-picker">' + stories.map(function(s,i){return '<button class="story-chip ' + (i===activeStoryIdx?"active":"") + '" onclick="window.__pickStory(' + i + ')">' + escHtml(s.chip) + '</button>';}).join("") + '</div>' +
-      '<div class="story-theater">' + storyBgSvg(sc.sky) +
-        '<div class="story-task-pill">' + escHtml(taskPillTxt) + '</div>' +
+      '<div class="story-theater" id="sTheater">' + storyBgSvg(sc.sky) +
+        '<div class="story-task-pill">' + escHtml(pillTxt) + '</div>' +
         '<div class="story-bg-deco" onclick="window.__tapStoryDeco(this)">' + renderPic(sc.deco) + '</div>' +
-        '<div class="story-bg-deco2" onclick="window.__tapStoryDeco2(this)">' + renderPic(sc.deco2) + '</div>' +
-        '<div class="story-actors"><span class="story-hero ' + (isStep1&&!storyHeroDone?"tap-me":"") + '" onclick="window.__tapStoryHero(this)">' + renderPic(sc.hero) + '</span><span class="story-prop ' + (hasTapTask&&!taskFinished?"tap-me":"") + '" onclick="window.__tapStoryProp(this)">' + renderPic(sc.prop) + '</span></div>' +
-        '<div class="story-sparkles">' + escHtml(statusLine) + '</div></div>' +
+        '<div class="story-bg-deco2 ' + (tk.type==="tap"&&tk.target==="deco2"&&!isFinishedTask?"tap-me":"") + '" onclick="window.__tapStoryDeco2(this)">' + renderPic(sc.deco2) + '</div>' +
+        stageCenter +
+        '<div class="story-sparkles">' + escHtml(isFinishedTask && tk.doneTxt ? "✅ "+tk.doneTxt : tk.pill) + '</div></div>' +
+      extraCtrl +
       '<div class="story-toy-bar"><button class="story-toy-btn" onclick="window.__storyToy(0)">👏 拍拍手</button><button class="story-toy-btn" onclick="window.__storyToy(1)">🔔 小鈴鐺</button><button class="story-toy-btn" onclick="window.__storyToy(2)">✨ 變魔法</button></div>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:14.5px;font-weight:900;color:#9d174d;"><span>📖 ' + escHtml(st.title) + '</span><span>第 ' + (activeStoryStep+1) + ' / ' + st.scenes.length + ' 幕</span></div>' +
-      '<div class="story-text-box">' + escHtml(taskFinished && sc.midAction ? sc.midAction : sc.text) + '</div>' +
+      '<div class="story-text-box">' + escHtml(isFinishedTask && tk.doneTxt ? tk.doneTxt : sc.text) + '</div>' +
       '<div class="story-ctrl-row"><button style="background:linear-gradient(180deg,#ec4899,#be185d);color:#fff;" onclick="window.__readStoryNow()">▶️ 開始 / 重聽朗讀</button><button style="background:#f1f5f9;color:#475569;border:2px solid #cbd5e1;" onclick="stopKidsSpeech()">⏹️ 停止</button></div>';
 
-    if (sc.quiz) {
+    if (tk.type === "quiz") {
       html += '<div class="kids-opts" id="storyQuizGrid"></div><div id="storyQuizFb" class="puzzle-feedback"></div>';
-      if (storySolved) html += '<button class="big-btn btn-start" style="margin-top:10px;" onclick="window.__nextStory()">📖 馬上聽下一個故事</button>';
+      if (storySolved) {
+        html += '<div class="story-end-box"><div style="font-size:17px;font-weight:900;color:#15803d;margin-bottom:8px;">🎊 這篇故事玩完囉！（不自動跳下一篇）</div><div class="story-ctrl-row" style="margin-bottom:0;"><button style="background:#fff;color:#9d174d;border:2px solid #ec4899;" onclick="window.__replayStory()">🔄 再玩一次這篇</button><button style="background:linear-gradient(180deg,#ec4899,#be185d);color:#fff;" onclick="window.__nextStory()">📖 換下一個故事</button></div></div>';
+      }
     } else {
-      html += '<div style="text-align:center;font-size:14px;font-weight:900;color:#be185d;background:#fff1f2;border-radius:10px;padding:7px;">✨ 完成上方亮晶晶的互動任務，就會自動繼續下一幕喔！</div>' +
-        '<div class="story-ctrl-row" style="margin-top:6px;">' + (activeStoryStep>0?'<button style="background:#fff;color:#475569;border:2px solid #cbd5e1;font-size:14.5px;" onclick="window.__stepStory(-1)">⬅️ 回上一幕</button>':"") + '<button style="background:#fff;color:#9d174d;border:2px solid #f9a8d4;font-size:14.5px;" onclick="window.__nextStory()">🔄 換下一個故事</button></div>';
+      html += '<div class="story-ctrl-row" style="margin-top:4px;">' + (activeStoryStep>0?'<button style="background:#fff;color:#475569;border:2px solid #cbd5e1;font-size:14.5px;" onclick="window.__stepStory(-1)">⬅️ 回上一幕</button>':"") + '<button style="background:#fff;color:#9d174d;border:2px solid #f9a8d4;font-size:14.5px;" onclick="window.__nextStory()">🔄 換別的故事</button></div>';
     }
     card.innerHTML = html;
 
-    const autoContinueToNextScene = function(praiseTxt, delayMs) {
+    const completeSceneAndAdvance = function(doneLine) {
+      if (window.__storyTransitioning) return;
       window.__storyTransitioning = true;
-      clearTimeout(window.__storyAutoTimer);
+      clearTimeout(window.__storyAutoTimer); clearInterval(window.__storyHoldTimer);
+      playTone("bonus"); addKidsStar(1);
+      const pill = card.querySelector(".story-task-pill"), spk = card.querySelector(".story-sparkles"), tb = card.querySelector(".story-text-box");
+      if (pill) pill.innerText = "✅ 完成！+1 顆星！";
+      if (spk) spk.innerText = "✅ " + doneLine;
+      if (tb) tb.innerText = doneLine;
       const nextSc = st.scenes[activeStoryStep + 1];
-      const speakLine = (praiseTxt ? praiseTxt + "。" : "") + (nextSc ? nextSc.text : "");
-      if (speakLine) speakKidsText(speakLine);
+      speakKidsText((doneLine ? doneLine + "。" : "") + (nextSc ? nextSc.text : ""));
       window.__storyAutoTimer = setTimeout(function() {
         if (kidsMode !== "story") return;
         if (activeStoryStep < st.scenes.length - 1) activeStoryStep++;
-        storySceneTaps = 0; storyHeroDone = false; storyDecoDone = false; window.__storyTransitioning = false;
+        storySceneProg = 0; window.__storyTransitioning = false; window.__storyFindKey = "";
         renderKidsStage();
-      }, delayMs || 1450);
+      }, 1550);
+    };
+
+    if (tk.type === "swipe" && !isFinishedTask) {
+      const pad = document.getElementById("sSwipePad"), theater = document.getElementById("sTheater");
+      let lastX = null;
+      const addSwipe = function(dx) {
+        if (window.__storyTransitioning || storySceneProg >= 100) return;
+        storySceneProg = Math.min(100, storySceneProg + Math.max(8, Math.min(28, Math.abs(dx) * 0.65)));
+        const fill = document.getElementById("sMeterFill"), lbl = document.getElementById("sSwipeLbl");
+        if (fill) fill.style.width = storySceneProg + "%";
+        if (lbl) lbl.innerText = tk.btnTxt + " (" + Math.round(storySceneProg) + "%)";
+        if (Math.random() < 0.3) playTone("tick");
+        if (storySceneProg >= 100) { triggerKawaiiTap(theater, "🌟 完成 +1星!"); completeSceneAndAdvance(tk.doneTxt); }
+      };
+      [pad, theater].forEach(function(el) {
+        if (!el) return;
+        el.addEventListener("pointerdown", function(e) { lastX = e.clientX; });
+        el.addEventListener("pointermove", function(e) { if (lastX !== null && e.buttons !== 0) { addSwipe(e.clientX - lastX); lastX = e.clientX; } });
+        el.addEventListener("touchstart", function(e) { if (e.touches[0]) lastX = e.touches[0].clientX; }, {passive:true});
+        el.addEventListener("touchmove", function(e) { if (e.touches[0] && lastX !== null) { addSwipe(e.touches[0].clientX - lastX); lastX = e.touches[0].clientX; } }, {passive:true});
+      });
+      if (pad) pad.onclick = function() { addSwipe(45); };
+    }
+
+    if (tk.type === "hold" && !isFinishedTask) {
+      const hBtn = document.getElementById("sHoldBtn"), propEl = card.querySelector(".story-prop");
+      const startHold = function(e) {
+        if (e && e.cancelable) e.preventDefault();
+        if (window.__storyTransitioning || storySceneProg >= 100) return;
+        ensureAudioReady(); clearInterval(window.__storyHoldTimer);
+        window.__storyHoldTimer = setInterval(function() {
+          if (window.__storyTransitioning) { clearInterval(window.__storyHoldTimer); return; }
+          storySceneProg = Math.min(100, storySceneProg + 9);
+          const fill = document.getElementById("sMeterFill"), lbl = document.getElementById("sHoldLbl");
+          if (fill) fill.style.width = storySceneProg + "%";
+          if (lbl) lbl.innerText = "✨ 蓄力進行中... (" + Math.round(storySceneProg) + "%)";
+          playTone("tick");
+          if (storySceneProg >= 100) { clearInterval(window.__storyHoldTimer); triggerKawaiiTap(propEl, "🌟 完成 +1星!"); completeSceneAndAdvance(tk.doneTxt); }
+        }, 110);
+      };
+      const stopHold = function() { clearInterval(window.__storyHoldTimer); };
+      if (hBtn) {
+        hBtn.addEventListener("pointerdown", startHold); hBtn.addEventListener("pointerup", stopHold); hBtn.addEventListener("pointercancel", stopHold); hBtn.addEventListener("pointerleave", stopHold);
+        hBtn.addEventListener("touchstart", startHold, {passive:false}); hBtn.addEventListener("touchend", stopHold);
+      }
+    }
+
+    window.__pickStoryFind = function(idx) {
+      if (window.__storyTransitioning) return;
+      ensureAudioReady();
+      const arr = window.__storyFindCache || tk.choices, chosen = arr[idx], btn = document.getElementById("sFind"+idx);
+      if (chosen.ok) {
+        if (btn) btn.classList.add("ok");
+        storySceneProg = 100; triggerKawaiiTap(btn, "🌟 答對 +1星!");
+        completeSceneAndAdvance(tk.doneTxt);
+      } else {
+        if (btn) btn.classList.add("no");
+        playTone("bad"); triggerKawaiiTap(btn, "😅"); speakKidsText("不是「" + chosen.n + "」喔，再看看別的！");
+        setTimeout(function(){ if(btn) btn.classList.remove("no"); }, 500);
+      }
     };
 
     window.__pickStory = function(idx) {
-      ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false;
-      activeStoryIdx = idx; activeStoryStep = 0; storySolved = false; storySceneTaps = 0; storyHeroDone = false; storyDecoDone = false;
-      renderKidsStage();
-      speakKidsText(stories[activeStoryIdx].scenes[0].text);
+      ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); clearInterval(window.__storyHoldTimer); window.__storyTransitioning = false;
+      activeStoryIdx = idx; activeStoryStep = 0; storySolved = false; storySceneProg = 0; window.__storyFindKey = "";
+      renderKidsStage(); speakKidsText(stories[activeStoryIdx].scenes[0].text);
     };
-    window.__readStoryNow = function() {
-      ensureAudioReady();
-      speakKidsText(taskFinished && sc.midAction ? sc.midAction : sc.text);
+    window.__replayStory = function() {
+      ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); clearInterval(window.__storyHoldTimer); window.__storyTransitioning = false;
+      activeStoryStep = 0; storySolved = false; storySceneProg = 0; window.__storyFindKey = "";
+      renderKidsStage(); speakKidsText(stories[activeStoryIdx].scenes[0].text);
     };
-    window.__tapStoryDeco = function(el) {
+    window.__readStoryNow = function() { ensureAudioReady(); speakKidsText(isFinishedTask && tk.doneTxt ? tk.doneTxt : sc.text); };
+    const handleTapGoal = function(targetName, el, funTxt) {
       if (window.__storyTransitioning) return;
       ensureAudioReady();
-      if (isStep1 && !storyDecoDone) {
-        storyDecoDone = true;
-        if (storyHeroDone) {
-          addKidsStar(1); playTone("bonus"); triggerKawaiiTap(el, "🌟 完成 +1星!");
-          autoContinueToNextScene("太棒了！準備出發囉", 1350);
-        } else {
-          playTone("tick"); triggerKawaiiTap(el, "✨ 亮晶晶!");
-          setTimeout(function(){ if(!window.__storyTransitioning) renderKidsStage(); }, 280);
-        }
-      } else { playTone("tick"); triggerKawaiiTap(el, "✨ 亮晶晶!"); }
+      if (tk.type === "tap" && tk.target === targetName && storySceneProg < tk.goal) {
+        storySceneProg++;
+        if (storySceneProg >= tk.goal) { triggerKawaiiTap(el, "🌟 完成 +1星!"); completeSceneAndAdvance(tk.doneTxt); }
+        else { playComboNote(storySceneProg); triggerKawaiiTap(el, "✨ " + storySceneProg + "/" + tk.goal); const p = card.querySelector(".story-task-pill"); if (p) p.innerText = "👆 繼續點 (" + storySceneProg + "/" + tk.goal + ")"; }
+      } else { playTone("good"); triggerKawaiiTap(el, funTxt); }
     };
-    window.__tapStoryDeco2 = function(el) {
-      if (window.__storyTransitioning) return;
-      ensureAudioReady();
-      if (isStep1 && !storyDecoDone) {
-        storyDecoDone = true;
-        if (storyHeroDone) {
-          addKidsStar(1); playTone("bonus"); triggerKawaiiTap(el, "🌟 完成 +1星!");
-          autoContinueToNextScene("太棒了！準備出發囉", 1350);
-        } else {
-          playTone("tick"); triggerKawaiiTap(el, "🎈 飛高高!");
-          setTimeout(function(){ if(!window.__storyTransitioning) renderKidsStage(); }, 280);
-        }
-      } else { playTone("tick"); triggerKawaiiTap(el, "🎈 飛高高!"); }
-    };
-    window.__tapStoryHero = function(el) {
-      if (window.__storyTransitioning) return;
-      ensureAudioReady();
-      if (isStep1 && !storyHeroDone) {
-        storyHeroDone = true;
-        if (storyDecoDone) {
-          addKidsStar(1); playTone("bonus"); triggerKawaiiTap(el, "🌟 完成 +1星!");
-          autoContinueToNextScene("太棒了！準備出發囉", 1350);
-        } else {
-          playTone("good"); const line = pickOne(["💖 買菜真開心！","🎵 一起去挑好菜！","🌟 寶貝你好棒！"]);
-          triggerKawaiiTap(el, line); speakKidsText(line);
-          setTimeout(function(){ if(!window.__storyTransitioning) renderKidsStage(); }, 280);
-        }
-      } else {
-        playTone("good"); const line = pickOne(["💖 買菜真開心！","🎵 一起去挑好菜！","🌟 寶貝你好棒！"]);
-        triggerKawaiiTap(el, line); speakKidsText(line);
-      }
-    };
+    window.__tapStoryDeco = function(el) { handleTapGoal("deco", el, "✨ 亮晶晶!"); };
+    window.__tapStoryDeco2 = function(el) { handleTapGoal("deco2", el, "🎈 飛高高!"); };
+    window.__tapStoryHero = function(el) { handleTapGoal("hero", el, pickOne(["💖 好開心!","🎵 一起玩!","🌟 你好棒!"])); };
     window.__tapStoryProp = function(el) {
-      if (window.__storyTransitioning) return;
-      ensureAudioReady();
-      if (sc.tapGoal > 0 && storySceneTaps < sc.tapGoal) {
-        storySceneTaps++;
-        if (storySceneTaps >= sc.tapGoal) {
-          playTone("bonus"); addKidsStar(1); triggerKawaiiTap(el, "🌟 完成 +1星!");
-          const pill = card.querySelector(".story-task-pill"), spk = card.querySelector(".story-sparkles"), tb = card.querySelector(".story-text-box");
-          if (pill) pill.innerText = "✅ 任務完成！自動繼續...";
-          if (spk && sc.midAction) spk.innerText = "✅ " + sc.midAction;
-          if (tb && sc.midAction) tb.innerText = sc.midAction;
-          autoContinueToNextScene(sc.midAction || "完成囉", 1650);
-        } else {
-          playComboNote(storySceneTaps);
-          triggerKawaiiTap(el, "✨ " + storySceneTaps + "/" + sc.tapGoal);
-          const pill = card.querySelector(".story-task-pill");
-          if (pill) pill.innerText = "👆 點右邊圖案 (" + storySceneTaps + "/" + sc.tapGoal + ")";
-        }
-      } else { playTone("target"); triggerKawaiiTap(el, "💖 好可愛!"); }
+      if (tk.type === "hold" && !window.__storyTransitioning && storySceneProg < 100) {
+        storySceneProg = Math.min(100, storySceneProg + 35);
+        const fill = document.getElementById("sMeterFill"), lbl = document.getElementById("sHoldLbl");
+        if (fill) fill.style.width = storySceneProg + "%";
+        if (lbl) lbl.innerText = "✨ 蓄力中 (" + Math.round(storySceneProg) + "%)";
+        if (storySceneProg >= 100) completeSceneAndAdvance(tk.doneTxt);
+        else { playTone("tick"); triggerKawaiiTap(el, "✨ 加油!"); }
+        return;
+      }
+      handleTapGoal("prop", el, "💖 好可愛!");
     };
     window.__storyToy = function(kind) {
       ensureAudioReady();
-      const heroEl = card.querySelector(".story-hero"), propEl = card.querySelector(".story-prop");
+      const heroEl = card.querySelector(".story-hero") || card.querySelector(".story-theater");
       if (kind === 0) { playTone("bonus"); triggerKawaiiTap(heroEl, "👏 好棒好棒!"); }
-      else if (kind === 1) { playTone("target"); triggerKawaiiTap(propEl, "🔔 叮咚叮咚!"); }
-      else { playTone("fever"); triggerKawaiiTap(heroEl, "✨ 變變變!"); triggerKawaiiTap(propEl, "🌈 閃亮亮!"); }
+      else if (kind === 1) { playTone("target"); triggerKawaiiTap(heroEl, "🔔 叮咚叮咚!"); }
+      else { playTone("fever"); triggerKawaiiTap(heroEl, "✨ 閃亮亮!"); }
     };
     window.__stepStory = function(d) {
-      ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false;
-      activeStoryStep = Math.max(0, Math.min(st.scenes.length-1, activeStoryStep + d));
-      storySceneTaps = 0; storyHeroDone = false; storyDecoDone = false;
+      ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); clearInterval(window.__storyHoldTimer); window.__storyTransitioning = false;
+      activeStoryStep = Math.max(0, Math.min(st.scenes.length-1, activeStoryStep + d)); storySceneProg = 0; window.__storyFindKey = "";
       renderKidsStage(); speakKidsText(st.scenes[activeStoryStep].text);
     };
     window.__nextStory = function() {
-      ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false;
-      activeStoryIdx = (activeStoryIdx + 1) % stories.length; activeStoryStep = 0; storySolved = false;
-      storySceneTaps = 0; storyHeroDone = false; storyDecoDone = false;
+      ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); clearInterval(window.__storyHoldTimer); window.__storyTransitioning = false;
+      activeStoryIdx = (activeStoryIdx + 1) % stories.length; activeStoryStep = 0; storySolved = false; storySceneProg = 0; window.__storyFindKey = "";
       renderKidsStage(); speakKidsText(stories[activeStoryIdx].scenes[0].text);
     };
 
-    if (sc.quiz) {
+    if (tk.type === "quiz") {
       const qGrid = document.getElementById("storyQuizGrid");
-      sc.quiz.opts.forEach(function(o, i) {
+      tk.opts.forEach(function(o, i) {
         const btn = document.createElement("button"); btn.className = "kids-opt-btn opt-c" + (i%4); btn.innerHTML = '<span class="ke kawaii-idle">' + renderPic(o.e) + '</span><span>' + escHtml(o.n) + '</span>';
         btn.onclick = function() {
-          if (storySolved || window.__storyTransitioning) return;
+          if (storySolved) return;
           ensureAudioReady(); triggerKawaiiTap(btn, o.ok ? "🌟 答對!" : "💧");
           if (o.ok) {
-            storySolved = true; window.__storyTransitioning = true;
-            btn.classList.add("correct"); playTone("bonus"); addKidsStar(2);
-            const nextSt = stories[(activeStoryIdx + 1) % stories.length];
-            speakKidsText(sc.quiz.winText + "。接著來聽下一個故事，" + nextSt.scenes[0].text);
-            document.getElementById("storyQuizFb").innerHTML = '<span style="color:#15803d;">🎉 ' + escHtml(sc.quiz.winText) + ' 🌟🌟<br><small>✨ 2.5 秒後自動播放下一個故事！</small></span>';
-            clearTimeout(window.__storyAutoTimer);
-            window.__storyAutoTimer = setTimeout(function() {
-              if (kidsMode !== "story") return;
-              activeStoryIdx = (activeStoryIdx + 1) % stories.length; activeStoryStep = 0; storySolved = false;
-              storySceneTaps = 0; storyHeroDone = false; storyDecoDone = false; window.__storyTransitioning = false;
-              renderKidsStage();
-            }, 2600);
+            storySolved = true; btn.classList.add("correct"); playTone("bonus"); addKidsStar(2);
+            speakKidsText(tk.winText + "。故事講完囉，可以再玩一次或自己點下一個故事！");
+            renderKidsStage();
+            const fb = document.getElementById("storyQuizFb");
+            if (fb) fb.innerHTML = '<span style="color:#15803d;">🎉 ' + escHtml(tk.winText) + ' 🌟🌟</span>';
           } else {
             btn.classList.add("wrong"); playTone("bad"); speakKidsText("再找找看喔，哪一個才對呢？");
             document.getElementById("storyQuizFb").innerHTML = '<span style="color:#b45309;">再試試看別張圖案喔～</span>';
@@ -2295,12 +2402,12 @@ function renderKidsStage() {
       {id:"kq10",q:"買回來的水果還沒吃之前，哪一件事做對了最健康衛生？",ans:{e:"💧",n:"先用清水洗乾淨"},w:[{e:"🐛",n:"餵蟲子吃"},{e:"🍗",n:"放地上滾"},{e:"🧊",n:"全部摔碎"}],exp:"吃水果前把手跟水果都用流動清水洗乾淨，最健康！"}
     ];
     const festQ = {
-      xmas:[{id:"kqx1",q:"🎄 聖誕老公公晚上會把禮物藏在漂亮的什麼盒子裡？",ans:{e:"🎁",n:"驚喜禮物盒"},w:[{e:"🥦",n:"花椰菜"},{e:"🦴",n:"臭掉魚頭"},{e:"🧅",n:"洋蔥"}],exp:"乖乖睡覺，聖誕老公公就會送來驚喜禮物盒喔！"}],
+      xmas:[{id:"kqx1",q:"🎄 聖誕老公公晚上會把禮物藏在漂亮的什麼盒子裡？",ans:{e:"🎁",n:"驚喜禮物盒"},w:[{e:"🥦",n:"花椰菜"},{e:"🦴",n:"魚頭魚骨"},{e:"🧅",n:"洋蔥"}],exp:"乖乖睡覺，聖誕老公公就會送來驚喜禮物盒喔！"}],
       cny:[{id:"kqc1",q:"🧧 過年圍爐吃「蘋果」，代表祝福全家人什麼好兆頭？",ans:{e:"🍎",n:"平平安安"},w:[{e:"🐛",n:"跑得像風"},{e:"🧊",n:"冰冰涼涼"},{e:"🌶",n:"辣辣的"}],exp:"蘋果的「蘋」就是平安，祝全家平平安安！"}],
       lantern:[{id:"kql1",q:"🏮 元宵節除了提漂亮的小燈籠，大家晚上還會一起吃什麼點心？",ans:{e:"🍡",n:"圓滾滾湯圓"},w:[{e:"🌽",n:"玉米"},{e:"🍞",n:"吐司"},{e:"🧀",n:"起司"}],exp:"吃甜甜的湯圓代表全家團團圓圓喔！"}],
       dragonboat:[{id:"kqd1",q:"🐉 端午節除了吃香噴噴的肉粽，大家還會比賽把什麼東西「立起來」？",ans:{e:"🥚",n:"雞蛋(立蛋)"},w:[{e:"🍉",n:"大西瓜"},{e:"🥬",n:"高麗菜"},{e:"🐟",n:"魚"}],exp:"中午 12 點一起來挑戰把雞蛋立起來，好運一整年！"}],
       moon:[{id:"kqm1",q:"🌕 中秋節晚上月亮圓圓的，傳說月亮裡面住著可愛的什麼小動物？",ans:{e:"🐇",n:"玉兔"},w:[{e:"🐟",n:"鮮魚"},{e:"🦀",n:"螃蟹"},{e:"🐔",n:"小雞"}],exp:"月亮上有可愛的玉兔在搗藥喔！"}],
-      mother:[{id:"kqm2",q:"💐 母親節到了，小朋友送哪一種花束給媽媽最能代表感謝與愛？",ans:{e:"💐",n:"康乃馨花束"},w:[{e:"🧄",n:"蒜頭"},{e:"🥦",n:"花椰菜"},{e:"🦴",n:"臭掉魚頭"}],exp:"送媽媽一束康乃馨再抱抱她，媽媽一定超開心！"}]
+      mother:[{id:"kqm2",q:"💐 母親節到了，小朋友送哪一種花束給媽媽最能代表感謝與愛？",ans:{e:"💐",n:"康乃馨花束"},w:[{e:"🧄",n:"蒜頭"},{e:"🥦",n:"花椰菜"},{e:"🦴",n:"魚頭魚骨"}],exp:"送媽媽一束康乃馨再抱抱她，媽媽一定超開心！"}]
     };
     const allQ = (festQ[currentTheme]||[]).concat(baseQ);
     let avail = allQ.filter(function(q){ return recentKidsQIds.indexOf(q.id) < 0; });
@@ -2401,7 +2508,7 @@ function renderKidsStage() {
 
   if (kidsMode === "catch") {
     const themeSets = [
-      { title:"🍎 接住香甜水果！", good:[{e:"🍎",n:"紅蘋果"},{e:"🍌",n:"黃香蕉"},{e:"🍓",n:"甜草莓"},{e:"🍊",n:"大橘子"}], bad:[{e:"🐛",n:"毛毛蟲"},{e:"🦴",n:"臭掉魚頭"}] },
+      { title:"🍎 接住香甜水果！", good:[{e:"🍎",n:"紅蘋果"},{e:"🍌",n:"黃香蕉"},{e:"🍓",n:"甜草莓"},{e:"🍊",n:"大橘子"}], bad:[{e:"🐛",n:"毛毛蟲"},{e:"🦴",n:"魚頭魚骨"}] },
       { title:"🐟 海底鮮味大集合！", good:[{e:"🐟",n:"現撈魚"},{e:"🦐",n:"大白蝦"},{e:"🦀",n:"大螃蟹"},{e:"🦪",n:"小干貝"}], bad:[{e:"🥀",n:"枯黃菜葉"},{e:"🤢",n:"壞食材"}] },
       { title:"🍳 收集營養早餐！", good:[{e:"🥛",n:"鮮牛奶"},{e:"🥚",n:"土雞蛋"},{e:"🍞",n:"香吐司"},{e:"🌽",n:"甜玉米"}], bad:[{e:"🥐",n:"發霉舊麵包"},{e:"🧊",n:"冰塊"}] }
     ];
