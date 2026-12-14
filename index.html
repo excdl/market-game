@@ -982,9 +982,6 @@ function showCenteredPromoPopup(opts) {
 function confirmPromoPopup() { clearTimeout(promoPopupTimer); lockUi(480); const ov = document.getElementById("promoPopupOverlay"); if (!ov.classList.contains("open")) return; ov.classList.remove("open"); const cb = promoPopupCallback; promoPopupCallback = null; if (typeof cb === "function") cb(); }
 function hidePromoPopupImmediate() { clearTimeout(promoPopupTimer); promoPopupCallback = null; document.getElementById("promoPopupOverlay").classList.remove("open"); }
 
-// =====承接上方程式碼中斷處（`// ===== `），請直接將以下後半段程式碼接續貼上即可完整運作：
-
-```javascript
 🎵 音效 ＋ 純台灣女聲語音引擎 =====
 let soundEnabled = true, audioCtx = null, masterGain = null, noiseBuffer = null, isAudioUnlocked = false, beatTimer = null, beatStep = 0;
 const UA = navigator.userAgent || "", IS_LINE_WEBVIEW = /\bLine\//i.test(UA), IS_ANDROID = /Android/i.test(UA);
