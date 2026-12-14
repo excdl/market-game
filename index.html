@@ -472,19 +472,15 @@
   .mj-tile.suit-s2 { color:#0369a1; background:linear-gradient(180deg,#f0f9ff,#e0f2fe); border-color:#38bdf8; border-bottom-color:#0284c7; }
   .mj-tile.suit-s3 { color:#6d28d9; background:linear-gradient(180deg,#f5f3ff,#ede9fe); border-color:#a78bfa; border-bottom-color:#7c3aed; }
   .mj-tile.suit-honor { color:#991b1b; background:linear-gradient(180deg,#fefce8,#fef08a); border-color:#f59e0b; border-bottom-color:#b45309; }
-  .mj-tile.trad-wan { background:linear-gradient(180deg,#ffffff,#fef2f2); border-color:#fca5a5; border-bottom-color:#b91c1c; }
-  .mj-tile.trad-tiao { background:linear-gradient(180deg,#ffffff,#f0fdf4); border-color:#86efac; border-bottom-color:#15803d; }
-  .mj-tile.trad-tong { background:linear-gradient(180deg,#ffffff,#eff6ff); border-color:#93c5fd; border-bottom-color:#1d4ed8; }
-  .mj-tile.trad-honor { background:linear-gradient(180deg,#ffffff,#fefce8); border-color:#fcd34d; border-bottom-color:#b45309; }
-  .trad-wan-box { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; }
-  .trad-wan-num { font-weight:900; color:#1e293b; font-size:clamp(16px,4.4vw,20px); margin-bottom:1px; }
-  .trad-wan-char { font-weight:900; color:#b91c1c; font-size:clamp(20px,5.4vw,25px); }
-  .mj-tile.mini .trad-wan-num { font-size:15px; } .mj-tile.mini .trad-wan-char { font-size:19px; }
-  .trad-svg-wrap { flex:1; width:100%; min-height:0; display:flex; align-items:center; justify-content:center; padding:1px 2px; }
-  .trad-svg-wrap svg { width:90%; height:90%; max-height:42px; display:block; }
-  .trad-hon-big { font-weight:900; line-height:1; font-size:clamp(25px,6.8vw,32px); } .mj-tile.mini .trad-hon-big { font-size:23px; }
-  .trad-hon-sub { font-weight:900; font-size:11.5px; color:#475569; margin-top:1px; }
-  .trad-baiban-frame { width:66%; height:54%; min-height:24px; border:3px solid #1d4ed8; border-radius:4px; background:#eff6ff; box-shadow:inset 0 0 0 1.5px #93c5fd; }
+  .mj-tile.trad-wan, .mj-tile.trad-tiao, .mj-tile.trad-tong, .mj-tile.trad-honor {
+    background:linear-gradient(180deg,#ffffff 0%,#fcf9ee 78%,#ede5ce 100%);
+    border:1.5px solid #d6ceb8;
+    border-bottom:4px solid #a39a82;
+    padding:2px;
+  }
+  .trad-face-svg { width:100%; height:100%; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+  .mj-tile.dex .trad-face-svg { aspect-ratio:3 / 4; }
+  .trad-face-svg svg { width:100%; height:100%; display:block; }
   .mj-rank { font-weight:900; line-height:1.05; letter-spacing:-.4px; white-space:nowrap; flex-shrink:0; }
   .mj-pips { width:100%; flex:1; min-width:0; min-height:0; display:grid; place-items:center; overflow:hidden; padding:1px; }
   .mj-pips.pips-1 { display:flex; align-items:center; justify-content:center; } .mj-pips.pips-2 { display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; }
@@ -3160,7 +3156,7 @@ function buildDeckTiles(s1, s2, s3, honors, tileStyle) {
   return list;
 }
 const MJ_DECK_PRESETS = {
-  traditional:{ key:"traditional", icon:"🀄", shortName:"萬條筒", name:"傳統萬條筒", desc:"經典萬子(紅字)、條子(綠竹)、筒子(藍圓)＋中發白大字！", tiles:buildDeckTiles({unit:"萬",emoji:"萬"},{unit:"條",emoji:"條"},{unit:"筒",emoji:"筒"},[{emoji:"中",word:"紅中",fullName:"紅中",honorKind:"zhong"},{emoji:"發",word:"青發",fullName:"發財",honorKind:"fa"},{emoji:"⬜",word:"白板",fullName:"白板",honorKind:"baiban"}],"traditional") },
+  traditional:{ key:"traditional", icon:"🀄", shortName:"萬條筒", name:"傳統萬條筒", desc:"正規麻將萬子、條子、筒子＋中發白大字！", tiles:buildDeckTiles({unit:"萬",emoji:"萬"},{unit:"條",emoji:"條"},{unit:"筒",emoji:"筒"},[{emoji:"中",word:"紅中",fullName:"紅中",honorKind:"zhong"},{emoji:"發",word:"發財",fullName:"發財",honorKind:"fa"},{emoji:"⬜",word:"白板",fullName:"白板",honorKind:"baiban"}],"traditional") },
   seafood:{ key:"seafood", icon:"🦐", shortName:"蝦魚貝", name:"海鮮高對比組", desc:"橘蝦、藍魚、紫干貝（立體高精細海鮮不撞色！）", tiles:buildDeckTiles({unit:"蝦",emoji:"🦐"},{unit:"魚",emoji:"🐟"},{unit:"貝",emoji:"🦪"},[{emoji:"🦀",word:"帝蟹",fullName:"帝王蟹"},{emoji:"🦞",word:"龍蝦",fullName:"大龍蝦"},{emoji:"🍲",word:"海味",fullName:"海鮮鍋"}]) },
   classic:{ key:"classic", icon:"🍊", shortName:"橘魚茄", name:"橘魚茄經典組", desc:"橘子、藍魚、紫茄（3色高對比！）", tiles:buildDeckTiles({unit:"橘",emoji:"🍊"},{unit:"魚",emoji:"🐟"},{unit:"茄",emoji:"🍆"},[{emoji:"🥟",word:"發財",fullName:"金元寶"},{emoji:"🍲",word:"佛跳",fullName:"佛跳牆"},{emoji:"🥬",word:"長年",fullName:"長年菜"}]) },
   fruit:{ key:"fruit", icon:"🍎", shortName:"蘋瓜葡", name:"鮮果三色組", desc:"紅蘋、綠瓜、紫葡（一眼分清！）", tiles:buildDeckTiles({unit:"蘋",emoji:"🍎"},{unit:"瓜",emoji:"🍈"},{unit:"葡",emoji:"🍇"},[{emoji:"🍍",word:"旺來",fullName:"鳳梨旺來"},{emoji:"🍊",word:"大吉",fullName:"大吉大利"},{emoji:"🍑",word:"壽桃",fullName:"福壽桃"}]) },
@@ -3347,35 +3343,100 @@ function finishMahjongAiWin(idx, winTile, isSelf) {
 function finishMahjongDraw() { mjState.active=false; mjState.finished=true; clearTimeout(mjTimer); playTone("tap"); document.getElementById("mjResTitle").innerText = "🤝 本局流局啦！"; document.getElementById("mjResDetail").innerHTML = "牌山摸完囉～大家手氣旗鼓相當，再來開一桌！"; document.getElementById("mjResultBox").classList.add("open"); setMjStatus("🤝 牌山摸完流局！再點下方再開一局吧～"); renderMahjongBoard(); }
 function setMjStatus(m) { document.getElementById("mjStatusBar").innerText = m; }
 
+function buildWanSvg(cnNum) {
+  return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' +
+    '<text x="30" y="33" text-anchor="middle" font-size="29" font-weight="900" fill="#111827" font-family="DFKai-SB, BiauKai, 標楷體, STKaiti, KaiTi, PMingLiU, serif">' + escHtml(cnNum) + '</text>' +
+    '<text x="30" y="69" text-anchor="middle" font-size="33" font-weight="900" fill="#b91c1c" font-family="DFKai-SB, BiauKai, 標楷體, STKaiti, KaiTi, PMingLiU, serif">萬</text>' +
+  '</svg>';
+}
 function buildTiaoSvg(rank) {
-  const stalk = function(x, y, h) { return '<g><rect x="'+x+'" y="'+y+'" width="5.5" height="'+h+'" rx="2.5" fill="#15803d"/><rect x="'+(x-0.6)+'" y="'+(y+h*0.46)+'" width="6.7" height="2" rx="1" fill="#86efac"/></g>'; };
-  if (rank === 1) return '<svg width="38" height="44" viewBox="0 0 40 46"><path d="M20 5 C25 14, 24 28, 20 41 C16 28, 15 14, 20 5 Z" fill="#15803d"/><path d="M20 19 C28 13, 33 17, 29 24 C25 27, 22 24, 20 22" fill="#22c55e"/><circle cx="20" cy="14" r="2.2" fill="#dc2626"/></svg>';
-  if (rank === 2) return '<svg width="38" height="44" viewBox="0 0 40 46">' + stalk(17,4,17) + stalk(17,25,17) + '</svg>';
-  if (rank === 3) return '<svg width="38" height="44" viewBox="0 0 40 46">' + stalk(17,4,16) + stalk(10,25,17) + stalk(24,25,17) + '</svg>';
-  if (rank === 4) return '<svg width="38" height="44" viewBox="0 0 40 46">' + stalk(10,5,16) + stalk(24,5,16) + stalk(10,25,16) + stalk(24,25,16) + '</svg>';
-  return '<svg width="38" height="44" viewBox="0 0 40 46">' + stalk(8,4,15) + stalk(26,4,15) + stalk(17,15,15) + stalk(8,27,15) + stalk(26,27,15) + '</svg>';
+  const stalk = function(cx, cy, h, c, hi) {
+    c = c || "#15803d"; hi = hi || "#86efac";
+    const x = cx - 4.2, y = cy - h / 2, seg = h / 2;
+    return '<g>' +
+      '<rect x="' + (x + 1.4) + '" y="' + (y + 1) + '" width="5.6" height="' + (h - 2) + '" rx="2.2" fill="' + c + '"/>' +
+      '<rect x="' + (x + 0.3) + '" y="' + y + '" width="7.8" height="3.6" rx="1.6" fill="' + c + '"/>' +
+      '<rect x="' + (x + 0.3) + '" y="' + (y + seg - 1.8) + '" width="7.8" height="3.6" rx="1.6" fill="' + c + '"/>' +
+      '<rect x="' + (x + 0.3) + '" y="' + (y + h - 3.6) + '" width="7.8" height="3.6" rx="1.6" fill="' + c + '"/>' +
+      '<line x1="' + (cx - 0.8) + '" y1="' + (y + 3) + '" x2="' + (cx - 0.8) + '" y2="' + (y + h - 3) + '" stroke="' + hi + '" stroke-width="1.4" stroke-linecap="round" opacity=".85"/>' +
+      '<line x1="' + (x + 1.5) + '" y1="' + (y + seg) + '" x2="' + (x + 6.9) + '" y2="' + (y + seg) + '" stroke="#ffffff" stroke-width="1" opacity=".65"/>' +
+    '</g>';
+  };
+  if (rank === 1) {
+    return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' +
+      '<path d="M12 64 Q30 58 48 64" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M27 45 L18 71 L26 67 Z" fill="#15803d"/>' +
+      '<path d="M31 46 L30 73 L36 69 Z" fill="#dc2626"/>' +
+      '<path d="M35 45 L45 70 L38 66 Z" fill="#16a34a"/>' +
+      '<path d="M26 11 Q31 4 36 10 Q40 7 40 13 Z" fill="#dc2626"/>' +
+      '<circle cx="30" cy="18" r="6.8" fill="#15803d"/>' +
+      '<polygon points="23.5,16.5 14.5,19 23.5,21.5" fill="#f59e0b"/>' +
+      '<circle cx="27.5" cy="17" r="1.8" fill="#ffffff"/>' +
+      '<circle cx="27.2" cy="17" r="0.9" fill="#111827"/>' +
+      '<path d="M25 23 C19 31, 21 44, 30 48 C38 48, 42 39, 38 28 Z" fill="#16a34a"/>' +
+      '<path d="M24 27 C21 34, 23 42, 29 45 C31 39, 29 31, 24 27 Z" fill="#fef08a"/>' +
+      '<path d="M30 27 C41 25, 48 35, 43 48 C36 45, 32 37, 30 27 Z" fill="#15803d"/>' +
+      '<path d="M37 32 C43 34, 46 41, 43 47 C39 44, 37 38, 37 32 Z" fill="#dc2626"/>' +
+      '<line x1="27" y1="47" x2="25" y2="61" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>' +
+      '<line x1="34" y1="47" x2="36" y2="61" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>' +
+    '</svg>';
+  }
+  if (rank === 2) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + stalk(30,22,29) + stalk(30,58,29) + '</svg>';
+  if (rank === 3) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + stalk(30,22,28) + stalk(19,57,28) + stalk(41,57,28) + '</svg>';
+  if (rank === 4) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + stalk(19,22,28) + stalk(41,22,28) + stalk(19,57,28) + stalk(41,57,28) + '</svg>';
+  return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + stalk(15,21,26) + stalk(45,21,26) + stalk(30,40,26,"#b91c1c","#fca5a5") + stalk(15,59,26) + stalk(45,59,26) + '</svg>';
 }
 function buildTongSvg(rank) {
-  const dot = function(cx, cy, r, c, inner) { c=c||"#1d4ed8"; inner=inner||"#ef4444"; return '<g><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+c+'"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.56)+'" fill="#fff"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.28)+'" fill="'+inner+'"/></g>'; };
-  if (rank === 1) return '<svg width="38" height="44" viewBox="0 0 40 46">' + dot(20,23,14,"#1d4ed8","#dc2626") + '</svg>';
-  if (rank === 2) return '<svg width="38" height="44" viewBox="0 0 40 46">' + dot(20,13,8,"#15803d","#15803d") + dot(20,33,8,"#1d4ed8","#1d4ed8") + '</svg>';
-  if (rank === 3) return '<svg width="38" height="44" viewBox="0 0 40 46">' + dot(11,11,6.3,"#15803d","#15803d") + dot(20,23,6.3,"#dc2626","#dc2626") + dot(29,35,6.3,"#1d4ed8","#1d4ed8") + '</svg>';
-  if (rank === 4) return '<svg width="38" height="44" viewBox="0 0 40 46">' + dot(12,13,6.5) + dot(28,13,6.5) + dot(12,33,6.5) + dot(28,33,6.5) + '</svg>';
-  return '<svg width="38" height="44" viewBox="0 0 40 46">' + dot(11,11,5.6,"#1d4ed8") + dot(29,11,5.6,"#1d4ed8") + dot(20,23,5.6,"#dc2626","#dc2626") + dot(11,35,5.6,"#15803d","#15803d") + dot(29,35,5.6,"#15803d","#15803d") + '</svg>';
+  const dot = function(cx, cy, r, c, inner) {
+    c = c || "#1d4ed8"; inner = inner || "#b91c1c";
+    return '<g>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + c + '"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.68) + '" fill="#ffffff"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.50) + '" fill="none" stroke="' + c + '" stroke-width="' + (r * 0.22) + '" stroke-dasharray="' + (r * 0.45) + ' ' + (r * 0.22) + '"/>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * 0.24) + '" fill="' + inner + '"/>' +
+    '</g>';
+  };
+  if (rank === 1) {
+    return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' +
+      '<circle cx="30" cy="40" r="23" fill="#1e3a8a"/>' +
+      '<circle cx="30" cy="40" r="19" fill="#ffffff"/>' +
+      '<circle cx="30" cy="40" r="15.5" fill="none" stroke="#15803d" stroke-width="4.2" stroke-dasharray="4.5 3.6"/>' +
+      '<circle cx="30" cy="40" r="11" fill="#b91c1c"/>' +
+      '<circle cx="30" cy="40" r="7" fill="#ffffff"/>' +
+      '<circle cx="30" cy="40" r="3.6" fill="#b91c1c"/>' +
+    '</svg>';
+  }
+  if (rank === 2) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + dot(30,22,12.5,"#1d4ed8","#1d4ed8") + dot(30,58,12.5,"#1d4ed8","#1d4ed8") + '</svg>';
+  if (rank === 3) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + dot(15,19,9.8,"#15803d","#15803d") + dot(30,40,9.8,"#b91c1c","#b91c1c") + dot(45,61,9.8,"#1d4ed8","#1d4ed8") + '</svg>';
+  if (rank === 4) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + dot(17,22,10.5,"#1d4ed8","#1d4ed8") + dot(43,22,10.5,"#1d4ed8","#1d4ed8") + dot(17,58,10.5,"#1d4ed8","#1d4ed8") + dot(43,58,10.5,"#1d4ed8","#1d4ed8") + '</svg>';
+  return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + dot(15,19,9.2,"#1d4ed8","#1d4ed8") + dot(45,19,9.2,"#1d4ed8","#1d4ed8") + dot(30,40,9.2,"#b91c1c","#b91c1c") + dot(15,61,9.2,"#1d4ed8","#1d4ed8") + dot(45,61,9.2,"#1d4ed8","#1d4ed8") + '</svg>';
+}
+function buildHonorSvg(honorKind) {
+  if (honorKind === "zhong") {
+    return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' +
+      '<text x="30" y="57" text-anchor="middle" font-size="48" font-weight="900" fill="#b91c1c" font-family="DFKai-SB, BiauKai, 標楷體, STKaiti, KaiTi, PMingLiU, serif">中</text>' +
+    '</svg>';
+  }
+  if (honorKind === "fa") {
+    return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' +
+      '<text x="30" y="57" text-anchor="middle" font-size="48" font-weight="900" fill="#15803d" font-family="DFKai-SB, BiauKai, 標楷體, STKaiti, KaiTi, PMingLiU, serif">發</text>' +
+    '</svg>';
+  }
+  return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' +
+    '<rect x="11" y="12" width="38" height="56" rx="4" fill="#f8fafc" stroke="#1d4ed8" stroke-width="3.6"/>' +
+    '<rect x="16" y="17" width="28" height="46" rx="2" fill="none" stroke="#1d4ed8" stroke-width="1.6"/>' +
+    '<path d="M11 22 L16 22 M49 22 L44 22 M11 58 L16 58 M49 58 L44 58 M22 12 L22 17 M38 12 L38 17 M22 68 L22 63 M38 68 L38 63" stroke="#1d4ed8" stroke-width="2"/>' +
+  '</svg>';
 }
 function renderMjTileHtml(t, sizeCls, extraCls, onClickAttr, badge) {
   extraCls = extraCls || ""; onClickAttr = onClickAttr || ""; badge = badge || "";
   if (t.tileStyle === "traditional") {
-    let tradSuitCls = "trad-honor", inner = "";
-    if (t.suit === "s1") { tradSuitCls = "trad-wan"; inner = '<div class="trad-wan-box"><div class="trad-wan-num">' + escHtml(t.cnNum) + '</div><div class="trad-wan-char">萬</div></div>'; }
-    else if (t.suit === "s2") { tradSuitCls = "trad-tiao"; inner = '<div class="mj-rank" style="color:#15803d;">' + t.rank + '條</div><div class="trad-svg-wrap">' + buildTiaoSvg(t.rank) + '</div>'; }
-    else if (t.suit === "s3") { tradSuitCls = "trad-tong"; inner = '<div class="mj-rank" style="color:#1d4ed8;">' + t.rank + '筒</div><div class="trad-svg-wrap">' + buildTongSvg(t.rank) + '</div>'; }
-    else {
-      if (t.honorKind === "zhong") inner = '<div class="mj-honor-body"><div class="trad-hon-big" style="color:#b91c1c;">中</div><div class="trad-hon-sub">紅中</div></div>';
-      else if (t.honorKind === "fa") inner = '<div class="mj-honor-body"><div class="trad-hon-big" style="color:#15803d;">發</div><div class="trad-hon-sub">青發</div></div>';
-      else inner = '<div class="mj-honor-body"><div class="trad-baiban-frame"></div><div class="trad-hon-sub">白板</div></div>';
-    }
-    return '<div class="mj-tile ' + sizeCls + ' ' + tradSuitCls + ' ' + extraCls + '" ' + onClickAttr + '>' + (badge?'<span class="mj-drawn-badge">'+badge+'</span>':"") + inner + '</div>';
+    let tradSuitCls = "trad-honor", svgInner = "";
+    if (t.suit === "s1") { tradSuitCls = "trad-wan"; svgInner = buildWanSvg(t.cnNum); }
+    else if (t.suit === "s2") { tradSuitCls = "trad-tiao"; svgInner = buildTiaoSvg(t.rank); }
+    else if (t.suit === "s3") { tradSuitCls = "trad-tong"; svgInner = buildTongSvg(t.rank); }
+    else { svgInner = buildHonorSvg(t.honorKind); }
+    return '<div class="mj-tile ' + sizeCls + ' ' + tradSuitCls + ' ' + extraCls + '" ' + onClickAttr + '>' + (badge?'<span class="mj-drawn-badge">'+badge+'</span>':"") + '<div class="trad-face-svg">' + svgInner + '</div></div>';
   }
   const pipSvg = renderPic(t.emoji); let pipsHtml = ""; for (let i=0;i<t.rank;i++) pipsHtml += '<span>' + pipSvg + '</span>';
   const c = t.suit==="honor" ? '<div class="mj-honor-body"><div class="mj-honor-emo">' + pipSvg + '</div><div class="mj-honor-word">' + escHtml(t.word) + '</div></div>' : '<div class="mj-rank">' + escHtml(t.label) + '</div><div class="mj-pips pips-' + t.rank + '">' + pipsHtml + '</div>';
