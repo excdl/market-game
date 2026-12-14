@@ -1336,23 +1336,26 @@ function refreshStartScreenUI(needLiffLogin) {
     area.innerHTML = ""; updateStartBtnText(); return;
   }
 
+  const directAddUrl = "https://line.me/R/ti/p/" + encodeURIComponent(SITE_CONFIG.oaId);
   card.className = "gate-card locked";
   if (needLiffLogin && isLiffReady) {
     title.innerText = "🔒 免費解鎖 2 步驟（全功能目前上鎖）";
-    desc.innerHTML = "第 1 步先前往「<b>" + escHtml(SITE_CONFIG.oaName) + "</b>」官方網站加入好友，回來再按第 2 步登入自動檢查您的 LINE User ID 即可開玩！";
+    desc.innerHTML = "第 1 步先前往「<b>" + escHtml(SITE_CONFIG.oaName) + "</b>」官方帳號按加入好友，回來再按第 2 步登入檢查 User ID 即可開玩！";
     area.innerHTML =
-      '<a class="big-btn btn-line" href="' + SITE_CONFIG.oaAddFriendUrl + '" target="_blank" rel="noopener noreferrer" onclick="handleOaRedirectClick()">💚 第 1 步：前往「' + escHtml(SITE_CONFIG.oaName) + '」官網加入好友</a>' +
-      '<div class="gate-step-box"><span class="gate-step-lbl">👇 加完好友回到這個網頁後，點下方登入自動檢查 User ID 與好友權限（免密碼）：</span><button class="gate-code-btn" onclick="doLiffLogin()">🔑 第 2 步：我已加入・登入 LINE 驗證解鎖</button></div>';
+      '<a class="big-btn btn-line" href="' + directAddUrl + '" target="_blank" rel="noopener noreferrer" onclick="handleOaRedirectClick()">💚 第 1 步：前往官網按加入好友</a>' +
+      '<div class="gate-step-box"><span class="gate-step-lbl">👇 加完好友回到這個網頁後，點下方登入自動檢查 User ID 與好友權限（免密碼）：</span><button class="gate-code-btn" onclick="doLiffLogin()">🔑 第 2 步：我已加入・登入 LINE 解鎖</button></div>';
     startBtn.innerText = "🔑 點此登入 LINE 檢查好友並解鎖"; return;
   }
 
   if (isLiffReady) {
-    title.innerText = "🔒 已登入 LINE，但尚未成為「" + SITE_CONFIG.oaName + "」好友！";
-    desc.innerText = "系統檢查您的 LINE User ID 目前尚未加入好友（或處於封鎖）。請點下方加入後按檢查即可立即解鎖！";
+    title.innerText = "🔒 已登入 LINE，但尚未成為好友！";
+    desc.innerHTML = "系統檢查您的帳號目前尚未加入「<b>" + escHtml(SITE_CONFIG.oaName) + "</b>」（或處於封鎖）。請點下方綠色按鈕按下「加入」後，再回來按重新檢查！";
     area.innerHTML =
-      '<button class="big-btn btn-line" onclick="handleAddFriendClick()">💚 立即前往加入「' + escHtml(SITE_CONFIG.oaName) + '」好友</button>' +
-      '<div class="gate-sub-actions"><button class="gate-mini-btn" onclick="verifyLiffUserAndFriendship(true)">🔄 我已加入好友，重新檢查 User ID</button></div>';
-    startBtn.innerText = "💚 點此立即加入好友解鎖"; return;
+      '<a class="big-btn btn-line" href="' + directAddUrl + '" onclick="handleDirectAddFriendTap()">💚 前往「' + escHtml(SITE_CONFIG.oaName) + '」按加入好友</a>' +
+      '<div class="gate-sub-actions">' +
+      '<a class="gate-mini-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center;" href="' + SITE_CONFIG.oaAddFriendUrl + '" target="_blank" rel="noopener noreferrer" onclick="handleDirectAddFriendTap()">🔗 備用加好友連結</a>' +
+      '<button class="gate-mini-btn" onclick="verifyLiffUserAndFriendship(true)">🔄 我已加入，重新檢查</button></div>';
+    startBtn.innerText = "💚 點此前往官方帳號按加入好友"; return;
   }
 
   title.innerText = "⚠️ 目前無法連線 LINE LIFF 好友驗證（全功能鎖定）";
@@ -1365,25 +1368,24 @@ function refreshStartScreenUI(needLiffLogin) {
 
 function handleOaRedirectClick() {
   ensureAudioReady(); playTone("tap");
-  showToast("💚 請在開啟的 LINE 畫面按「加入好友」，接著回到本頁點「第 2 步：登入驗證」！");
+  showToast("💚 請在 LINE 畫面按「加入好友」，接著回到本頁點「第 2 步：登入解鎖」！");
+}
+function handleDirectAddFriendTap() {
+  ensureAudioReady(); playTone("tap");
+  startFriendPolling();
+  showToast("👆 請在跳出的官方帳號按「加入」，完成後點左上角返回即可解鎖！");
 }
 function handleStartClick() {
   ensureAudioReady();
   if (isFriendVerified) { startLevel(selectedLevel); return; }
-  if (isLiffReady && typeof liff !== "undefined") { if (!liff.isLoggedIn()) { doLiffLogin(); return; } handleAddFriendClick(); return; }
+  if (isLiffReady && typeof liff !== "undefined") {
+    if (!liff.isLoggedIn()) { doLiffLogin(); return; }
+    startFriendPolling();
+    window.location.href = "https://line.me/R/ti/p/" + encodeURIComponent(SITE_CONFIG.oaId);
+    return;
+  }
   enforceFriendLock("腦力闖關");
 }
-async function handleAddFriendClick() {
-  ensureAudioReady();
-  if (!isLiffReady || typeof liff === "undefined") return;
-  if (!liff.isLoggedIn()) { doLiffLogin(); return; }
-  if (await verifyLiffUserAndFriendship(true)) return;
-  try { if (typeof liff.requestFriendship === "function") { await liff.requestFriendship(); if (await verifyLiffUserAndFriendship(true)) return; } } catch(e) {}
-  startFriendPolling(); openUrlPreferLiff(SITE_CONFIG.oaAddFriendUrl);
-  showToast("👆 請在 LINE 畫面按下「加入」，回到遊戲後會自動檢查 User ID 解鎖！");
-}
-function copyOaId() { playTone("tap"); copyText(SITE_CONFIG.oaId, "✅ 已複製官方帳號 " + SITE_CONFIG.oaId + "！請貼到 LINE「加入好友 → 搜尋」按加入！"); }
-function openUrlPreferLiff(url) { if (isLiffReady && typeof liff !== "undefined" && liff.isInClient()) liff.openWindow({url:url,external:false}); else window.open(url,"_blank","noopener,noreferrer"); }
 function openShoppingSite() { playTone("tap"); openUrlPreferLiff(SITE_CONFIG.shoppingUrl || SITE_CONFIG.oaAddFriendUrl); }
 
 window.addEventListener("pageshow", function() { if (isLiffReady && !isFriendVerified) verifyLiffUserAndFriendship(true); });
