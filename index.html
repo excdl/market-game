@@ -774,7 +774,7 @@ const SITE_CONFIG = {
   mallName:"生鮮美食團購商城",
   oaAddFriendUrl:"https://lin.ee/waPMCcUr",
   shoppingUrl:"https://liff.line.me/2008573741-WGE2G7lZ",
-  liffId:"2008504718-11Hgudqg",
+  liffId:"2008504718-nmXP0WRV",
   themeMode:"auto",
   voicePackUrl:""
 };
@@ -1214,6 +1214,7 @@ function startFriendPolling() {
 async function verifyLiffUserAndFriendship(showFeedback) {
   if (!isLiffReady || typeof liff === "undefined" || !liff.isLoggedIn()) return false;
   try {
+    window.__liffFriendErr = "";
     try {
       const prof = await liff.getProfile();
       if (prof && prof.userId) liffUserProfile = { userId: prof.userId, displayName: prof.displayName || "LINE 好友" };
@@ -1228,23 +1229,31 @@ async function verifyLiffUserAndFriendship(showFeedback) {
       stopFriendPolling();
       if (showFeedback) {
         playTone("bonus");
-        const who = liffUserProfile ? liffUserProfile.displayName : "好友";
-        showToast("🎉 歡迎 " + who + "！已驗證為「" + SITE_CONFIG.oaName + "」好友，全功能已解鎖！");
+        showToast("🎉 已加好友！全部遊戲與買菜記帳已解鎖！");
       }
       return true;
     } else {
       if (showFeedback) {
         playTone("bad");
-        showToast("⚠️ 尚未偵測到加入「" + SITE_CONFIG.oaName + "」好友（或處於封鎖），請先點第 1 步加入再檢查！");
+        showToast("⚠️ 目前仍為「未加好友」狀態，請先點綠色按鈕加入再檢查！");
       }
       return false;
     }
   } catch (e) {
     isFriendVerified = false;
+    const eCode = e && e.code ? String(e.code) : "";
+    const eMsg = e && e.message ? String(e.message) : String(e || "未知錯誤");
+    window.__liffFriendErr = (eCode ? "[" + eCode + "] " : "") + eMsg;
     refreshStartScreenUI(false);
-    if (showFeedback) { playTone("bad"); showToast("⚠️ 無法檢查好友狀態，請確認 LINE Developers 後台已綁定官方帳號並勾選 profile！"); }
+    if (showFeedback) { playTone("bad"); showToast("⚠️ 檢查失敗：" + window.__liffFriendErr); }
     return false;
   }
+}
+
+function reLoginLiffForce() {
+  ensureAudioReady(); playTone("tap");
+  try { if (typeof liff !== "undefined" && liff.isLoggedIn()) liff.logout(); } catch(e) {}
+  doLiffLogin();
 }
 
 async function initFriendGate() {
@@ -1288,7 +1297,7 @@ function renderStageMap() {
   });
   const selCfg = STAGES[selectedLevel - 1] || STAGES[0];
   document.getElementById("stagePreview").innerHTML = !isFriendVerified
-    ? "🔒 <b>未加好友鎖定中：</b>請先前往官方帳號加入好友，再點登入檢查 User ID，即可解鎖全部 5 關、親子同樂、麻將與買菜記帳！"
+    ? "🔒 <b>未加好友鎖定中：</b>加入「" + escHtml(SITE_CONFIG.oaName) + "」好友並驗證後，即可解鎖全部 5 關、親子同樂、麻將與買菜記帳！"
     : "<b>" + selCfg.title + "</b><br>🎯 3 階段過關門檻：" + selCfg.phases.map(function(p,i){return "階段"+(i+1)+"："+p.targetScore+"元";}).join(" → ") + "<br>" + selCfg.desc;
 }
 function updateStartBtnText() { const btn = document.getElementById("mainStartBtn"); if (!isFriendVerified) return; btn.disabled = false; btn.innerText = "▶ 開始第 " + selectedLevel + " 關（3 階段漸進挑戰）"; }
@@ -1325,45 +1334,54 @@ function refreshStartScreenUI(needLiffLogin) {
   const card = document.getElementById("friendGateCard"), title = document.getElementById("gateTitle"), userBadge = document.getElementById("gateUserBadge"), desc = document.getElementById("gateDesc"), area = document.getElementById("gateActionArea"), startBtn = document.getElementById("mainStartBtn");
   startBtn.disabled = false;
 
-  if (liffUserProfile && liffUserProfile.userId) {
-    const shortId = liffUserProfile.userId.slice(0,5) + "..." + liffUserProfile.userId.slice(-4);
-    userBadge.innerHTML = '<div class="gate-user-pill">👤 ' + escHtml(liffUserProfile.displayName) + '（ID: ' + escHtml(shortId) + '）</div>';
-  } else userBadge.innerHTML = "";
+  // 只顯示「已加好友」或「未加好友」（完全不顯示任何 ID）
+  if (isFriendVerified) {
+    userBadge.innerHTML = '<div class="gate-user-pill">✅ 狀態：已加好友</div>';
+  } else {
+    userBadge.innerHTML = '<div class="gate-user-pill" style="border-color:#f59e0b;color:#b45309;background:#fffbeb;">❌ 狀態：未加好友</div>';
+  }
 
   if (isFriendVerified) {
-    card.className = "gate-card unlocked"; title.innerText = "✅ 已驗證加入「" + SITE_CONFIG.oaName + "」好友，全功能已解鎖！";
+    card.className = "gate-card unlocked";
+    title.innerText = "✅ 已加「" + SITE_CONFIG.oaName + "」好友，全功能已解鎖！";
     desc.innerText = "5 大漸進關卡（含放大鏡挑菜／超市比價）、繪本親子同樂、生鮮麻將與買菜記帳全部免費暢玩！";
-    area.innerHTML = ""; updateStartBtnText(); return;
+    area.innerHTML = "";
+    updateStartBtnText();
+    return;
   }
 
   const directAddUrl = "https://line.me/R/ti/p/" + encodeURIComponent(SITE_CONFIG.oaId);
   card.className = "gate-card locked";
+
   if (needLiffLogin && isLiffReady) {
-    title.innerText = "🔒 免費解鎖 2 步驟（全功能目前上鎖）";
-    desc.innerHTML = "第 1 步先前往「<b>" + escHtml(SITE_CONFIG.oaName) + "</b>」官方帳號按加入好友，回來再按第 2 步登入檢查 User ID 即可開玩！";
+    title.innerText = "🔒 免費解鎖 2 步驟（全功能鎖定中）";
+    desc.innerHTML = "第 1 步先前往「<b>" + escHtml(SITE_CONFIG.oaName) + "</b>」官方帳號按加入好友，回來再按第 2 步登入確認好友狀態即可開玩！";
     area.innerHTML =
       '<a class="big-btn btn-line" href="' + directAddUrl + '" target="_blank" rel="noopener noreferrer" onclick="handleOaRedirectClick()">💚 第 1 步：前往官網按加入好友</a>' +
-      '<div class="gate-step-box"><span class="gate-step-lbl">👇 加完好友回到這個網頁後，點下方登入自動檢查 User ID 與好友權限（免密碼）：</span><button class="gate-code-btn" onclick="doLiffLogin()">🔑 第 2 步：我已加入・登入 LINE 解鎖</button></div>';
-    startBtn.innerText = "🔑 點此登入 LINE 檢查好友並解鎖"; return;
+      '<div class="gate-step-box"><span class="gate-step-lbl">👇 加完好友回到本頁後，點下方登入確認好友狀態（免密碼）：</span><button class="gate-code-btn" onclick="doLiffLogin()">🔑 第 2 步：我已加入・登入解鎖</button></div>';
+    startBtn.innerText = "🔑 點此登入檢查好友並解鎖";
+    return;
   }
 
   if (isLiffReady) {
-    title.innerText = "🔒 已登入 LINE，但尚未成為好友！";
-    desc.innerHTML = "系統檢查您的帳號目前尚未加入「<b>" + escHtml(SITE_CONFIG.oaName) + "</b>」（或處於封鎖）。請點下方綠色按鈕按下「加入」後，再回來按重新檢查！";
+    const errTxt = window.__liffFriendErr ? ('<br><span style="color:#b91c1c;font-size:13.5px;">🔍 檢查異常：' + escHtml(window.__liffFriendErr) + '</span>') : '';
+    title.innerText = "🔒 尚未加入「" + SITE_CONFIG.oaName + "」好友！";
+    desc.innerHTML = "請先加入官方帳號好友後，再點「重新檢查好友」即可立即解鎖。" + errTxt;
     area.innerHTML =
       '<a class="big-btn btn-line" href="' + directAddUrl + '" onclick="handleDirectAddFriendTap()">💚 前往「' + escHtml(SITE_CONFIG.oaName) + '」按加入好友</a>' +
       '<div class="gate-sub-actions">' +
-      '<a class="gate-mini-btn" style="text-decoration:none;display:flex;align-items:center;justify-content:center;" href="' + SITE_CONFIG.oaAddFriendUrl + '" target="_blank" rel="noopener noreferrer" onclick="handleDirectAddFriendTap()">🔗 備用加好友連結</a>' +
-      '<button class="gate-mini-btn" onclick="verifyLiffUserAndFriendship(true)">🔄 我已加入，重新檢查</button></div>';
-    startBtn.innerText = "💚 點此前往官方帳號按加入好友"; return;
+      '<button class="gate-mini-btn" onclick="reLoginLiffForce()">🔑 重新授權登入</button>' +
+      '<button class="gate-mini-btn" onclick="verifyLiffUserAndFriendship(true)">🔄 重新檢查好友</button></div>';
+    startBtn.innerText = "💚 點此前往官方帳號按加入好友";
+    return;
   }
 
-  title.innerText = "⚠️ 目前無法連線 LINE LIFF 好友驗證（全功能鎖定）";
-  desc.innerHTML = "原因：<b>" + escHtml(liffInitError || "LIFF 連線失敗") + "</b><br>請確認您是透過設定在 LINE Developers 的 <b>GitHub Pages HTTPS 網址</b>（Endpoint URL）開啟此網頁，並已綁定官方帳號 " + escHtml(SITE_CONFIG.oaId) + "！";
+  title.innerText = "⚠️ 無法連線 LINE 好友驗證（全功能鎖定）";
+  desc.innerHTML = "原因：<b>" + escHtml(liffInitError || "LIFF 連線失敗") + "</b><br>請確認是透過 LINE Developers 設定的正式 HTTPS 網址開啟。";
   area.innerHTML =
     '<a class="big-btn btn-line" href="' + SITE_CONFIG.oaAddFriendUrl + '" target="_blank" rel="noopener noreferrer">💚 先前往「' + escHtml(SITE_CONFIG.oaName) + '」官網加入好友</a>' +
-    '<div class="gate-sub-actions"><button class="gate-mini-btn" onclick="location.reload()">🔄 重新連線檢查 LINE 驗證</button></div>';
-  startBtn.innerText = "🔒 需通過 LINE 好友驗證才能解鎖";
+    '<div class="gate-sub-actions"><button class="gate-mini-btn" onclick="location.reload()">🔄 重新檢查好友狀態</button></div>';
+  startBtn.innerText = "🔒 需通過好友驗證才能解鎖";
 }
 
 function handleOaRedirectClick() {
@@ -1373,7 +1391,7 @@ function handleOaRedirectClick() {
 function handleDirectAddFriendTap() {
   ensureAudioReady(); playTone("tap");
   startFriendPolling();
-  showToast("👆 請在跳出的官方帳號按「加入」，完成後點左上角返回即可解鎖！");
+  showToast("👆 請在跳出的官方帳號按「加入」，完成後返回即可自動解鎖！");
 }
 function handleStartClick() {
   ensureAudioReady();
@@ -2680,5 +2698,4 @@ checkLineVoiceBanner();
 </script>
 </body>
 </html>
-
 
