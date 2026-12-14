@@ -954,13 +954,7 @@ const REAL_DRAWERS = {
   "☀️": function(ec){ return wrapSvg('<circle cx="32" cy="32" r="19" fill="url(#gYel)" stroke="#d97706" stroke-width="2.3"/>'+kawaiiFace("wink",32,32,.9), ec); },
   "🌕": function(ec){ return wrapSvg('<circle cx="32" cy="32" r="24" fill="url(#gCream)" stroke="#d97706" stroke-width="2.3"/>'+kawaiiFace("happy",32,33,.92), ec); },
   "☁️": function(ec){ return wrapSvg('<path d="M14 45 C6 45,4 33,13 29 C14 19,26 15,35 20 C44 16,56 24,53 34 C60 37,57 45,48 45 Z" fill="#fff" stroke="#60a5fa" stroke-width="2.3"/>'+kawaiiFace("happy",32,34,.8), ec); },
-  ,"🧴": function(ec){ return wrapSvg(dShadow(15,58)+'<rect x="25" y="6" width="14" height="8" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><path d="M24 14 L40 14 L46 24 L46 54 C46 57,18 57,18 54 L18 24 Z" fill="url(#gYel)" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/><rect x="22" y="30" width="20" height="16" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>'+kawaiiFace("happy",32,38,.66), ec); },
-  "🧻": function(ec){ return wrapSvg(dShadow(19,56)+'<ellipse cx="32" cy="18" rx="20" ry="7" fill="#fff" stroke="#64748b" stroke-width="2"/><ellipse cx="32" cy="18" rx="6" ry="2.4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/><path d="M12 18 L12 48 C12 54,52 54,52 48 L52 18" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/><path d="M52 24 L59 38 L47 46" fill="#fff" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>'+kawaiiFace("happy",31,37,.8), ec); },
-  "🥤": function(ec){ return wrapSvg(dShadow(15,58)+'<path d="M36 16 L40 6 L48 5" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/><polygon points="18,18 46,18 42,56 22,56" fill="url(#gOrg)" stroke="#9a3412" stroke-width="2.2" stroke-linejoin="round"/><rect x="15" y="14" width="34" height="6" rx="3" fill="#fff" stroke="#9a3412" stroke-width="2"/>'+kawaiiFace("wink",32,38,.78), ec); },
-  "💧": function(ec){ return wrapSvg(dShadow(15,57)+'<path d="M32 6 C46 24,52 33,52 42 C52 53,43 58,32 58 C21 58,12 53,12 42 C12 33,18 24,32 6 Z" fill="url(#gFish)" stroke="#0369a1" stroke-width="2.2"/><ellipse cx="22" cy="34" rx="3.2" ry="6" transform="rotate(18 22 34)" fill="#fff" opacity=".6"/>'+kawaiiFace("happy",32,42,.82), ec); },
-  "❄️": function(ec){ return wrapSvg(dShadow(18,57)+'<rect x="11" y="10" width="42" height="46" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.3"/><line x1="11" y1="28" x2="53" y2="28" stroke="#0284c7" stroke-width="2"/><line x1="18" y1="18" x2="18" y2="24" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/><line x1="18" y1="35" x2="18" y2="45" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>'+kawaiiFace("happy",34,42,.74), ec); },
-  "🔪": function(ec){ return wrapSvg(dShadow(22,56)+'<rect x="7" y="22" width="50" height="32" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2.2"/><circle cx="14" cy="29" r="2.5" fill="#fff" stroke="#b45309" stroke-width="1.5"/><path d="M22 14 L50 14 L46 28 C36 28,24 23,22 14 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2" stroke-linejoin="round"/><rect x="11" y="13" width="12" height="5" rx="2" fill="#78350f"/>', ec); },
-  "💵": function(ec){ return wrapSvg(dShadow(22,52)+'<rect x="6" y="16" width="52" height="32" rx="5" fill="#fca5a5" stroke="#991b1b" stroke-width="2.3"/><rect x="11" y="21" width="42" height="22" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><circle cx="32" cy="32" r="8" fill="#ef4444"/><text x="32" y="36" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">$</text>', ec); }
+  
 
 
 };
@@ -1837,63 +1831,70 @@ const INSPECT_BANK = [
 ];
 
 const FRESH_TRIVIA_BANK = [
-  {id:"t1",q:"「東石鮮蚵（蚵仔）」買回家還沒煮之前，正確保存方式是？",opts:["連同原袋冰水冷藏，下鍋前再輕抓洗","立刻用自來水沖洗並泡進清水中冷藏","直接放室溫通風處"],ans:0,exp:"蚵仔泡自來水會吸淡破肚！原袋低溫保存，下鍋前用少許鹽或太白粉輕洗最好吃！"},
-  {id:"t2",q:"看到家裡的「馬鈴薯」長出綠芽且表皮變綠，媽媽應該怎麼處理最安全？",opts:["整顆丟掉不要吃（龍葵鹼會中毒）","把芽挖掉繼續切絲炒來吃","多煮久一點高溫殺菌就好"],ans:0,exp:"馬鈴薯發芽變綠會產生「龍葵鹼」毒素，高溫煮沸也破壞不了，整顆丟棄最安心！"},
-  {id:"t3",q:"買回來的「香蕉」想放久一點不要馬上長黑斑，怎麼放最好？",opts:["蒂頭包保鮮膜、吊掛或放陰涼通風處","直接塞進冰箱冷凍庫","整串泡在水盆裡"],ans:0,exp:"包住蒂頭減緩乙烯釋放，吊掛通風能避免壓傷，保鮮更久！"},
-  {id:"t4",q:"挑選「鳳梨」時，用手指輕彈外皮聽到什麼聲音代表多汁不空心？",opts:["像彈肌肉般清脆扎實的「咚咚聲」","像打鼓般空洞悶悶的聲音","完全沒有聲音且表皮滲水"],ans:0,exp:"輕彈鳳梨呈現扎實肉聲代表果肉飽滿多汁，不會過熟發酵！"},
-  {id:"t5",q:"葉菜類（如菠菜、空心菜）買回家想要保鮮更久，放進冰箱前最好？",opts:["先用廚房紙巾包裹吸收多餘水氣再裝袋直立放","整把泡在臉盆水裡直接塞進冷藏","洗得濕答答直接丟進冷凍"],ans:0,exp:"菜葉表面有積水容易爛葉，用紙巾微吸濕並直立存放能多保鮮好幾天！"},
-  {id:"t6",q:"挑選「蘋果」時，看哪一個部位的顏色最容易判斷有沒有成熟香甜？",opts:["看果臍（底部凹處）帶點微黃紅潤、表皮略粗糙","挑整顆青綠完全沒轉色的","挑果皮皺巴巴軟掉的"],ans:0,exp:"果臍轉黃紅潤代表日照成熟度足，甜度高又脆口！"},
-  {id:"t7",q:"市場買「活蝦」想現煮最Q彈，下鍋水滾後煮多久最剛好？",opts:["蝦身捲曲變紅、水微滾約 1.5～2 分鐘就起鍋","小火慢慢燉煮 20 分鐘才入味","冷水下鍋煮到水乾為止"],ans:0,exp:"蝦肉久煮會縮水變柴，水滾下鍋變紅捲曲就熟透，鮮甜又彈牙！"},
-  {id:"t8",q:"冷凍肉品想要安全退冰、不滋生細菌且鎖住肉汁，哪個方法最正確？",opts:["料理前一天移到「冷藏室」慢速退冰","直接放在室溫流理台吹電風扇退冰一整個下午","泡進滾燙熱水裡快速解凍"],ans:0,exp:"室溫退冰落在細菌快速繁殖的危險溫度帶（7～60°C），放冷藏低溫退冰最安全多汁！"},
-  {id:"t9",q:"買「乾香菇」時，傘面怎麼看品質比較好？",opts:["傘面厚實裂紋自然、內褶呈淡金黃色、香氣濃郁","傘面薄軟發潮、內褶發黑長白斑","聞起來有刺鼻化學漂白味"],ans:0,exp:"優質乾香菇乾燥度足、傘肉厚、內褶呈潔淨淡黃色，泡發後香氣迷人！"},
-  {id:"t10",q:"切菜時如果想避免「生肉與即食水果」交叉污染，正確做法是？",opts:["生食與熟食（水果）分開使用不同砧板與刀具","用同一塊砧板拿衛生紙擦一下就切水果","先切生肉再切蘋果最後一起吃"],ans:0,exp:"生熟食砧板分開使用並徹底清洗晾乾，最能守護全家人腸胃健康！"},
-  {id:"t11",q:"煮魚湯想讓湯頭變成濃郁奶白色又鮮甜，秘訣是？",opts:["先把魚表面煎到微金黃，再沖入「滾熱開水」大火滾煮","冷水直接把生魚丟進去最小火慢慢煮","一開始就倒一大匙醋跟糖"],ans:0,exp:"魚肉煎香後沖入滾水，蛋白質與油脂乳化就會瞬間變成香濃奶白湯頭！"},
-  {id:"t12",q:"挑選「胡蘿蔔（紅蘿蔔）」時，表面跟重量怎麼看比較嫩？",opts:["表皮光滑細緻、顏色橘紅均勻、拿起來沉實","外皮長滿很多長鬚根、表面龜裂黑斑","頭部已經冒出長長的綠葉"],ans:0,exp:"鬚根太多或冒芽代表養分被消耗、吃起來纖維容易偏粗！"}
+  {id:"t1",pics:["🦪","❄️"],q:"「東石鮮蚵（蚵仔）」買回家還沒煮之前，正確保存方式是？",opts:[{e:"❄️",t:"連同原袋冰水冷藏，下鍋前再輕抓洗"},{e:"💧",t:"立刻用自來水沖洗並泡進清水中冷藏"},{e:"☀️",t:"直接放室溫通風處"}],ans:0,exp:"蚵仔泡自來水會吸淡破肚！原袋低溫保存，下鍋前用少許鹽或太白粉輕洗最好吃！"},
+  {id:"t2",pics:["🥔","🤢"],q:"看到家裡的「馬鈴薯」長出綠芽且表皮變綠，媽媽應該怎麼處理最安全？",opts:[{e:"🗑️",t:"整顆丟掉不要吃（龍葵鹼會中毒）"},{e:"🔪",t:"把芽挖掉繼續切絲炒來吃"},{e:"🍲",t:"多煮久一點高溫殺菌就好"}],ans:0,exp:"馬鈴薯發芽變綠會產生「龍葵鹼」毒素，高溫煮沸也破壞不了，整顆丟棄最安心！"},
+  {id:"t3",pics:["🍌","🌬️"],q:"買回來的「香蕉」想放久一點不要馬上長黑斑，怎麼放最好？",opts:[{e:"🍌",t:"蒂頭包保鮮膜、吊掛或放陰涼通風處"},{e:"❄️",t:"直接塞進冰箱冷凍庫"},{e:"💧",t:"整串泡在水盆裡"}],ans:0,exp:"包住蒂頭減緩乙烯釋放，吊掛通風能避免壓傷，保鮮更久！"},
+  {id:"t4",pics:["🍍","🎵"],q:"挑選「鳳梨」時，用手指輕彈外皮聽到什麼聲音代表多汁不空心？",opts:[{e:"🍍",t:"像彈肌肉般清脆扎實的「咚咚聲」"},{e:"🥫",t:"像打鼓般空洞悶悶的聲音"},{e:"💧",t:"完全沒有聲音且表皮滲水"}],ans:0,exp:"輕彈鳳梨呈現扎實肉聲代表果肉飽滿多汁，不會過熟發酵！"},
+  {id:"t5",pics:["🥬","❄️"],q:"葉菜類（如菠菜、空心菜）買回家想要保鮮更久，放進冰箱前最好？",opts:[{e:"🧻",t:"先用紙巾包裹吸收多餘水氣再裝袋直立放"},{e:"💧",t:"整把泡在臉盆水裡直接塞進冷藏"},{e:"🧊",t:"洗得濕答答直接丟進冷凍"}],ans:0,exp:"菜葉表面有積水容易爛葉，用紙巾微吸濕並直立存放能多保鮮好幾天！"},
+  {id:"t6",pics:["🍎","☀️"],q:"挑選「蘋果」時，看哪一個部位的顏色最容易判斷有沒有成熟香甜？",opts:[{e:"🍎",t:"看果臍（底部凹處）帶點微黃紅潤、表皮略粗糙"},{e:"🍏",t:"挑整顆青綠完全沒轉色的"},{e:"🥀",t:"挑果皮皺巴巴軟掉的"}],ans:0,exp:"果臍轉黃紅潤代表日照成熟度足，甜度高又脆口！"},
+  {id:"t7",pics:["🦐","🍲"],q:"市場買「活蝦」想現煮最Q彈，下鍋水滾後煮多久最剛好？",opts:[{e:"🦐",t:"蝦身捲曲變紅、水微滾約 1.5～2 分鐘就起鍋"},{e:"⏰",t:"小火慢慢燉煮 20 分鐘才入味"},{e:"🧊",t:"冷水下鍋煮到水乾為止"}],ans:0,exp:"蝦肉久煮會縮水變柴，水滾下鍋變紅捲曲就熟透，鮮甜又彈牙！"},
+  {id:"t8",pics:["🥩","❄️"],q:"冷凍肉品想要安全退冰、不滋生細菌且鎖住肉汁，哪個方法最正確？",opts:[{e:"❄️",t:"料理前一天移到「冷藏室」慢速退冰"},{e:"☀️",t:"直接放在室溫流理台吹電風扇退冰一整個下午"},{e:"💧",t:"泡進滾燙熱水裡快速解凍"}],ans:0,exp:"室溫退冰落在細菌快速繁殖的危險溫度帶（7～60°C），放冷藏低溫退冰最安全多汁！"},
+  {id:"t9",pics:["🍄","🌟"],q:"買「乾香菇」時，傘面怎麼看品質比較好？",opts:[{e:"🍄",t:"傘面厚實裂紋自然、內褶呈淡金黃色、香氣濃郁"},{e:"🤢",t:"傘面薄軟發潮、內褶發黑長白斑"},{e:"💨",t:"聞起來有刺鼻化學漂白味"}],ans:0,exp:"優質乾香菇乾燥度足、傘肉厚、內褶呈潔淨淡黃色，泡發後香氣迷人！"},
+  {id:"t10",pics:["🥩","🔪","🍉"],q:"切菜時如果想避免「生肉與即食水果」交叉污染，正確做法是？",opts:[{e:"🔪",t:"生食與熟食（水果）分開使用不同砧板與刀具"},{e:"🧻",t:"用同一塊砧板拿衛生紙擦一下就切水果"},{e:"🍉",t:"先切生肉再切蘋果最後一起吃"}],ans:0,exp:"生熟食砧板分開使用並徹底清洗晾乾，最能守護全家人腸胃健康！"},
+  {id:"t11",pics:["🐟","🍲"],q:"煮魚湯想讓湯頭變成濃郁奶白色又鮮甜，秘訣是？",opts:[{e:"🐟",t:"先把魚表面煎到微金黃，再沖入「滾熱開水」大火滾煮"},{e:"💧",t:"冷水直接把生魚丟進去最小火慢慢煮"},{e:"🍋",t:"一開始就倒一大匙醋跟糖"}],ans:0,exp:"魚肉煎香後沖入滾水，蛋白質與油脂乳化就會瞬間變成香濃奶白湯頭！"},
+  {id:"t12",pics:["🥕","🌱"],q:"挑選「胡蘿蔔（紅蘿蔔）」時，表面跟重量怎麼看比較嫩？",opts:[{e:"🥕",t:"表皮光滑細緻、顏色橘紅均勻、拿起來沉實"},{e:"🥀",t:"外皮長滿很多長鬚根、表面龜裂黑斑"},{e:"🌱",t:"頭部已經冒出長長的綠葉"}],ans:0,exp:"鬚根太多或冒芽代表養分被消耗、吃起來纖維容易偏粗！"}
 ];
 
-// ★ 重寫「超市直覺整數心算比價王」（告別難算小數，每題都好算又實用！）
 const DISCOUNT_BANK = [
-  {id:"d1",title:"🏷️ 鮮奶促銷比價！同樣 1 公升裝，哪個平均每瓶最便宜？",hint:"A 方案買 2 送 1 ＝ 拿 3 瓶付 180 元，180 ÷ 3 ＝ 每瓶多少元？",cards:[{tag:"A 方案",text:"原價 90 元／瓶\n限時「買 2 送 1」"},{tag:"B 方案",text:"單瓶直接特價\n「每瓶 65 元」"}],ans:0,exp:"A 方案買 3 瓶付 180 元，平均每瓶只要 <b>60 元</b>，比 B 方案省 5 元！"},
-  {id:"d2",title:"🏷️ 豬肉櫃比價！同等級梅花肉，哪盒「每 100 克」比較便宜？",hint:"A 200克＝兩份100克（100÷2）；B 500克＝五份100克（200÷5）！",cards:[{tag:"A 盒裝",text:"200 公克\n售價 100 元"},{tag:"B 家庭包",text:"500 公克\n售價 200 元"}],ans:1,exp:"A 每 100g 要 50 元；B 每 100g 只要 <b>40 元</b>，大包家庭號更省！"},
-  {id:"d3",title:"🏷️ 食用油比價！都想買夠 1000 ml，怎麼買最省錢？",hint:"小瓶 500ml 買 2 瓶剛好 1000ml，比看看 2 瓶多少錢！",cards:[{tag:"A 小瓶裝",text:"500 ml／瓶\n特價 150 元"},{tag:"B 家庭大瓶",text:"1000 ml／瓶\n特價 260 元"}],ans:1,exp:"A 買兩瓶 1000ml 要 150 × 2 ＝ 300 元；B 大瓶只要 <b>260 元</b>，現省 40 元！"},
-  {id:"d4",title:"🏷️ 搶購新鮮大白蝦想買 2 盒，選哪個組合總價最低？",hint:"A 優惠：200 ＋ 半價 100 ＝ 300 元！",cards:[{tag:"A 優惠",text:"每盒 200 元\n「第 2 盒半價」"},{tag:"B 優惠",text:"兩盒組合特價\n「一共 340 元」"}],ans:0,exp:"A 優惠：200 ＋ 100 ＝ <b>300 元</b>，比 B 的 340 元現省 40 元！"},
-  {id:"d5",title:"🏷️ 買愛文芒果送禮，哪一箱「平均每斤」最划算？",hint:"整數除斤數：160÷2、350÷5、600÷10！",cards:[{tag:"A 禮盒",text:"2 斤裝\n特價 160 元"},{tag:"B 分享箱",text:"5 斤裝\n特價 350 元"},{tag:"C 量販箱",text:"10 斤裝\n特價 600 元"}],ans:2,exp:"A 每斤 80 元；B 每斤 70 元；C 每斤只要 <b>60 元</b>最划算！"},
-  {id:"d6",title:"🏷️ 要買 3 把有機青江菜，兩攤哪攤總價比較省？",hint:"B 攤 1 把 30 元，買 3 把是 30 × 3 ＝ ？",cards:[{tag:"A 阿姨攤",text:"單把 35 元\n「3 把特價 100 元」"},{tag:"B 叔叔攤",text:"限時單把特價\n「1 把 30 元」"}],ans:1,exp:"B 攤買 3 把只要 30 × 3 ＝ <b>90 元</b>，比 3 把 100 元還省 10 元喔！"},
-  {id:"d7",title:"🏷️ 結帳剛好滿 500 元，挑哪張優惠券折最多？",hint:"500 元打 8 折 ＝ 付 400 元（省 100 元）！",cards:[{tag:"A 折扣券",text:"全單直接打\n「8 折」"},{tag:"B 現金券",text:"滿 500 元\n「現折 60 元」"},{tag:"C 現金券",text:"滿 300 元\n「現折 50 元」"}],ans:0,exp:"500 × 0.8 ＝ 只要付 400 元（省了 <b>100 元</b>），比折 60 元省更多！"},
-  {id:"d8",title:"🏷️ 冷凍手工水餃比價！哪一包「平均每顆」最便宜？",hint:"整數算一顆幾元：100÷20、200÷50、60÷10！",cards:[{tag:"A 經典包",text:"20 顆裝\n100 元"},{tag:"B 經濟包",text:"50 顆裝\n200 元"},{tag:"C 小包裝",text:"10 顆裝\n60 元"}],ans:1,exp:"A 每顆 5 元；B 200 ÷ 50 ＝ <b>每顆 4 元</b>；C 每顆 6 元，選 B 最省！"},
-  {id:"d9",title:"🏷️ 洗選土雞蛋三種盒裝，哪一盒「平均每顆蛋」最划算？",hint:"算看看 1 顆蛋幾元（90÷10、96÷12、60÷6）！",cards:[{tag:"A 10 顆裝",text:"特價\n90 元"},{tag:"B 12 顆裝",text:"特價\n96 元"},{tag:"C 6 顆裝",text:"特價\n60 元"}],ans:1,exp:"A 每顆 9 元；C 每顆 10 元；B 96 ÷ 12 ＝ 每顆只要 <b>8 元</b>！"},
-  {id:"d10",title:"🏷️ 生鮮團購 1 份 100 元，剛好要買 4 份，哪個方案最省？",hint:"買 3 送 1 ＝ 拿 4 份只付 3 份的錢（300元）！",cards:[{tag:"A 團購價",text:"買 3 送 1\n(1份 100 元)"},{tag:"B 超商價",text:"4 份全打\n「8 折」"}],ans:0,exp:"A 方案買 3 送 1 只需付 <b>300 元</b>；B 方案 400 × 0.8 ＝ 320 元，A 省 20 元！"},
-  {id:"d11",title:"🏷️ 超市衛生紙補貨！哪一袋「平均每包」比較便宜？",hint:"100 ÷ 10 ＝ 每包幾元？ 96 ÷ 8 ＝ 每包幾元？",cards:[{tag:"A 10 包入",text:"整袋特價\n100 元"},{tag:"B 8 包入",text:"整袋特價\n96 元"}],ans:0,exp:"A 每包只要 <b>10 元</b>；B 96 ÷ 8 ＝ 每包 12 元，選 A 更划算！"},
-  {id:"d12",title:"🏷️ 買 100% 鮮果汁想喝 600 ml，怎麼買最划算？",hint:"300ml 小瓶買 2 瓶剛好 600ml，比看看要幾元！",cards:[{tag:"A 小瓶裝",text:"300 ml\n每瓶 30 元"},{tag:"B 大瓶裝",text:"600 ml\n每瓶 50 元"}],ans:1,exp:"買 2 瓶小瓶要 60 元；直接買 B 大瓶 600ml 只要 <b>50 元</b>，現省 10 元！"}
-];
-
-const PAIRING2_BANK = [
-  {id:"p2_1",q:"🧺 煮「鮮美蛤蜊／鮮魚湯」想去腥又提鮮，請選出必備的「2 樣神配角」！",customOpts:[{e:"🧅",n:"青蔥／洋蔥",ok:true},{e:"🧄",n:"嫩薑／蒜片",ok:true},{e:"🍓",n:"大湖草莓",ok:false},{e:"🍰",n:"草莓蛋糕",ok:false}],exp:"蔥薑蒜能有效去除海鮮土腥味、提升鮮甜，跟草莓蛋糕可不搭喔！"},
-  {id:"p2_2",q:"🧺 要做給小朋友吃的「經典營養家常菜」，請挑出「番茄炒蛋」的 2 樣主角！",customOpts:[{e:"🍅",n:"牛番茄",ok:true},{e:"🥚",n:"土雞蛋",ok:true},{e:"🦀",n:"大螃蟹",ok:false},{e:"🍉",n:"大西瓜",ok:false}],exp:"牛番茄的茄紅素搭上滑嫩土雞蛋，酸甜下飯又超營養！"},
-  {id:"p2_3",q:"🧺 這 2 樣水果放在同一個袋子裡會釋放「催熟氣體(乙烯)」，容易讓彼此快速變黑爛掉！請找出它們：",customOpts:[{e:"🍎",n:"富士蘋果",ok:true},{e:"🍌",n:"黃香蕉",ok:true},{e:"🥕",n:"紅蘿蔔",ok:false},{e:"🥚",n:"土雞蛋",ok:false}],exp:"蘋果與香蕉都是高乙烯釋放水果，想要久放最好分開袋子存放喔！"},
-  {id:"p2_4",q:"🧺 哪「2 樣食材」買回家後【絕對不能直接泡進水裡冰】，否則會變爛失去鮮甜？",customOpts:[{e:"🦪",n:"東石鮮蚵",ok:true},{e:"🍄",n:"新鮮香菇",ok:true},{e:"🥬",n:"翠綠青菜先擦乾",ok:false},{e:"🐟",n:"包緊保冷冷凍魚",ok:false}],exp:"鮮蚵泡自來水會脹破、新鮮香菇碰水容易發黑軟爛，料理前再輕微清潔即可！"},
-  {id:"p2_5",q:"🧺 料理時為了家人食安，哪「2 種食材」必須在【不同的砧板】分開切？",customOpts:[{e:"🥩",n:"生梅花豬肉",ok:true},{e:"🍉",n:"現切生食西瓜",ok:true},{e:"🥦",n:"都要下鍋炒青花菜",ok:false},{e:"🥕",n:"都要燉湯紅蘿蔔",ok:false}],exp:"生肉帶有生菌，與直接入口的現切水果共用砧板容易交叉感染！"},
-  {id:"p2_6",q:"🧺 想要補充「優質植物＋動物雙重鈣質與蛋白質」，請選出適合一起燉湯或蒸煮的 2 樣：",customOpts:[{e:"🐟",n:"現撈鮮魚",ok:true},{e:"🧈",n:"板豆腐",ok:true},{e:"🧃",n:"過期飲料",ok:false},{e:"🥀",n:"枯黃菜葉",ok:false}],exp:"鮮魚搭豆腐就是經典高鈣鮮湯！維生素D還能幫助鈣質吸收喔！"}
+  {id:"d1",title:"🏷️ 鮮奶促銷比價！同樣 1 公升裝，哪個平均每瓶最便宜？",hint:"A 方案買 2 送 1 ＝ 拿 3 瓶付 180 元，180 ÷ 3 ＝ 每瓶多少元？",cards:[{tag:"A 方案",pics:["🥛","🥛","🎁"],text:"原價 90 元／瓶\n限時「買 2 送 1」"},{tag:"B 方案",pics:["🥛"],text:"單瓶直接特價\n「每瓶 65 元」"}],ans:0,exp:"A 方案買 3 瓶付 180 元，平均每瓶只要 <b>60 元</b>，比 B 方案省 5 元！"},
+  {id:"d2",title:"🏷️ 豬肉櫃比價！同等級梅花肉，哪盒「每 100 克」比較便宜？",hint:"A 200克＝兩份100克（100÷2）；B 500克＝五份100克（200÷5）！",cards:[{tag:"A 盒裝",pics:["🥩"],text:"200 公克\n售價 100 元"},{tag:"B 家庭包",pics:["🥩","🥩"],text:"500 公克\n售價 200 元"}],ans:1,exp:"A 每 100g 要 50 元；B 每 100g 只要 <b>40 元</b>，大包家庭號更省！"},
+  {id:"d3",title:"🏷️ 食用油比價！都想買夠 1000 ml，怎麼買最省錢？",hint:"小瓶 500ml 買 2 瓶剛好 1000ml，比看看 2 瓶多少錢！",cards:[{tag:"A 小瓶裝",pics:["🧴","🧴"],text:"500 ml／瓶\n特價 150 元"},{tag:"B 家庭大瓶",pics:["🧴"],text:"1000 ml／大瓶\n特價 260 元"}],ans:1,exp:"A 買兩瓶 1000ml 要 150 × 2 ＝ 300 元；B 大瓶只要 <b>260 元</b>，現省 40 元！"},
+  {id:"d4",title:"🏷️ 搶購新鮮大白蝦想買 2 盒，選哪個組合總價最低？",hint:"A 優惠：200 ＋ 半價 100 ＝ 300 元！",cards:[{tag:"A 優惠",pics:["🦐","🎟️"],text:"每盒 200 元\n「第 2 盒半價」"},{tag:"B 優惠",pics:["🦐","🦐"],text:"兩盒組合特價\n「一共 340 元」"}],ans:0,exp:"A 優惠：200 ＋ 100 ＝ <b>300 元</b>，比 B 的 340 元現省 40 元！"},
+  {id:"d5",title:"🏷️ 買愛文芒果送禮，哪一箱「平均每斤」最划算？",hint:"整數除斤數：160÷2、350÷5、600÷10！",cards:[{tag:"A 禮盒",pics:["🥭"],text:"2 斤裝｜特價 160 元"},{tag:"B 分享箱",pics:["🥭","🥭"],text:"5 斤裝｜特價 350 元"},{tag:"C 量販箱",pics:["🥭","🥭","🥭"],text:"10 斤裝｜特價 600 元"}],ans:2,exp:"A 每斤 80 元；B 每斤 70 元；C 每斤只要 <b>60 元</b>最划算！"},
+  {id:"d6",title:"🏷️ 要買 3 把有機青江菜，兩攤哪攤總價比較省？",hint:"B 攤 1 把 30 元，買 3 把是 30 × 3 ＝ ？",cards:[{tag:"A 阿姨攤",pics:["🥬","🥬","🥬"],text:"單把 35 元\n「3 把特價 100 元」"},{tag:"B 叔叔攤",pics:["🥬","🪙"],text:"限時單把特價\n「1 把 30 元」"}],ans:1,exp:"B 攤買 3 把只要 30 × 3 ＝ <b>90 元</b>，比 3 把 100 元還省 10 元喔！"},
+  {id:"d7",title:"🏷️ 結帳剛好滿 500 元，挑哪張優惠券折最多？",hint:"500 元打 8 折 ＝ 付 400 元（省 100 元）！",cards:[{tag:"A 折扣券",pics:["🎟️"],text:"全單直接打「8 折」"},{tag:"B 現金券",pics:["💵"],text:"滿 500 元「現折 60 元」"},{tag:"C 紅包券",pics:["🧧"],text:"滿 300 元「現折 50 元」"}],ans:0,exp:"500 × 0.8 ＝ 只要付 400 元（省了 <b>100 元</b>），比折 60 元省更多！"},
+  {id:"d8",title:"🏷️ 冷凍手工水餃比價！哪一包「平均每顆」最便宜？",hint:"整數算一顆幾元：100÷20、200÷50、60÷10！",cards:[{tag:"A 經典包",pics:["🥟","🥟"],text:"20 顆裝｜100 元"},{tag:"B 經濟包",pics:["🥟","🥟","🥟"],text:"50 顆裝｜200 元"},{tag:"C 小包裝",pics:["🥟"],text:"10 顆裝｜60 元"}],ans:1,exp:"A 每顆 5 元；B 200 ÷ 50 ＝ <b>每顆 4 元</b>；C 每顆 6 元，選 B 最省！"},
+  {id:"d9",title:"🏷️ 洗選土雞蛋三種盒裝，哪一盒「平均每顆蛋」最划算？",hint:"算看看 1 顆蛋幾元（90÷10、96÷12、60÷6）！",cards:[{tag:"A 10 顆裝",pics:["🥚","🥚"],text:"特價 90 元"},{tag:"B 12 顆裝",pics:["🥚","🥚","🥚"],text:"特價 96 元"},{tag:"C 6 顆裝",pics:["🥚"],text:"特價 60 元"}],ans:1,exp:"A 每顆 9 元；C 每顆 10 元；B 96 ÷ 12 ＝ 每顆只要 <b>8 元</b>！"},
+  {id:"d10",title:"🏷️ 生鮮團購 1 份 100 元，剛好要買 4 份，哪個方案最省？",hint:"買 3 送 1 ＝ 拿 4 份只付 3 份的錢（300元）！",cards:[{tag:"A 團購價",pics:["🦐","🥩","🎁"],text:"買 3 送 1\n(1份 100 元)"},{tag:"B 超商價",pics:["🏷️","💵"],text:"4 份全打\n「8 折」"}],ans:0,exp:"A 方案買 3 送 1 只需付 <b>300 元</b>；B 方案 400 × 0.8 ＝ 320 元，A 省 20 元！"},
+  {id:"d11",title:"🏷️ 超市衛生紙補貨！哪一袋「平均每包」比較便宜？",hint:"100 ÷ 10 ＝ 每包幾元？ 96 ÷ 8 ＝ 每包幾元？",cards:[{tag:"A 10 包入",pics:["🧻","🧻"],text:"整袋特價\n100 元"},{tag:"B 8 包入",pics:["🧻"],text:"整袋特價\n96 元"}],ans:0,exp:"A 每包只要 <b>10 元</b>；B 96 ÷ 8 ＝ 每包 12 元，選 A 更划算！"},
+  {id:"d12",title:"🏷️ 買 100% 鮮果汁想喝 600 ml，怎麼買最划算？",hint:"300ml 小瓶買 2 瓶剛好 600ml，比看看要幾元！",cards:[{tag:"A 小瓶裝",pics:["🥤","🥤"],text:"300 ml\n每瓶 30 元"},{tag:"B 大瓶裝",pics:["🥤"],text:"600 ml 大瓶\n特價 50 元"}],ans:1,exp:"買 2 瓶小瓶要 60 元；直接買 B 大瓶 600ml 只要 <b>50 元</b>，現省 10 元！"}
 ];
 
 const TF_BANK = [
-  {id:"tf1",q:"⭕❌ 買回家的「洗選雞蛋」應該先全部用水沖洗擦乾，再放進冰箱冷藏才乾淨？",ans:false,exp:"錯 ❌！蛋殼表面有天然保護膜（角質層），先用水洗會破壞保護膜讓細菌更容易跑進蛋裡！煮前再洗就好。"},
-  {id:"tf2",q:"⭕❌ 吃不完的熟食熱菜，不用等到完全變冰冷，只要不燙手（約 60°C 以下）就可以加蓋放進冰箱？",ans:true,exp:"對 ⭕！食物若長時間放在室溫 20～50°C 等放涼，反而會讓細菌倍數滋生！微溫就可以分裝放進冷藏囉。"},
-  {id:"tf3",q:"⭕❌ 蔬菜一定要先「切碎」再用水洗，這樣才洗得掉縫隙裡的農藥？",ans:false,exp:"錯 ❌！先切再洗會讓水溶性維生素流失，而且切口更容易把表面髒汙吸收進去！應先整株流動清水沖洗再切。"},
-  {id:"tf4",q:"⭕❌ 冷凍庫塞到 9 成滿反而更省電，冷空氣越擠越冰？",ans:false,exp:"錯 ❌！冰箱塞太滿會阻擋冷風循環，壓縮機反而得拼命運轉更耗電，建議維持 7 分滿最省電又保鮮！"},
-  {id:"tf5",q:"⭕❌ 挑「大蒜（蒜頭）」要選瓣粒飽滿、外皮乾燥完整、沒有發軟或長黑斑的？",ans:true,exp:"對 ⭕！飽滿乾燥的蒜頭蒜香濃郁又耐放，發軟發霉的千萬別買！"},
-  {id:"tf6",q:"⭕❌ 買回家的「生鮮豬肉」一餐煮不完，最好先依每餐份量分裝扁平再放冷凍，之後退冰最快又衛生？",ans:true,exp:"對 ⭕！分裝扁平不只省空間、急速冷凍保鮮快，要煮時只需拿一包，不用整塊反覆解凍！"}
+  {id:"tf1",pics:["🥚","💧"],q:"⭕❌ 買回家的「洗選雞蛋」應該先全部用水沖洗擦乾，再放進冰箱冷藏才乾淨？",ans:false,exp:"錯 ❌！蛋殼表面有天然保護膜（角質層），先用水洗會破壞保護膜讓細菌更容易跑進蛋裡！煮前再洗就好。"},
+  {id:"tf2",pics:["🍲","❄️"],q:"⭕❌ 吃不完的熟食熱菜，不用等到完全變冰冷，只要不燙手（約 60°C 以下）就可以加蓋放進冰箱？",ans:true,exp:"對 ⭕！食物若長時間放在室溫 20～50°C 等放涼，反而會讓細菌倍數滋生！微溫就可以分裝放進冷藏囉。"},
+  {id:"tf3",pics:["🥬","🔪","💧"],q:"⭕❌ 蔬菜一定要先「切碎」再用水洗，這樣才洗得掉縫隙裡的農藥？",ans:false,exp:"錯 ❌！先切再洗會讓水溶性維生素流失，而且切口更容易把表面髒汙吸收進去！應先整株流動清水沖洗再切。"},
+  {id:"tf4",pics:["❄️","🍲","🥩"],q:"⭕❌ 冷凍庫塞到 9 成滿反而更省電，冷空氣越擠越冰？",ans:false,exp:"錯 ❌！冰箱塞太滿會阻擋冷風循環，壓縮機反而得拼命運轉更耗電，建議維持 7 分滿最省電又保鮮！"},
+  {id:"tf5",pics:["🧄","🌟"],q:"⭕❌ 挑「大蒜（蒜頭）」要選瓣粒飽滿、外皮乾燥完整、沒有發軟或長黑斑的？",ans:true,exp:"對 ⭕！飽滿乾燥的蒜頭蒜香濃郁又耐放，發軟發霉的千萬別買！"},
+  {id:"tf6",pics:["🥩","❄️"],q:"⭕❌ 買回家的「生鮮豬肉」一餐煮不完，最好先依每餐份量分裝扁平再放冷凍，之後退冰最快又衛生？",ans:true,exp:"對 ⭕！分裝扁平不只省空間、急速冷凍保鮮快，要煮時只需拿一包，不用整塊反覆解凍！"}
 ];
 
 function makeFourNumericOpts(ans, step) { const s=new Set([ans]), deltas=[-step*2,-step,step,step*2,-step*3,step*3].sort(function(){return Math.random()-0.5;}); for(let i=0;i<deltas.length;i++){ if(s.size>=4) break; if(ans+deltas[i]>0) s.add(ans+deltas[i]); } return Array.from(s).sort(function(a,b){return a-b;}); }
+function mChip(e, lbl) { return '<div class="puzzle-math-chip"><span class="pmc-e">' + renderPic(e) + '</span><span>' + escHtml(lbl) + '</span></div>'; }
 function generateMentalMathChallenge() {
   const kind = pickOne(["change","jin_half","jin_15","combo_sum","buy2get1","discount_calc"]);
-  if (kind==="change") { const p1=pickOne([25,35,45]),p2=pickOne([20,30]),p3=pickOne([20,30,40]),total=p1+p2+p3,paid=total<=100?100:200,ans=paid-total; return {q:"買高麗菜 <b>"+p1+" 元</b>、豆腐 <b>"+p2+" 元</b>、紅蘿蔔 <b>"+p3+" 元</b>，拿 <b>"+paid+" 元</b> 給老闆，要找回多少元？",opts:makeFourNumericOpts(ans,5),ans:ans,exp:"總共花了 "+p1+"+"+p2+"+"+p3+" ＝ <b>"+total+" 元</b>，"+paid+" － "+total+" ＝ 找回 <b>"+ans+" 元</b>！"}; }
-  if (kind==="jin_half") { const jp=pickOne([120,140,160,180,200]),veg=pickOne([20,30,40]),ans=jp/2+veg; return {q:"梅花豬肉一斤 <b>"+jp+" 元</b>，媽媽買了「<b>半斤</b>」，再加一把 <b>"+veg+" 元</b> 的青蔥，一共要付多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"半斤是 "+jp+" ÷ 2 ＝ "+(jp/2)+" 元，再加上 "+veg+" 元青蔥 ＝ <b>"+ans+" 元</b>！"}; }
-  if (kind==="jin_15") { const jp=pickOne([120,140,160,200]),ans=jp+jp/2; return {q:"現撈鮮蝦一斤 <b>"+jp+" 元</b>，買「<b>一斤半（1.5斤）</b>」一共要多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"1 斤 "+jp+" 元 ＋ 半斤 "+(jp/2)+" 元 ＝ <b>"+ans+" 元</b>！"}; }
-  if (kind==="buy2get1") { const unit=pickOne([25,30,40,50]), ans=unit*2; return {q:"富士蘋果 1 顆 <b>"+unit+" 元</b>，老闆限時「<b>買 2 送 1</b>」！帶 3 顆回家只要付多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"買 2 送 1 只要付 2 顆的錢："+unit+" × 2 ＝ <b>"+ans+" 元</b>！"}; }
-  if (kind==="discount_calc") { const orig=pickOne([200,300,400,500]),off=pickOne([8,9]); const mult=off===8?0.8:0.9, ans=Math.round(orig*mult); return {q:"今天團購海鮮原本共 <b>"+orig+" 元</b>，結帳老闆打「<b>"+off+" 折</b>」，只要付多少元？",opts:makeFourNumericOpts(ans,20),ans:ans,exp:orig+" × "+mult+" ＝ 只要付 <b>"+ans+" 元</b>！"}; }
-  const u=pickOne([20,25,30]),q=pickOne([2,3]),ex=pickOne([40,50,60]),ans=u*q+ex; return {q:"甜玉米 1 條 <b>"+u+" 元</b> 買了 <b>"+q+" 條</b>，加上 1 盒 <b>"+ex+" 元</b>的雞蛋，一共是多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:u+" × "+q+" ＝ "+(u*q)+" 元，再加上 "+ex+" 元 ＝ <b>"+ans+" 元</b>！"};
+  if (kind==="change") {
+    const p1=pickOne([25,35,45]),p2=pickOne([20,30]),p3=pickOne([20,30,40]),total=p1+p2+p3,paid=total<=100?100:200,ans=paid-total;
+    return {q:"幫忙老闆算算看，付錢後應該找回多少元？",board:mChip("🥬","$"+p1)+'<span class="puzzle-math-op">＋</span>'+mChip("🧈","$"+p2)+'<span class="puzzle-math-op">＋</span>'+mChip("🥕","$"+p3)+'<span class="puzzle-math-op">｜</span>'+mChip("💵","付 $"+paid),opts:makeFourNumericOpts(ans,5),ans:ans,exp:"總共花了 "+p1+"+"+p2+"+"+p3+" ＝ <b>"+total+" 元</b>，"+paid+" － "+total+" ＝ 找回 <b>"+ans+" 元</b>！"};
+  }
+  if (kind==="jin_half") {
+    const jp=pickOne([120,140,160,180,200]),veg=pickOne([20,30,40]),ans=jp/2+veg;
+    return {q:"梅花豬肉一斤 <b>"+jp+" 元</b>，買「<b>半斤</b>」再加一把青菜，一共多少元？",board:mChip("🥩","1斤 $"+jp)+'<span class="puzzle-math-op">➔</span>'+mChip("🥩","買半斤")+'<span class="puzzle-math-op">＋</span>'+mChip("🥬","青菜 $"+veg),opts:makeFourNumericOpts(ans,10),ans:ans,exp:"半斤是 "+jp+" ÷ 2 ＝ "+(jp/2)+" 元，再加上 "+veg+" 元青菜 ＝ <b>"+ans+" 元</b>！"};
+  }
+  if (kind==="jin_15") {
+    const jp=pickOne([120,140,160,200]),ans=jp+jp/2;
+    return {q:"現撈鮮蝦一斤 <b>"+jp+" 元</b>，買「<b>一斤半（1.5斤）</b>」一共要多少元？",board:mChip("🦐","1斤 $"+jp)+'<span class="puzzle-math-op">＋</span>'+mChip("🦐","半斤"),opts:makeFourNumericOpts(ans,10),ans:ans,exp:"1 斤 "+jp+" 元 ＋ 半斤 "+(jp/2)+" 元 ＝ <b>"+ans+" 元</b>！"};
+  }
+  if (kind==="buy2get1") {
+    const unit=pickOne([25,30,40,50]), ans=unit*2;
+    return {q:"富士蘋果 1 顆 <b>"+unit+" 元</b>，限時「<b>買 2 送 1</b>」！帶 3 顆回家只要付多少元？",board:mChip("🍎","$"+unit)+'<span class="puzzle-math-op">＋</span>'+mChip("🍎","$"+unit)+'<span class="puzzle-math-op">＋</span>'+mChip("🎁","免費送 1 顆"),opts:makeFourNumericOpts(ans,10),ans:ans,exp:"買 2 送 1 只要付 2 顆的錢："+unit+" × 2 ＝ <b>"+ans+" 元</b>！"};
+  }
+  if (kind==="discount_calc") {
+    const orig=pickOne([200,300,400,500]),off=pickOne([8,9]); const mult=off===8?0.8:0.9, ans=Math.round(orig*mult);
+    return {q:"今天團購海鮮原本共 <b>"+orig+" 元</b>，結帳老闆打「<b>"+off+" 折</b>」，只要付多少元？",board:mChip("🦐","共 $"+orig)+'<span class="puzzle-math-op">×</span>'+mChip("🎟️","打 "+off+" 折"),opts:makeFourNumericOpts(ans,20),ans:ans,exp:orig+" × "+mult+" ＝ 只要付 <b>"+ans+" 元</b>！"};
+  }
+  const u=pickOne([20,25,30]),q=pickOne([2,3]),ex=pickOne([40,50,60]),ans=u*q+ex;
+  return {q:"甜玉米 1 條 <b>"+u+" 元</b> 買了 <b>"+q+" 條</b>，加上 1 盒雞蛋，一共是多少元？",board:mChip("🌽","$"+u+" × "+q+"條")+'<span class="puzzle-math-op">＋</span>'+mChip("🥚","雞蛋 $"+ex),opts:makeFourNumericOpts(ans,10),ans:ans,exp:u+" × "+q+" ＝ "+(u*q)+" 元，再加上 "+ex+" 元 ＝ <b>"+ans+" 元</b>！"};
 }
 
 function pickUnseenFrom(bank) {
@@ -1925,6 +1926,7 @@ function enterIntermissionChallenge() {
   nextBtn.innerText = activePhaseIdx < 3 ? "👉 進入第 "+activeCfg.level+" 關・第 "+(activePhaseIdx+1)+" 階段" : "🏆 查看第 "+activeCfg.level+" 關總結算";
   const headline = document.getElementById("puzzleHeadline"), body = document.getElementById("puzzleBody"); body.innerHTML = "";
   const btnLabel = activePhaseIdx < 3 ? "👉 挑戰第 "+(activePhaseIdx+1)+" 階段" : "🏆 看第 "+activeCfg.level+" 關過關成績";
+  const renderArtRow = function(pics) { return !pics||!pics.length ? "" : '<div class="puzzle-hero-art">' + pics.map(function(p){ return '<span class="pha-pic kawaii-idle">' + renderPic(p) + '</span>'; }).join('<span class="pha-op">＋</span>') + '</div>'; };
 
   if (modeByPhase === "inspect") {
     const item = pickUnseenFrom(INSPECT_BANK);
@@ -1945,10 +1947,7 @@ function enterIntermissionChallenge() {
       if (mathLocked) return;
       const it = shuffled[idx], picEl = document.getElementById("inPic"+idx), cl = document.getElementById("inClue"+idx), cardRow = grid.children[idx];
       if (cardRow) cardRow.classList.add("touched");
-      if (picEl) {
-        picEl.classList.remove("anim-fresh", "anim-rotten"); void picEl.offsetWidth;
-        picEl.classList.add(it.ok ? "anim-fresh" : "anim-rotten");
-      }
+      if (picEl) { picEl.classList.remove("anim-fresh", "anim-rotten"); void picEl.offsetWidth; picEl.classList.add(it.ok ? "anim-fresh" : "anim-rotten"); }
       playTone(it.ok ? "target" : "bad");
       spawnFloatBurst(boxEl, it.ok ? "✨ Q彈鮮嫩!" : "🤢 軟爛有味!", !it.ok);
       if (cl) { cl.classList.add("revealed"); cl.innerText = it.clue; }
@@ -2001,7 +2000,9 @@ function enterIntermissionChallenge() {
   } else if (modeByPhase === "tf") {
     const item = pickUnseenFrom(TF_BANK);
     headline.innerHTML = item.q;
-    body.innerHTML = '<div class="tf-box">👇 這是正確觀念還是生活迷思？</div><div class="discount-cards"><div class="discount-card" id="tfTrue" onclick="window.__pickTf(true)"><div><div class="dc-tag">⭕ 正確</div><div class="dc-main">是對的好觀念！</div></div><div class="dc-pick">👆 選這個</div></div><div class="discount-card" id="tfFalse" onclick="window.__pickTf(false)"><div><div class="dc-tag">❌ NG 迷思</div><div class="dc-main">是錯誤做法！</div></div><div class="dc-pick">👆 選這個</div></div></div>';
+    body.innerHTML = renderArtRow(item.pics) +
+      '<div class="discount-cards"><div class="discount-card" id="tfTrue" onclick="window.__pickTf(true)"><div class="dc-pics"><span class="dcp-e">' + renderPic("🌟") + '</span></div><div><div class="dc-tag">⭕ 正確</div><div class="dc-main">是對的好觀念！</div></div><div class="dc-pick">👆 選這個</div></div>' +
+      '<div class="discount-card" id="tfFalse" onclick="window.__pickTf(false)"><div class="dc-pics"><span class="dcp-e">' + renderPic("🤢") + '</span></div><div><div class="dc-tag">❌ NG 迷思</div><div class="dc-main">是錯誤做法！</div></div><div class="dc-pick">👆 選這個</div></div></div>';
     window.__pickTf = function(val) {
       if (mathLocked) return; mathLocked = true; lockUi(400);
       const tC = document.getElementById("tfTrue"), fC = document.getElementById("tfFalse");
@@ -2015,12 +2016,13 @@ function enterIntermissionChallenge() {
     };
   } else if (modeByPhase === "trivia") {
     const item = pickUnseenFrom(FRESH_TRIVIA_BANK);
-    const taggedOpts = item.opts.map(function(txt, idx) { return {txt:txt, ok:idx===item.ans}; }).sort(function(){return Math.random()-0.5;});
-    headline.innerHTML = item.q; body.innerHTML = '<div class="quiz-opt-list" id="triviaList"></div>';
+    const taggedOpts = item.opts.map(function(o, idx) { return {e:o.e, t:o.t, ok:idx===item.ans}; }).sort(function(){return Math.random()-0.5;});
+    headline.innerHTML = item.q;
+    body.innerHTML = renderArtRow(item.pics) + '<div class="quiz-opt-list" id="triviaList"></div>';
     const listEl = document.getElementById("triviaList");
     taggedOpts.forEach(function(o, i) {
       const btn = document.createElement("button"); btn.className = "quiz-opt-btn"; btn.dataset.ok = o.ok?"1":"0";
-      btn.innerHTML = '<span>' + ["①","②","③"][i] + '</span><span>' + escHtml(o.txt) + '</span>';
+      btn.innerHTML = '<span class="quiz-opt-pic">' + renderPic(o.e) + '</span><span>' + escHtml(o.t) + '</span>';
       btn.onclick = function() {
         if (mathLocked) return; mathLocked = true; lockUi(400);
         if (o.ok) { btn.classList.add("correct"); intermissionBonusTotal+=50; levelTotalScore+=50; playTone("bonus"); showCenteredPromoPopup({badgeText:"🐟 挑菜常識滿分！+50 元",detailHtml:"💡 "+escHtml(item.exp),btnText:btnLabel,onConfirm:proceedAfterIntermission}); }
@@ -2034,7 +2036,10 @@ function enterIntermissionChallenge() {
     let h = '<button class="price-helper-btn" onclick="window.__togglePriceHint()">🧮 需要幫忙算嗎？點我開啟「心算小秘訣」</button><div id="priceHintBox" class="price-helper-box">💡 ' + escHtml(item.hint) + '</div><div class="discount-cards' + colsCls + '">';
     item.cards.forEach(function(c, i) {
       const lbl = ["選 A 划算","選 B 划算","選 C 划算"][i];
-      h += '<div class="discount-card" id="dcCard'+i+'" onclick="window.__pickDiscount('+i+')"><div><div class="dc-tag">' + escHtml(c.tag) + '</div><div class="dc-main">' + escHtml(c.text).replace(/\n/g,"<br>") + '</div></div><div class="dc-pick">👆 ' + lbl + '</div></div>';
+      const picsHtml = '<div class="dc-pics">' + (c.pics||["🏷️"]).map(function(p){ return '<span class="dcp-e">' + renderPic(p) + '</span>'; }).join("") + '</div>';
+      h += '<div class="discount-card" id="dcCard'+i+'" onclick="window.__pickDiscount('+i+')">' +
+        '<div>' + picsHtml + '<div class="dc-tag">' + escHtml(c.tag) + '</div><div class="dc-main">' + escHtml(c.text).replace(/\n/g,"<br>") + '</div></div>' +
+        '<div class="dc-pick">👆 ' + lbl + '</div></div>';
     });
     body.innerHTML = h + '</div>';
     window.__togglePriceHint = function() { playTone("tap"); const bx=document.getElementById("priceHintBox"); if(bx) bx.style.display = bx.style.display==="block" ? "none" : "block"; };
@@ -2051,7 +2056,7 @@ function enterIntermissionChallenge() {
     };
   } else {
     const m = generateMentalMathChallenge(); headline.innerHTML = m.q;
-    body.innerHTML = '<div class="tf-box">💡 不拿計算機，輕鬆心算算看這筆買菜帳！</div><div class="math-grid" id="mGrid"></div>';
+    body.innerHTML = '<div class="puzzle-math-board">' + m.board + '</div><div class="math-grid" id="mGrid"></div>';
     const grid = document.getElementById("mGrid");
     m.opts.forEach(function(val) {
       const btn = document.createElement("button"); btn.className = "math-opt-btn"; btn.dataset.val = String(val); btn.innerText = val + " 元";
@@ -2916,4 +2921,3 @@ checkLineVoiceBanner();
 </script>
 </body>
 </html>
-
