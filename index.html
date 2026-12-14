@@ -1424,6 +1424,7 @@ function switchMode(mode) {
 }
 function showToast(msg) { const el = document.getElementById("toast"); el.innerText = msg; el.style.display = "block"; clearTimeout(window.__toastTimer); window.__toastTimer = setTimeout(function() { el.style.display = "none"; }, 3200); }
 function clearAllGameTimers() {
+  clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false;
   stopBgBeat(); clearInterval(memoTimer); clearInterval(countdownTimer); clearInterval(gameLoopTimer); clearInterval(arcadeTickTimer);
   cancelAnimationFrame(arcadeAnimFrame); clearInterval(kidsCatchTimer); cancelAnimationFrame(kidsCatchAnim);
   clearTimeout(peekTimer); clearTimeout(earlyClearTimer); clearTimeout(mjTimer); clearTimeout(mjCallTimer);
@@ -2092,122 +2093,20 @@ function renderKidsStarsUI() { const st = getKidsStarsData(); document.getElemen
 function initKidsZone() { if (!enforceFriendLock("親子同樂")) return; renderKidsStarsUI(); selectKidsMode(kidsMode); }
 function selectKidsMode(m) {
   if (!enforceFriendLock("親子同樂")) return;
+  clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false;
   clearInterval(kidsCatchTimer); cancelAnimationFrame(kidsCatchAnim); if (kidsKeyHandler) { window.removeEventListener("keydown", kidsKeyHandler); kidsKeyHandler = null; }
   stopAllZhSpeech(); kidsMode = m; lockUi(250);
   ["Story","Quiz","Count","Color","Catch","Flip"].forEach(function(k) { document.getElementById("kidsTab"+k).classList.toggle("active", m === k.toLowerCase()); });
-  if (m === "story") { activeStoryStep = 0; storySolved = false; storySceneTaps = 0; storyHeroDone = false; storyDecoDone = false; } renderKidsStage();
+  if (m === "story") { activeStoryStep = 0; storySolved = false; storySceneTaps = 0; storyHeroDone = false; storyDecoDone = false; }
+  renderKidsStage();
+  if (m === "story") {
+    const stories = getKidsStoriesList();
+    const curSc = (stories[activeStoryIdx] || stories[0]).scenes[0];
+    if (curSc) speakKidsText(curSc.text);
+  }
 }
 function speakKidsText(txt) { speakCleanZh(txt, { mode: "story" }); }
-function stopKidsSpeech() { stopAllZhSpeech(); }
-
-function storyBgSvg(sky) {
-  if (sky === "story-sky-sea") {
-    return '<svg class="story-scene-bg" viewBox="0 0 400 220" preserveAspectRatio="none"><defs><linearGradient id="sSeaSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient><linearGradient id="sSeaWat" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><rect width="400" height="140" fill="url(#sSeaSky)"/><ellipse cx="85" cy="40" rx="34" ry="13" fill="#fff" opacity=".85"/><ellipse cx="305" cy="52" rx="40" ry="14" fill="#fff" opacity=".8"/><path d="M0 120 Q80 105 170 122 L0 128 Z" fill="#86efac" opacity=".75"/><rect x="28" y="84" width="14" height="36" fill="#fff" stroke="#ef4444" stroke-width="2"/><polygon points="24,84 46,84 35,70" fill="#ef4444"/><rect y="120" width="400" height="100" fill="url(#sSeaWat)"/><path d="M0 138 Q40 130 80 138 T160 138 T240 138 T320 138 T400 138" fill="none" stroke="#bae6fd" stroke-width="3" opacity=".7"/><path d="M0 165 Q50 157 100 165 T200 165 T300 165 T400 165" fill="none" stroke="#7dd3fc" stroke-width="3" opacity=".55"/><path d="M0 194 Q180 182 400 198 L400 220 L0 220 Z" fill="#fde68a"/></svg>';
-  }
-  if (sky === "story-sky-warm") {
-    return '<svg class="story-scene-bg" viewBox="0 0 400 220" preserveAspectRatio="none"><defs><linearGradient id="sWarmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fdba74"/></linearGradient></defs><rect width="400" height="220" fill="url(#sWarmSky)"/><path d="M0 148 Q120 122 250 146 Q330 130 400 145 L400 220 L0 220 Z" fill="#fb923c" opacity=".45"/><rect x="18" y="54" width="106" height="96" rx="4" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><polygon points="10,56 132,56 122,30 20,30" fill="#ef4444"/><rect x="34" y="30" width="18" height="26" fill="#fff"/><rect x="70" y="30" width="18" height="26" fill="#fff"/><rect x="104" y="30" width="18" height="26" fill="#fff"/><path d="M0 24 Q100 54 200 26 Q300 54 400 24" fill="none" stroke="#92400e" stroke-width="2"/><circle cx="70" cy="40" r="5" fill="#fde047"/><circle cx="150" cy="37" r="5" fill="#f43f5e"/><circle cx="250" cy="39" r="5" fill="#fde047"/><circle cx="330" cy="37" r="5" fill="#22c55e"/><rect y="150" width="400" height="70" fill="#fcd34d"/><path d="M0 176 L400 176" stroke="#f59e0b" stroke-width="2" stroke-dasharray="14 10"/></svg>';
-  }
-  if (sky === "story-sky-night") {
-    return '<svg class="story-scene-bg" viewBox="0 0 400 220" preserveAspectRatio="none"><defs><linearGradient id="sNightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#3730a3"/></linearGradient></defs><rect width="400" height="220" fill="url(#sNightSky)"/><g fill="#fef08a"><circle cx="48" cy="32" r="2.2"/><circle cx="112" cy="54" r="1.8"/><circle cx="176" cy="24" r="2.5"/><circle cx="238" cy="46" r="2"/><circle cx="348" cy="34" r="2.3"/><circle cx="292" cy="70" r="1.6"/></g><circle cx="330" cy="52" r="28" fill="#fef08a" opacity=".2"/><path d="M0 158 Q100 132 220 156 Q310 138 400 156 L400 220 L0 220 Z" fill="#312e81"/><rect x="28" y="114" width="64" height="52" fill="#4338ca"/><polygon points="20,116 60,86 100,116" fill="#6366f1"/><rect x="48" y="132" width="18" height="18" rx="2" fill="#fde047"/><rect y="164" width="400" height="56" fill="#1e293b"/></svg>';
-  }
-  return '<svg class="story-scene-bg" viewBox="0 0 400 220" preserveAspectRatio="none"><defs><linearGradient id="sDaySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#e0f2fe"/></linearGradient></defs><rect width="400" height="150" fill="url(#sDaySky)"/><ellipse cx="95" cy="42" rx="34" ry="13" fill="#fff" opacity=".9"/><ellipse cx="290" cy="48" rx="38" ry="14" fill="#fff" opacity=".85"/><path d="M0 146 Q110 108 230 142 Q325 114 400 140 L400 220 L0 220 Z" fill="#86efac"/><path d="M0 162 Q170 140 400 164 L400 220 L0 220 Z" fill="#4ade80"/><rect x="20" y="76" width="84" height="78" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><polygon points="14,78 110,78 102,56 22,56" fill="#f97316"/><rect x="34" y="56" width="14" height="22" fill="#fff"/><rect x="64" y="56" width="14" height="22" fill="#fff"/><g stroke="#fff" stroke-width="3"><line x1="125" y1="146" x2="125" y2="168"/><line x1="150" y1="146" x2="150" y2="168"/><line x1="175" y1="146" x2="175" y2="168"/><line x1="115" y1="154" x2="188" y2="154"/></g><circle cx="340" cy="182" r="4" fill="#fde047"/><circle cx="364" cy="190" r="4" fill="#fb7185"/></svg>';
-}
-
-function getKidsStoriesList() {
-  const mk = function(title, chip, scs) { return { title:title, chip:chip, scenes:scs.map(function(s) { return { sky:s[0], deco:s[1], deco2:s[2], hero:s[3], prop:s[4], spark:s[5], text:s[6], tapGoal:s[7]||0, midAction:s[8]||null, quiz:s[9]||null }; }) }; };
-  const fest = {
-    xmas: mk("🎄 聖誕烤雞平安夜","🎄 聖誕故事",[["story-sky-night","❄️","⭐","🎅","🎄","👆 點一點雪花和聖誕老人打招呼！","下雪的平安夜，聖誕老公公推著雪橇來到菜市場，準備大餐食材！"],["story-sky-warm","🕯","🔔","🎅","🍗","👇 連點 3 下把烤雞端上大餐盤！","聖誕老公公烤好香噴噴的火雞啦！快點 3 下烤雞端上桌～",3,"太香了！烤火雞香噴噴擺好囉！"],["story-sky-warm","🍓","✨","🎅","🎂","👇 點一下蛋糕裝飾紅草莓！","現在要做聖誕蛋糕了，點一下蛋糕加上甜美大湖草莓吧！",1,"草莓擺上去，蛋糕變超漂亮！"],["story-sky-warm","🎁","🌟","🎅","🍓","👇 幫聖誕老公公挑點心！","請寶貝幫聖誕老公公點選「紅通通、酸甜香的草莓」擺上蛋糕！",0,null,{opts:[{e:"🍓",n:"大湖草莓",ok:true},{e:"🌶",n:"朝天椒",ok:false},{e:"🧄",n:"生蒜頭",ok:false}],winText:"太棒了！聖誕草莓蛋糕完成，獲得 2 顆星星！"}]]),
-    cny: mk("🧧 除夕圍爐金元寶","🧧 新年故事",[["story-sky-warm","🏮","✨","🐯","🧧","👆 點紅包和小老虎說新年快樂！","過年到囉！小老虎樂樂跟阿嬤一起去熱鬧的年貨大街辦年貨！"],["story-sky-warm","🍊","🏮","🐯","🥟","👇 連點 3 下把金元寶水餃下鍋！","阿嬤說水餃就像金元寶，快點 3 下把水餃放進熱湯裡煮！",3,"咕嚕咕嚕！3 顆金元寶下鍋囉！"],["story-sky-warm","🧧","✨","🐯","🍲","👇 點一下火鍋攪拌熱湯！","桌上有熱呼呼的火鍋，點一下火鍋讓全家暖呼呼！",1,"哇～圍爐火鍋冒出好香的熱氣！"],["story-sky-warm","🎆","🧧","🐯","🍊","👇 幫阿嬤選好彩頭水果！","哪一個水果圓圓橘橘的，代表過年「大吉大利」呢？",0,null,{opts:[{e:"🍊",n:"大吉柑橘",ok:true},{e:"🍋",n:"酸檸檬",ok:false},{e:"🧅",n:"紫洋蔥",ok:false}],winText:"恭喜答對！大吉大利過好年，獲得 2 顆星星！"}]]),
-    lantern: mk("🏮 花燈與圓圓湯圓","🏮 元宵故事",[["story-sky-night","🌕","🏮","🐇","🏮","👆 點月亮和小兔一起賞燈！","圓圓的大月亮升起來了！小兔妹妹提著亮晶晶的花燈去逛元宵燈會。"],["story-sky-night","✨","🏮","🐇","🌟","👇 連點 3 下把星星花燈點亮！","花燈還沒亮起來呢，快點 3 下星星花燈讓它越照越亮！",3,"哇～花燈閃閃發亮照亮元宵夜！"],["story-sky-warm","🏮","✨","🐇","🥣","👇 點一下湯碗吹涼甜湯圓！","老闆煮好熱呼呼、圓滾滾的桂花湯圓，點一下湯碗呼呼吹涼！",1,"呼～好甜好Q的桂花湯圓！"],["story-sky-night","🌕","✨","🐇","🍡","👇 選出元宵節必吃點心！","寶貝猜猜看，哪一串是代表「全家團圓」的甜甜湯圓呢？",0,null,{opts:[{e:"🍡",n:"圓圓湯圓",ok:true},{e:"🥦",n:"青花菜",ok:false},{e:"🦴",n:"挑剩魚骨",ok:false}],winText:"答對啦！吃了湯圓全家團圓，獲得 2 顆星星！"}]]),
-    mother: mk("💐 獻給媽媽的甜蜜點心","💐 母親節故事",[["story-sky-day","☀️","✨","👧","💐","👆 點太陽和小美一起出發！","母親節早上，小美悄悄帶著零用錢，想給最愛的媽媽一個驚喜！"],["story-sky-warm","🌸","🎀","👧","🌺","👇 連點 3 下幫康乃馨綁蝴蝶結！","小美挑了一束香香的康乃馨，快點 3 下花束把它包裝起來！",3,"康乃馨花束包得好漂亮喔！"],["story-sky-warm","💐","💖","👧","🎁","👇 點一下禮物盒放進愛心卡片！","除了漂亮的花，點一下禮物盒寫一張「媽媽我愛你」卡片！",1,"卡片放好囉，媽媽一定超感動！"],["story-sky-warm","💖","✨","👧","🍰","👇 幫小美把禮物送給媽媽！","請點選「香甜的草莓蛋糕」，祝媽媽母親節快樂！",0,null,{opts:[{e:"🍰",n:"草莓蛋糕",ok:true},{e:"🌶",n:"辣辣椒",ok:false},{e:"🥀",n:"枯黃菜葉",ok:false}],winText:"媽媽笑得好開心！寶貝真孝順，獲得 2 顆星星！"}]]),
-    dragonboat: mk("🐉 小青龍的端午立蛋","🐉 端午故事",[["story-sky-day","☀️","🌿","🐲","🛶","👆 點太陽和小青龍一起划龍舟！","端午節太陽公公好熱情！小青龍划完龍舟，肚子咕嚕咕嚕叫了起來。"],["story-sky-warm","🌿","✨","🐲","🫔","👇 連點 3 下剝開肉粽的竹葉！","龍媽媽拿出香噴噴的干貝肉粽，快點 3 下剝開竹葉吃一口！",3,"哇！肉粽裡面還有大干貝跟蛋黃呢！"],["story-sky-day","☀️","🌿","🐲","⏰","👇 點一下鬧鐘看看現在幾點！","聽說端午節中午十二點把雞蛋立起來，一整年都會有好運喔！",1,"叮咚～中午十二點到了！準備立蛋！"],["story-sky-day","⏰","☀️","🐲","🥚","👇 中午 12 點一起挑戰立蛋！","快幫小青龍點選哪一個東西要「立起來」求好運？",0,null,{opts:[{e:"🥚",n:"生雞蛋",ok:true},{e:"🍌",n:"彎香蕉",ok:false},{e:"🐟",n:"游游魚",ok:false}],winText:"哇！雞蛋真的立起來了！獲得 2 顆星星！"}]]),
-    moon: mk("🌕 玉兔哥哥中秋賞月","🌕 中秋故事",[["story-sky-night","🌕","⭐","🐇","🏮","👆 點月亮和玉兔一起賞月！","中秋節晚上微風涼涼的，玉兔哥哥和家人坐在院子裡準備賞月烤肉！"],["story-sky-warm","🔥","🌕","🐇","🌽","👇 連點 3 下幫甜玉米刷烤肉醬！","烤架上的玉米好香喔！快點 3 下玉米刷滿香甜烤肉醬！",3,"滋滋作響～黃金烤玉米完成囉！"],["story-sky-night","🌕","🍊","🐇","🍵","👇 點一下熱茶幫大家倒烏龍茶！","吃完烤肉配柚子再喝口茶最解膩，點一下茶杯倒好茶！",1,"暖呼呼的高山茶好清香！"],["story-sky-night","🌕","✨","🐇","🥮","👇 選出圓圓的黃金月餅！","看著大圓月亮，快幫玉兔哥哥點選桌上香甜的「金黃蛋黃酥月餅」！",0,null,{opts:[{e:"🥮",n:"金黃蛋黃酥",ok:true},{e:"🧊",n:"冰塊",ok:false},{e:"🐛",n:"小蟲子",ok:false}],winText:"月餅好好吃！中秋快樂，獲得 2 顆星星！"}]])
-  };
-  const base = [
-    mk("🐰 小兔波比買紅蘿蔔","🐰 蔬菜故事",[["story-sky-day","☀️","☁️","🐰","🧺","👆 點太陽和小兔波比打招呼！","今天天氣真好！小兔波比提著小竹籃，蹦蹦跳跳要去菜市場幫媽媽買菜。"],["story-sky-day","✨","🌱","🐰","🥬","👇 連點 3 下幫高麗菜洗香香！","波比挑到翠綠高麗菜，快點 3 下用清水沖洗乾淨放進籃子！",3,"洗得亮晶晶！高麗菜放進籃子囉！"],["story-sky-day","🌼","🐝","🐰","🥕","👇 點一下菜籃看看還缺什麼！","媽媽還交代要買「長在土裡、橘色尖尖的蔬菜」回來熬排骨湯。點籃子檢查！",1,"記起來了！還差橘色的好菜！"],["story-sky-warm","✨","🥕","🐰","🍲","👇 幫波比挑出正確的蔬菜！","寶貝快幫小兔波比點一下！哪一個是橘色又脆甜、保護眼睛的蔬菜呢？",0,null,{opts:[{e:"🥕",n:"紅蘿蔔",ok:true},{e:"🍌",n:"香蕉",ok:false},{e:"🐟",n:"魚",ok:false}],winText:"答對了！波比開心抱著紅蘿蔔回家煮好湯，獲得 2 顆星星！"}]]),
-    mk("🐧 小企鵝圓圓找鮮魚","🐧 海洋故事",[["story-sky-sea","⛵","☁️","🐧","🌊","👆 點帆船和小企鵝一起出發！","小企鵝圓圓最愛吃海裡的魚了！今天他牽著爸爸的手，來到海港魚市場。"],["story-sky-sea","💧","🐟","🐧","🦐","👇 連點 3 下數數有幾隻白蝦！","蝦攤上的白蝦活蹦亂跳，快點 3 下仔細看看蝦頭有沒有亮晶晶！",3,"好青喔！蝦頭緊緊的又透亮！"],["story-sky-sea","🌊","⛵","🐧","🐟","👇 點一下鮮魚摸摸看有沒有彈力！","爸爸教圓圓：新鮮的魚眼要清澈透亮、按下去會彈回來！點魚試試看！",1,"哇～魚肉好Q彈喔！"],["story-sky-sea","💧","⭐","🐧","🧺","👇 幫圓圓挑出最青的鮮魚！","魚攤上有三樣東西，請幫小企鵝點選「眼睛亮晶晶的新鮮魚」放進籃子！",0,null,{opts:[{e:"🐟",n:"現撈鮮魚",ok:true},{e:"🦴",n:"挑剩魚骨",ok:false},{e:"🤢",n:"壞掉魚",ok:false}],winText:"圓圓好聰明！挑到最新鮮的魚，獲得 2 顆星星！"}]]),
-    mk("🐻 小熊貝貝水果野餐","🐻 算數故事",[["story-sky-day","🎈","☀️","🐻","🧺","👆 點氣球和小熊貝貝一起跳！","週末到了！小熊貝貝準備去草地上野餐，他想買甜甜的水果分給好朋友。"],["story-sky-warm","🍎","☀️","🐻","🍎","👇 連點 3 下把蘋果擦得亮晶晶！","貝貝挑了 2 顆又紅又大的蘋果，快點 3 下幫蘋果擦乾淨！",3,"哇！蘋果變得又紅又亮！"],["story-sky-warm","🍎","🍌","🐻","🍓","👇 點一下草莓一起放進野餐籃！","籃子裡已經有 2 顆紅蘋果，再點一下草莓加上 1 份水果！",1,"香甜水果野餐籃準備完成！"],["story-sky-day","🎈","✨","🐻","🎉","👇 考考寶貝一共買了幾份？","2 顆蘋果 ＋ 1 串香蕉，貝貝的籃子裡總共有幾份水果呢？",0,null,{opts:[{e:"3️⃣",n:"一共 3 份",ok:true},{e:"1️⃣",n:"只有 1 份",ok:false},{e:"5️⃣",n:"一共 5 份",ok:false}],winText:"拍拍手！2 加 1 等於 3，貝貝野餐大成功！獲得 2 顆星星！"}]]),
-    mk("🦊 小狐狸阿福學找零","🦊 算錢故事",[["story-sky-day","☀️","☁️","🦊","🪙","👆 點閃亮金幣跟阿福去買菜！","小狐狸阿福今天第一次自己拿著 50 元硬幣去菜市場幫爸爸買豆腐！"],["story-sky-warm","🪙","✨","🦊","🧈","👇 連點 3 下小心捧起嫩豆腐！","豆腐好嫩容易碎，輕輕點 3 下把豆腐安全放進提袋！",3,"太溫柔了！豆腐完好無缺只要 20 元！"],["story-sky-day","🦊","🪙","🧺","☀️","👇 點一下零錢包拿出 50 元付錢！","阿福拿出閃亮亮的 50 元硬幣交給老闆，買這塊 20 元的豆腐。",1,"叮噹！老闆收到 50 元囉！"],["story-sky-warm","🪙","✨","🦊","🌟","👇 幫阿福算算老闆要找回多少？","50 元買 20 元的豆腐，老闆應該找回多少元給阿福呢？",0,null,{opts:[{e:"🪙",n:"找回 30 元",ok:true},{e:"🪙",n:"找回 10 元",ok:false},{e:"🪙",n:"找回 50 元",ok:false}],winText:"太神準了！50 減 20 等於 30 元，阿福變小數學家囉！"}]]),
-    mk("🐥 小雞奇奇的早餐任務","🐥 早餐故事",[["story-sky-day","🌅","🐔","🐥","🥛","👆 點朝陽和小雞奇奇說早安！","小雞奇奇想要做一份營養滿分的健康早餐，讓全家人元氣滿滿！"],["story-sky-warm","🌽","☀️","🐥","🌽","👇 連點 3 下剝開玉米的外葉！","奇奇先在菜籃找到黃澄澄的玉米，快點 3 下剝開葉子煮濃湯！",3,"玉米粒好飽滿喔！好香！"],["story-sky-day","🥛","🥚","🐥","🍞","👇 點一下烤吐司抹上香香奶油！","再點一下香噴噴的吐司，早餐就快大功告成囉！",1,"香脆金黃的早餐吐司好囉！"],["story-sky-warm","🐔","✨","🐥","🥚","👇 考考寶貝早餐從哪裡來！","香噴噴的雞蛋，是哪一位農場好朋友生出來的呢？",0,null,{opts:[{e:"🐔",n:"母雞媽媽",ok:true},{e:"🐮",n:"乳牛伯伯",ok:false},{e:"🐟",n:"海底鮮魚",ok:false}],winText:"答對了！母雞下蛋、乳牛產牛奶，獲得 2 顆星星！"}]]),
-    mk("🐢 烏龜爺爺彩虹菜園","🐢 營養故事",[["story-sky-day","🌈","☁️","🐢","🌱","👆 點彩虹跟烏龜爺爺說哈囉！","烏龜爺爺的菜園裡種了紅、黃、綠、紫各種顏色的營養蔬菜，像彩虹一樣漂亮！"],["story-sky-day","🌈","✨","🐢","🥦","👇 連點 3 下幫青花菜澆水長大！","綠油油的青花菜最能幫助小朋友便便順暢！快點 3 下幫它澆水！",3,"青花菜長得好翠綠喔！"],["story-sky-warm","🍅","🌽","🐢","🍆","👇 點一下紫色茄子摸摸光滑表皮！","紅番茄保護心臟、黃玉米保護眼睛，紫色蔬菜讓人頭好壯壯！",1,"亮晶晶的紫色茄子最健康！"],["story-sky-day","🌈","✨","🐢","🧺","👇 找出菜園裡「紫得發亮」的蔬菜！","哪一種長條形、紫得發亮的蔬菜，也是彩虹菜園的超人呢？",0,null,{opts:[{e:"🍆",n:"紫色茄子",ok:true},{e:"🍅",n:"紅牛番茄",ok:false},{e:"🍌",n:"黃香蕉",ok:false}],winText:"棒極了！集滿五色彩虹蔬果，獲得 2 顆星星！"}]])
-  ];
-  return fest[currentTheme] ? [fest[currentTheme]].concat(base) : base;
-}
-
-function renderKidsStage() {
-  const card = document.getElementById("kidsStageCard"); card.innerHTML = "";
-  if (kidsMode === "story") {
-    const stories = getKidsStoriesList(); if (activeStoryIdx >= stories.length) activeStoryIdx = 0;
-    const st = stories[activeStoryIdx], sc = st.scenes[activeStoryStep];
-    const isStep1 = activeStoryStep === 0, hasTapTask = sc.tapGoal > 0, taskFinished = isStep1 ? (storyHeroDone && storyDecoDone) : (hasTapTask && storySceneTaps >= sc.tapGoal);
-    const taskPillTxt = isStep1
-      ? ("🌟 互動任務：點天空＋點主角 (" + ((storyHeroDone?1:0)+(storyDecoDone?1:0)) + "/2)")
-      : (hasTapTask ? (taskFinished ? "✅ 互動任務完成！" : "👆 點右邊圖案 (" + storySceneTaps + "/" + sc.tapGoal + ")") : "👇 選出正確答案得星星！");
-    const statusLine = taskFinished && sc.midAction ? ("✅ " + sc.midAction) : (isStep1 && taskFinished ? "🎉 準備出發去冒險囉！" : sc.spark);
-    let html = '<div class="story-picker">' + stories.map(function(s,i){return '<button class="story-chip ' + (i===activeStoryIdx?"active":"") + '" onclick="window.__pickStory(' + i + ')">' + escHtml(s.chip) + '</button>';}).join("") + '</div>' +
-      '<div class="story-theater">' + storyBgSvg(sc.sky) +
-        '<div class="story-task-pill">' + escHtml(taskPillTxt) + '</div>' +
-        '<div class="story-bg-deco" onclick="window.__tapStoryDeco(this)">' + renderPic(sc.deco) + '</div>' +
-        '<div class="story-bg-deco2" onclick="window.__tapStoryDeco2(this)">' + renderPic(sc.deco2) + '</div>' +
-        '<div class="story-actors"><span class="story-hero ' + (isStep1&&!storyHeroDone?"tap-me":"") + '" onclick="window.__tapStoryHero(this)">' + renderPic(sc.hero) + '</span><span class="story-prop ' + (hasTapTask&&!taskFinished?"tap-me":"") + '" onclick="window.__tapStoryProp(this)">' + renderPic(sc.prop) + '</span></div>' +
-        '<div class="story-sparkles">' + escHtml(statusLine) + '</div></div>' +
-      '<div class="story-toy-bar"><button class="story-toy-btn" onclick="window.__storyToy(0)">👏 拍拍手</button><button class="story-toy-btn" onclick="window.__storyToy(1)">🔔 小鈴鐺</button><button class="story-toy-btn" onclick="window.__storyToy(2)">✨ 變魔法</button></div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:14.5px;font-weight:900;color:#9d174d;"><span>📖 ' + escHtml(st.title) + '</span><span>第 ' + (activeStoryStep+1) + ' / ' + st.scenes.length + ' 幕</span></div>' +
-      '<div class="story-text-box">' + escHtml(taskFinished && sc.midAction ? sc.midAction : sc.text) + '</div>' +
-      '<div class="story-ctrl-row"><button style="background:#fce7f3;color:#9d174d;border:2px solid #f472b6;" onclick="window.__readStoryNow()">🔊 朗讀這段故事</button><button style="background:#f1f5f9;color:#475569;border:2px solid #cbd5e1;" onclick="stopKidsSpeech()">⏹️ 停止聲音</button></div>';
-    if (sc.quiz) {
-      html += '<div class="kids-opts" id="storyQuizGrid"></div><div id="storyQuizFb" class="puzzle-feedback"></div>';
-      if (storySolved) html += '<button class="big-btn btn-start" style="margin-top:10px;" onclick="window.__nextStory()">📖 看下一個互動故事</button>';
-    } else {
-      html += '<div class="story-ctrl-row" style="margin-top:4px;">' + (activeStoryStep>0?'<button style="background:#fff;color:#475569;border:2px solid #cbd5e1;" onclick="window.__stepStory(-1)">⬅️ 上一幕</button>':"") + '<button style="background:linear-gradient(180deg,#ec4899,#be185d);color:#fff;" onclick="window.__stepStory(1)">' + (hasTapTask&&!taskFinished?"👆 點上方圖案或按下一幕":"➡️ 下一幕動畫") + '</button></div>';
-    }
-    card.innerHTML = html;
-    const syncStep1Star = function() { if (isStep1 && storyHeroDone && storyDecoDone) { addKidsStar(1); playTone("bonus"); showToast("🌟 互動完成！獲得 1 顆星星！"); } };
-    window.__pickStory = function(idx) { playTone("tap"); stopKidsSpeech(); activeStoryIdx=idx; activeStoryStep=0; storySolved=false; storySceneTaps=0; storyHeroDone=false; storyDecoDone=false; renderKidsStage(); };
-    window.__readStoryNow = function() { ensureAudioReady(); speakKidsText(taskFinished && sc.midAction ? sc.midAction : sc.text); };
-    window.__tapStoryDeco = function(el) {
-      playTone("tick"); triggerKawaiiTap(el, "✨ 亮晶晶!");
-      if (isStep1 && !storyDecoDone) { storyDecoDone = true; syncStep1Star(); setTimeout(renderKidsStage, 350); }
-    };
-    window.__tapStoryDeco2 = function(el) {
-      playTone("tick"); triggerKawaiiTap(el, "🎈 飛高高!");
-      if (isStep1 && !storyDecoDone) { storyDecoDone = true; syncStep1Star(); setTimeout(renderKidsStage, 350); }
-    };
-    window.__tapStoryHero = function(el) {
-      playTone("good"); const line = pickOne(["💖 買菜真開心！","🎵 一起去挑好菜！","🌟 寶貝你好棒！","✨ 耶！出發囉！"]);
-      triggerKawaiiTap(el, line); speakKidsText(line);
-      if (isStep1 && !storyHeroDone) { storyHeroDone = true; syncStep1Star(); setTimeout(renderKidsStage, 350); }
-    };
-    window.__tapStoryProp = function(el) {
-      if (sc.tapGoal > 0 && storySceneTaps < sc.tapGoal) {
-        storySceneTaps++; playComboNote(storySceneTaps);
-        triggerKawaiiTap(el, storySceneTaps >= sc.tapGoal ? "🌟 完成 +1星!" : ("✨ " + storySceneTaps + "/" + sc.tapGoal));
-        if (storySceneTaps >= sc.tapGoal) { playTone("bonus"); addKidsStar(1); if (sc.midAction) speakKidsText(sc.midAction); }
-        setTimeout(renderKidsStage, 300);
-      } else { playTone("target"); triggerKawaiiTap(el, "💖 好可愛!"); }
-    };
-    window.__storyToy = function(kind) {
-      const heroEl = card.querySelector(".story-hero"), propEl = card.querySelector(".story-prop");
-      if (kind === 0) { playTone("bonus"); triggerKawaiiTap(heroEl, "👏 好棒好棒!"); }
-      else if (kind === 1) { playTone("target"); triggerKawaiiTap(propEl, "🔔 叮咚叮咚!"); }
-      else { playTone("fever"); triggerKawaiiTap(heroEl, "✨ 變變變!"); triggerKawaiiTap(propEl, "🌈 閃亮亮!"); }
-    };
-    window.__stepStory = function(d) { playTone("tap"); stopKidsSpeech(); activeStoryStep=Math.max(0,Math.min(st.scenes.length-1,activeStoryStep+d)); storySceneTaps=0; storyHeroDone=false; storyDecoDone=false; renderKidsStage(); speakKidsText(st.scenes[activeStoryStep].text); };
-    window.__nextStory = function() { playTone("tap"); stopKidsSpeech(); activeStoryIdx=(activeStoryIdx+1)%stories.length; activeStoryStep=0; storySolved=false; storySceneTaps=0; storyHeroDone=false; storyDecoDone=false; renderKidsStage(); };
-    if (sc.quiz) {
-      const qGrid = document.getElementById("storyQuizGrid");
-      sc.quiz.opts.forEach(function(o, i) {
-        const btn = document.createElement("button"); btn.className = "kids-opt-btn opt-c" + (i%4); btn.innerHTML = '<span class="ke kawaii-idle">' + renderPic(o.e) + '</span><span>' + escHtml(o.n) + '</span>';
-        btn.onclick = function() {
-          if (storySolved) return; triggerKawaiiTap(btn, o.ok ? "🌟 答對!" : "💧");
-          if (o.ok) { storySolved=true; btn.classList.add("correct"); playTone("bonus"); addKidsStar(2); speakKidsText(sc.quiz.winText); document.getElementById("storyQuizFb").innerHTML='<span style="color:#15803d;">🎉 ' + escHtml(sc.quiz.winText) + ' 🌟🌟</span>'; setTimeout(renderKidsStage,1200); }
-          else { btn.classList.add("wrong"); playTone("bad"); speakKidsText("再找找看喔，哪一個才對呢？"); document.getElementById("storyQuizFb").innerHTML='<span style="color:#b45309;">再試試看別張圖案喔～</span>'; }
-        };
-        qGrid.appendChild(btn);
-      });
-    }
-    return;
-  }
+function stopKidsSpeech() { clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false; stopAllZhSpeech(); }
 
   if (kidsMode === "quiz") {
     const baseQ = [
