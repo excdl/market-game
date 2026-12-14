@@ -256,7 +256,18 @@
   .discount-card.wrong { background:#fee2e2; border-color:#dc2626; } .discount-card.wrong .dc-pick { background:#dc2626; }
   .price-helper-btn { width:100%; background:#eff6ff; border:2px dashed #60a5fa; color:#1d4ed8; border-radius:12px; padding:9px; font-size:15.5px; font-weight:900; margin-bottom:9px; }
   .price-helper-box { display:none; background:#eff6ff; border:2px solid #93c5fd; border-radius:12px; padding:10px; font-size:15.5px; font-weight:bold; color:#1e3a8a; line-height:1.48; margin-bottom:9px; text-align:left; }
-
+  .puzzle-hero-art { display:flex; align-items:center; justify-content:center; gap:10px; background:linear-gradient(135deg,#fffbeb,#fff7ed); border:2px solid #fde68a; border-radius:16px; padding:10px 8px; margin-bottom:11px; }
+  .puzzle-hero-art .pha-pic { font-size:66px; line-height:1; display:inline-flex; }
+  .puzzle-hero-art .pha-op { font-size:26px; font-weight:900; color:#d97706; }
+  .puzzle-math-board { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; background:#fffaf0; border:2.5px dashed #fb923c; border-radius:16px; padding:10px 8px; margin-bottom:12px; }
+  .puzzle-math-chip { background:#fff; border:2px solid #fed7aa; border-radius:12px; padding:5px 8px; display:flex; flex-direction:column; align-items:center; font-size:15px; font-weight:900; color:#7c2d12; min-width:68px; box-shadow:0 2px 4px rgba(0,0,0,.06); }
+  .puzzle-math-chip .pmc-e { font-size:44px; line-height:1; margin-bottom:2px; }
+  .puzzle-math-op { font-size:22px; font-weight:900; color:#c2410c; }
+  .dc-pics { display:flex; align-items:center; justify-content:center; gap:3px; margin:6px 0 2px; min-height:48px; flex-wrap:wrap; }
+  .dc-pics .dcp-e { font-size:42px; line-height:1; display:inline-flex; }
+  .discount-cards.cols-3 .dc-pics { justify-content:flex-start; margin:4px 0; min-height:38px; }
+  .discount-cards.cols-3 .dc-pics .dcp-e { font-size:36px; }
+  .quiz-opt-pic { font-size:34px; line-height:1; flex-shrink:0; display:inline-flex; }
   /* 現場觸診大圖卡（1下直接摸摸看有動畫反應，再選進菜籃） */
   .inspect-v2-grid { display:grid; grid-template-columns:1fr; gap:10px; }
   .inspect-v2-card { background:#fffaf0; border:3px solid #e2e8f0; border-radius:18px; padding:11px; display:flex; align-items:center; gap:11px; transition:background .2s, border-color .2s; }
@@ -942,7 +953,16 @@ const REAL_DRAWERS = {
   "🎄": function(ec){ return wrapSvg(dShadow(20,59)+'<polygon points="32,5 10,48 54,48" fill="url(#gLeafOut)" stroke="#14532d" stroke-width="2.3" stroke-linejoin="round"/><rect x="27" y="48" width="10" height="10" fill="#78350f"/><circle cx="32" cy="8" r="5" fill="#fde047"/><circle cx="25" cy="31" r="3" fill="#ef4444"/><circle cx="39" cy="38" r="3" fill="#fde047"/>', ec); },
   "☀️": function(ec){ return wrapSvg('<circle cx="32" cy="32" r="19" fill="url(#gYel)" stroke="#d97706" stroke-width="2.3"/>'+kawaiiFace("wink",32,32,.9), ec); },
   "🌕": function(ec){ return wrapSvg('<circle cx="32" cy="32" r="24" fill="url(#gCream)" stroke="#d97706" stroke-width="2.3"/>'+kawaiiFace("happy",32,33,.92), ec); },
-  "☁️": function(ec){ return wrapSvg('<path d="M14 45 C6 45,4 33,13 29 C14 19,26 15,35 20 C44 16,56 24,53 34 C60 37,57 45,48 45 Z" fill="#fff" stroke="#60a5fa" stroke-width="2.3"/>'+kawaiiFace("happy",32,34,.8), ec); }
+  "☁️": function(ec){ return wrapSvg('<path d="M14 45 C6 45,4 33,13 29 C14 19,26 15,35 20 C44 16,56 24,53 34 C60 37,57 45,48 45 Z" fill="#fff" stroke="#60a5fa" stroke-width="2.3"/>'+kawaiiFace("happy",32,34,.8), ec); },
+  ,"🧴": function(ec){ return wrapSvg(dShadow(15,58)+'<rect x="25" y="6" width="14" height="8" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="2"/><path d="M24 14 L40 14 L46 24 L46 54 C46 57,18 57,18 54 L18 24 Z" fill="url(#gYel)" stroke="#b45309" stroke-width="2.2" stroke-linejoin="round"/><rect x="22" y="30" width="20" height="16" rx="3" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>'+kawaiiFace("happy",32,38,.66), ec); },
+  "🧻": function(ec){ return wrapSvg(dShadow(19,56)+'<ellipse cx="32" cy="18" rx="20" ry="7" fill="#fff" stroke="#64748b" stroke-width="2"/><ellipse cx="32" cy="18" rx="6" ry="2.4" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/><path d="M12 18 L12 48 C12 54,52 54,52 48 L52 18" fill="#f8fafc" stroke="#64748b" stroke-width="2.2"/><path d="M52 24 L59 38 L47 46" fill="#fff" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>'+kawaiiFace("happy",31,37,.8), ec); },
+  "🥤": function(ec){ return wrapSvg(dShadow(15,58)+'<path d="M36 16 L40 6 L48 5" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/><polygon points="18,18 46,18 42,56 22,56" fill="url(#gOrg)" stroke="#9a3412" stroke-width="2.2" stroke-linejoin="round"/><rect x="15" y="14" width="34" height="6" rx="3" fill="#fff" stroke="#9a3412" stroke-width="2"/>'+kawaiiFace("wink",32,38,.78), ec); },
+  "💧": function(ec){ return wrapSvg(dShadow(15,57)+'<path d="M32 6 C46 24,52 33,52 42 C52 53,43 58,32 58 C21 58,12 53,12 42 C12 33,18 24,32 6 Z" fill="url(#gFish)" stroke="#0369a1" stroke-width="2.2"/><ellipse cx="22" cy="34" rx="3.2" ry="6" transform="rotate(18 22 34)" fill="#fff" opacity=".6"/>'+kawaiiFace("happy",32,42,.82), ec); },
+  "❄️": function(ec){ return wrapSvg(dShadow(18,57)+'<rect x="11" y="10" width="42" height="46" rx="7" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.3"/><line x1="11" y1="28" x2="53" y2="28" stroke="#0284c7" stroke-width="2"/><line x1="18" y1="18" x2="18" y2="24" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/><line x1="18" y1="35" x2="18" y2="45" stroke="#0369a1" stroke-width="3" stroke-linecap="round"/>'+kawaiiFace("happy",34,42,.74), ec); },
+  "🔪": function(ec){ return wrapSvg(dShadow(22,56)+'<rect x="7" y="22" width="50" height="32" rx="6" fill="#fde68a" stroke="#b45309" stroke-width="2.2"/><circle cx="14" cy="29" r="2.5" fill="#fff" stroke="#b45309" stroke-width="1.5"/><path d="M22 14 L50 14 L46 28 C36 28,24 23,22 14 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2" stroke-linejoin="round"/><rect x="11" y="13" width="12" height="5" rx="2" fill="#78350f"/>', ec); },
+  "💵": function(ec){ return wrapSvg(dShadow(22,52)+'<rect x="6" y="16" width="52" height="32" rx="5" fill="#fca5a5" stroke="#991b1b" stroke-width="2.3"/><rect x="11" y="21" width="42" height="22" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/><circle cx="32" cy="32" r="8" fill="#ef4444"/><text x="32" y="36" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">$</text>', ec); }
+
+
 };
 function renderPic(key, ec) { const raw=String(key||""), k=normIconKey(raw), d=REAL_DRAWERS[raw]||REAL_DRAWERS[k]; return d ? d(ec) : wrapSvg('<text x="32" y="45" text-anchor="middle" font-size="38">'+escHtml(raw)+'</text>', ec); }
 function renderPicInline(key) { return '<span class="pic-inline">'+renderPic(key)+'</span>'; }
