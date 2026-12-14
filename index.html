@@ -734,10 +734,17 @@
 
 <script>
 const SITE_CONFIG = {
+  oaId:"@894yfisr",
+  oaName:"生鮮美食團購",
+  mallName:"生鮮美食團購商城",
   oaAddFriendUrl:"https://lin.ee/waPMCcUr",
-  shoppingUrl:"https://lin.ee/waPMCcUr",
-  liffId:"2008504718-nmXP0WRV", // 例："2001234567-AbCdEfGh"（若暫時不用LIFF就留 ""）
+  shoppingUrl:"https://line.me/R/ti/p/@894yfisr", // ★ 若有獨立購物網站網址，可把這行換成購物網網址
+  liffId:"2008504718-nmXP0WRV", // ★ 貼上您的 LIFF ID（例："2001234567-AbCdEfGh"）
+  unlockPasscode:"8888",
+  themeMode:"auto",
+  voicePackUrl:""
 };
+
 const urlParams = new URLSearchParams(window.location.search);
 const urlTheme = urlParams.get("theme");
 const EFFECTIVE_LIFF_ID = (SITE_CONFIG.liffId || urlParams.get("liffId") || "").trim();
