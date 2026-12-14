@@ -14,38 +14,42 @@
   body.theme-dragonboat { --bg-body:#ecfdf5; --bg-wrap:#f7fef9; --awning-a:#047857; --awning-b:#fde68a; --hdr-grad:linear-gradient(135deg,#059669,#065f46); --hdr-border:#f59e0b; --tabs-bg:#d1fae5; --tabs-border:#6ee7b7; --accent:#047857; --accent-dark:#064e3b; --card-border:#34d399; --btn-start:linear-gradient(180deg,#10b981,#047857); --btn-border:#fde68a; }
   body.theme-moon { --bg-body:#eef2ff; --bg-wrap:#f8faff; --awning-a:#1e3a8a; --awning-b:#fbbf24; --hdr-grad:linear-gradient(135deg,#1d4ed8,#1e3a8a); --hdr-border:#fbbf24; --tabs-bg:#dbeafe; --tabs-border:#93c5fd; --accent:#1d4ed8; --accent-dark:#1e3a8a; --card-border:#fbbf24; --btn-start:linear-gradient(180deg,#d97706,#b45309); --btn-border:#fde047; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { margin:0; font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; background:var(--bg-body); color:#2d241e; display:flex; justify-content:center; min-height:100vh; font-size:17px; overflow-x:hidden; }
+  body { margin:0; font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif; background:var(--bg-body); color:#2d241e; display:flex; justify-content:center; min-height:100vh; font-size:18px; overflow-x:hidden; }
   button { font-family:inherit; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
   button:disabled { opacity:.55; cursor:not-allowed; }
   input { font-family:inherit; }
 
   .pic-svg { width:1em; height:1em; display:inline-block; vertical-align:middle; flex-shrink:0; pointer-events:none; filter:drop-shadow(0 4px 5px rgba(45,25,10,.28)); transition:transform .18s cubic-bezier(.25,1.5,.5,1); }
   .mj-pips .pic-svg { filter:drop-shadow(0 1.5px 2px rgba(45,25,10,.2)); }
-  .pic-inline { display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; margin-right:4px; font-size:1.45em; }
+  .pic-inline { display:inline-flex; align-items:center; justify-content:center; vertical-align:middle; margin-right:4px; font-size:1.5em; }
   .kawaii-idle { animation:kawaiiBreathe 2.6s ease-in-out infinite; }
   .kawaii-tap-pop { animation:kawaiiSquish .36s cubic-bezier(.2,1.6,.4,1) !important; }
   @keyframes kawaiiBreathe { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-2.5px) scale(1.03);} }
   @keyframes kawaiiSquish { 0%{transform:scale(1);} 30%{transform:scale(1.25,.82) rotate(-6deg);} 65%{transform:scale(.9,1.15) rotate(5deg);} 100%{transform:scale(1) rotate(0);} }
-  .float-burst { position:fixed; z-index:990; pointer-events:none; font-weight:900; font-size:20px; text-shadow:0 2px 4px rgba(255,255,255,.95),0 3px 8px rgba(0,0,0,.18); animation:floatUpFade .75s ease-out forwards; white-space:nowrap; }
+  @keyframes freshBounce { 0%{transform:scale(1);} 28%{transform:scale(1.22,.82) translateY(4px);} 60%{transform:scale(.94,1.16) translateY(-10px);} 100%{transform:scale(1);} }
+  @keyframes rottenSag { 0%{transform:scale(1);} 35%{transform:scale(1.16,.76) rotate(-4deg);} 70%{transform:scale(1.08,.82) rotate(4deg);} 100%{transform:scale(.96,.92);} }
+  .anim-fresh { animation:freshBounce .5s ease-out; }
+  .anim-rotten { animation:rottenSag .52s ease-out; }
+  .float-burst { position:fixed; z-index:990; pointer-events:none; font-weight:900; font-size:21px; text-shadow:0 2px 4px rgba(255,255,255,.95),0 3px 8px rgba(0,0,0,.18); animation:floatUpFade .75s ease-out forwards; white-space:nowrap; }
   @keyframes floatUpFade { 0%{opacity:0;transform:translate(-50%,0) scale(.65);} 22%{opacity:1;transform:translate(-50%,-16px) scale(1.12);} 100%{opacity:0;transform:translate(-50%,-52px) scale(.92);} }
 
-  .app-wrap { width:100%; max-width:480px; min-height:100vh; background:var(--bg-wrap); display:flex; flex-direction:column; box-shadow:0 0 24px rgba(80,50,20,.14); position:relative; overflow-x:hidden; }
+  .app-wrap { width:100%; max-width:500px; min-height:100vh; background:var(--bg-wrap); display:flex; flex-direction:column; box-shadow:0 0 24px rgba(80,50,20,.14); position:relative; overflow-x:hidden; }
   .awning { background:repeating-linear-gradient(90deg,var(--awning-a) 0px,var(--awning-a) 28px,var(--awning-b) 28px,var(--awning-b) 56px); height:14px; width:100%; flex-shrink:0; }
-  .header-bar { background:var(--hdr-grad); color:#fff; padding:9px 10px; display:flex; justify-content:space-between; align-items:center; gap:6px; border-bottom:3px solid var(--hdr-border); }
-  .header-title { font-size:18px; font-weight:900; text-shadow:0 2px 3px rgba(0,0,0,.22); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; }
+  .header-bar { background:var(--hdr-grad); color:#fff; padding:10px 11px; display:flex; justify-content:space-between; align-items:center; gap:6px; border-bottom:3px solid var(--hdr-border); }
+  .header-title { font-size:19px; font-weight:900; text-shadow:0 2px 3px rgba(0,0,0,.22); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:flex; align-items:center; }
   .header-actions { display:flex; align-items:center; flex-shrink:0; }
   .header-actions > button + button { margin-left:5px; }
-  .pill-btn { background:rgba(255,255,255,.22); border:1.5px solid #fff; color:#fff; border-radius:99px; padding:5px 9px; font-size:13.5px; font-weight:900; white-space:nowrap; min-height:34px; }
+  .pill-btn { background:rgba(255,255,255,.22); border:1.5px solid #fff; color:#fff; border-radius:99px; padding:6px 10px; font-size:14px; font-weight:900; white-space:nowrap; min-height:36px; }
 
   .line-ext-bar { display:none; background:linear-gradient(90deg,#fef3c7,#fde68a); border-bottom:2px solid #f59e0b; padding:8px 10px; align-items:center; justify-content:space-between; gap:8px; }
   .line-ext-bar.show { display:flex; }
-  .line-ext-txt { font-size:13.5px; font-weight:900; color:#78350f; line-height:1.35; flex:1; }
-  .line-ext-btn { background:#06c755; color:#fff; border:none; border-radius:99px; padding:7px 11px; font-size:13.5px; font-weight:900; white-space:nowrap; box-shadow:0 2px 0 #047857; flex-shrink:0; }
+  .line-ext-txt { font-size:14px; font-weight:900; color:#78350f; line-height:1.35; flex:1; }
+  .line-ext-btn { background:#06c755; color:#fff; border:none; border-radius:99px; padding:7px 11px; font-size:14px; font-weight:900; white-space:nowrap; box-shadow:0 2px 0 #047857; flex-shrink:0; }
   .line-ext-close { background:transparent; border:none; color:#92400e; font-size:16px; font-weight:900; padding:2px 5px; flex-shrink:0; }
 
   .mode-tabs { display:grid; grid-template-columns:repeat(4,1fr); background:var(--tabs-bg); padding:5px; gap:4px; border-bottom:2px solid var(--tabs-border); }
-  .mode-tab-btn { padding:7px 2px; border:none; border-radius:10px; font-size:14px; font-weight:900; background:transparent; color:#5d4037; display:flex; flex-direction:column; align-items:center; line-height:1.2; min-height:54px; justify-content:center; position:relative; }
-  .mode-tab-btn .ti { font-size:20px; margin-bottom:2px; }
+  .mode-tab-btn { padding:7px 2px; border:none; border-radius:10px; font-size:14.5px; font-weight:900; background:transparent; color:#5d4037; display:flex; flex-direction:column; align-items:center; line-height:1.2; min-height:58px; justify-content:center; position:relative; }
+  .mode-tab-btn .ti { font-size:22px; margin-bottom:2px; }
   .mode-tab-btn.active { background:#fff; color:var(--accent); box-shadow:0 2px 6px rgba(0,0,0,.12); }
   .mode-tab-btn.tab-locked { opacity:.68; color:#78716c; }
   .mode-tab-btn.tab-locked::after { content:"🔒"; position:absolute; top:2px; right:4px; font-size:12px; }
@@ -53,30 +57,30 @@
   .screen { display:none; flex:1; flex-direction:column; padding:10px 11px 22px; }
   .screen.active { display:flex; }
   .record-strip { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:9px; }
-  .rec-chip { background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:8px; text-align:center; font-size:14.5px; font-weight:900; color:var(--accent-dark); }
-  .rec-chip b { display:block; font-size:21px; color:var(--accent); margin-top:2px; }
-  .daily-quest-bar { background:linear-gradient(90deg,#fefce8,#fff7ed); border:2px solid #fbbf24; border-radius:14px; padding:8px 10px; margin-bottom:9px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14px; font-weight:900; color:#78350f; }
-  .daily-quest-bar .dq-badge { background:#f59e0b; color:#fff; border-radius:99px; padding:3px 9px; font-size:12.5px; flex-shrink:0; }
+  .rec-chip { background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:8px; text-align:center; font-size:15px; font-weight:900; color:var(--accent-dark); }
+  .rec-chip b { display:block; font-size:22px; color:var(--accent); margin-top:2px; }
+  .daily-quest-bar { background:linear-gradient(90deg,#fefce8,#fff7ed); border:2px solid #fbbf24; border-radius:14px; padding:8px 10px; margin-bottom:9px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:14.5px; font-weight:900; color:#78350f; }
+  .daily-quest-bar .dq-badge { background:#f59e0b; color:#fff; border-radius:99px; padding:3px 10px; font-size:13px; flex-shrink:0; }
   .daily-quest-bar.done { background:linear-gradient(90deg,#dcfce7,#ecfdf5); border-color:#22c55e; color:#166534; }
   .daily-quest-bar.done .dq-badge { background:#16a34a; }
 
-  .hero-card { background:#fff; border:3px solid var(--card-border); border-radius:18px; padding:11px; text-align:center; box-shadow:0 5px 14px rgba(0,0,0,.06); margin-bottom:10px; }
-  .hero-emoji { font-size:54px; line-height:1.1; margin-bottom:6px; display:flex; justify-content:center; align-items:center; }
+  .hero-card { background:#fff; border:3px solid var(--card-border); border-radius:18px; padding:12px; text-align:center; box-shadow:0 5px 14px rgba(0,0,0,.06); margin-bottom:10px; }
+  .hero-emoji { font-size:62px; line-height:1.1; margin-bottom:6px; display:flex; justify-content:center; align-items:center; }
   .hero-emoji > span { cursor:pointer; display:inline-flex; } .hero-emoji > span + span { margin-left:7px; }
-  .hero-card h1 { margin:0 0 5px; font-size:20px; color:var(--accent-dark); }
-  .hero-card p { margin:0; font-size:14.5px; line-height:1.45; color:#4e342e; font-weight:bold; }
-  .hero-theme-btn { margin-top:7px; background:var(--tabs-bg); border:1.5px solid var(--card-border); color:var(--accent-dark); border-radius:99px; padding:4px 12px; font-size:13px; font-weight:900; }
+  .hero-card h1 { margin:0 0 5px; font-size:21px; color:var(--accent-dark); }
+  .hero-card p { margin:0; font-size:15.5px; line-height:1.45; color:#4e342e; font-weight:bold; }
+  .hero-theme-btn { margin-top:8px; background:var(--tabs-bg); border:1.5px solid var(--card-border); color:var(--accent-dark); border-radius:99px; padding:5px 13px; font-size:14px; font-weight:900; }
 
   .quick-launch-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
-  .ql-card { border-radius:15px; padding:10px 9px; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
+  .ql-card { border-radius:15px; padding:11px 9px; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
   .ql-card > * + * { margin-top:7px; }
   .ql-card.kids { background:linear-gradient(135deg,#fdf2f8,#fef9c3); border:2.5px solid #ec4899; }
   .ql-card.mj { background:linear-gradient(135deg,#fff8e1,#ffebee); border:2.5px solid #d32f2f; }
   .ql-card.locked-card { opacity:.75; filter:grayscale(.25); }
-  .ql-card b { display:block; font-size:16px; margin-bottom:2px; }
+  .ql-card b { display:block; font-size:17px; margin-bottom:2px; }
   .ql-card.kids b { color:#9d174d; } .ql-card.mj b { color:#b71c1c; }
-  .ql-card span { display:block; font-size:13.5px; color:#5d4037; font-weight:bold; line-height:1.35; }
-  .ql-btn { width:100%; border-radius:10px; padding:9px 6px; font-size:15px; font-weight:900; border:none; min-height:42px; }
+  .ql-card span { display:block; font-size:14px; color:#5d4037; font-weight:bold; line-height:1.35; }
+  .ql-btn { width:100%; border-radius:10px; padding:10px 6px; font-size:16px; font-weight:900; border:none; min-height:44px; }
   .ql-card.kids .ql-btn { background:linear-gradient(180deg,#ec4899,#be185d); color:#fff; }
   .ql-card.mj .ql-btn { background:linear-gradient(180deg,#e53935,#b71c1c); color:#ffd54f; border:1.5px solid #ffd54f; }
   .ql-card.locked-card .ql-btn { background:#64748b !important; color:#fff !important; border-color:#475569 !important; }
@@ -84,74 +88,76 @@
   .gate-card { border-radius:16px; padding:12px; margin-bottom:10px; text-align:center; }
   .gate-card.locked { background:#fff8e1; border:3px solid #f59e0b; box-shadow:0 4px 12px rgba(245,158,11,.18); }
   .gate-card.unlocked { background:#e8f9ee; border:2.5px solid #06c755; }
-  .gate-title { font-size:17.5px; font-weight:900; margin:0 0 5px; }
-  .gate-desc { font-size:14.5px; margin:0 0 9px; line-height:1.48; color:#4e342e; font-weight:bold; }
-  .gate-user-pill { display:inline-block; background:#fff; border:1.5px solid #06c755; color:#047857; border-radius:99px; padding:3px 12px; font-size:13.5px; font-weight:900; margin-bottom:6px; }
+  .gate-title { font-size:18px; font-weight:900; margin:0 0 5px; }
+  .gate-desc { font-size:15px; margin:0 0 9px; line-height:1.48; color:#4e342e; font-weight:bold; }
+  .gate-user-pill { display:inline-block; background:#fff; border:1.5px solid #06c755; color:#047857; border-radius:99px; padding:4px 13px; font-size:14px; font-weight:900; margin-bottom:6px; }
   .gate-step-box { background:#fff; border:2px dashed #f59e0b; border-radius:12px; padding:10px; margin-top:9px; text-align:center; }
-  .gate-step-lbl { font-size:14px; font-weight:900; color:#92400e; margin-bottom:7px; display:block; line-height:1.45; }
-  .gate-code-btn { background:linear-gradient(180deg,#2563eb,#1d4ed8); color:#fff; border:none; border-radius:10px; padding:12px 14px; font-size:16.5px; font-weight:900; width:100%; min-height:48px; box-shadow:0 3px 0 #1e40af; }
+  .gate-step-lbl { font-size:14.5px; font-weight:900; color:#92400e; margin-bottom:7px; display:block; line-height:1.45; }
+  .gate-code-btn { background:linear-gradient(180deg,#2563eb,#1d4ed8); color:#fff; border:none; border-radius:10px; padding:12px 14px; font-size:17px; font-weight:900; width:100%; min-height:48px; box-shadow:0 3px 0 #1e40af; }
   .gate-sub-actions { display:flex; gap:6px; margin-top:8px; }
-  .gate-mini-btn { flex:1; background:#fff; border:1.5px solid #94a3b8; color:#334155; border-radius:10px; padding:9px 6px; font-size:13.5px; font-weight:900; }
+  .gate-mini-btn { flex:1; background:#fff; border:1.5px solid #94a3b8; color:#334155; border-radius:10px; padding:10px 6px; font-size:14px; font-weight:900; }
 
   .stage-map-box { background:#fff; border:2px solid var(--card-border); border-radius:16px; padding:10px; margin-bottom:10px; position:relative; }
   .stage-map-box.locked-map { opacity:.75; }
-  .stage-map-title { font-size:16px; font-weight:900; color:#4e342e; margin:0 0 8px; display:flex; justify-content:space-between; }
+  .stage-map-title { font-size:16.5px; font-weight:900; color:#4e342e; margin:0 0 8px; display:flex; justify-content:space-between; }
   .stage-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; }
-  .stage-btn { border:2px solid #cbd5e1; background:#f8fafc; border-radius:12px; padding:8px 2px; text-align:center; font-size:13px; font-weight:900; color:#475569; line-height:1.2; min-height:54px; }
-  .stage-btn .st-num { display:block; font-size:15px; margin-bottom:2px; }
+  .stage-btn { border:2px solid #cbd5e1; background:#f8fafc; border-radius:12px; padding:9px 2px; text-align:center; font-size:13.5px; font-weight:900; color:#475569; line-height:1.25; min-height:58px; }
+  .stage-btn .st-num { display:block; font-size:15.5px; margin-bottom:2px; }
   .stage-btn.cleared { background:#dcfce7; border-color:#22c55e; color:#166534; }
   .stage-btn.current { background:#fff3e0; border-color:var(--accent); color:var(--accent-dark); }
   .stage-btn.selected { box-shadow:0 0 0 3px rgba(230,81,0,.25); transform:translateY(-1px); }
-  .stage-preview { margin-top:8px; padding:9px; background:#fffaf0; border-radius:10px; font-size:14.5px; color:#4e342e; line-height:1.45; font-weight:bold; }
+  .stage-preview { margin-top:8px; padding:9px; background:#fffaf0; border-radius:10px; font-size:15px; color:#4e342e; line-height:1.48; font-weight:bold; }
   .medal-strip { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:10px; justify-content:center; }
-  .medal-chip { background:#fff; border:1.5px solid #e2e8f0; border-radius:99px; padding:4px 9px; font-size:12.5px; font-weight:900; color:#94a3b8; }
+  .medal-chip { background:#fff; border:1.5px solid #e2e8f0; border-radius:99px; padding:4px 10px; font-size:13px; font-weight:900; color:#94a3b8; }
   .medal-chip.earned { background:#fefce8; border-color:#f59e0b; color:#92400e; box-shadow:0 2px 5px rgba(245,158,11,.15); }
 
-  .big-btn { width:100%; padding:14px 12px; border:none; border-radius:14px; font-size:19px; font-weight:900; color:#fff; box-shadow:0 5px 0 rgba(0,0,0,.16); transition:transform .1s; text-align:center; display:block; text-decoration:none; min-height:52px; }
+  .big-btn { width:100%; padding:14px 12px; border:none; border-radius:14px; font-size:20px; font-weight:900; color:#fff; box-shadow:0 5px 0 rgba(0,0,0,.16); transition:transform .1s; text-align:center; display:block; text-decoration:none; min-height:56px; }
   .big-btn:active:not(:disabled) { transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.16); }
   .btn-start { background:var(--btn-start); border:2px solid var(--btn-border); }
   .btn-line { background:linear-gradient(180deg,#06c755,#00a846); }
-  .btn-sub-green { background:#fff; color:#009940; border:2.5px solid #06c755; box-shadow:none; font-size:17.5px; padding:12px; margin-top:10px; }
-  .btn-sub-gray { background:#eceff1; color:#37474f; box-shadow:none; font-size:17.5px; padding:12px; margin-top:10px; }
+  .btn-sub-green { background:#fff; color:#009940; border:2.5px solid #06c755; box-shadow:none; font-size:18px; padding:12px; margin-top:10px; }
+  .btn-sub-gray { background:#eceff1; color:#37474f; box-shadow:none; font-size:18px; padding:12px; margin-top:10px; }
 
   .stage-stepper { display:flex; align-items:center; justify-content:space-between; background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:4px 8px; margin-bottom:5px; }
   .stage-stepper > .step-pill + .step-pill { margin-left:5px; }
-  .step-pill { flex:1; text-align:center; padding:4px 2px; border-radius:8px; font-size:13px; font-weight:900; color:#94a3b8; background:#f8fafc; border:1.5px solid #e2e8f0; }
+  .step-pill { flex:1; text-align:center; padding:4px 2px; border-radius:8px; font-size:13.5px; font-weight:900; color:#94a3b8; background:#f8fafc; border:1.5px solid #e2e8f0; }
   .step-pill.done { background:#dcfce7; color:#15803d; border-color:#4ade80; } .step-pill.active { background:var(--accent); color:#fff; border-color:var(--accent-dark); }
-  .lvl-banner { display:flex; justify-content:space-between; align-items:center; font-size:15px; font-weight:900; color:var(--accent-dark); margin-bottom:4px; }
-  .event-pill { background:linear-gradient(90deg,#fffbeb,#fef3c7); border:1.5px solid #f59e0b; color:#92400e; border-radius:99px; padding:3px 10px; font-size:13px; font-weight:900; text-align:center; margin-bottom:5px; }
-  .double-badge { background:linear-gradient(90deg,#f59e0b,#ef4444); color:#fff; padding:2px 9px; border-radius:99px; font-size:13.5px; animation:pulse .45s infinite alternate; }
+  .lvl-banner { display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:900; color:var(--accent-dark); margin-bottom:4px; }
+  .event-pill { background:linear-gradient(90deg,#fffbeb,#fef3c7); border:1.5px solid #f59e0b; color:#92400e; border-radius:99px; padding:3px 10px; font-size:13.5px; font-weight:900; text-align:center; margin-bottom:5px; }
+  .double-badge { background:linear-gradient(90deg,#f59e0b,#ef4444); color:#fff; padding:2px 9px; border-radius:99px; font-size:14px; animation:pulse .45s infinite alternate; }
   .hud-row { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:5px; }
-  .hud-box { background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:4px 8px; text-align:center; }
-  .hud-lbl { font-size:13.5px; color:#6d4c41; font-weight:900; } .hud-val { font-size:22px; font-weight:900; color:var(--accent); line-height:1.15; }
+  .hud-box { background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:5px 8px; text-align:center; }
+  .hud-lbl { font-size:14px; color:#6d4c41; font-weight:900; } .hud-val { font-size:23px; font-weight:900; color:var(--accent); line-height:1.15; }
   .hud-val.urgent { color:#d50000; animation:pulse .45s infinite alternate; }
   @keyframes pulse { from{transform:scale(1);} to{transform:scale(1.08);} }
-  .comment-banner { text-align:center; font-size:15px; font-weight:900; color:var(--accent-dark); min-height:22px; margin-bottom:5px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .comment-banner { text-align:center; font-size:15.5px; font-weight:900; color:var(--accent-dark); min-height:24px; margin-bottom:5px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .arcade-stage { flex:1; display:flex; flex-direction:column; min-height:0; } .arcade-stage > * + * { margin-top:7px; }
 
-  .sort-queue-bar { display:flex; align-items:center; justify-content:center; background:#fff; border:2px solid var(--card-border); border-radius:11px; padding:5px 8px; font-size:14.5px; font-weight:900; color:#6d4c41; flex-shrink:0; }
+  /* ★ 中高齡護眼大圖卡升級：第1關超大卡片 */
+  .sort-queue-bar { display:flex; align-items:center; justify-content:center; background:#fff; border:2px solid var(--card-border); border-radius:11px; padding:5px 8px; font-size:15px; font-weight:900; color:#6d4c41; flex-shrink:0; }
   .sort-queue-bar > * + * { margin-left:7px; }
-  .sort-next-chip { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:2px 6px; font-size:38px; line-height:1; display:inline-flex; align-items:center; justify-content:center; }
-  .sort-card-arena { flex:1 1 auto; min-height:230px; max-height:345px; background:#fff; border:3px solid var(--card-border); border-radius:20px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 10px; box-shadow:0 6px 16px rgba(0,0,0,.07); transition:transform .14s,background .14s; touch-action:pan-y; overflow:hidden; position:relative; }
+  .sort-next-chip { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:2px 6px; font-size:42px; line-height:1; display:inline-flex; align-items:center; justify-content:center; }
+  .sort-card-arena { flex:1 1 auto; min-height:265px; max-height:400px; background:#fff; border:3.5px solid var(--card-border); border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px; box-shadow:0 6px 16px rgba(0,0,0,.07); transition:transform .14s,background .14s; touch-action:pan-y; overflow:hidden; position:relative; }
   .sort-card-arena.fever { background:linear-gradient(180deg,#fffbeb,#fef3c7); border-color:#f59e0b; box-shadow:0 0 0 3px rgba(245,158,11,.3); }
   .sort-card-arena.tint-good { background:radial-gradient(circle at center,#ffffff,#f0fdf4); }
   .sort-card-arena.tint-bad { background:radial-gradient(circle at center,#fff5f5,#fee2e2); border-color:#fca5a5; }
   .sort-card-arena.tint-mystery { background:radial-gradient(circle at center,#fefce8,#fef08a); border-color:#f59e0b; }
-  .sort-tag { padding:3px 11px; border-radius:99px; font-size:13.5px; font-weight:900; background:#f1f5f9; color:#475569; flex-shrink:0; margin-bottom:2px; }
+  .sort-tag { padding:4px 12px; border-radius:99px; font-size:14.5px; font-weight:900; background:#f1f5f9; color:#475569; flex-shrink:0; margin-bottom:2px; }
   .sort-tag.special { background:#fef08a; color:#92400e; border:1.5px solid #f59e0b; }
-  .sort-emoji { font-size:134px; font-size:clamp(118px,32vw,156px); line-height:1; margin:2px 0; animation:popUp .14s ease-out; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
-  .sort-name { font-size:25px; font-size:clamp(22px,6vw,28px); font-weight:900; color:#1e293b; text-align:center; line-height:1.15; margin-top:2px; }
-  .sort-sub { font-size:14px; color:#64748b; font-weight:bold; text-align:center; line-height:1.25; margin-top:2px; }
-  .sort-btns { display:grid; grid-template-columns:1fr 1fr; gap:8px; flex-shrink:0; }
-  .sort-act-btn { padding:14px 6px; border-radius:14px; border:none; font-size:18.5px; font-weight:900; color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.18); min-height:56px; }
+  .sort-emoji { font-size:clamp(146px,40vw,192px); line-height:1; margin:2px 0; animation:popUp .14s ease-out; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .sort-name { font-size:clamp(26px,7vw,32px); font-weight:900; color:#1e293b; text-align:center; line-height:1.15; margin-top:2px; }
+  .sort-sub { font-size:15.5px; color:#64748b; font-weight:bold; text-align:center; line-height:1.25; margin-top:3px; }
+  .sort-btns { display:grid; grid-template-columns:1fr 1fr; gap:9px; flex-shrink:0; }
+  .sort-act-btn { padding:15px 6px; border-radius:16px; border:none; font-size:20px; font-weight:900; color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.18); min-height:62px; }
   .sort-act-btn:active { transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.18); }
   .sort-act-good { background:linear-gradient(180deg,#22c55e,#15803d); } .sort-act-bad { background:linear-gradient(180deg,#ef4444,#b91c1c); }
 
-  .blast-meta { display:flex; justify-content:space-between; align-items:center; background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:7px 10px; font-size:14.5px; font-weight:900; color:#4e342e; }
-  .blast-shuffle-btn { background:#eff6ff; border:2px solid #60a5fa; color:#1d4ed8; border-radius:99px; padding:5px 11px; font-size:14px; font-weight:900; }
+  /* 第 2 關大圖方塊 */
+  .blast-meta { display:flex; justify-content:space-between; align-items:center; background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:7px 10px; font-size:15px; font-weight:900; color:#4e342e; }
+  .blast-shuffle-btn { background:#eff6ff; border:2px solid #60a5fa; color:#1d4ed8; border-radius:99px; padding:6px 12px; font-size:15px; font-weight:900; }
   .blast-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; background:#fff3e0; padding:6px; border-radius:16px; border:2.5px solid var(--card-border); }
-  .blast-cell { min-height:92px; aspect-ratio:1/1.12; border-radius:13px; border:2.5px solid #cbd5e1; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 3px 0 rgba(0,0,0,.09); animation:popUp .16s ease-out; padding:3px 2px 4px; overflow:hidden; }
-  .blast-cell > span { display:flex; align-items:center; justify-content:center; font-size:56px; font-size:clamp(50px,13.5vw,64px); line-height:1; flex-shrink:0; }
+  .blast-cell { min-height:100px; aspect-ratio:1/1.12; border-radius:14px; border:2.5px solid #cbd5e1; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 3px 0 rgba(0,0,0,.09); animation:popUp .16s ease-out; padding:3px 2px 4px; overflow:hidden; }
+  .blast-cell > span { display:flex; align-items:center; justify-content:center; font-size:clamp(58px,15.5vw,72px); line-height:1; flex-shrink:0; }
   .blast-cell:active { transform:scale(.92); }
   .blast-cell.c-0 { background:linear-gradient(180deg,#dcfce7,#bbf7d0); border-color:#16a34a; }
   .blast-cell.c-1 { background:linear-gradient(180deg,#ffedd5,#fed7aa); border-color:#ea580c; }
@@ -160,224 +166,234 @@
   .blast-cell.c-bomb { background:linear-gradient(135deg,#fee2e2,#fef08a); border-color:#ef4444; animation:pulse .45s infinite alternate; }
   .blast-cell.c-rainbow { background:linear-gradient(135deg,#fde047,#f472b6,#60a5fa,#4ade80); border-color:#db2777; animation:pulse .4s infinite alternate; }
   .blast-cell.c-bad { background:#e2e8f0; border-color:#64748b; opacity:.95; }
-  .blast-cell small { font-size:12px; font-weight:900; color:#1e293b; margin-top:2px; line-height:1.1; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; flex-shrink:0; }
+  .blast-cell small { font-size:13px; font-weight:900; color:#1e293b; margin-top:2px; line-height:1.1; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; flex-shrink:0; }
 
+  /* 第 3 關大圖食材 */
   .cook-orders-row { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
-  .cook-order-card { background:#fff; border:2.5px solid #cbd5e1; border-radius:14px; padding:6px; text-align:center; }
+  .cook-order-card { background:#fff; border:2.5px solid #cbd5e1; border-radius:14px; padding:7px; text-align:center; }
   .cook-order-card.primary { border-color:#f59e0b; background:#fffbeb; box-shadow:0 4px 10px rgba(245,158,11,.2); }
   .cook-order-card.vip { border-color:#ec4899; background:linear-gradient(135deg,#fff1f2,#fef3c7); }
-  .cook-cust { font-size:13.5px; font-weight:900; color:#b45309; margin-bottom:2px; }
-  .cook-dish-title { font-size:16px; font-weight:900; color:#1e293b; margin-bottom:3px; }
+  .cook-cust { font-size:14px; font-weight:900; color:#b45309; margin-bottom:2px; }
+  .cook-dish-title { font-size:17px; font-weight:900; color:#1e293b; margin-bottom:3px; }
   .cook-req-row { display:flex; justify-content:center; flex-wrap:wrap; }
-  .cook-req-chip { background:#fff; border:2px solid #e2e8f0; border-radius:10px; padding:2px 5px; font-size:40px; font-weight:900; margin:2px; display:inline-flex; align-items:center; }
+  .cook-req-chip { background:#fff; border:2px solid #e2e8f0; border-radius:10px; padding:2px 5px; font-size:48px; font-weight:900; margin:2px; display:inline-flex; align-items:center; }
   .cook-req-chip.done { background:#dcfce7; border-color:#16a34a; color:#166534; }
   .cook-wok-box { background:linear-gradient(180deg,#334155,#1e293b); border:3px solid #f59e0b; border-radius:15px; padding:7px; color:#fff; text-align:center; }
-  .cook-wok-label { font-size:14px; font-weight:900; color:#fde047; margin-bottom:4px; }
-  .cook-wok-slots { display:flex; justify-content:center; min-height:40px; align-items:center; flex-wrap:wrap; }
-  .cook-wok-item { background:rgba(255,255,255,.16); border:1.5px solid #fde047; border-radius:9px; padding:3px 8px; font-size:17.5px; font-weight:900; margin:2px; display:inline-flex; align-items:center; }
+  .cook-wok-label { font-size:14.5px; font-weight:900; color:#fde047; margin-bottom:4px; }
+  .cook-wok-slots { display:flex; justify-content:center; min-height:42px; align-items:center; flex-wrap:wrap; }
+  .cook-wok-item { background:rgba(255,255,255,.16); border:1.5px solid #fde047; border-radius:9px; padding:3px 8px; font-size:18px; font-weight:900; margin:2px; display:inline-flex; align-items:center; }
   .cook-ings-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
-  .cook-ing-btn { background:#fff; border:2.5px solid var(--card-border); border-radius:14px; padding:5px 3px; display:flex; flex-direction:column; align-items:center; font-size:15px; font-weight:900; color:#1e293b; box-shadow:0 3px 0 rgba(0,0,0,.08); min-height:102px; justify-content:center; }
+  .cook-ing-btn { background:#fff; border:2.5px solid var(--card-border); border-radius:15px; padding:6px 3px; display:flex; flex-direction:column; align-items:center; font-size:16px; font-weight:900; color:#1e293b; box-shadow:0 3px 0 rgba(0,0,0,.08); min-height:112px; justify-content:center; }
   .cook-ing-btn:active { transform:translateY(2px); box-shadow:none; }
-  .cook-ing-btn .ce { font-size:66px; font-size:clamp(58px,15.5vw,74px); line-height:1; margin-bottom:3px; }
+  .cook-ing-btn .ce { font-size:clamp(66px,17.5vw,82px); line-height:1; margin-bottom:4px; }
 
-  .runner-aura-bar { background:#e0f2fe; border:2px solid #0284c7; color:#0369a1; border-radius:10px; padding:6px 8px; text-align:center; font-size:14px; font-weight:900; }
-  .runner-field { position:relative; height:320px; background:linear-gradient(180deg,#fffaf0,#fef3c7); border:3px solid var(--card-border); border-radius:18px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; }
+  /* 第 4 關推車大圖＋不擋視線軌道 */
+  .runner-aura-bar { background:#e0f2fe; border:2px solid #0284c7; color:#0369a1; border-radius:10px; padding:6px 8px; text-align:center; font-size:14.5px; font-weight:900; }
+  .runner-field { position:relative; height:340px; background:linear-gradient(180deg,#fffaf0,#fef3c7); border:3px solid var(--card-border); border-radius:18px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; }
   .runner-track-guide { position:absolute; left:18px; right:18px; bottom:32px; height:8px; border-radius:99px; background:rgba(217,119,6,.18); pointer-events:none; }
-  .runner-item { position:absolute; width:100px; text-align:center; pointer-events:none; transform:translate(-50%,-50%); }
-  .runner-item .ri-e { font-size:66px; font-size:clamp(58px,15.5vw,74px); line-height:1; display:inline-flex; align-items:center; justify-content:center; }
-  .runner-item .ri-t { display:block; margin:2px auto 0; width:fit-content; font-size:13px; font-weight:900; padding:2px 8px; border-radius:99px; background:rgba(255,255,255,.95); color:#1e293b; box-shadow:0 1px 3px rgba(0,0,0,.15); }
+  .runner-item { position:absolute; width:112px; text-align:center; pointer-events:none; transform:translate(-50%,-50%); }
+  .runner-item .ri-e { font-size:clamp(70px,18vw,84px); line-height:1; display:inline-flex; align-items:center; justify-content:center; }
+  .runner-item .ri-t { display:block; margin:2px auto 0; width:fit-content; font-size:14px; font-weight:900; padding:2px 9px; border-radius:99px; background:rgba(255,255,255,.95); color:#1e293b; box-shadow:0 1px 3px rgba(0,0,0,.15); }
   .runner-item.bad .ri-t { background:#fee2e2; color:#b91c1c; } .runner-item.magnet .ri-t { background:#dbeafe; color:#1d4ed8; } .runner-item.shield .ri-t { background:#dcfce7; color:#15803d; } .runner-item.star2x .ri-t { background:#fef08a; color:#b45309; }
   .runner-cart { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); text-align:center; pointer-events:none; will-change:left; }
-  .runner-cart-inner { display:inline-flex; flex-direction:column; align-items:center; background:#fff; border:3px solid var(--accent); border-radius:16px; padding:4px 16px; box-shadow:0 5px 12px rgba(0,0,0,.18); transition:transform .12s; }
+  .runner-cart-inner { display:inline-flex; flex-direction:column; align-items:center; background:#fff; border:3px solid var(--accent); border-radius:16px; padding:4px 18px; box-shadow:0 5px 12px rgba(0,0,0,.18); transition:transform .12s; }
   .runner-cart.magnet-on .runner-cart-inner { border-color:#0284c7; box-shadow:0 0 18px rgba(2,132,199,.6); }
   .runner-cart.shield-on .runner-cart-inner { border-color:#16a34a; box-shadow:0 0 18px rgba(22,163,74,.55); }
   .runner-pad-wrap { background:#fff; border:2.5px solid var(--accent); border-radius:16px; padding:8px 10px; box-shadow:0 4px 10px rgba(0,0,0,.08); touch-action:none; user-select:none; -webkit-user-select:none; }
-  .runner-pad-title { text-align:center; font-size:13.5px; font-weight:900; color:var(--accent-dark); margin-bottom:6px; }
-  .runner-pad-track { position:relative; height:52px; background:linear-gradient(90deg,#ffedd5,#fef3c7,#ffedd5); border:2px solid #fdba74; border-radius:99px; touch-action:none; cursor:ew-resize; display:flex; align-items:center; justify-content:space-between; padding:0 14px; font-size:14px; font-weight:900; color:#9a3412; }
-  .runner-pad-knob { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:74px; height:44px; background:linear-gradient(180deg,#ff8f00,#e65100); border:2.5px solid #fff; border-radius:99px; box-shadow:0 3px 8px rgba(0,0,0,.28); display:flex; align-items:center; justify-content:center; color:#fff; font-size:17px; font-weight:900; pointer-events:none; }
+  .runner-pad-title { text-align:center; font-size:14px; font-weight:900; color:var(--accent-dark); margin-bottom:6px; }
+  .runner-pad-track { position:relative; height:56px; background:linear-gradient(90deg,#ffedd5,#fef3c7,#ffedd5); border:2px solid #fdba74; border-radius:99px; touch-action:none; cursor:ew-resize; display:flex; align-items:center; justify-content:space-between; padding:0 14px; font-size:15px; font-weight:900; color:#9a3412; }
+  .runner-pad-knob { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:80px; height:48px; background:linear-gradient(180deg,#ff8f00,#e65100); border:2.5px solid #fff; border-radius:99px; box-shadow:0 3px 8px rgba(0,0,0,.28); display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; font-weight:900; pointer-events:none; }
   .runner-pad-wrap.kids-pad { border-color:#ec4899; }
   .runner-pad-wrap.kids-pad .runner-pad-title { color:#9d174d; }
   .runner-pad-wrap.kids-pad .runner-pad-track { background:linear-gradient(90deg,#fce7f3,#fef9c3,#fce7f3); border-color:#f9a8d4; color:#9d174d; }
   .runner-pad-wrap.kids-pad .runner-pad-knob { background:linear-gradient(180deg,#ec4899,#be185d); }
-  .runner-slide-hint { text-align:center; font-size:13.5px; font-weight:900; color:var(--accent-dark); background:#fffaf0; border:2px dashed var(--card-border); border-radius:12px; padding:6px; }
+  .runner-slide-hint { text-align:center; font-size:14px; font-weight:900; color:var(--accent-dark); background:#fffaf0; border:2px dashed var(--card-border); border-radius:12px; padding:6px; }
 
+  /* 第 5 關大圖記憶＋九宮格 */
   .memo-box { background:#fff; border:3px solid var(--card-border); border-radius:20px; padding:18px 13px; text-align:center; margin:auto 0; box-shadow:0 8px 20px rgba(46,125,50,.12); }
-  .lvl-pill { display:inline-block; background:var(--accent); color:#fff; font-size:15.5px; font-weight:900; padding:5px 14px; border-radius:99px; margin-bottom:8px; }
-  .memo-items { display:grid; grid-template-columns:repeat(2,1fr); gap:9px; margin:12px 0; }
-  .memo-card { background:#f1f8e9; border:2.5px solid #66bb6a; border-radius:14px; padding:10px 6px; }
-  .memo-card .e { font-size:84px; line-height:1.05; } .memo-card .n { font-size:19px; font-weight:900; color:#1b5e20; margin-top:4px; }
-  .memo-countdown { font-size:21px; font-weight:900; color:var(--accent); }
+  .lvl-pill { display:inline-block; background:var(--accent); color:#fff; font-size:16px; font-weight:900; padding:6px 15px; border-radius:99px; margin-bottom:8px; }
+  .memo-items { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:12px 0; }
+  .memo-card { background:#f1f8e9; border:2.5px solid #66bb6a; border-radius:16px; padding:11px 6px; }
+  .memo-card .e { font-size:96px; line-height:1.05; } .memo-card .n { font-size:20px; font-weight:900; color:#1b5e20; margin-top:4px; }
+  .memo-countdown { font-size:22px; font-weight:900; color:var(--accent); }
   .memory-bar { background:#f1f8e9; border:2px solid #81c784; border-radius:12px; padding:7px 9px; margin-bottom:6px; }
-  .memory-bar-top { display:flex; justify-content:space-between; align-items:center; font-size:14.5px; font-weight:900; color:#2e7d32; margin-bottom:5px; }
-  .peek-btn { background:#fff; border:1.5px solid #66bb6a; color:#2e7d32; border-radius:99px; padding:4px 10px; font-size:14px; font-weight:900; }
+  .memory-bar-top { display:flex; justify-content:space-between; align-items:center; font-size:15px; font-weight:900; color:#2e7d32; margin-bottom:5px; }
+  .peek-btn { background:#fff; border:1.5px solid #66bb6a; color:#2e7d32; border-radius:99px; padding:5px 11px; font-size:14.5px; font-weight:900; }
   .memory-slots { display:flex; flex-wrap:wrap; margin:-2.5px; }
-  .memory-slot { flex:1; min-width:90px; margin:2.5px; background:#fff; border:2px dashed #a5d6a7; border-radius:8px; padding:5px 4px; text-align:center; font-size:15px; font-weight:900; color:#558b2f; display:flex; align-items:center; justify-content:center; }
+  .memory-slot { flex:1; min-width:96px; margin:2.5px; background:#fff; border:2px dashed #a5d6a7; border-radius:8px; padding:5px 4px; text-align:center; font-size:15.5px; font-weight:900; color:#558b2f; display:flex; align-items:center; justify-content:center; }
   .memory-slot.found { background:#c8e6c9; border-style:solid; border-color:#2e7d32; color:#1b5e20; }
-  .order-strip { min-height:38px; border-radius:10px; padding:5px 8px; margin-bottom:5px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:900; background:#fff3e0; border:1.5px solid #ffe0b2; color:#6d4c41; text-align:center; }
+  .order-strip { min-height:40px; border-radius:10px; padding:5px 8px; margin-bottom:5px; display:flex; align-items:center; justify-content:center; font-size:15.5px; font-weight:900; background:#fff3e0; border:1.5px solid #ffe0b2; color:#6d4c41; text-align:center; }
   .order-strip.active { background:linear-gradient(90deg,#fff1f2,#ffe4e6); border:2px solid #f43f5e; color:#be123c; }
   .stall-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; flex:1; align-content:start; padding:4px; border-radius:18px; }
   .stall-grid.double-rush { background:rgba(254,243,199,.72); box-shadow:0 0 0 3px #f59e0b,0 0 18px rgba(245,158,11,.45); }
-  .stall-cell { min-height:118px; aspect-ratio:1/1.04; background:#f5ebd6; border:3px solid #d7ccc8; border-radius:15px; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:inset 0 -4px 0 rgba(141,110,99,.18); }
+  .stall-cell { min-height:128px; aspect-ratio:1/1.05; background:#f5ebd6; border:3px solid #d7ccc8; border-radius:16px; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:inset 0 -4px 0 rgba(141,110,99,.18); }
   .stall-cell.has-good { background:#fff; border-color:#66bb6a; } .stall-cell.has-target { background:#fffde7; border-color:#fbc02d; } .stall-cell.has-order { background:#fff1f2; border-color:#f43f5e; } .stall-cell.has-bonus { background:#e8f9ee; border-color:#06c755; } .stall-cell.has-magic { background:#e0f2fe; border-color:#0284c7; } .stall-cell.has-bad { background:#ffebee; border-color:#ef5350; }
   .item-btn { width:100%; height:100%; border:none; background:transparent; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2px; animation:popUp .14s ease-out; }
   @keyframes popUp { from{transform:scale(.55);opacity:.4;} to{transform:scale(1);opacity:1;} }
-  .item-emoji { font-size:74px; font-size:clamp(64px,17vw,82px); line-height:1; }
-  .item-name { font-size:15px; font-weight:900; color:#2d241e; margin-top:2px; line-height:1.08; }
-  .item-pts { font-size:12px; font-weight:900; padding:1.5px 6px; border-radius:99px; margin-top:2px; }
+  .item-emoji { font-size:clamp(74px,19vw,92px); line-height:1; }
+  .item-name { font-size:16px; font-weight:900; color:#2d241e; margin-top:2px; line-height:1.1; }
+  .item-pts { font-size:12.5px; font-weight:900; padding:2px 7px; border-radius:99px; margin-top:2px; }
   .pts-good { background:#e8f5e9; color:#1b5e20; } .pts-order { background:#f43f5e; color:#fff; } .pts-bonus { background:#06c755; color:#fff; } .pts-magic { background:#0284c7; color:#fff; } .pts-bad { background:#ffcdd2; color:#b71c1c; }
 
+  /* 過場挑戰大圖卡＋現場觸診互動卡片 */
   .puzzle-card { background:#fff; border:3px solid var(--card-border); border-radius:20px; padding:16px 13px; box-shadow:0 6px 18px rgba(0,0,0,.08); margin:auto 0; }
-  .puzzle-step { display:inline-block; background:var(--tabs-bg); color:var(--accent-dark); font-size:15px; font-weight:900; padding:5px 12px; border-radius:99px; margin-bottom:9px; }
-  .puzzle-headline { font-size:19px; font-weight:900; color:#2d241e; margin:0 0 11px; line-height:1.45; text-align:center; }
-  .puzzle-feedback { margin-top:11px; font-size:16.5px; font-weight:900; text-align:center; min-height:24px; line-height:1.48; }
-  .quiz-opt-list { display:grid; grid-template-columns:1fr; gap:8px; }
-  .quiz-opt-btn { padding:13px 11px; border-radius:14px; border:2.5px solid #cbd5e1; background:#fff; font-size:17px; font-weight:900; color:#1e293b; text-align:left; line-height:1.38; display:flex; align-items:center; box-shadow:0 3px 0 rgba(0,0,0,.06); min-height:54px; }
+  .puzzle-step { display:inline-block; background:var(--tabs-bg); color:var(--accent-dark); font-size:15.5px; font-weight:900; padding:6px 13px; border-radius:99px; margin-bottom:10px; }
+  .puzzle-headline { font-size:20px; font-weight:900; color:#2d241e; margin:0 0 12px; line-height:1.45; text-align:center; }
+  .puzzle-feedback { margin-top:11px; font-size:17px; font-weight:900; text-align:center; min-height:24px; line-height:1.48; }
+  .quiz-opt-list { display:grid; grid-template-columns:1fr; gap:9px; }
+  .quiz-opt-btn { padding:14px 12px; border-radius:14px; border:2.5px solid #cbd5e1; background:#fff; font-size:18px; font-weight:900; color:#1e293b; text-align:left; line-height:1.4; display:flex; align-items:center; box-shadow:0 3px 0 rgba(0,0,0,.06); min-height:58px; }
   .quiz-opt-btn > span + span { margin-left:9px; }
   .quiz-opt-btn.correct { background:#dcfce7; border-color:#16a34a; color:#166534; } .quiz-opt-btn.wrong { background:#fee2e2; border-color:#dc2626; color:#991b1b; }
-  .discount-cards { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:9px; }
-  .discount-cards.cols-3 { grid-template-columns:repeat(3,1fr); gap:6px; }
-  .discount-card { background:#fffaf0; border:2.5px solid #fbbf24; border-radius:15px; padding:10px 7px; text-align:center; display:flex; flex-direction:column; justify-content:space-between; cursor:pointer; }
-  .discount-card .dc-tag { display:inline-block; background:#fef08a; color:#92400e; font-size:13px; font-weight:900; padding:3px 9px; border-radius:99px; }
-  .discount-card .dc-main { font-size:16.5px; font-weight:900; color:#1e293b; line-height:1.36; margin:8px 0; }
-  .discount-cards.cols-3 .dc-main { font-size:14.5px; }
-  .discount-card .dc-pick { background:var(--accent); color:#fff; border-radius:10px; padding:8px 4px; font-size:14.5px; font-weight:900; }
+  .discount-cards { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:10px; }
+  .discount-cards.cols-3 { grid-template-columns:1fr; gap:8px; }
+  .discount-card { background:#fffaf0; border:2.5px solid #fbbf24; border-radius:16px; padding:12px 9px; text-align:center; display:flex; flex-direction:column; justify-content:space-between; cursor:pointer; }
+  .discount-cards.cols-3 .discount-card { flex-direction:row; align-items:center; text-align:left; padding:12px; gap:10px; }
+  .discount-card .dc-tag { display:inline-block; background:#fef08a; color:#92400e; font-size:14px; font-weight:900; padding:3px 10px; border-radius:99px; }
+  .discount-card .dc-main { font-size:18.5px; font-weight:900; color:#1e293b; line-height:1.38; margin:8px 0; }
+  .discount-cards.cols-3 .dc-main { margin:3px 0 0; font-size:17.5px; flex:1; }
+  .discount-card .dc-pick { background:var(--accent); color:#fff; border-radius:10px; padding:9px 10px; font-size:15.5px; font-weight:900; flex-shrink:0; }
   .discount-card.correct { background:#dcfce7; border-color:#16a34a; } .discount-card.correct .dc-pick { background:#16a34a; }
   .discount-card.wrong { background:#fee2e2; border-color:#dc2626; } .discount-card.wrong .dc-pick { background:#dc2626; }
-  .price-helper-btn { width:100%; background:#eff6ff; border:2px dashed #60a5fa; color:#1d4ed8; border-radius:12px; padding:8px; font-size:14.5px; font-weight:900; margin-bottom:8px; }
-  .price-helper-box { display:none; background:#eff6ff; border:2px solid #93c5fd; border-radius:12px; padding:9px; font-size:14.5px; font-weight:bold; color:#1e3a8a; line-height:1.45; margin-bottom:8px; text-align:left; }
-  .inspect-grid { display:grid; grid-template-columns:1fr; gap:8px; }
-  .inspect-item { background:#fffaf0; border:2.5px solid #e2e8f0; border-radius:15px; padding:10px; display:flex; align-items:center; gap:10px; }
-  .inspect-item.correct { background:#dcfce7; border-color:#16a34a; } .inspect-item.wrong { background:#fee2e2; border-color:#dc2626; }
-  .inspect-pic { font-size:62px; line-height:1; flex-shrink:0; }
-  .inspect-info { flex:1; text-align:left; }
-  .inspect-name { font-size:17px; font-weight:900; color:#1e293b; margin-bottom:3px; }
-  .inspect-clue { font-size:13.5px; font-weight:bold; color:#64748b; background:#fff; border:1.5px dashed #cbd5e1; border-radius:8px; padding:4px 7px; margin-bottom:6px; line-height:1.35; }
-  .inspect-clue.revealed { color:#92400e; background:#fefce8; border-color:#f59e0b; }
-  .inspect-btns { display:flex; gap:6px; }
-  .inspect-btn-lens { flex:1; background:#eff6ff; border:1.5px solid #60a5fa; color:#1d4ed8; border-radius:9px; padding:6px; font-size:13.5px; font-weight:900; }
-  .inspect-btn-pick { flex:1; background:var(--accent); border:none; color:#fff; border-radius:9px; padding:6px; font-size:14px; font-weight:900; }
-  .pair2-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .pair2-card { background:#fff; border:2.5px solid #cbd5e1; border-radius:14px; padding:10px 6px; text-align:center; display:flex; flex-direction:column; align-items:center; font-size:15.5px; font-weight:900; color:#1e293b; }
-  .pair2-card .pe { font-size:58px; line-height:1; margin-bottom:4px; }
-  .pair2-card.selected { background:#fefce8; border-color:#f59e0b; box-shadow:0 0 0 2px rgba(245,158,11,.25); }
+  .price-helper-btn { width:100%; background:#eff6ff; border:2px dashed #60a5fa; color:#1d4ed8; border-radius:12px; padding:9px; font-size:15.5px; font-weight:900; margin-bottom:9px; }
+  .price-helper-box { display:none; background:#eff6ff; border:2px solid #93c5fd; border-radius:12px; padding:10px; font-size:15.5px; font-weight:bold; color:#1e3a8a; line-height:1.48; margin-bottom:9px; text-align:left; }
+
+  /* 現場觸診大圖卡（1下直接摸摸看有動畫反應，再選進菜籃） */
+  .inspect-v2-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+  .inspect-v2-card { background:#fffaf0; border:3px solid #e2e8f0; border-radius:18px; padding:11px; display:flex; align-items:center; gap:11px; transition:background .2s, border-color .2s; }
+  .inspect-v2-card.touched { background:#fff; border-color:#60a5fa; }
+  .inspect-v2-card.correct { background:#dcfce7; border-color:#16a34a; }
+  .inspect-v2-card.wrong { background:#fee2e2; border-color:#dc2626; }
+  .inspect-v2-touch { width:108px; flex-shrink:0; background:#fff; border:2.5px dashed #3b82f6; border-radius:16px; padding:6px 4px; display:flex; flex-direction:column; align-items:center; cursor:pointer; }
+  .inspect-v2-touch .ipic { font-size:76px; line-height:1; }
+  .inspect-v2-touch small { font-size:13px; font-weight:900; color:#1d4ed8; margin-top:3px; }
+  .inspect-v2-body { flex:1; text-align:left; min-width:0; }
+  .inspect-v2-name { font-size:18.5px; font-weight:900; color:#1e293b; margin-bottom:4px; }
+  .inspect-v2-clue { font-size:14.5px; font-weight:bold; color:#64748b; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; padding:6px 8px; margin-bottom:7px; line-height:1.4; }
+  .inspect-v2-clue.revealed { color:#78350f; background:#fefce8; border-color:#f59e0b; }
+  .inspect-v2-pick { width:100%; background:var(--btn-start); border:none; color:#fff; border-radius:11px; padding:10px 8px; font-size:16px; font-weight:900; box-shadow:0 3px 0 rgba(0,0,0,.15); }
+  .pair2-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .pair2-card { background:#fff; border:2.5px solid #cbd5e1; border-radius:16px; padding:12px 6px; text-align:center; display:flex; flex-direction:column; align-items:center; font-size:17px; font-weight:900; color:#1e293b; min-height:132px; justify-content:center; }
+  .pair2-card .pe { font-size:74px; line-height:1; margin-bottom:5px; }
+  .pair2-card.selected { background:#fefce8; border-color:#f59e0b; box-shadow:0 0 0 3px rgba(245,158,11,.28); }
   .pair2-card.correct { background:#dcfce7; border-color:#16a34a; color:#166534; }
   .pair2-card.wrong { background:#fee2e2; border-color:#dc2626; color:#991b1b; }
-  .math-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-  .math-opt-btn { padding:15px 8px; border-radius:14px; border:2.5px solid #cbd5e1; background:#fff; font-size:20px; font-weight:900; color:#1e293b; box-shadow:0 3px 0 rgba(0,0,0,.07); min-height:58px; }
+  .math-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .math-opt-btn { padding:16px 8px; border-radius:14px; border:2.5px solid #cbd5e1; background:#fff; font-size:21px; font-weight:900; color:#1e293b; box-shadow:0 3px 0 rgba(0,0,0,.07); min-height:62px; }
   .math-opt-btn.correct { background:#dcfce7; border-color:#16a34a; color:#166534; } .math-opt-btn.wrong { background:#fee2e2; border-color:#dc2626; color:#991b1b; }
-  .tf-box { background:#fffaf0; border:2.5px dashed #ffb74d; border-radius:14px; padding:13px 11px; font-size:18.5px; font-weight:900; line-height:1.48; text-align:center; margin-bottom:12px; color:#2d241e; }
+  .tf-box { background:#fffaf0; border:2.5px dashed #ffb74d; border-radius:14px; padding:13px 11px; font-size:19px; font-weight:900; line-height:1.48; text-align:center; margin-bottom:12px; color:#2d241e; }
 
   .lucky-box { background:linear-gradient(135deg,#fff7ed,#fef3c7); border:2.5px solid #f59e0b; border-radius:16px; padding:11px; margin-bottom:11px; text-align:center; }
   .lucky-bags { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
-  .lucky-bag-btn { background:#fff; border:2.5px solid #fbbf24; border-radius:14px; padding:10px 4px; font-size:15px; font-weight:900; color:#92400e; display:flex; flex-direction:column; align-items:center; gap:3px; box-shadow:0 3px 0 rgba(217,119,6,.18); }
-  .lucky-bag-btn .lb-pic { font-size:52px; line-height:1; }
+  .lucky-bag-btn { background:#fff; border:2.5px solid #fbbf24; border-radius:14px; padding:10px 4px; font-size:15.5px; font-weight:900; color:#92400e; display:flex; flex-direction:column; align-items:center; gap:4px; box-shadow:0 3px 0 rgba(217,119,6,.18); }
+  .lucky-bag-btn .lb-pic { font-size:60px; line-height:1; }
   .lucky-bag-btn.opened { background:#dcfce7; border-color:#16a34a; color:#166534; } .lucky-bag-btn.dimmed { opacity:.55; }
 
   .kids-header-card { background:linear-gradient(135deg,#fdf2f8,#fef9c3); border:3px solid #ec4899; border-radius:18px; padding:11px; margin-bottom:10px; text-align:center; }
   .kids-stars-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:7px; }
-  .kids-star-chip { background:#fff; border:2px solid #f9a8d4; border-radius:12px; padding:5px; font-size:14px; font-weight:900; color:#9d174d; }
-  .kids-star-chip b { display:block; font-size:21px; color:#db2777; }
+  .kids-star-chip { background:#fff; border:2px solid #f9a8d4; border-radius:12px; padding:5px; font-size:14.5px; font-weight:900; color:#9d174d; }
+  .kids-star-chip b { display:block; font-size:22px; color:#db2777; }
   .kids-mode-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:10px; }
-  .kids-mode-btn { background:#fff; border:2px solid #fbcfe8; border-radius:12px; padding:8px 4px; font-size:14px; font-weight:900; color:#831843; line-height:1.28; min-height:54px; }
+  .kids-mode-btn { background:#fff; border:2px solid #fbcfe8; border-radius:12px; padding:8px 4px; font-size:15px; font-weight:900; color:#831843; line-height:1.28; min-height:56px; }
   .kids-mode-btn.active { background:linear-gradient(180deg,#ec4899,#be185d); color:#fff; border-color:#be185d; }
   .kids-stage-card { background:#fff; border:3px solid #f9a8d4; border-radius:20px; padding:14px 12px; box-shadow:0 6px 16px rgba(236,72,153,.1); margin-bottom:11px; }
   .kids-q-banner { background:#fdf2f8; border:2px dashed #ec4899; border-radius:15px; padding:12px 10px; text-align:center; margin-bottom:11px; }
-  .kids-visual-math { font-size:44px; margin:6px 0; line-height:1.3; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px; }
-  .kids-q-txt { font-size:19.5px; font-weight:900; color:#500724; line-height:1.48; }
-  .kids-speak-btn { margin-top:8px; background:#fff; border:2px solid #ec4899; color:#be185d; border-radius:99px; padding:7px 15px; font-size:15px; font-weight:900; }
+  .kids-visual-math { font-size:50px; margin:6px 0; line-height:1.3; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px; }
+  .kids-q-txt { font-size:20px; font-weight:900; color:#500724; line-height:1.48; }
+  .kids-speak-btn { margin-top:8px; background:#fff; border:2px solid #ec4899; color:#be185d; border-radius:99px; padding:8px 16px; font-size:15.5px; font-weight:900; }
   .kids-opts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
-  .kids-opt-btn { padding:10px 6px; border-radius:16px; border:3px solid #f9a8d4; background:#fff; font-size:18px; font-weight:900; color:#1e293b; display:flex; flex-direction:column; align-items:center; box-shadow:0 3px 0 #fbcfe8; min-height:124px; justify-content:center; }
-  .kids-opt-btn .ke { font-size:78px; line-height:1; margin-bottom:5px; }
+  .kids-opt-btn { padding:10px 6px; border-radius:16px; border:3px solid #f9a8d4; background:#fff; font-size:19px; font-weight:900; color:#1e293b; display:flex; flex-direction:column; align-items:center; box-shadow:0 3px 0 #fbcfe8; min-height:138px; justify-content:center; }
+  .kids-opt-btn .ke { font-size:90px; line-height:1; margin-bottom:5px; }
   .kids-opt-btn.opt-c0 { background:linear-gradient(180deg,#fff,#fff1f2); border-color:#fb7185; }
   .kids-opt-btn.opt-c1 { background:linear-gradient(180deg,#fff,#f0fdf4); border-color:#4ade80; }
   .kids-opt-btn.opt-c2 { background:linear-gradient(180deg,#fff,#eff6ff); border-color:#60a5fa; }
   .kids-opt-btn.opt-c3 { background:linear-gradient(180deg,#fff,#fefce8); border-color:#facc15; }
   .kids-opt-btn.correct { background:#dcfce7 !important; border-color:#16a34a !important; color:#166534; } .kids-opt-btn.wrong { background:#fee2e2 !important; border-color:#dc2626 !important; color:#991b1b; }
   .kids-sort6 { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-  .kids-sort-card { padding:8px 3px; border-radius:15px; border:2.5px solid #f9a8d4; background:#fff; display:flex; flex-direction:column; align-items:center; font-size:15px; font-weight:900; color:#1e293b; min-height:118px; justify-content:center; }
-  .kids-sort-card .se { font-size:74px; line-height:1; margin-bottom:4px; }
+  .kids-sort-card { padding:8px 3px; border-radius:15px; border:2.5px solid #f9a8d4; background:#fff; display:flex; flex-direction:column; align-items:center; font-size:16px; font-weight:900; color:#1e293b; min-height:128px; justify-content:center; }
+  .kids-sort-card .se { font-size:84px; line-height:1; margin-bottom:4px; }
   .kids-sort-card.picked { background:#dcfce7; border-color:#16a34a; color:#166534; transform:scale(.97); } .kids-sort-card.wrong { background:#fee2e2; border-color:#dc2626; }
-  .flip-status { text-align:center; font-size:16.5px; font-weight:900; color:var(--accent); margin-bottom:8px; }
+  .flip-status { text-align:center; font-size:17px; font-weight:900; color:var(--accent); margin-bottom:8px; }
   .flip-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:8px; }
   .flip-grid.cols-4 { grid-template-columns:repeat(4,1fr); gap:6px; }
-  .flip-card { min-height:110px; aspect-ratio:1/1.08; border-radius:14px; border:3px solid #cbd5e1; background:linear-gradient(135deg,#fff3e0,#ffe0b2); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:44px; font-weight:900; color:#bf360c; padding:2px; }
-  .flip-card .flip-pic { font-size:72px; line-height:1; } .flip-grid.cols-4 .flip-card .flip-pic { font-size:60px; }
+  .flip-card { min-height:118px; aspect-ratio:1/1.08; border-radius:14px; border:3px solid #cbd5e1; background:linear-gradient(135deg,#fff3e0,#ffe0b2); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:48px; font-weight:900; color:#bf360c; padding:2px; }
+  .flip-card .flip-pic { font-size:80px; line-height:1; } .flip-grid.cols-4 .flip-card .flip-pic { font-size:66px; }
   .flip-card.open { background:#fff; border-color:#fb923c; } .flip-card.matched { background:#dcfce7; border-color:#22c55e; }
-  .flip-card .fn { font-size:14px; color:#3e2723; margin-top:3px; font-weight:900; line-height:1.15; }
+  .flip-card .fn { font-size:15px; color:#3e2723; margin-top:3px; font-weight:900; line-height:1.15; }
   .story-picker { display:flex; overflow-x:auto; padding-bottom:6px; margin-bottom:8px; } .story-picker > button + button { margin-left:6px; }
-  .story-chip { flex-shrink:0; border:2px solid #fbcfe8; background:#fff; border-radius:99px; padding:6px 11px; font-size:14px; font-weight:900; color:#831843; }
+  .story-chip { flex-shrink:0; border:2px solid #fbcfe8; background:#fff; border-radius:99px; padding:7px 12px; font-size:15px; font-weight:900; color:#831843; }
   .story-chip.active { background:#ec4899; border-color:#be185d; color:#fff; }
-  .story-theater { position:relative; height:242px; border-radius:18px; border:3px solid #f472b6; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:9px; touch-action:pan-y; }
+  .story-theater { position:relative; height:252px; border-radius:18px; border:3px solid #f472b6; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:9px; touch-action:pan-y; }
   .story-scene-bg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
-  .story-bg-deco { position:absolute; top:12px; right:14px; font-size:48px; animation:storyFloat 2.8s ease-in-out infinite; cursor:pointer; z-index:3; }
-  .story-bg-deco2 { position:absolute; top:14px; left:14px; font-size:42px; animation:storyFloat 3.4s ease-in-out infinite reverse; cursor:pointer; z-index:3; }
-  .story-task-pill { position:absolute; top:8px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,.95); border:2px solid #f472b6; border-radius:99px; padding:2px 11px; font-size:12.5px; font-weight:900; color:#9d174d; z-index:4; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.14); }
+  .story-bg-deco { position:absolute; top:12px; right:14px; font-size:52px; animation:storyFloat 2.8s ease-in-out infinite; cursor:pointer; z-index:3; }
+  .story-bg-deco2 { position:absolute; top:14px; left:14px; font-size:46px; animation:storyFloat 3.4s ease-in-out infinite reverse; cursor:pointer; z-index:3; }
+  .story-task-pill { position:absolute; top:8px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,.95); border:2px solid #f472b6; border-radius:99px; padding:3px 12px; font-size:13.5px; font-weight:900; color:#9d174d; z-index:4; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.14); }
   .story-actors { display:flex; align-items:flex-end; justify-content:center; z-index:2; margin-top:24px; gap:14px; }
-  .story-hero { font-size:96px; line-height:1; animation:storyHop 1.4s ease-in-out infinite; cursor:pointer; }
-  .story-prop { font-size:88px; line-height:1; animation:storyBob 2s ease-in-out infinite; cursor:pointer; }
+  .story-hero { font-size:104px; line-height:1; animation:storyHop 1.4s ease-in-out infinite; cursor:pointer; }
+  .story-prop { font-size:94px; line-height:1; animation:storyBob 2s ease-in-out infinite; cursor:pointer; }
   .story-prop.tap-me, .story-hero.tap-me { filter:drop-shadow(0 0 12px #fde047); animation:pulse .55s infinite alternate; }
-  .story-find-row { display:flex; align-items:center; justify-content:center; gap:10px; z-index:3; margin-top:16px; }
-  .story-find-item { background:rgba(255,255,255,.92); border:3px solid #f472b6; border-radius:18px; padding:7px 9px; font-size:60px; line-height:1; display:flex; flex-direction:column; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,.18); cursor:pointer; transition:transform .15s; }
+  .story-find-row { display:flex; align-items:center; justify-content:center; gap:9px; z-index:3; margin-top:16px; }
+  .story-find-item { background:rgba(255,255,255,.94); border:3px solid #f472b6; border-radius:18px; padding:8px 10px; font-size:70px; line-height:1; display:flex; flex-direction:column; align-items:center; box-shadow:0 4px 10px rgba(0,0,0,.18); cursor:pointer; transition:transform .15s; }
   .story-find-item:active { transform:scale(.92); }
-  .story-find-item small { font-size:13px; font-weight:900; color:#831843; margin-top:3px; }
+  .story-find-item small { font-size:14px; font-weight:900; color:#831843; margin-top:4px; }
   .story-find-item.ok { background:#dcfce7; border-color:#16a34a; transform:scale(1.06); }
   .story-find-item.no { background:#fee2e2; border-color:#dc2626; opacity:.65; }
   .story-meter-box { background:#fff; border:2.5px solid #ec4899; border-radius:14px; padding:8px 10px; margin-bottom:8px; text-align:center; }
-  .story-meter-track { height:16px; background:#fce7f3; border-radius:99px; overflow:hidden; margin:6px 0; border:1.5px solid #f9a8d4; }
+  .story-meter-track { height:18px; background:#fce7f3; border-radius:99px; overflow:hidden; margin:6px 0; border:1.5px solid #f9a8d4; }
   .story-meter-fill { height:100%; width:0%; background:linear-gradient(90deg,#ec4899,#f59e0b,#22c55e); transition:width .1s; border-radius:99px; }
-  .story-hold-btn { width:100%; padding:12px; border:none; border-radius:12px; background:linear-gradient(180deg,#ec4899,#be185d); color:#fff; font-size:16.5px; font-weight:900; box-shadow:0 3px 0 #831843; touch-action:none; }
+  .story-hold-btn { width:100%; padding:13px; border:none; border-radius:12px; background:linear-gradient(180deg,#ec4899,#be185d); color:#fff; font-size:17.5px; font-weight:900; box-shadow:0 3px 0 #831843; touch-action:none; }
   .story-hold-btn:active { transform:translateY(2px); box-shadow:none; }
-  .story-sparkles { position:absolute; bottom:8px; left:8px; right:8px; font-size:14px; color:#fff; background:rgba(15,23,42,.56); border-radius:99px; font-weight:900; padding:3px 10px; text-align:center; pointer-events:none; z-index:4; }
+  .story-sparkles { position:absolute; bottom:8px; left:8px; right:8px; font-size:14.5px; color:#fff; background:rgba(15,23,42,.56); border-radius:99px; font-weight:900; padding:3px 10px; text-align:center; pointer-events:none; z-index:4; }
   .story-toy-bar { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:8px; }
-  .story-toy-btn { background:#fff; border:2px solid #f9a8d4; border-radius:12px; padding:6px 4px; font-size:13.5px; font-weight:900; color:#9d174d; box-shadow:0 2px 0 #fbcfe8; }
+  .story-toy-btn { background:#fff; border:2px solid #f9a8d4; border-radius:12px; padding:7px 4px; font-size:14.5px; font-weight:900; color:#9d174d; box-shadow:0 2px 0 #fbcfe8; }
   .story-toy-btn:active { transform:translateY(2px); box-shadow:none; }
   .story-end-box { background:linear-gradient(135deg,#dcfce7,#fef9c3); border:2.5px solid #22c55e; border-radius:16px; padding:12px; text-align:center; margin-top:10px; }
   @keyframes storyHop { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-13px) rotate(3deg);} }
   @keyframes storyBob { 0%,100%{transform:scale(1);} 50%{transform:scale(1.12);} }
   @keyframes storyFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
-  .story-text-box { background:#fdf2f8; border:2px dashed #ec4899; border-radius:14px; padding:11px; font-size:18px; font-weight:900; color:#500724; line-height:1.48; margin-bottom:9px; text-align:center; }
+  .story-text-box { background:#fdf2f8; border:2px dashed #ec4899; border-radius:14px; padding:12px; font-size:19px; font-weight:900; color:#500724; line-height:1.48; margin-bottom:9px; text-align:center; }
   .story-ctrl-row { display:flex; margin-bottom:8px; } .story-ctrl-row > button + button { margin-left:8px; }
-  .story-ctrl-row button { flex:1; padding:11px 6px; border-radius:12px; border:none; font-size:16px; font-weight:900; min-height:46px; }
+  .story-ctrl-row button { flex:1; padding:12px 6px; border-radius:12px; border:none; font-size:16.5px; font-weight:900; min-height:48px; }
 
+  /* 麻將牌大幅放大護眼尺寸 */
   .mj-top-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; flex-wrap:wrap; }
   .mj-stat-pills { display:flex; flex-wrap:wrap; margin-bottom:3px; } .mj-stat-pills > div + div { margin-left:5px; }
-  .mj-pill { background:#ffebee; border:1.5px solid #ef9a9a; color:#b71c1c; border-radius:99px; padding:5px 9px; font-size:14px; font-weight:900; }
+  .mj-pill { background:#ffebee; border:1.5px solid #ef9a9a; color:#b71c1c; border-radius:99px; padding:5px 10px; font-size:14.5px; font-weight:900; }
   .mj-top-btns { display:flex; align-items:center; } .mj-top-btns > button + button { margin-left:5px; }
-  .mj-dex-btn { background:#fff8e1; border:2px solid #fbc02d; color:#8e0000; border-radius:99px; padding:6px 10px; font-size:13.5px; font-weight:900; white-space:nowrap; }
+  .mj-dex-btn { background:#fff8e1; border:2px solid #fbc02d; color:#8e0000; border-radius:99px; padding:6px 11px; font-size:14px; font-weight:900; white-space:nowrap; }
   .mj-deck-selector { background:#fff8e1; border:2px solid #fbc02d; border-radius:14px; padding:8px; margin-bottom:8px; }
-  .mj-deck-label { font-size:14px; font-weight:900; color:#8e0000; margin-bottom:6px; text-align:center; }
+  .mj-deck-label { font-size:14.5px; font-weight:900; color:#8e0000; margin-bottom:6px; text-align:center; }
   .mj-deck-btns { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
-  .mj-deck-btn { background:#fff; border:2px solid #e2e8f0; border-radius:10px; padding:6px 2px; font-size:12.5px; font-weight:900; color:#475569; text-align:center; line-height:1.2; min-height:54px; }
-  .mj-deck-btn .de { display:block; font-size:26px; margin-bottom:2px; }
+  .mj-deck-btn { background:#fff; border:2px solid #e2e8f0; border-radius:10px; padding:6px 2px; font-size:13px; font-weight:900; color:#475569; text-align:center; line-height:1.2; min-height:58px; }
+  .mj-deck-btn .de { display:block; font-size:30px; margin-bottom:2px; }
   .mj-deck-btn.active { background:linear-gradient(180deg,#e53935,#b71c1c); border-color:#ffd54f; color:#ffd54f; }
   .mj-dex-box { display:none; background:#fff; border:2.5px solid #fbc02d; border-radius:14px; padding:10px; margin-bottom:10px; }
-  .mj-dex-box.open { display:block; } .mj-dex-title { font-size:15px; font-weight:900; color:#b71c1c; margin-bottom:8px; text-align:center; line-height:1.4; }
+  .mj-dex-box.open { display:block; } .mj-dex-title { font-size:15.5px; font-weight:900; color:#b71c1c; margin-bottom:8px; text-align:center; line-height:1.4; }
   .mj-dex-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
-  .mj-dex-legend { grid-column:span 2; background:#fff8e1; border:2px dashed #f59e0b; border-radius:8px; padding:6px; font-size:14px; font-weight:900; color:#78350f; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.35; }
-  .mj-table { background:radial-gradient(circle at center,#15803d,#0f5c2e); border:4px solid #b71c1c; box-shadow:inset 0 0 18px rgba(0,0,0,.28),0 4px 14px rgba(183,28,28,.16); border-radius:18px; padding:9px 6px 12px; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+  .mj-dex-legend { grid-column:span 2; background:#fff8e1; border:2px dashed #f59e0b; border-radius:8px; padding:6px; font-size:14.5px; font-weight:900; color:#78350f; display:flex; align-items:center; justify-content:center; text-align:center; line-height:1.35; }
+  .mj-table { background:radial-gradient(circle at center,#15803d,#0f5c2e); border:4px solid #b71c1c; box-shadow:inset 0 0 18px rgba(0,0,0,.28),0 4px 14px rgba(183,28,28,.16); border-radius:18px; padding:9px 5px 12px; display:flex; flex-direction:column; position:relative; overflow:hidden; }
   .mj-table > * + * { margin-top:7px; }
-  .mj-mall-banner { background:linear-gradient(90deg,rgba(183,28,28,.92),rgba(217,119,6,.92),rgba(183,28,28,.92)); border:1.5px solid #fde047; border-radius:99px; padding:5px 10px; text-align:center; color:#fef08a; font-size:14px; font-weight:900; cursor:pointer; }
+  .mj-mall-banner { background:linear-gradient(90deg,rgba(183,28,28,.92),rgba(217,119,6,.92),rgba(183,28,28,.92)); border:1.5px solid #fde047; border-radius:99px; padding:5px 10px; text-align:center; color:#fef08a; font-size:14.5px; font-weight:900; cursor:pointer; }
   .mj-call-pop { position:absolute; top:42%; left:50%; transform:translate(-50%,-50%) scale(.7); background:linear-gradient(135deg,#b91c1c,#ea580c); color:#fef08a; border:3px solid #fde047; border-radius:20px; padding:10px 24px; font-size:28px; font-weight:900; box-shadow:0 10px 28px rgba(0,0,0,.45); z-index:30; pointer-events:none; opacity:0; white-space:nowrap; }
   .mj-call-pop.show { animation:mjCallZoom .9s ease-out forwards; }
   @keyframes mjCallZoom { 0%{opacity:0;transform:translate(-50%,-50%) scale(.5);} 18%{opacity:1;transform:translate(-50%,-50%) scale(1.12);} 75%{opacity:1;transform:translate(-50%,-50%) scale(1);} 100%{opacity:0;transform:translate(-50%,-62%) scale(.95);} }
   @keyframes mjTileDrop { 0%{transform:scale(1.22) translateY(-10px);box-shadow:0 0 14px #fde047;} 100%{transform:scale(1.06) translateY(0);box-shadow:0 0 0 2.5px #fbbf24;} }
   .mj-opp-row { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; }
-  .mj-opp-card { background:rgba(0,0,0,.28); border:1.5px solid rgba(255,213,79,.35); border-radius:10px; padding:6px 4px; text-align:center; color:#fff; font-size:13.5px; font-weight:bold; transition:background .2s,border-color .2s; }
+  .mj-opp-card { background:rgba(0,0,0,.28); border:1.5px solid rgba(255,213,79,.35); border-radius:10px; padding:6px 4px; text-align:center; color:#fff; font-size:14px; font-weight:bold; transition:background .2s,border-color .2s; }
   .mj-opp-card.turn { background:rgba(183,28,28,.82); border-color:#ffd54f; box-shadow:0 0 10px rgba(255,213,79,.55); }
-  .mj-opp-name { font-weight:900; color:#ffd54f; font-size:14px; margin-bottom:2px; } .mj-opp-melds { font-size:12.5px; color:#dcfce7; margin-top:2px; min-height:15px; font-weight:900; }
-  .mj-center-meta { display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,.24); border-radius:10px; padding:6px 10px; color:#fef3c7; font-size:14.5px; font-weight:900; }
-  .mj-sea { background:rgba(0,0,0,.18); border:1.5px dashed rgba(255,255,255,.28); border-radius:12px; padding:6px; min-height:152px; display:flex; flex-wrap:wrap; align-content:flex-start; }
+  .mj-opp-name { font-weight:900; color:#ffd54f; font-size:14.5px; margin-bottom:2px; } .mj-opp-melds { font-size:13px; color:#dcfce7; margin-top:2px; min-height:15px; font-weight:900; }
+  .mj-center-meta { display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,.24); border-radius:10px; padding:6px 10px; color:#fef3c7; font-size:15px; font-weight:900; }
+  .mj-sea { background:rgba(0,0,0,.18); border:1.5px dashed rgba(255,255,255,.28); border-radius:12px; padding:6px; min-height:164px; display:flex; flex-wrap:wrap; align-content:flex-start; }
   .mj-sea > .mj-tile { margin:2.5px; }
-  .mj-status-bar { background:#fff8e1; border:2px solid #fbc02d; border-radius:10px; padding:8px; text-align:center; font-size:16px; font-weight:900; color:#8e0000; line-height:1.4; }
-  .mj-wait-hint { background:#fef3c7; border:2px solid #f59e0b; border-radius:10px; padding:6px 8px; text-align:center; font-size:15px; font-weight:900; color:#92400e; display:none; line-height:1.38; }
+  .mj-status-bar { background:#fff8e1; border:2px solid #fbc02d; border-radius:10px; padding:8px; text-align:center; font-size:16.5px; font-weight:900; color:#8e0000; line-height:1.4; }
+  .mj-wait-hint { background:#fef3c7; border:2px solid #f59e0b; border-radius:10px; padding:6px 8px; text-align:center; font-size:15.5px; font-weight:900; color:#92400e; display:none; line-height:1.38; }
   .mj-action-row { display:flex; justify-content:center; flex-wrap:wrap; } .mj-action-row > button { margin:3px; }
-  .mj-act-btn { border:none; border-radius:11px; padding:11px 15px; font-size:17px; font-weight:900; color:#fff; box-shadow:0 3px 0 rgba(0,0,0,.22); min-height:46px; }
-  .mj-act-hu { background:linear-gradient(180deg,#f59e0b,#d97706); border:2px solid #fff; font-size:18px; animation:pulse .45s infinite alternate; }
+  .mj-act-btn { border:none; border-radius:11px; padding:12px 16px; font-size:18px; font-weight:900; color:#fff; box-shadow:0 3px 0 rgba(0,0,0,.22); min-height:48px; }
+  .mj-act-hu { background:linear-gradient(180deg,#f59e0b,#d97706); border:2px solid #fff; font-size:19px; animation:pulse .45s infinite alternate; }
   .mj-act-pong { background:linear-gradient(180deg,#ef4444,#b91c1c); } .mj-act-chi { background:linear-gradient(180deg,#0284c7,#0369a1); } .mj-act-pass { background:#64748b; }
   .mj-my-melds { display:flex; flex-wrap:wrap; align-items:center; }
   .mj-meld-group { display:flex; background:rgba(255,255,255,.16); padding:4px 5px; border-radius:8px; margin:2px 4px; } .mj-meld-group > .mj-tile + .mj-tile { margin-left:3px; }
-  .mj-hand-wrap { background:rgba(0,0,0,.24); border-radius:12px; padding:9px 3px 7px; }
-  .mj-hand-tip { font-size:14px; color:#fef08a; text-align:center; font-weight:900; margin-bottom:7px; line-height:1.35; }
+  .mj-hand-wrap { background:rgba(0,0,0,.24); border-radius:12px; padding:10px 2px 8px; }
+  .mj-hand-tip { font-size:14.5px; color:#fef08a; text-align:center; font-weight:900; margin-bottom:7px; line-height:1.35; }
   .mj-hand-row { display:flex; justify-content:center; align-items:flex-end; flex-wrap:nowrap; } .mj-hand-row > .mj-tile + .mj-tile { margin-left:2px; }
 
   .mj-tile { background:#fffef9; border:2px solid #d6d3d1; border-bottom:5px solid #94a3b8; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:2px 1px 3px; position:relative; box-shadow:0 2px 4px rgba(0,0,0,.24); }
@@ -390,16 +406,16 @@
   .mj-tile.trad-tong { background:linear-gradient(180deg,#ffffff,#eff6ff); border-color:#93c5fd; border-bottom-color:#1d4ed8; }
   .mj-tile.trad-honor { background:linear-gradient(180deg,#ffffff,#fefce8); border-color:#fcd34d; border-bottom-color:#b45309; }
   .trad-wan-box { flex:1; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1; }
-  .trad-wan-num { font-weight:900; color:#1e293b; font-size:20px; font-size:clamp(18px,5vw,23px); margin-bottom:2px; }
-  .trad-wan-char { font-weight:900; color:#b91c1c; font-size:24px; font-size:clamp(22px,6vw,28px); }
-  .mj-tile.mini .trad-wan-num { font-size:17px; } .mj-tile.mini .trad-wan-char { font-size:22px; }
-  .trad-svg-wrap { flex:1; width:100%; min-height:44px; display:flex; align-items:center; justify-content:center; padding:1px 2px; }
-  .trad-svg-wrap svg { width:92%; height:92%; min-width:28px; min-height:36px; display:block; }
-  .trad-hon-big { font-weight:900; line-height:1; font-size:32px; font-size:clamp(28px,7.5vw,36px); } .mj-tile.mini .trad-hon-big { font-size:28px; }
-  .trad-hon-sub { font-weight:900; font-size:12px; color:#475569; margin-top:2px; }
-  .trad-baiban-frame { width:66%; height:58%; min-height:32px; border:3.5px solid #1d4ed8; border-radius:4px; background:#eff6ff; box-shadow:inset 0 0 0 1.5px #93c5fd; }
+  .trad-wan-num { font-weight:900; color:#1e293b; font-size:clamp(19px,5.2vw,24px); margin-bottom:2px; }
+  .trad-wan-char { font-weight:900; color:#b91c1c; font-size:clamp(24px,6.4vw,30px); }
+  .mj-tile.mini .trad-wan-num { font-size:18px; } .mj-tile.mini .trad-wan-char { font-size:24px; }
+  .trad-svg-wrap { flex:1; width:100%; min-height:48px; display:flex; align-items:center; justify-content:center; padding:1px 2px; }
+  .trad-svg-wrap svg { width:92%; height:92%; min-width:30px; min-height:38px; display:block; }
+  .trad-hon-big { font-weight:900; line-height:1; font-size:clamp(30px,8vw,38px); } .mj-tile.mini .trad-hon-big { font-size:30px; }
+  .trad-hon-sub { font-weight:900; font-size:12.5px; color:#475569; margin-top:2px; }
+  .trad-baiban-frame { width:68%; height:58%; min-height:34px; border:3.5px solid #1d4ed8; border-radius:4px; background:#eff6ff; box-shadow:inset 0 0 0 1.5px #93c5fd; }
   .mj-rank { font-weight:900; line-height:1.05; letter-spacing:-.4px; white-space:nowrap; flex-shrink:0; }
-  .mj-pips { width:100%; flex:1; min-width:0; min-height:46px; display:grid; place-items:center; overflow:hidden; padding:1px; }
+  .mj-pips { width:100%; flex:1; min-width:0; min-height:50px; display:grid; place-items:center; overflow:hidden; padding:1px; }
   .mj-pips.pips-1 { display:flex; align-items:center; justify-content:center; } .mj-pips.pips-2 { display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; }
   .mj-pips.pips-3 { grid-template-columns:minmax(0,1fr); grid-template-rows:repeat(3,minmax(0,1fr)); padding:1px 2px; }
   .mj-pips.pips-3 span:nth-child(1){grid-area:1/1;justify-self:start;} .mj-pips.pips-3 span:nth-child(2){grid-area:2/1;justify-self:center;} .mj-pips.pips-3 span:nth-child(3){grid-area:3/1;justify-self:end;}
@@ -409,86 +425,86 @@
   .mj-pips span { line-height:1; display:flex; align-items:center; justify-content:center; }
   .mj-honor-body { flex:1; min-height:0; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; }
   .mj-honor-word { font-weight:900; line-height:1.05; letter-spacing:-.5px; white-space:nowrap; margin-top:2px; }
-  .mj-tile.hand { flex:1 1 0; min-width:0; max-width:58px; height:98px; cursor:pointer; transition:transform .12s; }
+  .mj-tile.hand { flex:1 1 0; min-width:0; max-width:62px; height:108px; cursor:pointer; transition:transform .12s; }
   .mj-tile.hand.selected { transform:translateY(-10px); box-shadow:0 0 0 2.5px #fbbf24,0 8px 14px rgba(0,0,0,.35); z-index:2; }
   .mj-tile.hand.just-drawn { margin-left:5px !important; box-shadow:0 0 0 2px #fde047,0 3px 6px rgba(0,0,0,.28); }
-  .mj-tile.hand .mj-rank { font-size:14px; font-size:clamp(13px,3.6vw,15px); }
-  .mj-tile.hand .pips-1 span{font-size:42px;font-size:clamp(36px,9.6vw,46px);} .mj-tile.hand .pips-2 span{font-size:26px;font-size:clamp(23px,6.3vw,29px);} .mj-tile.hand .pips-3 span{font-size:20px;font-size:clamp(17.5px,4.9vw,22px);} .mj-tile.hand .pips-4 span{font-size:18.5px;font-size:clamp(16.5px,4.6vw,21px);} .mj-tile.hand .pips-5 span{font-size:17px;font-size:clamp(15px,4.2vw,19px);}
-  .mj-tile.hand .mj-honor-emo{font-size:40px;font-size:clamp(35px,9vw,44px);line-height:1;} .mj-tile.hand .mj-honor-word{font-size:15px;font-size:clamp(14px,3.8vw,16.5px);}
-  .mj-tile.mini { width:52px; height:74px; border-bottom-width:4px; border-radius:7px; padding:2px 1px; flex-shrink:0; } .mj-tile.mini.latest{animation:mjTileDrop .28s ease-out forwards;}
-  .mj-tile.mini .mj-rank{font-size:13px;} .mj-tile.mini .mj-pips{min-height:40px;} .mj-tile.mini .trad-svg-wrap{min-height:34px;} .mj-tile.mini .pips-1 span{font-size:32px;} .mj-tile.mini .pips-2 span{font-size:19.5px;} .mj-tile.mini .pips-3 span{font-size:14.5px;} .mj-tile.mini .pips-4 span{font-size:16px;} .mj-tile.mini .pips-5 span{font-size:13.5px;} .mj-tile.mini .mj-honor-emo{font-size:30px;line-height:1;} .mj-tile.mini .mj-honor-word{font-size:14.5px;}
-  .mj-tile.dex { width:100%; height:92px; border-bottom-width:4px; border-radius:8px; }
-  .mj-tile.dex .mj-rank{font-size:14px;font-size:clamp(13px,3.6vw,15px);} .mj-tile.dex .pips-1 span{font-size:38px;font-size:clamp(34px,9vw,42px);} .mj-tile.dex .pips-2 span{font-size:24px;font-size:clamp(21px,5.6vw,26px);} .mj-tile.dex .pips-3 span{font-size:17.5px;font-size:clamp(15px,4.3vw,19.5px);} .mj-tile.dex .pips-4 span{font-size:18.5px;font-size:clamp(16px,4.5vw,20.5px);} .mj-tile.dex .pips-5 span{font-size:15.5px;font-size:clamp(14px,3.8vw,17.5px);} .mj-tile.dex .mj-honor-emo{font-size:36px;font-size:clamp(32px,8.2vw,40px);line-height:1;} .mj-tile.dex .mj-honor-word{font-size:15.5px;font-size:clamp(14.5px,4vw,17px);}
-  .mj-drawn-badge { position:absolute; top:-7px; right:-3px; background:#ef4444; color:#fff; font-size:11.5px; font-weight:900; padding:1px 5px; border-radius:99px; }
+  .mj-tile.hand .mj-rank { font-size:clamp(13.5px,3.8vw,15.5px); }
+  .mj-tile.hand .pips-1 span{font-size:clamp(39px,10.2vw,48px);} .mj-tile.hand .pips-2 span{font-size:clamp(25px,6.8vw,31px);} .mj-tile.hand .pips-3 span{font-size:clamp(19px,5.2vw,24px);} .mj-tile.hand .pips-4 span{font-size:clamp(18px,4.9vw,22px);} .mj-tile.hand .pips-5 span{font-size:clamp(16px,4.5vw,20px);}
+  .mj-tile.hand .mj-honor-emo{font-size:clamp(38px,9.6vw,46px);line-height:1;} .mj-tile.hand .mj-honor-word{font-size:clamp(14.5px,4vw,17px);}
+  .mj-tile.mini { width:56px; height:80px; border-bottom-width:4px; border-radius:7px; padding:2px 1px; flex-shrink:0; } .mj-tile.mini.latest{animation:mjTileDrop .28s ease-out forwards;}
+  .mj-tile.mini .mj-rank{font-size:13.5px;} .mj-tile.mini .mj-pips{min-height:44px;} .mj-tile.mini .trad-svg-wrap{min-height:38px;} .mj-tile.mini .pips-1 span{font-size:35px;} .mj-tile.mini .pips-2 span{font-size:21px;} .mj-tile.mini .pips-3 span{font-size:15.5px;} .mj-tile.mini .pips-4 span{font-size:17px;} .mj-tile.mini .pips-5 span{font-size:14.5px;} .mj-tile.mini .mj-honor-emo{font-size:32px;line-height:1;} .mj-tile.mini .mj-honor-word{font-size:15px;}
+  .mj-tile.dex { width:100%; height:98px; border-bottom-width:4px; border-radius:8px; }
+  .mj-tile.dex .mj-rank{font-size:clamp(13.5px,3.8vw,15.5px);} .mj-tile.dex .pips-1 span{font-size:clamp(36px,9.4vw,44px);} .mj-tile.dex .pips-2 span{font-size:clamp(22px,5.8vw,28px);} .mj-tile.dex .pips-3 span{font-size:clamp(16px,4.5vw,20.5px);} .mj-tile.dex .pips-4 span{font-size:clamp(17px,4.8vw,21.5px);} .mj-tile.dex .pips-5 span{font-size:clamp(15px,4vw,18.5px);} .mj-tile.dex .mj-honor-emo{font-size:clamp(34px,8.5vw,42px);line-height:1;} .mj-tile.dex .mj-honor-word{font-size:clamp(15px,4.2vw,17.5px);}
+  .mj-drawn-badge { position:absolute; top:-7px; right:-3px; background:#ef4444; color:#fff; font-size:12px; font-weight:900; padding:1px 5px; border-radius:99px; }
   .mj-result-box { display:none; background:#fff; border:3px solid #fbc02d; border-radius:16px; padding:14px; margin-top:10px; text-align:center; }
-  .mj-result-box.open { display:block; } .mj-res-title { font-size:21px; font-weight:900; color:#b71c1c; margin:0 0 6px; } .mj-res-detail { font-size:16px; color:#4e342e; line-height:1.5; margin-bottom:8px; font-weight:bold; }
+  .mj-result-box.open { display:block; } .mj-res-title { font-size:21px; font-weight:900; color:#b71c1c; margin:0 0 6px; } .mj-res-detail { font-size:16.5px; color:#4e342e; line-height:1.5; margin-bottom:8px; font-weight:bold; }
 
   .result-card { background:#fff; border:3px solid var(--card-border); border-radius:20px; padding:15px 13px; text-align:center; box-shadow:0 6px 16px rgba(0,0,0,.07); margin-bottom:11px; }
-  .title-badge { display:inline-block; background:var(--tabs-bg); color:var(--accent-dark); border:2px solid var(--card-border); padding:6px 15px; border-radius:99px; font-size:18.5px; font-weight:900; margin-bottom:7px; }
-  .final-score-lbl { font-size:17px; color:#5d4037; font-weight:900; } .final-score-num { font-size:42px; font-weight:900; color:var(--accent); margin:2px 0 8px; }
+  .title-badge { display:inline-block; background:var(--tabs-bg); color:var(--accent-dark); border:2px solid var(--card-border); padding:6px 15px; border-radius:99px; font-size:19px; font-weight:900; margin-bottom:7px; }
+  .final-score-lbl { font-size:17.5px; color:#5d4037; font-weight:900; } .final-score-num { font-size:44px; font-weight:900; color:var(--accent); margin:2px 0 8px; }
   .result-records { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
-  .res-rec-box { background:#fff8e1; border:1.5px solid #ffe082; border-radius:10px; padding:7px 6px; font-size:14px; color:#5d4037; font-weight:900; }
-  .res-rec-box b { display:block; font-size:20px; color:#bf360c; margin-top:2px; }
-  .result-breakdown { font-size:14.5px; color:#6d4c41; background:#fffaf0; border-radius:10px; padding:8px; margin-bottom:8px; font-weight:bold; }
-  .result-msg { font-size:16px; color:#4e342e; line-height:1.5; margin:0; font-weight:bold; }
-  .quest-box { background:#f0fdf4; border:2.5px solid #06c755; border-radius:16px; padding:12px; margin-bottom:11px; text-align:center; font-size:16px; font-weight:900; color:#056830; line-height:1.5; }
+  .res-rec-box { background:#fff8e1; border:1.5px solid #ffe082; border-radius:10px; padding:7px 6px; font-size:14.5px; color:#5d4037; font-weight:900; }
+  .res-rec-box b { display:block; font-size:21px; color:#bf360c; margin-top:2px; }
+  .result-breakdown { font-size:15px; color:#6d4c41; background:#fffaf0; border-radius:10px; padding:8px; margin-bottom:8px; font-weight:bold; }
+  .result-msg { font-size:16.5px; color:#4e342e; line-height:1.5; margin:0; font-weight:bold; }
+  .quest-box { background:#f0fdf4; border:2.5px solid #06c755; border-radius:16px; padding:12px; margin-bottom:11px; text-align:center; font-size:16.5px; font-weight:900; color:#056830; line-height:1.5; }
   .ledger-summary { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:11px; }
   .sum-card { background:#fff; border:2.5px solid var(--card-border); border-radius:14px; padding:10px; text-align:center; }
   .sum-card.month { border-color:#81c784; background:#f1f8e9; }
-  .sum-lbl { font-size:15px; color:#5d4037; font-weight:900; } .sum-val { font-size:25px; font-weight:900; color:var(--accent); margin-top:2px; } .sum-card.month .sum-val { color:#1b5e20; }
+  .sum-lbl { font-size:15.5px; color:#5d4037; font-weight:900; } .sum-val { font-size:26px; font-weight:900; color:var(--accent); margin-top:2px; } .sum-card.month .sum-val { color:#1b5e20; }
   .ledger-form { background:#fff; border:2px solid var(--card-border); border-radius:16px; padding:11px; margin-bottom:11px; }
   .cat-chips { display:flex; flex-wrap:wrap; margin:-3px 0 6px -3px; }
-  .cat-chip { margin:3px; border:2px solid #e0d6c3; background:#fffaf0; border-radius:99px; padding:7px 12px; font-size:15.5px; font-weight:900; color:#4e342e; }
+  .cat-chip { margin:3px; border:2px solid #e0d6c3; background:#fffaf0; border-radius:99px; padding:7px 12px; font-size:16px; font-weight:900; color:#4e342e; }
   .cat-chip.active { background:var(--accent); border-color:var(--accent-dark); color:#fff; }
   .ledger-inputs { display:grid; grid-template-columns:1.3fr 1fr; gap:8px; margin-bottom:9px; }
-  .ledger-inputs input { width:100%; padding:11px; border:2px solid #cbd5e1; border-radius:10px; font-size:17.5px; font-weight:900; }
-  .ledger-add-btn { width:100%; padding:13px; border:none; border-radius:12px; background:var(--accent); color:#fff; font-size:19.5px; font-weight:900; }
+  .ledger-inputs input { width:100%; padding:12px; border:2px solid #cbd5e1; border-radius:10px; font-size:18px; font-weight:900; }
+  .ledger-add-btn { width:100%; padding:13px; border:none; border-radius:12px; background:var(--accent); color:#fff; font-size:20px; font-weight:900; }
   .ledger-actions { display:flex; margin-bottom:10px; } .ledger-actions > button + button { margin-left:8px; }
-  .ledger-actions button { flex:1; padding:10px 8px; border-radius:10px; border:2px solid #06c755; background:#e8f9ee; color:#056830; font-size:15px; font-weight:900; }
+  .ledger-actions button { flex:1; padding:10px 8px; border-radius:10px; border:2px solid #06c755; background:#e8f9ee; color:#056830; font-size:15.5px; font-weight:900; }
   .ledger-list { display:flex; flex-direction:column; margin-bottom:13px; }
   .ledger-row { background:#fff; border:1.5px solid #e2e8f0; border-radius:12px; padding:10px 11px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
-  .ledger-left b { font-size:17.5px; color:#2d241e; } .ledger-left small { display:block; font-size:14px; color:#64748b; margin-top:2px; font-weight:bold; }
-  .ledger-right { display:flex; align-items:center; flex-shrink:0; } .ledger-amt { font-size:19.5px; font-weight:900; color:#d84315; margin-right:8px; }
-  .ledger-del { background:#fee2e2; color:#b91c1c; border:none; border-radius:8px; padding:6px 10px; font-size:14.5px; font-weight:900; }
+  .ledger-left b { font-size:18px; color:#2d241e; } .ledger-left small { display:block; font-size:14.5px; color:#64748b; margin-top:2px; font-weight:bold; }
+  .ledger-right { display:flex; align-items:center; flex-shrink:0; } .ledger-amt { font-size:20px; font-weight:900; color:#d84315; margin-right:8px; }
+  .ledger-del { background:#fee2e2; color:#b91c1c; border:none; border-radius:8px; padding:7px 11px; font-size:15px; font-weight:900; }
   .line-mini-banner { background:#e8f9ee; border:2px solid #06c755; border-radius:14px; padding:12px; text-align:center; margin-top:auto; }
-  .line-mini-banner p { margin:0 0 8px; font-size:16px; font-weight:900; color:#056830; line-height:1.45; }
+  .line-mini-banner p { margin:0 0 8px; font-size:16.5px; font-weight:900; color:#056830; line-height:1.45; }
 
   .promo-popup-overlay { position:fixed; top:0; right:0; bottom:0; left:0; background:rgba(25,12,4,.58); display:none; align-items:center; justify-content:center; z-index:600; padding:16px; }
   .promo-popup-overlay.open { display:flex; }
   .promo-modal { width:100%; max-width:420px; max-height:90vh; overflow-y:auto; background:#fffdf8; border:4px solid var(--card-border); border-radius:24px; padding:18px 15px; text-align:center; box-shadow:0 20px 44px rgba(0,0,0,.36); animation:promoBounce .24s cubic-bezier(.2,1.32,.4,1); }
   @keyframes promoBounce { 0%{transform:scale(.6);opacity:0;} 100%{transform:scale(1);opacity:1;} }
-  .promo-modal-badge { display:inline-block; background:#dcfce7; color:#166534; border:2px solid #22c55e; border-radius:99px; padding:5px 14px; font-size:17px; font-weight:900; margin-bottom:10px; }
+  .promo-modal-badge { display:inline-block; background:#dcfce7; color:#166534; border:2px solid #22c55e; border-radius:99px; padding:5px 14px; font-size:17.5px; font-weight:900; margin-bottom:10px; }
   .promo-hero-callout { background:linear-gradient(135deg,#06c755,#15803d); color:#fff; border-radius:18px; padding:14px 11px; margin:4px 0 11px; }
-  .promo-hero-icon { font-size:36px; line-height:1.1; margin-bottom:4px; } .promo-hero-main { font-size:24px; font-weight:900; line-height:1.25; } .promo-hero-sub { font-size:16px; font-weight:900; margin-top:5px; line-height:1.4; }
-  .promo-modal-detail { background:#fffbeb; border:2px dashed #f59e0b; border-radius:12px; padding:11px; font-size:16px; font-weight:900; color:#78350f; line-height:1.5; margin-bottom:13px; }
-  .promo-modal-btn { width:100%; padding:14px; border:none; border-radius:14px; font-size:19.5px; font-weight:900; color:#fff; background:var(--btn-start); }
+  .promo-hero-icon { font-size:38px; line-height:1.1; margin-bottom:4px; } .promo-hero-main { font-size:24px; font-weight:900; line-height:1.25; } .promo-hero-sub { font-size:16.5px; font-weight:900; margin-top:5px; line-height:1.4; }
+  .promo-modal-detail { background:#fffbeb; border:2px dashed #f59e0b; border-radius:12px; padding:12px; font-size:16.5px; font-weight:900; color:#78350f; line-height:1.5; margin-bottom:13px; }
+  .promo-modal-btn { width:100%; padding:14px; border:none; border-radius:14px; font-size:20px; font-weight:900; color:#fff; background:var(--btn-start); }
   .fest-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 12px; }
-  .fest-opt-btn { border:2.5px solid #cbd5e1; background:#fff; border-radius:14px; padding:10px 6px; font-size:15.5px; font-weight:900; color:#334155; line-height:1.35; }
+  .fest-opt-btn { border:2.5px solid #cbd5e1; background:#fff; border-radius:14px; padding:10px 6px; font-size:16px; font-weight:900; color:#334155; line-height:1.35; }
   .fest-opt-btn.active { border-color:var(--accent); background:var(--tabs-bg); color:var(--accent-dark); }
   .voice-list { text-align:left; max-height:210px; overflow-y:auto; margin:8px 0 12px; border:2px solid #e2e8f0; border-radius:12px; padding:6px; background:#fff; }
-  .voice-item-btn { width:100%; text-align:left; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:8px 10px; margin-bottom:5px; font-size:14.5px; font-weight:900; color:#1e293b; display:flex; justify-content:space-between; align-items:center; }
+  .voice-item-btn { width:100%; text-align:left; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:9px 10px; margin-bottom:5px; font-size:15px; font-weight:900; color:#1e293b; display:flex; justify-content:space-between; align-items:center; }
   .voice-item-btn.active { background:#dcfce7; border-color:#16a34a; color:#166534; }
-  .toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:rgba(30,41,59,.95); color:#fff; padding:11px 18px; border-radius:16px; font-size:16px; font-weight:900; display:none; z-index:999; max-width:92%; text-align:center; line-height:1.4; }
+  .toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:rgba(30,41,59,.95); color:#fff; padding:12px 18px; border-radius:16px; font-size:16.5px; font-weight:900; display:none; z-index:999; max-width:92%; text-align:center; line-height:1.4; }
 
   @media (min-width: 600px) {
-    body { font-size:19px; padding:14px 0; }
+    body { font-size:19.5px; padding:14px 0; }
     .app-wrap { max-width:680px; min-height:calc(100vh - 28px); border-radius:22px; overflow:hidden; border:3px solid var(--card-border); }
-    .header-title { font-size:22px; } .pill-btn { font-size:15px; padding:7px 12px; }
-    .mode-tab-btn { font-size:16px; min-height:62px; } .mode-tab-btn .ti { font-size:24px; }
-    .hero-emoji { font-size:64px; } .hero-card h1 { font-size:24px; } .hero-card p, .gate-desc, .stage-preview { font-size:17px; }
-    .stage-btn { font-size:15px; min-height:66px; }
-    .sort-card-arena { min-height:275px; max-height:375px; } .sort-emoji { font-size:184px; }
-    .blast-cell { min-height:136px; aspect-ratio:1/1.1; padding:5px 3px; } .blast-cell > span { font-size:84px; } .blast-cell small { font-size:14.5px; margin-top:4px; }
-    .cook-ing-btn { min-height:124px; } .cook-ing-btn .ce { font-size:88px; }
-    .memo-card .e { font-size:102px; } .stall-cell { min-height:152px; } .item-emoji { font-size:98px; } .item-name { font-size:17.5px; }
-    .runner-field { height:380px; } .runner-item { width:114px; } .runner-item .ri-e { font-size:82px; }
-    .story-theater { height:285px; } .story-hero { font-size:120px; } .story-prop { font-size:106px; }
-    .kids-opt-btn { min-height:148px; } .kids-opt-btn .ke { font-size:94px; }
-    .kids-sort-card { min-height:140px; } .kids-sort-card .se { font-size:90px; }
-    .flip-card { min-height:136px; } .flip-card .flip-pic { font-size:88px; }
-    .mj-tile.hand { max-width:72px; height:120px; }
-    .mj-tile.hand .pips-1 span { font-size:52px; } .mj-tile.hand .pips-2 span { font-size:32px; } .mj-tile.hand .pips-3 span { font-size:25px; } .mj-tile.hand .pips-4 span { font-size:23px; } .mj-tile.hand .pips-5 span { font-size:21px; } .mj-tile.hand .mj-honor-emo { font-size:48px; }
-    .mj-tile.mini { width:64px; height:90px; } .mj-tile.dex { height:112px; } .mj-sea { min-height:185px; }
+    .header-title { font-size:23px; } .pill-btn { font-size:15.5px; padding:7px 12px; }
+    .mode-tab-btn { font-size:16.5px; min-height:64px; } .mode-tab-btn .ti { font-size:26px; }
+    .hero-emoji { font-size:70px; } .hero-card h1 { font-size:25px; } .hero-card p, .gate-desc, .stage-preview { font-size:17.5px; }
+    .stage-btn { font-size:15.5px; min-height:68px; }
+    .sort-card-arena { min-height:300px; max-height:420px; } .sort-emoji { font-size:210px; }
+    .blast-cell { min-height:142px; aspect-ratio:1/1.1; padding:5px 3px; } .blast-cell > span { font-size:90px; } .blast-cell small { font-size:15px; margin-top:4px; }
+    .cook-ing-btn { min-height:130px; } .cook-ing-btn .ce { font-size:94px; }
+    .memo-card .e { font-size:112px; } .stall-cell { min-height:158px; } .item-emoji { font-size:106px; } .item-name { font-size:18.5px; }
+    .runner-field { height:395px; } .runner-item { width:124px; } .runner-item .ri-e { font-size:90px; }
+    .story-theater { height:295px; } .story-hero { font-size:128px; } .story-prop { font-size:112px; }
+    .kids-opt-btn { min-height:158px; } .kids-opt-btn .ke { font-size:104px; }
+    .kids-sort-card { min-height:148px; } .kids-sort-card .se { font-size:96px; }
+    .flip-card { min-height:144px; } .flip-card .flip-pic { font-size:94px; }
+    .mj-tile.hand { max-width:74px; height:126px; }
+    .mj-tile.hand .pips-1 span { font-size:56px; } .mj-tile.hand .pips-2 span { font-size:34px; } .mj-tile.hand .pips-3 span { font-size:27px; } .mj-tile.hand .pips-4 span { font-size:24px; } .mj-tile.hand .pips-5 span { font-size:22px; } .mj-tile.hand .mj-honor-emo { font-size:52px; }
+    .mj-tile.mini { width:68px; height:96px; } .mj-tile.dex { height:118px; } .mj-sea { min-height:195px; }
   }
 </style>
 </head>
@@ -547,13 +563,13 @@
     <div id="dailyQuestCard" class="daily-quest-bar"></div>
     <div class="hero-card">
       <div id="heroEmoji" class="hero-emoji"></div>
-      <h1 id="heroTitle">五大漸進關卡・每關三階段挑戰</h1>
-      <p id="heroDesc">3D立體仿真食材＋繪本多樣互動故事＋食安放大鏡比價，加入好友免費暢玩！</p>
+      <h1 id="heroTitle">五大漸進關卡・護眼大圖護腦版</h1>
+      <p id="heroDesc">放大立體圖卡＋趣味觸診挑菜＋生活好算心算比價，邊玩邊練腦！</p>
       <button class="hero-theme-btn" onclick="openFestivalModal()">🎨 切換節慶主題裝扮</button>
     </div>
     <div class="quick-launch-grid">
       <div id="qlKidsCard" class="ql-card kids"><div><b>🎈 親子同樂</b><span>繪本級互動動畫・玩樂學算數</span></div><button id="qlKidsBtn" class="ql-btn" onclick="switchMode('kids')">🎈 親子專區</button></div>
-      <div id="qlMjCard" class="ql-card mj"><div><b>🀄 生鮮麻將</b><span>萬條筒＋高對比立體生鮮牌</span></div><button id="qlMjBtn" class="ql-btn" onclick="switchMode('mahjong')">🀄 馬上開打</button></div>
+      <div id="qlMjCard" class="ql-card mj"><div><b>🀄 生鮮麻將</b><span>萬條筒＋高對比放大麻將牌</span></div><button id="qlMjBtn" class="ql-btn" onclick="switchMode('mahjong')">🀄 馬上開打</button></div>
     </div>
     <div id="friendGateCard" class="gate-card locked">
       <div id="gateTitle" class="gate-title">🔒 加入「生鮮美食團購」好友即可全解鎖！</div>
@@ -586,10 +602,10 @@
     <div id="memoStepper" class="stage-stepper"></div>
     <div class="memo-box">
       <div id="memoLevelPill" class="lvl-pill">第 5 關｜👑 終極九宮格</div>
-      <h2 style="margin:0 0 8px;color:#1b5e20;font-size:22px;">🧠 請記住本階段採買清單</h2>
-      <p id="memoSubText" style="margin:0;color:#558b2f;font-size:16.5px;font-weight:bold;line-height:1.5;">挑齊清單直接過關，剩餘秒數再賺省時獎金！</p>
+      <h2 style="margin:0 0 8px;color:#1b5e20;font-size:23px;">🧠 請記住本階段採買清單</h2>
+      <p id="memoSubText" style="margin:0;color:#558b2f;font-size:17px;font-weight:bold;line-height:1.5;">挑齊清單直接過關，剩餘秒數再賺省時獎金！</p>
       <div id="memoItemsGrid" class="memo-items"></div>
-      <div id="memoCountdown" class="memo-countdown">3 秒後開始挑菜...</div>
+      <div id="memoCountdown" class="memo-countdown">4 秒後開始挑菜...</div>
       <button class="big-btn btn-start" style="margin-top:14px;" onclick="skipMemoCountdown()">⚡ 我記好了！立刻開搶</button>
     </div>
   </section>
@@ -656,8 +672,8 @@
 
   <section id="screenKids" class="screen">
     <div class="kids-header-card">
-      <div style="font-size:21px;font-weight:900;color:#9d174d;">🎈 親子同樂快樂市場</div>
-      <div id="kidsRankTitle" style="font-size:15.5px;font-weight:900;color:#be185d;margin-top:3px;">🌟 親子稱號：小小買菜實習生</div>
+      <div style="font-size:22px;font-weight:900;color:#9d174d;">🎈 親子同樂快樂市場</div>
+      <div id="kidsRankTitle" style="font-size:16px;font-weight:900;color:#be185d;margin-top:3px;">🌟 親子稱號：小小買菜實習生</div>
       <div class="kids-stars-row">
         <div class="kids-star-chip">🌟 今日星星<b id="kidsTodayStars">0 顆</b></div>
         <div class="kids-star-chip">🏆 總集星罐<b id="kidsTotalStars">0 顆</b></div>
@@ -684,7 +700,7 @@
       <div class="sum-card month"><div class="sum-lbl">🗓️ 本月累計花費</div><div id="ledgerMonthSum" class="sum-val">0 元</div></div>
     </div>
     <div class="ledger-form">
-      <div style="font-size:16px;font-weight:900;color:#5d4037;margin-bottom:8px;">⚡ 快選分類（點一下就帶入）：</div>
+      <div style="font-size:16.5px;font-weight:900;color:#5d4037;margin-bottom:8px;">⚡ 快選分類（點一下就帶入）：</div>
       <div id="ledgerCatChips" class="cat-chips"></div>
       <div class="ledger-inputs">
         <input id="ledgerItemInput" type="text" placeholder="品項（例：高麗菜）" value="青菜">
@@ -715,7 +731,7 @@
       </div>
     </div>
     <div class="mj-deck-selector">
-      <div class="mj-deck-label">🎨 挑選麻將牌組（含傳統萬條筒＋生鮮高對比立體組）：</div>
+      <div class="mj-deck-label">🎨 挑選麻將牌組（含傳統萬條筒＋生鮮高對比放大組）：</div>
       <div id="mjDeckBtns" class="mj-deck-btns"></div>
     </div>
     <div id="mjDexBox" class="mj-dex-box">
@@ -749,7 +765,7 @@
 <div id="festivalModalOverlay" class="promo-popup-overlay" onclick="if(event.target===this) closeFestivalModal()">
   <div class="promo-modal">
     <div class="promo-modal-badge" style="background:#fff3e0;color:#c2410c;border-color:#fb923c;">🎨 節日自動改版中心</div>
-    <div style="font-size:16px;font-weight:900;color:#5d4037;line-height:1.45;">系統會依日期自動切換節日主題，也可立即切換預覽：</div>
+    <div style="font-size:16.5px;font-weight:900;color:#5d4037;line-height:1.45;">系統會依日期自動切換節日主題，也可立即切換預覽：</div>
     <div id="festGrid" class="fest-grid"></div>
     <button class="promo-modal-btn" onclick="closeFestivalModal()">✅ 完成切換</button>
   </div>
@@ -759,10 +775,10 @@
   <div class="promo-modal">
     <div class="promo-modal-badge" style="background:#eff6ff;color:#1d4ed8;border-color:#60a5fa;">🎙️ 台灣女聲語音設定</div>
     <div id="voiceStatusInfo" class="promo-modal-detail" style="margin-bottom:10px;"></div>
-    <button class="big-btn btn-line" style="margin-bottom:10px;padding:11px;font-size:17px;" onclick="testTwVoiceNow()">🔊 試聽台灣女聲（碰！紅中！買菜快樂！）</button>
-    <div style="font-size:14.5px;font-weight:900;color:#5d4037;text-align:left;margin-bottom:4px;">📱 您手機內可用的台灣中文語音（已自動屏蔽粵語與大陸口音）：</div>
+    <button class="big-btn btn-line" style="margin-bottom:10px;padding:11px;font-size:17.5px;" onclick="testTwVoiceNow()">🔊 試聽台灣女聲（碰！紅中！買菜快樂！）</button>
+    <div style="font-size:15px;font-weight:900;color:#5d4037;text-align:left;margin-bottom:4px;">📱 您手機內可用的台灣中文語音（已自動屏蔽粵語與大陸口音）：</div>
     <div id="voiceListContainer" class="voice-list"></div>
-    <button id="voiceExtBrowserBtn" class="big-btn btn-start" style="display:none;margin-bottom:8px;padding:11px;font-size:16.5px;" onclick="openInExternalBrowser()">🌐 在 LINE 裡無聲？改用手機瀏覽器開啟</button>
+    <button id="voiceExtBrowserBtn" class="big-btn btn-start" style="display:none;margin-bottom:8px;padding:11px;font-size:17px;" onclick="openInExternalBrowser()">🌐 在 LINE 裡無聲？改用手機瀏覽器開啟</button>
     <button class="big-btn btn-sub-gray" style="margin-top:0;" onclick="closeVoiceModal()">✅ 關閉視窗</button>
   </div>
 </div>
@@ -808,7 +824,6 @@ function kawaiiFace(mood, cx, cy, sc) {
 function wrapSvg(inner, ec) { return '<svg class="pic-svg'+(ec?" "+ec:"")+'" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">'+inner+'</svg>'; }
 function dShadow(rx, cy) { return '<ellipse cx="32" cy="'+(cy||58)+'" rx="'+(rx||20)+'" ry="4" fill="rgba(45,25,10,.17)"/>'; }
 
-// 全面檢視升級：一眼辨識＋3D立體光影＋Q萌表情圖庫
 const REAL_DRAWERS = {
   "🥬": function(ec){ return wrapSvg(dShadow(21,58)+'<path d="M7 42 C2 28,9 12,24 10 C28 5,36 5,40 10 C55 12,62 28,57 42 C52 54,40 58,32 58 C24 58,12 54,7 42 Z" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><path d="M9 31 Q16 25 22 33 M55 31 Q48 25 42 33 M15 47 Q22 40 27 48 M49 47 Q42 40 37 48 M12 21 Q18 18 21 25 M52 21 Q46 18 43 25" fill="none" stroke="#dcfce7" stroke-width="1.8" stroke-linecap="round"/><path d="M16 42 C13 24,23 13,34 15 C45 17,50 28,47 44 C43 52,21 53,16 42 Z" fill="url(#gLeafIn)" stroke="#15803d" stroke-width="2"/><path d="M21 46 C20 31,26 22,35 23 C43 24,45 36,41 48" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><circle cx="14" cy="19" r="2.2" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/><circle cx="49" cy="23" r="1.8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="1"/><path d="M24 58 L32 45 L40 58 Q32 61 24 58 Z" fill="#f7fee7" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>'+kawaiiFace("happy",32,35,.8), ec); },
   "🥦": function(ec){ return wrapSvg(dShadow(17,59)+'<path d="M24 33 L21 55 C21 59,43 59,43 55 L40 33 Z" fill="url(#gLeafIn)" stroke="#3f6212" stroke-width="2.2"/><path d="M25 44 L17 34 M39 44 L47 34 M32 36 L32 54" stroke="#65a30d" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="27" r="12" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><circle cx="48" cy="27" r="12" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><circle cx="24" cy="17" r="12" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><circle cx="40" cy="17" r="12" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><circle cx="32" cy="23" r="14" fill="url(#gLeafOut)" stroke="#052e16" stroke-width="2.2"/><g fill="#bbf7d0" opacity=".85"><circle cx="14" cy="21" r="2.2"/><circle cx="22" cy="12" r="2.3"/><circle cx="31" cy="11" r="2.1"/><circle cx="41" cy="13" r="2.3"/><circle cx="49" cy="21" r="2"/></g>'+kawaiiFace("happy",32,27,.78), ec); },
@@ -863,7 +878,7 @@ const REAL_DRAWERS = {
   "🧈": function(ec){ return wrapSvg(dShadow(20,50)+'<rect x="10" y="18" width="44" height="30" rx="6" fill="url(#gCream)" stroke="#ca8a04" stroke-width="2.3"/>'+kawaiiFace("happy",32,33,.86), ec); },
   "🫘": function(ec){ return wrapSvg(dShadow(19,52)+'<ellipse cx="22" cy="34" rx="11" ry="15" transform="rotate(-18 22 34)" fill="#b45309" stroke="#451a03" stroke-width="2.2"/><ellipse cx="42" cy="34" rx="11" ry="15" transform="rotate(18 42 34)" fill="#d97706" stroke="#451a03" stroke-width="2.2"/>'+kawaiiFace("happy",32,34,.72), ec); },
 
-  // ★ 「魚骨頭」＝ 魚頭＋完整脊椎骨刺＋魚尾！＋ 其他 9 種第 1 關廚餘壞菜
+  // ★ 魚骨頭（完整魚頭＋脊椎骨刺＋魚尾）＋ 其他 9 種第 1 關廚餘壞菜
   "🦴": function(ec){ return wrapSvg(dShadow(23,56)+
     '<path d="M6 33 C7 19,20 14,29 21 L26 33 L29 45 C20 52,7 47,6 33 Z" fill="url(#gFishBad)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>' +
     '<path d="M8 38 L19 36 L12 43 Z" fill="#1e293b"/>' +
@@ -936,7 +951,7 @@ function triggerKawaiiTap(el, burstTxt) { if(!el) return; const svg=el.querySele
 
 const LUNAR_FESTIVAL_DATES = { cny:["2025-01-29","2026-02-17","2027-02-06","2028-01-26","2029-02-13","2030-02-03","2031-01-23","2032-02-11","2033-01-31","2034-02-19","2035-02-08"], dragonboat:["2025-05-31","2026-06-19","2027-06-09","2028-05-28","2029-06-16","2030-06-05","2031-06-24","2032-06-12","2033-06-01","2034-06-20","2035-06-10"], moon:["2025-10-06","2026-09-25","2027-09-15","2028-10-03","2029-09-22","2030-09-12","2031-10-01","2032-09-19","2033-09-08","2034-09-27","2035-09-16"] };
 const FESTIVAL_THEMES = {
-  normal:{key:"normal",icon:"🥬",name:"一般市集版",short:"一般市集",headerTitle:"🥬 菜市場聰明挑菜王",heroIcons:["🥬","🍅","🦐","🥩","🍎"],heroTitle:"五大漸進關卡・每關三階段挑戰",heroDesc:"3D立體仿真食材＋繪本多樣互動故事＋食安放大鏡比價，加入好友免費暢玩！",specialItem:{emoji:"🎟️",name:"加碼折價券",pts:50}},
+  normal:{key:"normal",icon:"🥬",name:"一般市集版",short:"一般市集",headerTitle:"🥬 菜市場聰明挑菜王",heroIcons:["🥬","🍅","🦐","🥩","🍎"],heroTitle:"五大漸進關卡・護眼大圖護腦版",heroDesc:"放大立體圖卡＋趣味觸診挑菜＋生活好算心算比價，邊玩邊練腦！",specialItem:{emoji:"🎟️",name:"加碼折價券",pts:50}},
   xmas:{key:"xmas",icon:"🎄",name:"聖誕派對版",short:"聖誕節",headerTitle:"🎄 聖誕生鮮派對採買王",heroIcons:["🎅","🎄","🍗","🍰","🎁"],heroTitle:"聖誕派對大餐・五大三階段關卡",heroDesc:"藍盤烤火雞、雪白蛋糕、厚切沙朗牛與驚喜禮物盒登場！漸進挑戰拿大獎！",specialItem:{emoji:"🎄",name:"聖誕樹好禮",pts:55}},
   cny:{key:"cny",icon:"🧧",name:"春節圍爐版",short:"春節",headerTitle:"🏮 辦年貨聰明挑菜王",heroIcons:["🧧","🏮","🍲","🦞","🍊"],heroTitle:"迎新春・辦年貨・五大喜氣關卡",heroDesc:"佛跳牆、富貴明蝦、長年菜與開運紅包登場！三階段過關過好年！",specialItem:{emoji:"🧧",name:"開運紅包",pts:55}},
   lantern:{key:"lantern",icon:"🏮",name:"元宵燈會版",short:"元宵節",headerTitle:"🏮 元宵賞燈猜謎買菜王",heroIcons:["🏮","🍡","🥣","🌟","🐇"],heroTitle:"鬧元宵・吃湯圓・五大團圓關卡",heroDesc:"芝麻花生湯圓、旺運花燈登場！親子故事屋同步推出元宵特別篇！",specialItem:{emoji:"🏮",name:"旺運花燈",pts:55}},
@@ -970,12 +985,13 @@ const GOODS_BY_THEME = {
 };
 const ITEMS_BAD = parseGoods("🥀枯黃菜葉:-12|🦴魚頭魚骨:-18|🐛蟲蛀爛果:-15|🥫生鏽膨罐頭:-20|🥐發霉舊麵包:-16|🍳破殼臭雞蛋:-18|🪰臭酸剩菜:-20|🧊退冰變質:-18|🧃過期飲品:-20|🤢發霉食材:-22");
 
+// ★ 長輩友善護腦節奏（時間充裕、記憶停留足夠，訓練專注力、短期記憶與手眼協調）
 const STAGES = [
-  { level:1, mode:"sort", short:"分菜王", title:"第 1 關｜⚡ 快手分菜王", desc:"分辨鮮貨與 10 種廚餘壞菜（枯黃菜葉、魚頭魚骨、膨罐頭等）！只有一種「🎁 驚喜禮物盒」收下就拿大獎！", phases:[{name:"暖身入門",roundSeconds:20,targetScore:75,badRate:.35,feverAt:5},{name:"熟能生巧",roundSeconds:22,targetScore:110,badRate:.42,feverAt:4},{name:"快手王牌",roundSeconds:24,targetScore:150,badRate:.48,feverAt:4}] },
-  { level:2, mode:"blast", short:"消消樂", title:"第 2 關｜💥 鮮貨消消樂", desc:"點 2 格以上相連相同鮮貨消除！4連消出炸彈、5連消出「🌈彩虹萬用消」！", phases:[{name:"暖身入門",roundSeconds:22,targetScore:90,typeCount:3,maxBad:0},{name:"熟能生巧",roundSeconds:24,targetScore:140,typeCount:4,maxBad:1},{name:"爆破王牌",roundSeconds:26,targetScore:195,typeCount:4,maxBad:2}] },
-  { level:3, mode:"cook", short:"熱炒台", title:"第 3 關｜🍳 主廚熱炒出餐台", desc:"依客人點菜把對的食材放進熱炒鍋！還會遇到 VIP 雙倍小費貴賓喔！", phases:[{name:"暖身入門",roundSeconds:24,targetScore:100,minIng:2,maxIng:2},{name:"熟能生巧",roundSeconds:26,targetScore:155,minIng:2,maxIng:3},{name:"總舖師級",roundSeconds:28,targetScore:215,minIng:3,maxIng:3}] },
-  { level:4, mode:"runner", short:"推車接", title:"第 4 關｜🛒 推車極速搶鮮", desc:"滑動下方操控軌道控制菜籃！不擋視線接磁鐵、🛡️護盾、🌟雙倍星！", phases:[{name:"柔和起步",roundSeconds:24,targetScore:100,fallSpeed:92,spawnSec:.78,badRate:.32},{name:"穩健加速",roundSeconds:26,targetScore:155,fallSpeed:114,spawnSec:.65,badRate:.38},{name:"極速搶鮮",roundSeconds:28,targetScore:215,fallSpeed:134,spawnSec:.54,badRate:.42}] },
-  { level:5, mode:"whack", short:"九宮格", title:"第 5 關｜👑 終極九宮格大決戰", desc:"記住清單並搶點鄰居急單與黃金福箱！考驗記憶力與瞬間反應！", phases:[{name:"暖身入門",memoCount:2,memoSeconds:3,roundSeconds:22,spawnMs:680,stayMs:2100,badRate:.25,bonusRate:.16,magicRate:.14,targetScore:125},{name:"熟能生巧",memoCount:3,memoSeconds:3,roundSeconds:25,spawnMs:590,stayMs:1800,badRate:.30,bonusRate:.17,magicRate:.14,targetScore:195},{name:"終極大決戰",memoCount:4,memoSeconds:3.5,roundSeconds:28,spawnMs:510,stayMs:1550,badRate:.35,bonusRate:.17,magicRate:.14,targetScore:265}] }
+  { level:1, mode:"sort", short:"分菜王", title:"第 1 關｜⚡ 快手分菜王", desc:"分辨特大立體好菜與 10 種廚餘壞菜（枯黃菜葉、魚頭魚骨等）！只有一種「🎁 驚喜禮物盒」收下拿大獎！", phases:[{name:"暖身入門",roundSeconds:22,targetScore:75,badRate:.35,feverAt:5},{name:"熟能生巧",roundSeconds:24,targetScore:110,badRate:.40,feverAt:4},{name:"快手王牌",roundSeconds:26,targetScore:150,badRate:.45,feverAt:4}] },
+  { level:2, mode:"blast", short:"消消樂", title:"第 2 關｜💥 鮮貨消消樂", desc:"點 2 格以上相連相同鮮貨消除！4連消出炸彈、5連消出「🌈彩虹萬用消」！", phases:[{name:"暖身入門",roundSeconds:24,targetScore:90,typeCount:3,maxBad:0},{name:"熟能生巧",roundSeconds:26,targetScore:140,typeCount:4,maxBad:1},{name:"爆破王牌",roundSeconds:28,targetScore:195,typeCount:4,maxBad:2}] },
+  { level:3, mode:"cook", short:"熱炒台", title:"第 3 關｜🍳 主廚熱炒出餐台", desc:"依客人點菜把對的食材放進熱炒鍋！還會遇到 VIP 雙倍小費貴賓喔！", phases:[{name:"暖身入門",roundSeconds:26,targetScore:100,minIng:2,maxIng:2},{name:"熟能生巧",roundSeconds:28,targetScore:155,minIng:2,maxIng:3},{name:"總舖師級",roundSeconds:30,targetScore:215,minIng:3,maxIng:3}] },
+  { level:4, mode:"runner", short:"推車接", title:"第 4 關｜🛒 推車極速搶鮮", desc:"滑動下方操控軌道控制菜籃！不擋視線接磁鐵、🛡️護盾、🌟雙倍星！", phases:[{name:"柔和起步",roundSeconds:26,targetScore:100,fallSpeed:84,spawnSec:.82,badRate:.30},{name:"穩健加速",roundSeconds:28,targetScore:155,fallSpeed:102,spawnSec:.70,badRate:.36},{name:"極速搶鮮",roundSeconds:30,targetScore:215,fallSpeed:118,spawnSec:.58,badRate:.40}] },
+  { level:5, mode:"whack", short:"九宮格", title:"第 5 關｜👑 終極九宮格大決戰", desc:"記住採買清單並搶點急單與禮物盒！充裕記憶秒數，輕鬆訓練腦力與反應！", phases:[{name:"暖身入門",memoCount:2,memoSeconds:4,roundSeconds:24,spawnMs:740,stayMs:2400,badRate:.25,bonusRate:.16,magicRate:.14,targetScore:125},{name:"熟能生巧",memoCount:3,memoSeconds:4.5,roundSeconds:26,spawnMs:640,stayMs:2100,badRate:.30,bonusRate:.17,magicRate:.14,targetScore:195},{name:"終極大決戰",memoCount:4,memoSeconds:5,roundSeconds:28,spawnMs:560,stayMs:1850,badRate:.34,bonusRate:.17,magicRate:.14,targetScore:265}] }
 ];
 const MARKET_EVENTS = [
   { id:"fresh", label:"☀️ 早市搶鮮潮：每份好菜額外 +5 元！", goodBonus:5, feverBoost:0, specialBoost:0, rushAt:6 },
@@ -1144,7 +1160,7 @@ function renderVoiceModalContent() {
   else if (v) infoEl.innerHTML = "✅ 目前鎖定台灣語音：<br><b>" + escHtml(v.name) + "</b>（" + escHtml(v.lang) + "）";
   else if (rawLen === 0) infoEl.innerHTML = "⏳ 正在偵測手機語音引擎（或目前環境未提供系統語音）。可先點下方「試聽」確認！";
   else infoEl.innerHTML = "⚠️ 此裝置目前只找到粵語／外語引擎，<b>未找到「中文(台灣)」語音</b>，已自動改用清脆音效（不會變粵語）。<br><small>若要聽人聲，請到手機「設定 → 文字轉語音」安裝「中文（台灣）」。</small>";
-  listEl.innerHTML = !twList.length ? '<div style="text-align:center;color:#64748b;font-size:14px;padding:12px;font-weight:bold;">尚未偵測到台灣國語清單（已自動過濾粵語與大陸普通話）</div>' : twList.map(function(item) {
+  listEl.innerHTML = !twList.length ? '<div style="text-align:center;color:#64748b;font-size:14.5px;padding:12px;font-weight:bold;">尚未偵測到台灣國語清單（已自動過濾粵語與大陸普通話）</div>' : twList.map(function(item) {
     const voice = item.v, isSel = v && v.name === voice.name, safeName = escHtml(voice.name).replace(/'/g, "&#39;");
     return '<button class="voice-item-btn ' + (isSel ? "active" : "") + '" onclick="selectPreferredVoice(\'' + safeName + '\')"><span>' + (isSel ? "✅ " : "🗣️ ") + escHtml(voice.name) + '</span><small>' + escHtml(voice.lang) + '</small></button>';
   }).join("");
@@ -1333,7 +1349,7 @@ function refreshStartScreenUI(needLiffLogin) {
 
   if (isFriendVerified) {
     card.className = "gate-card unlocked"; title.innerText = "✅ 已加「" + SITE_CONFIG.oaName + "」好友，全功能已解鎖！";
-    desc.innerText = "5 大漸進關卡（含放大鏡挑菜／超市比價）、繪本多樣互動故事、生鮮麻將與買菜記帳全部免費暢玩！";
+    desc.innerText = "5 大護眼護腦關卡（含現場觸診挑菜／生活心算比價）、繪本親子同樂、放大麻將與買菜記帳全部免費暢玩！";
     area.innerHTML = ""; updateStartBtnText(); return;
   }
 
@@ -1456,7 +1472,7 @@ function startSortLevel() {
   const renderSortUI = function() {
     const cur = queue[0], isFever = combo >= feverThreshold, tintCls = cur.isMystery ? "tint-mystery" : (cur.isGood ? "tint-good" : "tint-bad");
     document.getElementById("arcadeBody").innerHTML =
-      '<div class="sort-queue-bar"><span>後面接著來：</span><span class="sort-next-chip">' + renderPic(queue[1].emoji) + '</span><span class="sort-next-chip">' + renderPic(queue[2].emoji) + '</span>' + (isFever?'<span class="double-badge">🔥 ' + combo + '連對 ×2</span>':'<span style="font-size:12.5px;color:#059669;">連對 ' + combo + '/' + feverThreshold + '</span>') + '</div>' +
+      '<div class="sort-queue-bar"><span>後面接著來：</span><span class="sort-next-chip">' + renderPic(queue[1].emoji) + '</span><span class="sort-next-chip">' + renderPic(queue[2].emoji) + '</span>' + (isFever?'<span class="double-badge">🔥 ' + combo + '連對 ×2</span>':'<span style="font-size:13px;color:#059669;">連對 ' + combo + '/' + feverThreshold + '</span>') + '</div>' +
       '<div id="sortArena" class="sort-card-arena ' + tintCls + ' ' + (isFever?"fever":"") + '"><div class="sort-tag ' + (cur.isMystery?"special":"") + '">' + (cur.isMystery?"🎁 驚喜禮物盒快收進來！":"🔍 檢查看看這項") + '</div><div class="sort-emoji">' + renderPic(cur.emoji) + '</div><div class="sort-name">' + escHtml(cur.name) + '</div><div class="sort-sub">' + (cur.isMystery?"收進菜籃隨機開出 +40~65 元大獎！":"新鮮收進菜籃，壞掉快丟廚餘桶！") + '</div></div>' +
       '<div class="sort-btns"><button class="sort-act-btn sort-act-good" onclick="window.__sortPick(true)">⬅️ ✅ 收進菜籃</button><button class="sort-act-btn sort-act-bad" onclick="window.__sortPick(false)">🗑️ 丟進廚餘 ➡️</button></div>';
     const arena = document.getElementById("sortArena"); let sx = 0;
@@ -1627,7 +1643,7 @@ function startRunnerLevel() {
   let cartX = 50, magnetSec = 0, star2xSec = 0, shieldCount = 0, falling = [], spawnTimer = 0, lastTs = performance.now(); const th = getThemeObj();
   document.getElementById("arcadeBody").innerHTML =
     '<div id="runnerAuraBar" class="runner-aura-bar">👇 拇指滑動框框「下方軌道」就能開推車，完全不擋視線！</div>' +
-    '<div id="runnerField" class="runner-field"><div class="runner-track-guide"></div><div id="runnerEntities"></div><div id="runnerCart" class="runner-cart" style="left:50%;"><div class="runner-cart-inner"><span style="font-size:48px;line-height:1;">' + renderPic("🛒") + '</span><small id="runnerCartTag" style="font-size:12px;font-weight:900;color:#bf360c;">接鮮貨區</small></div></div></div>' +
+    '<div id="runnerField" class="runner-field"><div class="runner-track-guide"></div><div id="runnerEntities"></div><div id="runnerCart" class="runner-cart" style="left:50%;"><div class="runner-cart-inner"><span style="font-size:50px;line-height:1;">' + renderPic("🛒") + '</span><small id="runnerCartTag" style="font-size:12.5px;font-weight:900;color:#bf360c;">接鮮貨區</small></div></div></div>' +
     '<div class="runner-pad-wrap"><div class="runner-pad-title">👆 專屬推車操控軌道（在這裡左右滑，手指不遮螢幕！）</div><div id="runnerPadTrack" class="runner-pad-track"><span>⬅️ 左</span><div id="runnerPadKnob" class="runner-pad-knob" style="left:50%;">◀ 滑 ▶</div><span>右 ➡️</span></div></div>' +
     '<div class="runner-slide-hint">🧲磁鐵吸菜 5 秒｜🛡️護盾擋壞菜｜🌟雙倍星分數 ×2！</div>';
   const fieldEl = document.getElementById("runnerField"), cartEl = document.getElementById("runnerCart"), padTrack = document.getElementById("runnerPadTrack"), padKnob = document.getElementById("runnerPadKnob");
@@ -1659,14 +1675,14 @@ function startRunnerLevel() {
   const loop = function(now) {
     if (!isPlaying) return;
     const dt = Math.min(0.05, (now - lastTs)/1000); lastTs = now; spawnTimer += dt;
-    const fieldH = fieldEl ? fieldEl.clientHeight : 320;
+    const fieldH = fieldEl ? fieldEl.clientHeight : 340;
     if (spawnTimer >= (doubleRushActive ? activePhaseCfg.spawnSec*0.8 : activePhaseCfg.spawnSec)) { spawnTimer = 0; spawnFalling(); }
     const nextList = [], entBox = document.getElementById("runnerEntities"); let html = "";
-    const catchTop = fieldH - 96, catchBot = fieldH - 14;
+    const catchTop = fieldH - 98, catchBot = fieldH - 14;
     for (let idx=0; idx<falling.length; idx++) {
       const it = falling[idx]; it.y += it.speed * (doubleRushActive ? 1.12 : 1) * dt;
       if (magnetSec > 0 && it.kind !== "bad" && it.y > 75) it.x += (cartX - it.x) * Math.min(1, 7.5 * dt);
-      if (it.y >= catchTop && it.y <= catchBot && Math.abs(it.x - cartX) <= 17.5) {
+      if (it.y >= catchTop && it.y <= catchBot && Math.abs(it.x - cartX) <= 18) {
         if (it.kind === "bad") {
           if (shieldCount > 0) { shieldCount--; playTone("tap"); syncCartUI(); spawnFloatBurst(cartEl, "🛡️ 擋掉了!", false); document.getElementById("arcadeComment").innerText = "🛡️ 護盾幫你擋掉了「" + it.label + "」！"; }
           else { combo=0; stageScore=Math.max(0,stageScore+it.pts); playTone("bad"); spawnFloatBurst(cartEl, it.pts + "元", true); document.getElementById("arcadeComment").innerText="💀 撞到"+it.label+" ("+it.pts+"元)！"; }
@@ -1724,7 +1740,7 @@ function renderMemorySlots(showHint) {
     return showHint ? '<div class="memory-slot">👀 ' + renderPicInline(it.emoji) + escHtml(it.name) + '</div>' : '<div class="memory-slot">❓ 食材 ' + (idx+1) + '</div>';
   }).join("");
 }
-function peekMemoryHint() { if (!isPlaying || isPeeking) return; playTone("tap"); isPeeking = true; renderMemorySlots(true); const b = document.getElementById("peekBtn"); b.innerText = "提示中..."; peekTimer = setTimeout(function() { isPeeking = false; renderMemorySlots(false); b.innerText = "👀 偷看提示"; }, 1800); }
+function peekMemoryHint() { if (!isPlaying || isPeeking) return; playTone("tap"); isPeeking = true; renderMemorySlots(true); const b = document.getElementById("peekBtn"); b.innerText = "提示中..."; peekTimer = setTimeout(function() { isPeeking = false; renderMemorySlots(false); b.innerText = "👀 偷看提示"; }, 2200); }
 function spawnWhackItem(preferTarget, preferOrder) {
   const cells = Array.prototype.slice.call(document.querySelectorAll(".stall-cell")).filter(function(c) { return c.dataset.active === "0"; });
   if (!cells.length) return;
@@ -1788,16 +1804,16 @@ function handleStageFinished() {
   }
   levelTotalScore += stageScore; playTone("bonus"); enterIntermissionChallenge();
 }
-// ★ 6 大互動題庫（放大鏡挑鮮貨、超市貨架比價王、雙選食安搭檔、生活迷思快篩、小百科、動態心算）
+// ★ 現場觸診挑菜（點食物本體直接做出 Q彈/軟爛 動畫＋音效回饋，比對完手感再挑進菜籃）
 const INSPECT_BANK = [
-  {id:"in1",q:"🔍 魚攤上有 3 尾魚，先點「放大鏡」檢查新鮮度，再挑出最新鮮的那尾！",items:[{e:"🐟",n:"A 號海鱸魚",clue:"魚眼清澈微凸、魚鰓呈鮮紅色、指按魚肉立刻回彈",ok:true},{e:"🐟",n:"B 號特價魚",clue:"魚眼白濁凹陷、魚肚摸起來軟軟爛爛的",ok:false},{e:"🐟",n:"C 號冷凍魚",clue:"魚鰓暗褐發黑、帶點刺鼻阿摩尼亞味",ok:false}],exp:"新鮮鮮魚特徵就是「眼清澈、鰓鮮紅、肉Q彈不黏手」！"},
-  {id:"in2",q:"🔍 想挑一顆清脆又多汁的高麗菜，用放大鏡摸摸看再選：",items:[{e:"🥬",n:"A 高山高麗菜",clue:"拿起來沉甸甸很扎實、外葉翠綠、底部切口白嫩",ok:true},{e:"🥬",n:"B 輕飄高麗菜",clue:"體積大但拿起來輕飄飄、菜葉鬆散",ok:false},{e:"🥬",n:"C 泛黃高麗菜",clue:"外葉乾枯變黃、切口中心發黑空心",ok:false}],exp:"同大小選「沉甸甸有重量感、底部切口白潤」的代表水分飽滿又清脆！"},
-  {id:"in3",q:"🔍 挑現撈白蝦最怕不新鮮，用放大鏡檢查看看哪盤蝦最青：",items:[{e:"🦐",n:"A 活跳大白蝦",clue:"蝦頭與身體緊密相連、外殼透亮有光澤",ok:true},{e:"🦐",n:"B 垂頭軟殼蝦",clue:"蝦頭發黑快脫落、蝦殼軟趴趴",ok:false},{e:"🦐",n:"C 黏滑退冰蝦",clue:"聞起來微腥且表面摸起來滑滑黏黏",ok:false}],exp:"蝦頭一旦發黑鬆脫就不新鮮了，要選頭身緊密透亮的！"},
-  {id:"in4",q:"🔍 要煮蛤蜊湯了，哪一籃才是吐沙乾淨、會活跳開闔的活蛤蜊？",items:[{e:"🦪",n:"A 鮮活蛤蜊",clue:"外殼緊閉有光澤，輕輕一敲會立刻緊閉",ok:true},{e:"🦪",n:"B 開口不動蛤蜊",clue:"殼一直張開開、輕敲也完全不會合起來",ok:false},{e:"🦪",n:"C 裂殼輕飄蛤蜊",clue:"殼破損且拿起來感覺裡面空空的",ok:false}],exp:"活蛤蜊受碰觸會緊閉雙殼！張嘴不會合起來的代表已經死掉囉！"},
-  {id:"in5",q:"🔍 買紅殼土雞蛋做蒸蛋，先用放大鏡檢查蛋殼與手感：",items:[{e:"🥚",n:"A 鮮選土雞蛋",clue:"蛋殼帶天然霧面微粗、無裂紋、握在手心沉甸甸",ok:true},{e:"🥚",n:"B 輕晃有水聲蛋",clue:"輕輕搖晃覺得裡面晃來晃去、拿起來很輕",ok:false},{e:"🥚",n:"C 裂痕油亮蛋",clue:"蛋殼表面油亮光滑，還有一條細小裂縫",ok:false}],exp:"新鮮雞蛋氣室小所以手感沉，表面略微霧面粗糙代表角質層保護完整！"},
-  {id:"in6",q:"🔍 挑梅花豬肉片回家炒青菜，哪一盒最鮮嫩健康？",items:[{e:"🥩",n:"A 溫體認證豬肉",clue:"肉色呈自然淡粉紅、脂肪雪白、表面乾爽不滲血水",ok:true},{e:"🥩",n:"B 暗沉出汁豬肉",clue:"肉色暗紫發黑、盒底積滿混濁血水",ok:false},{e:"🥩",n:"C 慘白軟爛豬肉",clue:"顏色慘白毫無血色、手指一壓留下凹痕不回彈",ok:false}],exp:"優質豬肉呈現淡粉紅光澤、脂肪潔白且微乾爽不滲水！"},
-  {id:"in7",q:"🔍 挑甜玉米煮玉米濃湯，哪一根吃起來最爆汁香甜？",items:[{e:"🌽",n:"A 翠綠甜玉米",clue:"外葉翠綠微濕、玉米粒飽滿且輕掐有乳白汁液",ok:true},{e:"🌽",n:"B 乾扁老玉米",clue:"外葉枯黃乾裂、頂端玉米粒凹陷皺縮",ok:false},{e:"🌽",n:"C 斑點蟲咬玉米",clue:"玉米梗發黑、頂端有蟲咬痕跡與碎屑",ok:false}],exp:"外葉保水翠綠、顆粒飽滿有乳白漿液的玉米最甜嫩多汁！"},
-  {id:"in8",q:"🔍 買花椰菜（青花菜）清炒，哪一朵最鮮嫩不會老硬？",items:[{e:"🥦",n:"A 翠綠青花菜",clue:"花蕾緊密飽滿、整朵翠綠無黃斑、梗切口濕潤",ok:true},{e:"🥦",n:"B 開小黃花花椰菜",clue:"花朵表面已經開出一點點黃色小花",ok:false},{e:"🥦",n:"C 空洞黑梗花椰菜",clue:"菜梗底部乾裂還有黑色空洞",ok:false}],exp:"青花菜一旦冒出黃花代表老化纖維變粗，挑緊實翠綠的最脆嫩！"}
+  {id:"in1",q:"🔍 魚攤上有 3 尾魚，先點魚身「摸摸看」，再把最新鮮的那尾放進菜籃！",items:[{e:"🐟",n:"A 號海鱸魚",clue:"✨ 魚眼晶亮微凸、手指按下去立刻Q彈回彈！",ok:true},{e:"🐟",n:"B 號特價魚",clue:"🤢 魚眼白濁凹陷、魚肚按下去軟塌不回彈！",ok:false},{e:"🐟",n:"C 號冷凍魚",clue:"💨 魚鰓暗褐發黑、聞起來帶刺鼻腥味！",ok:false}],exp:"新鮮鮮魚特徵就是「眼清澈、鰓鮮紅、按壓肉質立刻彈回」！"},
+  {id:"in2",q:"🔍 想挑脆甜多汁的高麗菜，先點菜葉「掂掂重量」，再選最飽滿的那顆：",items:[{e:"🥬",n:"A 高山高麗菜",clue:"✨ 拿起來沉甸甸超扎實、底部切口白潤脆嫩！",ok:true},{e:"🥬",n:"B 輕飄高麗菜",clue:"💦 體積大卻輕飄飄的、菜葉鬆鬆散散！",ok:false},{e:"🥬",n:"C 泛黃高麗菜",clue:"🥀 外葉乾枯泛黃、切口中心發黑空心！",ok:false}],exp:"同大小選「沉甸甸有重量感、底部切口白嫩」的代表水分飽滿又清脆！"},
+  {id:"in3",q:"🔍 買白蝦最怕買到不新鮮的，點蝦身「檢查蝦頭與外殼」再挑：",items:[{e:"🦐",n:"A 活跳大白蝦",clue:"✨ 蝦頭緊密相連、蝦殼透亮有光澤！",ok:true},{e:"🦐",n:"B 垂頭軟殼蝦",clue:"🤢 蝦頭發黑快掉下來、蝦殼軟趴趴的！",ok:false},{e:"🦐",n:"C 黏滑退冰蝦",clue:"💨 摸起來滑滑黏黏、帶點淡淡酸臭味！",ok:false}],exp:"蝦頭一旦發黑鬆脫就不新鮮了，要選頭身緊密、外殼透亮的才鮮甜！"},
+  {id:"in4",q:"🔍 煮蛤蜊湯最怕買到空殼死蛤蜊，點一下「輕敲外殼」聽反應：",items:[{e:"🦪",n:"A 鮮活蛤蜊",clue:"✨ 輕敲一下「啪」立刻緊閉雙殼，活力十足！",ok:true},{e:"🦪",n:"B 張嘴不動蛤蜊",clue:"🤢 殼一直張開開、怎麼敲都不會合起來！",ok:false},{e:"🦪",n:"C 裂殼輕飄蛤蜊",clue:"💨 殼破掉而且拿起來空空的沒有水聲！",ok:false}],exp:"活蛤蜊受碰觸會緊閉雙殼！張嘴敲不合的就代表已經不新鮮囉！"},
+  {id:"in5",q:"🔍 買紅殼土雞蛋做蒸蛋，先點雞蛋「摸摸蛋殼＋輕輕掂一下」：",items:[{e:"🥚",n:"A 鮮選土雞蛋",clue:"✨ 蛋殼帶天然霧面微粗、無裂紋、手感沉實！",ok:true},{e:"🥚",n:"B 輕晃水聲蛋",clue:"💦 拿起來很輕、輕搖感覺裡面晃來晃去！",ok:false},{e:"🥚",n:"C 裂痕油亮蛋",clue:"🤢 蛋殼有一條細裂縫、蛋白微微滲出！",ok:false}],exp:"新鮮雞蛋氣室小所以手感沉，表面略微霧面代表天然保護層完整！"},
+  {id:"in6",q:"🔍 挑梅花豬肉片回家炒青菜，點肉盒「按壓肉質＋聞氣味」：",items:[{e:"🥩",n:"A 溫體認證豬肉",clue:"✨ 呈自然淡粉紅、脂肪雪白、微乾爽Q彈！",ok:true},{e:"🥩",n:"B 暗沉出汁豬肉",clue:"🤢 肉色暗紫發黑、盒底積滿混濁血水！",ok:false},{e:"🥩",n:"C 慘白軟爛豬肉",clue:"💨 顏色慘白、手指一壓留下凹痕不回彈！",ok:false}],exp:"優質豬肉呈現淡粉紅光澤、脂肪潔白且微乾爽不滲血水！"},
+  {id:"in7",q:"🔍 挑甜玉米煮湯，點一下「撥看玉米粒＋外葉」：",items:[{e:"🌽",n:"A 翠綠甜玉米",clue:"✨ 外葉翠綠濕潤、玉米粒飽滿晶瑩像珍珠！",ok:true},{e:"🌽",n:"B 乾扁老玉米",clue:"🥀 外葉枯黃乾裂、頂端玉米粒皺縮乾扁！",ok:false},{e:"🌽",n:"C 蟲蛀黑梗玉米",clue:"🐛 玉米梗發黑、頂端還有小蟲咬過的碎屑！",ok:false}],exp:"外葉保水翠綠、顆粒飽滿有光澤的玉米最甜嫩多汁！"},
+  {id:"in8",q:"🔍 買青花菜清炒，點花球「摸摸看花蕾緊密度」：",items:[{e:"🥦",n:"A 翠綠青花菜",clue:"✨ 花蕾緊密扎實、整朵翠綠、梗切口濕潤！",ok:true},{e:"🥦",n:"B 開黃花花椰菜",clue:"🥀 表面冒出黃色小花、莖摸起來硬邦邦！",ok:false},{e:"🥦",n:"C 空洞黑梗花椰菜",clue:"🤢 菜梗底部乾裂還有黑黑的空洞！",ok:false}],exp:"青花菜一旦開黃花代表老掉纖維變粗，挑緊實翠綠的最脆嫩！"}
 ];
 
 const FRESH_TRIVIA_BANK = [
@@ -1815,17 +1831,20 @@ const FRESH_TRIVIA_BANK = [
   {id:"t12",q:"挑選「胡蘿蔔（紅蘿蔔）」時，表面跟重量怎麼看比較嫩？",opts:["表皮光滑細緻、顏色橘紅均勻、拿起來沉實","外皮長滿很多長鬚根、表面龜裂黑斑","頭部已經冒出長長的綠葉"],ans:0,exp:"鬚根太多或冒芽代表養分被消耗、吃起來纖維容易偏粗！"}
 ];
 
+// ★ 重寫「超市直覺整數心算比價王」（告別難算小數，每題都好算又實用！）
 const DISCOUNT_BANK = [
-  {id:"d1",title:"🏷️ 鮮奶促銷比價！同樣品牌 1 公升裝，選哪個每瓶單價最划算？",hint:"換算單瓶價格：總金額 ÷ 拿到的總瓶數！",cards:[{tag:"A 方案",text:"原價 90 元／瓶\n限時「買 2 送 1」"},{tag:"B 方案",text:"單瓶直接特價\n「每瓶 65 元」"}],ans:0,exp:"A 方案買 3 瓶付 180 元，平均每瓶只要 <b>60 元</b>，比 B 方案省 5 元！"},
-  {id:"d2",title:"🏷️ 超市肉櫃比價！同等級梅花豬肉片，哪盒「每 100 克」最便宜？",hint:"把價格 ÷（公克數 ÷ 100），就能算出每 100 克單價喔！",cards:[{tag:"A 盒裝",text:"300 公克\n售價 150 元"},{tag:"B 家庭包",text:"500 公克\n售價 225 元"}],ans:1,exp:"A 每 100g 50 元；B 每 100g 只要 <b>45 元</b>，大包家庭號更省！"},
-  {id:"d3",title:"🏷️ 貨架三選一！同牌特級橄欖油，哪一瓶「每 100ml」最便宜？",hint:"試算：價格 ÷ 幾份(100ml)。500ml就是除以5、1000ml除以10！",cards:[{tag:"A 隨身瓶",text:"500 ml\n售價 225 元"},{tag:"B 中瓶裝",text:"750 ml\n售價 315 元"},{tag:"C 家庭大瓶",text:"1000 ml\n售價 390 元"}],ans:2,exp:"A 每 100ml 45元；B 42元；C 只要 <b>39 元</b>，買大瓶現省超多！"},
-  {id:"d4",title:"🏷️ 搶購新鮮大白蝦想買 2 盒，選哪個組合總價最低？",hint:"A 優惠：第 1 盒原價 + 第 2 盒半價，算出 2 盒總金額！",cards:[{tag:"A 優惠",text:"每盒 240 元\n「第 2 盒半價」"},{tag:"B 優惠",text:"兩盒組合特價\n「每盒 190 元」"}],ans:0,exp:"A 優惠：240 ＋ 120 ＝ <b>360 元</b>（平均每盒 180 元），比 B 的 380 元省 20 元！"},
-  {id:"d5",title:"🏷️ 買愛文芒果送禮，貨架上有三箱，哪一箱「平均每斤」最划算？",hint:"用「整箱售價 ÷ 斤數」比較每斤單價！",cards:[{tag:"A 禮盒",text:"3 斤裝\n特價 240 元"},{tag:"B 分享箱",text:"5 斤裝\n特價 350 元"},{tag:"C 量販箱",text:"10 斤裝\n特價 650 元"}],ans:2,exp:"A 每斤 80 元；B 每斤 70 元；C 每斤只要 <b>65 元</b>最划算！"},
-  {id:"d6",title:"🏷️ 買 3 把有機青江菜，兩攤優惠寫法不同，哪攤實際總價比較省？",hint:"B 攤 1 把 32 元，買 3 把乘以 3 算算看！",cards:[{tag:"A 阿姨攤",text:"單把 35 元\n「3 把特價 100 元」"},{tag:"B 叔叔攤",text:"限時單把特價\n「1 把 32 元」"}],ans:1,exp:"B 攤買 3 把只要 32 × 3 ＝ <b>96 元</b>，比 3 把 100 元還省 4 元喔！"},
-  {id:"d7",title:"🏷️ 結帳剛好滿 500 元，老闆給妳這三張券選一張，哪張折最多？",hint:"85 折 ＝ 500 × 0.85（省 15%）；滿 300 折 65 直接減 65！",cards:[{tag:"A 折扣券",text:"全單直接打\n「85 折」"},{tag:"B 現金券",text:"滿 300 元\n「現折 65 元」"},{tag:"C 贈品券",text:"送 50 元\n「下次回購券」"}],ans:0,exp:"500 × 0.85 省了 <b>75 元</b>！比現折 65 元更省喔！"},
-  {id:"d8",title:"🏷️ 冷凍手工水餃比價！哪一包「平均每顆」價格最便宜？",hint:"總價格 ÷ 顆數 ＝ 每顆單價！",cards:[{tag:"A 經典包",text:"40 顆裝\n160 元"},{tag:"B 經濟包",text:"50 顆裝\n175 元"},{tag:"C 特惠包",text:"30 顆裝\n126 元"}],ans:1,exp:"A 每顆 4 元；B 175 ÷ 50 ＝ <b>每顆 3.5 元</b>；C 每顆 4.2 元，選 B 最省！"},
-  {id:"d9",title:"🏷️ 洗選土雞蛋三種盒裝，哪一盒「平均每顆蛋」最划算？",hint:"算看看 1 顆蛋幾元（100÷10=10，162÷18=?）！",cards:[{tag:"A 10 顆裝",text:"特價\n100 元"},{tag:"B 12 顆裝",text:"特價\n114 元"},{tag:"C 18 顆裝",text:"家庭盒\n162 元"}],ans:2,exp:"A 每顆 10 元；B 每顆 9.5 元；C 162 ÷ 18 ＝ 每顆只要 <b>9 元</b>！"},
-  {id:"d10",title:"🏷️ 生鮮團購 1 件 120 元，剛好要買 4 件，哪個團購方案最省錢？",hint:"試算買 4 件的總付款金額！",cards:[{tag:"A 團購價",text:"買 3 送 1\n(1件 120 元)"},{tag:"B 超商價",text:"4 件全打\n「8 折」"}],ans:0,exp:"A 方案買 3 送 1 只需付 360 元（75 折）；B 方案 480 × 0.8 ＝ 384 元，買 3 送 1 省 24 元！"}
+  {id:"d1",title:"🏷️ 鮮奶促銷比價！同樣 1 公升裝，哪個平均每瓶最便宜？",hint:"A 方案買 2 送 1 ＝ 拿 3 瓶付 180 元，180 ÷ 3 ＝ 每瓶多少元？",cards:[{tag:"A 方案",text:"原價 90 元／瓶\n限時「買 2 送 1」"},{tag:"B 方案",text:"單瓶直接特價\n「每瓶 65 元」"}],ans:0,exp:"A 方案買 3 瓶付 180 元，平均每瓶只要 <b>60 元</b>，比 B 方案省 5 元！"},
+  {id:"d2",title:"🏷️ 豬肉櫃比價！同等級梅花肉，哪盒「每 100 克」比較便宜？",hint:"A 200克＝兩份100克（100÷2）；B 500克＝五份100克（200÷5）！",cards:[{tag:"A 盒裝",text:"200 公克\n售價 100 元"},{tag:"B 家庭包",text:"500 公克\n售價 200 元"}],ans:1,exp:"A 每 100g 要 50 元；B 每 100g 只要 <b>40 元</b>，大包家庭號更省！"},
+  {id:"d3",title:"🏷️ 食用油比價！都想買夠 1000 ml，怎麼買最省錢？",hint:"小瓶 500ml 買 2 瓶剛好 1000ml，比看看 2 瓶多少錢！",cards:[{tag:"A 小瓶裝",text:"500 ml／瓶\n特價 150 元"},{tag:"B 家庭大瓶",text:"1000 ml／瓶\n特價 260 元"}],ans:1,exp:"A 買兩瓶 1000ml 要 150 × 2 ＝ 300 元；B 大瓶只要 <b>260 元</b>，現省 40 元！"},
+  {id:"d4",title:"🏷️ 搶購新鮮大白蝦想買 2 盒，選哪個組合總價最低？",hint:"A 優惠：200 ＋ 半價 100 ＝ 300 元！",cards:[{tag:"A 優惠",text:"每盒 200 元\n「第 2 盒半價」"},{tag:"B 優惠",text:"兩盒組合特價\n「一共 340 元」"}],ans:0,exp:"A 優惠：200 ＋ 100 ＝ <b>300 元</b>，比 B 的 340 元現省 40 元！"},
+  {id:"d5",title:"🏷️ 買愛文芒果送禮，哪一箱「平均每斤」最划算？",hint:"整數除斤數：160÷2、350÷5、600÷10！",cards:[{tag:"A 禮盒",text:"2 斤裝\n特價 160 元"},{tag:"B 分享箱",text:"5 斤裝\n特價 350 元"},{tag:"C 量販箱",text:"10 斤裝\n特價 600 元"}],ans:2,exp:"A 每斤 80 元；B 每斤 70 元；C 每斤只要 <b>60 元</b>最划算！"},
+  {id:"d6",title:"🏷️ 要買 3 把有機青江菜，兩攤哪攤總價比較省？",hint:"B 攤 1 把 30 元，買 3 把是 30 × 3 ＝ ？",cards:[{tag:"A 阿姨攤",text:"單把 35 元\n「3 把特價 100 元」"},{tag:"B 叔叔攤",text:"限時單把特價\n「1 把 30 元」"}],ans:1,exp:"B 攤買 3 把只要 30 × 3 ＝ <b>90 元</b>，比 3 把 100 元還省 10 元喔！"},
+  {id:"d7",title:"🏷️ 結帳剛好滿 500 元，挑哪張優惠券折最多？",hint:"500 元打 8 折 ＝ 付 400 元（省 100 元）！",cards:[{tag:"A 折扣券",text:"全單直接打\n「8 折」"},{tag:"B 現金券",text:"滿 500 元\n「現折 60 元」"},{tag:"C 現金券",text:"滿 300 元\n「現折 50 元」"}],ans:0,exp:"500 × 0.8 ＝ 只要付 400 元（省了 <b>100 元</b>），比折 60 元省更多！"},
+  {id:"d8",title:"🏷️ 冷凍手工水餃比價！哪一包「平均每顆」最便宜？",hint:"整數算一顆幾元：100÷20、200÷50、60÷10！",cards:[{tag:"A 經典包",text:"20 顆裝\n100 元"},{tag:"B 經濟包",text:"50 顆裝\n200 元"},{tag:"C 小包裝",text:"10 顆裝\n60 元"}],ans:1,exp:"A 每顆 5 元；B 200 ÷ 50 ＝ <b>每顆 4 元</b>；C 每顆 6 元，選 B 最省！"},
+  {id:"d9",title:"🏷️ 洗選土雞蛋三種盒裝，哪一盒「平均每顆蛋」最划算？",hint:"算看看 1 顆蛋幾元（90÷10、96÷12、60÷6）！",cards:[{tag:"A 10 顆裝",text:"特價\n90 元"},{tag:"B 12 顆裝",text:"特價\n96 元"},{tag:"C 6 顆裝",text:"特價\n60 元"}],ans:1,exp:"A 每顆 9 元；C 每顆 10 元；B 96 ÷ 12 ＝ 每顆只要 <b>8 元</b>！"},
+  {id:"d10",title:"🏷️ 生鮮團購 1 份 100 元，剛好要買 4 份，哪個方案最省？",hint:"買 3 送 1 ＝ 拿 4 份只付 3 份的錢（300元）！",cards:[{tag:"A 團購價",text:"買 3 送 1\n(1份 100 元)"},{tag:"B 超商價",text:"4 份全打\n「8 折」"}],ans:0,exp:"A 方案買 3 送 1 只需付 <b>300 元</b>；B 方案 400 × 0.8 ＝ 320 元，A 省 20 元！"},
+  {id:"d11",title:"🏷️ 超市衛生紙補貨！哪一袋「平均每包」比較便宜？",hint:"100 ÷ 10 ＝ 每包幾元？ 96 ÷ 8 ＝ 每包幾元？",cards:[{tag:"A 10 包入",text:"整袋特價\n100 元"},{tag:"B 8 包入",text:"整袋特價\n96 元"}],ans:0,exp:"A 每包只要 <b>10 元</b>；B 96 ÷ 8 ＝ 每包 12 元，選 A 更划算！"},
+  {id:"d12",title:"🏷️ 買 100% 鮮果汁想喝 600 ml，怎麼買最划算？",hint:"300ml 小瓶買 2 瓶剛好 600ml，比看看要幾元！",cards:[{tag:"A 小瓶裝",text:"300 ml\n每瓶 30 元"},{tag:"B 大瓶裝",text:"600 ml\n每瓶 50 元"}],ans:1,exp:"買 2 瓶小瓶要 60 元；直接買 B 大瓶 600ml 只要 <b>50 元</b>，現省 10 元！"}
 ];
 
 const PAIRING2_BANK = [
@@ -1848,13 +1867,13 @@ const TF_BANK = [
 
 function makeFourNumericOpts(ans, step) { const s=new Set([ans]), deltas=[-step*2,-step,step,step*2,-step*3,step*3].sort(function(){return Math.random()-0.5;}); for(let i=0;i<deltas.length;i++){ if(s.size>=4) break; if(ans+deltas[i]>0) s.add(ans+deltas[i]); } return Array.from(s).sort(function(a,b){return a-b;}); }
 function generateMentalMathChallenge() {
-  const kind = pickOne(["change","jin_half","jin_15","combo_sum","liang","discount_calc"]);
-  if (kind==="change") { const p1=pickOne([25,35,45,55]),p2=pickOne([20,30,40]),p3=pickOne([35,45,65]),total=p1+p2+p3,paid=total<=100?100:(total<=200?200:500),ans=paid-total; return {q:"買高麗菜 <b>"+p1+" 元</b>、豆腐 <b>"+p2+" 元</b>、紅蘿蔔 <b>"+p3+" 元</b>，拿 <b>"+paid+" 元</b> 給老闆，應該找回多少元？",opts:makeFourNumericOpts(ans,5),ans:ans,exp:"總共花了 "+p1+"+"+p2+"+"+p3+" ＝ <b>"+total+" 元</b>，"+paid+" － "+total+" ＝ 找回 <b>"+ans+" 元</b>！"}; }
-  if (kind==="jin_half") { const jp=pickOne([120,140,160,180,220,240]),veg=pickOne([25,35,45]),ans=jp/2+veg; return {q:"梅花豬肉一斤 <b>"+jp+" 元</b>，媽媽買了「<b>半斤</b>」，再加一把 <b>"+veg+" 元</b> 的青蔥，一共要付多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"半斤是 "+jp+" ÷ 2 ＝ "+(jp/2)+" 元，再加上 "+veg+" 元青蔥 ＝ <b>"+ans+" 元</b>！"}; }
-  if (kind==="jin_15") { const jp=pickOne([160,180,200,240,260]),ans=jp+jp/2; return {q:"現撈鮮蝦一斤 <b>"+jp+" 元</b>，買「<b>一斤半（1.5斤）</b>」一共要多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"1 斤 "+jp+" 元 ＋ 半斤 "+(jp/2)+" 元 ＝ <b>"+ans+" 元</b>！"}; }
-  if (kind==="liang") { const perL=pickOne([15,20,25,30]),qty=pickOne([4,6,8]),ans=perL*qty; return {q:"市場秤重 1 台斤＝16 兩。干貝 1 兩 <b>"+perL+" 元</b>，買 <b>"+qty+" 兩</b> 要多少元？",opts:makeFourNumericOpts(ans,15),ans:ans,exp:perL+" × "+qty+" ＝ <b>"+ans+" 元</b>！"}; }
-  if (kind==="discount_calc") { const orig=pickOne([200,300,400,500]),off=pickOne([8,85,9]); const mult=off===8?0.8:(off===85?0.85:0.9), ans=Math.round(orig*mult); return {q:"今天團購海鮮原本共 <b>"+orig+" 元</b>，結帳老闆打「<b>"+(off===85?"85":off)+"折</b>」，只要付多少元？",opts:makeFourNumericOpts(ans,15),ans:ans,exp:orig+" × "+mult+" ＝ 只要付 <b>"+ans+" 元</b>！"}; }
-  const u=pickOne([25,35,45]),q=pickOne([3,4]),ex=pickOne([40,50,65]),ans=u*q+ex; return {q:"甜玉米 1 條 <b>"+u+" 元</b> 買了 <b>"+q+" 條</b>，加上 1 盒 <b>"+ex+" 元</b>的雞蛋，一共是多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:u+" × "+q+" ＝ "+(u*q)+" 元，再加上 "+ex+" 元 ＝ <b>"+ans+" 元</b>！"};
+  const kind = pickOne(["change","jin_half","jin_15","combo_sum","buy2get1","discount_calc"]);
+  if (kind==="change") { const p1=pickOne([25,35,45]),p2=pickOne([20,30]),p3=pickOne([20,30,40]),total=p1+p2+p3,paid=total<=100?100:200,ans=paid-total; return {q:"買高麗菜 <b>"+p1+" 元</b>、豆腐 <b>"+p2+" 元</b>、紅蘿蔔 <b>"+p3+" 元</b>，拿 <b>"+paid+" 元</b> 給老闆，要找回多少元？",opts:makeFourNumericOpts(ans,5),ans:ans,exp:"總共花了 "+p1+"+"+p2+"+"+p3+" ＝ <b>"+total+" 元</b>，"+paid+" － "+total+" ＝ 找回 <b>"+ans+" 元</b>！"}; }
+  if (kind==="jin_half") { const jp=pickOne([120,140,160,180,200]),veg=pickOne([20,30,40]),ans=jp/2+veg; return {q:"梅花豬肉一斤 <b>"+jp+" 元</b>，媽媽買了「<b>半斤</b>」，再加一把 <b>"+veg+" 元</b> 的青蔥，一共要付多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"半斤是 "+jp+" ÷ 2 ＝ "+(jp/2)+" 元，再加上 "+veg+" 元青蔥 ＝ <b>"+ans+" 元</b>！"}; }
+  if (kind==="jin_15") { const jp=pickOne([120,140,160,200]),ans=jp+jp/2; return {q:"現撈鮮蝦一斤 <b>"+jp+" 元</b>，買「<b>一斤半（1.5斤）</b>」一共要多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"1 斤 "+jp+" 元 ＋ 半斤 "+(jp/2)+" 元 ＝ <b>"+ans+" 元</b>！"}; }
+  if (kind==="buy2get1") { const unit=pickOne([25,30,40,50]), ans=unit*2; return {q:"富士蘋果 1 顆 <b>"+unit+" 元</b>，老闆限時「<b>買 2 送 1</b>」！帶 3 顆回家只要付多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:"買 2 送 1 只要付 2 顆的錢："+unit+" × 2 ＝ <b>"+ans+" 元</b>！"}; }
+  if (kind==="discount_calc") { const orig=pickOne([200,300,400,500]),off=pickOne([8,9]); const mult=off===8?0.8:0.9, ans=Math.round(orig*mult); return {q:"今天團購海鮮原本共 <b>"+orig+" 元</b>，結帳老闆打「<b>"+off+" 折</b>」，只要付多少元？",opts:makeFourNumericOpts(ans,20),ans:ans,exp:orig+" × "+mult+" ＝ 只要付 <b>"+ans+" 元</b>！"}; }
+  const u=pickOne([20,25,30]),q=pickOne([2,3]),ex=pickOne([40,50,60]),ans=u*q+ex; return {q:"甜玉米 1 條 <b>"+u+" 元</b> 買了 <b>"+q+" 條</b>，加上 1 盒 <b>"+ex+" 元</b>的雞蛋，一共是多少元？",opts:makeFourNumericOpts(ans,10),ans:ans,exp:u+" × "+q+" ＝ "+(u*q)+" 元，再加上 "+ex+" 元 ＝ <b>"+ans+" 元</b>！"};
 }
 
 function pickUnseenFrom(bank) {
@@ -1873,12 +1892,12 @@ function enterIntermissionChallenge() {
     ? pickOne(["inspect","trivia","tf"])
     : (activePhaseIdx===2 ? pickOne(["discount","pairing2","inspect"]) : pickOne(["math","discount","pairing2"]));
   const tagMap = {
-    inspect:"🔍 階段 "+activePhaseIdx+" 過關！放大鏡實戰挑鮮貨（答對 +50 元）",
+    inspect:"🔍 階段 "+activePhaseIdx+" 過關！現場摸摸看挑鮮貨（答對 +50 元）",
     trivia:"🐟 階段 "+activePhaseIdx+" 過關！生鮮食安小百科（答對 +50 元）",
     tf:"⭕ 階段 "+activePhaseIdx+" 過關！買菜生活迷思快篩（答對 +50 元）",
     pairing2:"🧺 階段 "+activePhaseIdx+" 過關！雙選互動食安搭配（答對 +50 元）",
-    discount:"🏷️ 階段 "+activePhaseIdx+" 過關！超市貨架比價王（答對 +50 元）",
-    math:"🧮 階段 "+activePhaseIdx+" 過關！菜市場買菜心算（答對 +50 元）"
+    discount:"🏷️ 階段 "+activePhaseIdx+" 過關！超市整數比價王（答對 +50 元）",
+    math:"🧮 階段 "+activePhaseIdx+" 過關！菜市場生活心算（答對 +50 元）"
   };
   document.getElementById("mathStepTag").innerText = tagMap[modeByPhase];
   document.getElementById("mathFeedback").innerText = "";
@@ -1891,29 +1910,36 @@ function enterIntermissionChallenge() {
     const item = pickUnseenFrom(INSPECT_BANK);
     const shuffled = item.items.slice().sort(function(){return Math.random()-0.5;});
     headline.innerHTML = item.q;
-    body.innerHTML = '<div class="inspect-grid" id="inspectGrid"></div>';
+    body.innerHTML = '<div class="inspect-v2-grid" id="inspectGrid"></div>';
     const grid = document.getElementById("inspectGrid");
     shuffled.forEach(function(it, idx) {
-      const row = document.createElement("div"); row.className = "inspect-item"; row.dataset.ok = it.ok ? "1" : "0";
+      const row = document.createElement("div"); row.className = "inspect-v2-card"; row.dataset.ok = it.ok ? "1" : "0";
       row.innerHTML =
-        '<div class="inspect-pic kawaii-idle">' + renderPic(it.e) + '</div>' +
-        '<div class="inspect-info"><div class="inspect-name">' + escHtml(it.n) + '</div>' +
-        '<div class="inspect-clue" id="inClue'+idx+'">🔒 點左邊「放大鏡」摸摸看或聞聞看</div>' +
-        '<div class="inspect-btns"><button class="inspect-btn-lens" onclick="window.__inLens('+idx+')">🔍 放大鏡檢查</button><button class="inspect-btn-pick" onclick="window.__inPick('+idx+')">✅ 挑這份</button></div></div>';
+        '<div class="inspect-v2-touch" onclick="window.__inTouch('+idx+',this)"><span class="ipic" id="inPic'+idx+'">' + renderPic(it.e) + '</span><small>👆 點這摸摸看</small></div>' +
+        '<div class="inspect-v2-body"><div class="inspect-v2-name">' + escHtml(it.n) + '</div>' +
+        '<div class="inspect-v2-clue" id="inClue'+idx+'">👈 點左邊食物圖片，立刻感覺彈性與氣味！</div>' +
+        '<button class="inspect-v2-pick" onclick="window.__inPick('+idx+')">🛒 挑這份進菜籃</button></div>';
       grid.appendChild(row);
     });
-    window.__inLens = function(idx) {
-      if (mathLocked) return; playTone("tap");
-      const cl = document.getElementById("inClue"+idx);
-      if (cl) { cl.classList.add("revealed"); cl.innerText = "🔎 " + shuffled[idx].clue; }
+    window.__inTouch = function(idx, boxEl) {
+      if (mathLocked) return;
+      const it = shuffled[idx], picEl = document.getElementById("inPic"+idx), cl = document.getElementById("inClue"+idx), cardRow = grid.children[idx];
+      if (cardRow) cardRow.classList.add("touched");
+      if (picEl) {
+        picEl.classList.remove("anim-fresh", "anim-rotten"); void picEl.offsetWidth;
+        picEl.classList.add(it.ok ? "anim-fresh" : "anim-rotten");
+      }
+      playTone(it.ok ? "target" : "bad");
+      spawnFloatBurst(boxEl, it.ok ? "✨ Q彈鮮嫩!" : "🤢 軟爛有味!", !it.ok);
+      if (cl) { cl.classList.add("revealed"); cl.innerText = it.clue; }
     };
     window.__inPick = function(idx) {
       if (mathLocked) return; mathLocked = true; lockUi(400);
-      const it = shuffled[idx], rows = grid.querySelectorAll(".inspect-item");
-      shuffled.forEach(function(_, i) { const cl=document.getElementById("inClue"+i); if(cl){cl.classList.add("revealed");cl.innerText="🔎 "+shuffled[i].clue;} });
+      const it = shuffled[idx], rows = grid.querySelectorAll(".inspect-v2-card");
+      shuffled.forEach(function(_, i) { const cl=document.getElementById("inClue"+i); if(cl){cl.classList.add("revealed");cl.innerText=shuffled[i].clue;} });
       if (it.ok) {
         rows[idx].classList.add("correct"); intermissionBonusTotal+=50; levelTotalScore+=50; playTone("bonus");
-        showCenteredPromoPopup({badgeText:"🔍 火眼金睛挑菜王！+50 元",detailHtml:"💡 "+escHtml(item.exp),btnText:btnLabel,onConfirm:proceedAfterIntermission});
+        showCenteredPromoPopup({badgeText:"🔍 現場挑菜神手！+50 元",detailHtml:"💡 "+escHtml(item.exp),btnText:btnLabel,onConfirm:proceedAfterIntermission});
       } else {
         rows[idx].classList.add("wrong");
         rows.forEach(function(r){ if(r.dataset.ok==="1") r.classList.add("correct"); });
@@ -1924,7 +1950,7 @@ function enterIntermissionChallenge() {
     const item = pickUnseenFrom(PAIRING2_BANK);
     const opts = item.customOpts.slice().sort(function(){return Math.random()-0.5;});
     headline.innerHTML = item.q;
-    body.innerHTML = '<div style="text-align:center;font-size:14px;font-weight:900;color:#b45309;margin-bottom:8px;">👆 請點選 <b>2 張</b> 正確圖卡（再點一次可取消）</div><div class="pair2-grid" id="pair2Grid"></div>';
+    body.innerHTML = '<div style="text-align:center;font-size:15px;font-weight:900;color:#b45309;margin-bottom:8px;">👆 請點選 <b>2 張</b> 正確圖卡（再點一次可取消）</div><div class="pair2-grid" id="pair2Grid"></div>';
     const grid = document.getElementById("pair2Grid");
     let pickedIdxs = [];
     opts.forEach(function(o, i) {
@@ -1985,7 +2011,7 @@ function enterIntermissionChallenge() {
   } else if (modeByPhase === "discount") {
     const item = pickUnseenFrom(DISCOUNT_BANK); headline.innerHTML = item.title;
     const colsCls = item.cards.length === 3 ? " cols-3" : "";
-    let h = '<button class="price-helper-btn" onclick="window.__togglePriceHint()">🧮 需要幫忙算嗎？點我開啟「比價小秘訣」</button><div id="priceHintBox" class="price-helper-box">💡 ' + escHtml(item.hint) + '</div><div class="discount-cards' + colsCls + '">';
+    let h = '<button class="price-helper-btn" onclick="window.__togglePriceHint()">🧮 需要幫忙算嗎？點我開啟「心算小秘訣」</button><div id="priceHintBox" class="price-helper-box">💡 ' + escHtml(item.hint) + '</div><div class="discount-cards' + colsCls + '">';
     item.cards.forEach(function(c, i) {
       const lbl = ["選 A 划算","選 B 划算","選 C 划算"][i];
       h += '<div class="discount-card" id="dcCard'+i+'" onclick="window.__pickDiscount('+i+')"><div><div class="dc-tag">' + escHtml(c.tag) + '</div><div class="dc-main">' + escHtml(c.text).replace(/\n/g,"<br>") + '</div></div><div class="dc-pick">👆 ' + lbl + '</div></div>';
@@ -2005,7 +2031,7 @@ function enterIntermissionChallenge() {
     };
   } else {
     const m = generateMentalMathChallenge(); headline.innerHTML = m.q;
-    body.innerHTML = '<div class="tf-box">💡 不拿計算機，用心算算看這筆買菜帳！</div><div class="math-grid" id="mGrid"></div>';
+    body.innerHTML = '<div class="tf-box">💡 不拿計算機，輕鬆心算算看這筆買菜帳！</div><div class="math-grid" id="mGrid"></div>';
     const grid = document.getElementById("mGrid");
     m.opts.forEach(function(val) {
       const btn = document.createElement("button"); btn.className = "math-opt-btn"; btn.dataset.val = String(val); btn.innerText = val + " 元";
@@ -2024,7 +2050,7 @@ function proceedAfterIntermission() { playTone("tap"); hidePromoPopupImmediate()
 function renderLuckyBags() {
   const box = document.getElementById("luckyWheelBox"); if (!box) return;
   const prizes = [30, 50, 80, 100].sort(function(){return Math.random()-0.5;}).slice(0,3);
-  box.innerHTML = '<div style="font-size:17px;font-weight:900;color:#92400e;">🧧 過關幸運大抽獎！快挑 1 個紅包領加碼獎金：</div>' +
+  box.innerHTML = '<div style="font-size:17.5px;font-weight:900;color:#92400e;">🧧 過關幸運大抽獎！快挑 1 個紅包領加碼獎金：</div>' +
     '<div class="lucky-bags">' + [0,1,2].map(function(i){ return '<button class="lucky-bag-btn" id="lBag'+i+'" onclick="window.__openLuckyBag('+i+')"><span class="lb-pic">' + renderPic("🧧") + '</span><span>點我抽紅包</span></button>'; }).join("") + '</div>';
   window.__openLuckyBag = function(idx) {
     if (luckyBonusDrawn) return; luckyBonusDrawn = true;
@@ -2059,12 +2085,9 @@ function endRoundResult() {
   showScreen("screenResult");
 }
 function playNextOrRetry() { startLevel(Number(document.getElementById("nextLevelBtn").dataset.targetLevel || selectedLevel)); }
-function shareToSisters() { playTone("tap"); const th = getThemeObj(); copyText("姐妹們來挑戰《" + th.headerTitle + "》！3D立體食材超好認，還有 6 種親子互動跟萬條筒麻將～我今日最高分拿到 " + getTodayBest() + " 元，加入「" + SITE_CONFIG.oaName + "」好友免費玩 👉 " + window.location.href, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！"); }
+function shareToSisters() { playTone("tap"); const th = getThemeObj(); copyText("姐妹們來挑戰《" + th.headerTitle + "》！超大圖卡又護腦，還有 6 種親子互動跟大字麻將～我今日最高分拿到 " + getTodayBest() + " 元，加入「" + SITE_CONFIG.oaName + "」好友免費玩 👉 " + window.location.href, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！"); }
 
-// ★ 親子同樂專區（5種多變化故事互動：tap連點 / swipe左右擦 / hold長按蓄力 / find舞台3選1 / feed二選一 ＋ 篇末停住不連播）
-let kidsMode = "story", recentKidsQIds = [], activeStoryIdx = 0, activeStoryStep = 0, storySolved = false;
-let storySceneProg = 0;
-
+let kidsMode = "story", recentKidsQIds = [], activeStoryIdx = 0, activeStoryStep = 0, storySolved = false, storySceneProg = 0;
 function getKidsStarsData() { const t=getTodayStr(); try { const d=JSON.parse(localStorage.getItem(STORAGE_KEYS.kidsStars)||"{}"); return {total:Number(d.total)||0,today:d.date===t?(Number(d.today)||0):0,date:t}; } catch(e) { return {total:0,today:0,date:t}; } }
 function addKidsStar(n) { const st=getKidsStarsData(); st.total+=(n||1); st.today+=(n||1); localStorage.setItem(STORAGE_KEYS.kidsStars, JSON.stringify(st)); if (st.total >= 5) awardMedal("m_kids"); renderKidsStarsUI(); }
 function renderKidsStarsUI() { const st = getKidsStarsData(); document.getElementById("kidsTodayStars").innerText = st.today + " 顆"; document.getElementById("kidsTotalStars").innerText = st.total + " 顆"; document.getElementById("kidsRankTitle").innerText = st.total>=30?"👑 親子稱號：超級市場小博士":(st.total>=15?"🏆 親子稱號：聰明買菜小隊長":(st.total>=5?"🎈 親子稱號：快樂挑菜小幫手":"🌟 親子稱號：小小買菜實習生")); }
@@ -2077,11 +2100,7 @@ function selectKidsMode(m) {
   ["Story","Quiz","Count","Color","Catch","Flip"].forEach(function(k) { document.getElementById("kidsTab"+k).classList.toggle("active", m === k.toLowerCase()); });
   if (m === "story") { activeStoryStep = 0; storySolved = false; storySceneProg = 0; }
   renderKidsStage();
-  if (m === "story") {
-    const stories = getKidsStoriesList();
-    const curSc = (stories[activeStoryIdx] || stories[0]).scenes[0];
-    if (curSc) speakKidsText(curSc.text);
-  }
+  if (m === "story") { const stories = getKidsStoriesList(); const curSc = (stories[activeStoryIdx] || stories[0]).scenes[0]; if (curSc) speakKidsText(curSc.text); }
 }
 function speakKidsText(txt) { speakCleanZh(txt, { mode: "story" }); }
 function stopKidsSpeech() { clearTimeout(window.__storyAutoTimer); clearInterval(window.__storyHoldTimer); window.__storyTransitioning = false; stopAllZhSpeech(); }
@@ -2144,7 +2163,7 @@ function getKidsStoriesList() {
       sc("story-sky-day","☀️","☁️","🐰","🧺","早晨陽光真溫暖！連點 2 下小兔波比叫醒他出門買菜！",{type:"tap",goal:2,target:"hero",pill:"🐰 點小兔波比 2 下叫醒他",doneTxt:"波比伸個懶腰，拿好菜籃出發囉！"}),
       sc("story-sky-day","✨","🌱","🐰","🥬","波比挑到沾滿泥土的高麗菜，左右滑動把菜葉擦洗得亮晶晶！",{type:"swipe",btnTxt:"💧 左右滑動幫高麗菜洗香香！",pill:"🥬 左右滑動洗高麗菜",doneTxt:"洗得亮晶晶！翠綠高麗菜進籃子！"}),
       sc("story-sky-day","🌼","🐝","🐰","🥕","媽媽交代要買「長在土裡、橘色尖尖的蔬菜」，幫波比挑出來！",{type:"find",pill:"👀 點出真正的「紅蘿蔔」",choices:[{e:"🥕",n:"紅蘿蔔",ok:true},{e:"🍌",n:"黃香蕉",ok:false},{e:"🐟",n:"藍鮮魚",ok:false}],doneTxt:"答對了！波比開心抱著紅蘿蔔！"}),
-      sc("story-sky-warm","✨","🥕","🐰","🍲","媽媽用紅蘿蔔熬好喝的排骨湯，吃紅蘿蔔最保護身體哪裡呢？",{type:"quiz",opts:[{e:"👀",n:"亮晶晶眼睛",ok:true},{e:"🦴",n:"魚骨頭",ok:false},{e:"🧃",n:"過期果汁",ok:false}],winText:"波比回家喝湯囉！獲得 2 顆星星！"})
+      sc("story-sky-warm","✨","🥕","🐰","🍲","媽媽用紅蘿蔔熬好喝的排骨湯，吃紅蘿蔔最保護身體哪裡呢？",{type:"quiz",opts:[{e:"👀",n:"亮晶晶眼睛",ok:true},{e:"🦴",n:"魚頭魚骨",ok:false},{e:"🧃",n:"過期果汁",ok:false}],winText:"波比回家喝湯囉！獲得 2 顆星星！"})
     ]},
     { title:"🐧 小企鵝圓圓找鮮魚", chip:"🐧 海洋故事", scenes:[
       sc("story-sky-sea","⛵","☁️","🐧","🌊","海港魚市場好熱鬧！在海邊找找看活跳跳的「新鮮大白蝦」在哪裡？",{type:"find",pill:"👀 找出海裡的「新鮮白蝦」",choices:[{e:"🦐",n:"新鮮白蝦",ok:true},{e:"🥕",n:"紅蘿蔔",ok:false},{e:"🍞",n:"香吐司",ok:false}],doneTxt:"找到了！蝦頭跟身體緊密又透亮！"}),
@@ -2161,7 +2180,7 @@ function getKidsStoriesList() {
     { title:"🦊 小狐狸阿福學找零", chip:"🦊 算錢故事", scenes:[
       sc("story-sky-day","☀️","☁️","🦊","🪙","小狐狸阿福第一次自己買豆腐！點 2 下金幣放進小錢包！",{type:"tap",goal:2,target:"prop",pill:"🪙 點金幣 2 下收進錢包",doneTxt:"叮噹！50 元硬幣收好出發！"}),
       sc("story-sky-warm","🪙","✨","🦊","🧈","板豆腐白白嫩嫩很容易碎，溫柔按住 2 秒輕輕放進提袋！",{type:"hold",btnTxt:"🧈 溫柔按住！小心捧起嫩豆腐",pill:"🧈 長按小心捧豆腐",doneTxt:"太溫柔了！豆腐完好無缺只要 20 元！"}),
-      sc("story-sky-day","🦊","🪙","🧺","💵","阿福給老闆 50 元買 20 元豆腐，哪一張不是錢、要選閃亮硬幣？",{type:"find",pill:"🪙 找出要拿回來的硬幣",choices:[{e:"🪙",n:"找零硬幣",ok:true},{e:"🥀",n:"枯黃菜葉",ok:false},{e:"🐛",n:"毛毛蟲",ok:false}],doneTxt:"拿對了！不能把菜葉當錢喔！"}),
+      sc("story-sky-day","🦊","🪙","🧺","💵","阿福給老闆 50 元買 20 元豆腐，哪一個才是要找回的硬幣？",{type:"find",pill:"🪙 找出要拿回來的硬幣",choices:[{e:"🪙",n:"找零硬幣",ok:true},{e:"🥀",n:"枯黃菜葉",ok:false},{e:"🐛",n:"毛毛蟲",ok:false}],doneTxt:"拿對了！不能把菜葉當錢喔！"}),
       sc("story-sky-warm","🪙","✨","🦊","🌟","50 元買 20 元的豆腐，老闆應該找回多少元給阿福呢？",{type:"quiz",opts:[{e:"🪙",n:"找回 30 元",ok:true},{e:"🪙",n:"找回 10 元",ok:false},{e:"🪙",n:"找回 50 元",ok:false}],winText:"太神準了！50 減 20 等於 30 元，獲得 2 顆星星！"})
     ]},
     { title:"🐥 小雞奇奇的早餐任務", chip:"🐥 早餐故事", scenes:[
@@ -2204,9 +2223,9 @@ function renderKidsStage() {
 
     let extraCtrl = "";
     if (tk.type === "swipe" && !isFinishedTask) {
-      extraCtrl = '<div class="story-meter-box"><div style="font-size:14px;font-weight:900;color:#9d174d;" id="sSwipeLbl">' + escHtml(tk.btnTxt) + ' (' + Math.round(storySceneProg) + '%)</div><div class="story-meter-track"><div class="story-meter-fill" id="sMeterFill" style="width:' + storySceneProg + '%;"></div></div><div id="sSwipePad" class="story-hold-btn" style="background:linear-gradient(90deg,#f472b6,#ec4899,#f472b6);cursor:ew-resize;">◀ 在這左右來回滑動 ▶</div></div>';
+      extraCtrl = '<div class="story-meter-box"><div style="font-size:14.5px;font-weight:900;color:#9d174d;" id="sSwipeLbl">' + escHtml(tk.btnTxt) + ' (' + Math.round(storySceneProg) + '%)</div><div class="story-meter-track"><div class="story-meter-fill" id="sMeterFill" style="width:' + storySceneProg + '%;"></div></div><div id="sSwipePad" class="story-hold-btn" style="background:linear-gradient(90deg,#f472b6,#ec4899,#f472b6);cursor:ew-resize;">◀ 在這左右來回滑動 ▶</div></div>';
     } else if (tk.type === "hold" && !isFinishedTask) {
-      extraCtrl = '<div class="story-meter-box"><div style="font-size:14px;font-weight:900;color:#9d174d;" id="sHoldLbl">按住下方按鈕不放！(' + Math.round(storySceneProg) + '%)</div><div class="story-meter-track"><div class="story-meter-fill" id="sMeterFill" style="width:' + storySceneProg + '%;"></div></div><button id="sHoldBtn" class="story-hold-btn">' + escHtml(tk.btnTxt) + '</button></div>';
+      extraCtrl = '<div class="story-meter-box"><div style="font-size:14.5px;font-weight:900;color:#9d174d;" id="sHoldLbl">按住下方按鈕不放！(' + Math.round(storySceneProg) + '%)</div><div class="story-meter-track"><div class="story-meter-fill" id="sMeterFill" style="width:' + storySceneProg + '%;"></div></div><button id="sHoldBtn" class="story-hold-btn">' + escHtml(tk.btnTxt) + '</button></div>';
     }
 
     let html = '<div class="story-picker">' + stories.map(function(s,i){return '<button class="story-chip ' + (i===activeStoryIdx?"active":"") + '" onclick="window.__pickStory(' + i + ')">' + escHtml(s.chip) + '</button>';}).join("") + '</div>' +
@@ -2218,17 +2237,17 @@ function renderKidsStage() {
         '<div class="story-sparkles">' + escHtml(isFinishedTask && tk.doneTxt ? "✅ "+tk.doneTxt : tk.pill) + '</div></div>' +
       extraCtrl +
       '<div class="story-toy-bar"><button class="story-toy-btn" onclick="window.__storyToy(0)">👏 拍拍手</button><button class="story-toy-btn" onclick="window.__storyToy(1)">🔔 小鈴鐺</button><button class="story-toy-btn" onclick="window.__storyToy(2)">✨ 變魔法</button></div>' +
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:14.5px;font-weight:900;color:#9d174d;"><span>📖 ' + escHtml(st.title) + '</span><span>第 ' + (activeStoryStep+1) + ' / ' + st.scenes.length + ' 幕</span></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:15px;font-weight:900;color:#9d174d;"><span>📖 ' + escHtml(st.title) + '</span><span>第 ' + (activeStoryStep+1) + ' / ' + st.scenes.length + ' 幕</span></div>' +
       '<div class="story-text-box">' + escHtml(isFinishedTask && tk.doneTxt ? tk.doneTxt : sc.text) + '</div>' +
       '<div class="story-ctrl-row"><button style="background:linear-gradient(180deg,#ec4899,#be185d);color:#fff;" onclick="window.__readStoryNow()">▶️ 開始 / 重聽朗讀</button><button style="background:#f1f5f9;color:#475569;border:2px solid #cbd5e1;" onclick="stopKidsSpeech()">⏹️ 停止</button></div>';
 
     if (tk.type === "quiz") {
       html += '<div class="kids-opts" id="storyQuizGrid"></div><div id="storyQuizFb" class="puzzle-feedback"></div>';
       if (storySolved) {
-        html += '<div class="story-end-box"><div style="font-size:17px;font-weight:900;color:#15803d;margin-bottom:8px;">🎊 這篇故事玩完囉！（不自動跳下一篇）</div><div class="story-ctrl-row" style="margin-bottom:0;"><button style="background:#fff;color:#9d174d;border:2px solid #ec4899;" onclick="window.__replayStory()">🔄 再玩一次這篇</button><button style="background:linear-gradient(180deg,#ec4899,#be185d);color:#fff;" onclick="window.__nextStory()">📖 換下一個故事</button></div></div>';
+        html += '<div class="story-end-box"><div style="font-size:17.5px;font-weight:900;color:#15803d;margin-bottom:8px;">🎊 這篇故事玩完囉！（不會自動跳下一篇）</div><div class="story-ctrl-row" style="margin-bottom:0;"><button style="background:#fff;color:#9d174d;border:2px solid #ec4899;" onclick="window.__replayStory()">🔄 再玩一次這篇</button><button style="background:linear-gradient(180deg,#ec4899,#be185d);color:#fff;" onclick="window.__nextStory()">📖 換下一個故事</button></div></div>';
       }
     } else {
-      html += '<div class="story-ctrl-row" style="margin-top:4px;">' + (activeStoryStep>0?'<button style="background:#fff;color:#475569;border:2px solid #cbd5e1;font-size:14.5px;" onclick="window.__stepStory(-1)">⬅️ 回上一幕</button>':"") + '<button style="background:#fff;color:#9d174d;border:2px solid #f9a8d4;font-size:14.5px;" onclick="window.__nextStory()">🔄 換別的故事</button></div>';
+      html += '<div class="story-ctrl-row" style="margin-top:4px;">' + (activeStoryStep>0?'<button style="background:#fff;color:#475569;border:2px solid #cbd5e1;font-size:15px;" onclick="window.__stepStory(-1)">⬅️ 回上一幕</button>':"") + '<button style="background:#fff;color:#9d174d;border:2px solid #f9a8d4;font-size:15px;" onclick="window.__nextStory()">🔄 換別的故事</button></div>';
     }
     card.innerHTML = html;
 
@@ -2517,7 +2536,7 @@ function renderKidsStage() {
     card.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#9d174d;margin-bottom:8px;font-size:16px;"><span>🧺 已收集：<b id="kcCount">0</b> / 8 個</span><span>⏰ 剩 <b id="kcTime">24</b> 秒</span></div>' +
       '<div id="kcBanner" class="runner-aura-bar" style="background:#fdf2f8;border-color:#ec4899;color:#9d174d;margin-bottom:8px;">👇 滑動「下方粉紅軌道」控制籃子！' + escHtml(ts.title) + '</div>' +
-      '<div id="kcField" class="runner-field" style="height:285px;border-color:#f472b6;"><div class="runner-track-guide" style="background:rgba(236,72,153,.22);"></div><div id="kcEnt"></div><div id="kcCart" class="runner-cart" style="left:50%;"><div class="runner-cart-inner" style="border-color:#ec4899;"><span style="font-size:44px;line-height:1;">' + renderPic("🧺") + '</span><small style="font-size:12px;font-weight:900;color:#9d174d;">接水果區</small></div></div></div>' +
+      '<div id="kcField" class="runner-field" style="height:295px;border-color:#f472b6;"><div class="runner-track-guide" style="background:rgba(236,72,153,.22);"></div><div id="kcEnt"></div><div id="kcCart" class="runner-cart" style="left:50%;"><div class="runner-cart-inner" style="border-color:#ec4899;"><span style="font-size:48px;line-height:1;">' + renderPic("🧺") + '</span><small style="font-size:12.5px;font-weight:900;color:#9d174d;">接水果區</small></div></div></div>' +
       '<div class="runner-pad-wrap kids-pad" style="margin-top:8px;"><div class="runner-pad-title">👆 在這裡左右滑動控制籃子（手指不遮擋螢幕！）</div><div id="kcPadTrack" class="runner-pad-track"><span>⬅️ 左</span><div id="kcPadKnob" class="runner-pad-knob" style="left:50%;">◀ 滑 ▶</div><span>右 ➡️</span></div></div>' +
       '<button id="kcAgainBtn" class="big-btn btn-start" style="display:none;margin-top:10px;" onclick="renderKidsStage()">🌟 換新主題再玩一次</button>';
     const kcField = document.getElementById("kcField"), kcCart = document.getElementById("kcCart"), kcPadTrack = document.getElementById("kcPadTrack"), kcPadKnob = document.getElementById("kcPadKnob");
@@ -2534,12 +2553,12 @@ function renderKidsStage() {
     const loop = function(now) {
       if (!active || kidsMode !== "catch" || !document.getElementById("kcEnt")) return;
       const dt = Math.min(0.05, (now - lastT)/1000); lastT = now; spawnT += dt;
-      const kcH = kcField ? kcField.clientHeight : 285;
+      const kcH = kcField ? kcField.clientHeight : 295;
       if (spawnT >= 0.90) { spawnT = 0; const xPos=14+Math.random()*72, r=Math.random(); if (r < 0.12) falling.push({x:xPos,y:0,isBad:false,isStar:true,e:"🌟",n:"加倍星星"}); else if (r < 0.32) { const item=pickOne(ts.bad); falling.push({x:xPos,y:0,isBad:true,isStar:false,e:item.e,n:item.n}); } else { const item=pickOne(ts.good); falling.push({x:xPos,y:0,isBad:false,isStar:false,e:item.e,n:item.n}); } }
       const next = []; let html = "";
       for (let i=0;i<falling.length;i++) {
         const f = falling[i]; f.y += 80 * dt;
-        if (f.y >= kcH - 90 && f.y <= kcH - 12 && Math.abs(f.x - cartX) <= 18) {
+        if (f.y >= kcH - 92 && f.y <= kcH - 12 && Math.abs(f.x - cartX) <= 18) {
           if (f.isBad) { playTone("bad"); spawnFloatBurst(kcCart,"😅 閃開!",true); document.getElementById("kcBanner").innerText = "哎呀！閃開 " + f.n + " 喔～"; }
           else { caught = Math.min(8, caught + (f.isStar?2:1)); playComboNote(caught); spawnFloatBurst(kcCart, f.isStar?"🌟 +2":"💖 +1", false); document.getElementById("kcCount").innerText = caught; document.getElementById("kcBanner").innerText = f.isStar ? "🌟 接到加倍星星 +2！" : "🎉 接到 " + f.n + "！好棒喔！"; if (caught >= 8) { endKidsCatch(true); return; } }
           continue;
@@ -2810,12 +2829,12 @@ function renderMahjongBoard() {
   const deck = getActiveMjDeck(), defs = deck.tiles;
   if (!mjState.players.length) {
     oppRow.innerHTML = [{n:"林嬸(上家)",t:"7張"},{n:"王姐(對家)",t:"7張"},{n:"陳媽(下家)",t:"7張"}].map(function(o){return '<div class="mj-opp-card"><div class="mj-opp-name">'+o.n+'</div><div>手牌 '+o.t+'</div></div>';}).join("");
-    seaGrid.innerHTML = '<div style="color:rgba(255,255,255,.92);font-size:15px;font-weight:bold;margin:auto;text-align:center;line-height:1.55;">🀄 【' + escHtml(deck.name) + '】<br>' + escHtml(deck.desc) + '<br>點下方「開一桌生鮮麻將」發牌開打！</div>';
+    seaGrid.innerHTML = '<div style="color:rgba(255,255,255,.92);font-size:15.5px;font-weight:bold;margin:auto;text-align:center;line-height:1.55;">🀄 【' + escHtml(deck.name) + '】<br>' + escHtml(deck.desc) + '<br>點下方「開一桌生鮮麻將」發牌開打！</div>';
     myMeldsEl.innerHTML=""; myHandEl.innerHTML=[defs[0],defs[1],defs[2],defs[5],defs[10],defs[15],defs[16]].map(function(d){return renderMjTileHtml(d,"hand");}).join("");
     actionRow.innerHTML=""; waitHintEl.style.display="none"; return;
   }
   oppRow.innerHTML = [3,2,1].map(function(idx) { const opp = mjState.players[idx], isTurn = mjState.active && mjState.turn===idx, mt = opp.melds.map(function(m){return "碰"+(m.tiles[0].word||m.tiles[0].label);}).join(" "); return '<div class="mj-opp-card ' + (isTurn?"turn":"") + '"><div class="mj-opp-name">' + escHtml(opp.name) + '</div><div>剩 ' + opp.hand.length + ' 張</div><div class="mj-opp-melds">' + (mt||"暗牌中") + '</div></div>'; }).join("");
-  seaGrid.innerHTML = !mjState.discards.length ? '<div style="color:rgba(255,255,255,.85);font-size:15.5px;font-weight:bold;margin:auto;">尚未有人打出牌</div>' : mjState.discards.slice(-14).map(function(d,i,a){return renderMjTileHtml(d,"mini",i===a.length-1?"latest":"");}).join("");
+  seaGrid.innerHTML = !mjState.discards.length ? '<div style="color:rgba(255,255,255,.85);font-size:16px;font-weight:bold;margin:auto;">尚未有人打出牌</div>' : mjState.discards.slice(-14).map(function(d,i,a){return renderMjTileHtml(d,"mini",i===a.length-1?"latest":"");}).join("");
   const p0 = mjState.players[0];
   myMeldsEl.innerHTML = p0.melds.map(function(m){return '<div class="mj-meld-group">' + m.tiles.map(function(t){return renderMjTileHtml(t,"mini");}).join("") + '</div>';}).join("");
   let drawnTile = null; for(let i=0;i<p0.hand.length;i++) if(p0.hand[i].uid===mjState.lastDrawnUid) drawnTile = p0.hand[i];
@@ -2877,5 +2896,4 @@ checkLineVoiceBanner();
 </script>
 </body>
 </html>
-
 
