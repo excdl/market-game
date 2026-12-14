@@ -517,7 +517,7 @@
       <div id="stagePreview" class="stage-preview"></div>
     </div>
     <div id="medalStrip" class="medal-strip"></div>
-    <button id="mainStartBtn" class="big-btn btn-start" onclick="handleStartClick()" disabled>🔒 請先完成加入好友驗證</button>
+    <button id="mainStartBtn" class="big-btn btn-start" onclick="handleStartClick()">🔒 請先完成加入好友驗證</button>
   </section>
 
   <section id="screenArcade" class="screen">
@@ -734,15 +734,9 @@
 
 <script>
 const SITE_CONFIG = {
-  oaId:"@894yfisr",
-  oaName:"生鮮美食團購",
-  mallName:"生鮮美食團購商城",
-  oaAddFriendUrl:"https://line.me/R/ti/p/%40894yfisr",
-  shoppingUrl:"https://line.me/R/ti/p/%40894yfisr",
-  liffId:"",
-  unlockPasscode:"8888",
-  themeMode:"auto",
-  voicePackUrl:""
+  oaAddFriendUrl:"https://lin.ee/waPMCcUr",
+  shoppingUrl:"https://lin.ee/waPMCcUr",
+  liffId:"2008504718-nmXP0WRV", // 例："2001234567-AbCdEfGh"（若暫時不用LIFF就留 ""）
 };
 const urlParams = new URLSearchParams(window.location.search);
 const urlTheme = urlParams.get("theme");
@@ -1219,6 +1213,54 @@ function renderStageMap() {
 }
 function updateStartBtnText() { const btn = document.getElementById("mainStartBtn"); if (!isFriendVerified) return; btn.disabled = false; btn.innerText = "▶ 開始第 " + selectedLevel + " 關（3 階段漸進挑戰）"; }
 
+function doLiffLogin() {
+  ensureAudioReady(); playTone("tap");
+  if (!isLiffReady || typeof liff === "undefined") {
+    showToast("⚠️ LIFF 尚未連線成功（" + (liffInitError || "請確認 LIFF ID 與網址") + "）"); return;
+  }
+  try { liff.login(); } catch(e) { showToast("⚠️ LINE 登入失敗：" + (e.message || e)); }
+}
+
+function refreshStartScreenUI(needLiffLogin) {
+  if (!isLiffReady) isFriendVerified = localStorage.getItem(STORAGE_KEYS.unlocked) === "1";
+  document.getElementById("todayBestTxt").innerText = getTodayBest() + " 元";
+  document.getElementById("bestScoreTxt").innerText = bestScore + " 元";
+  renderDailyMissionUI(); renderStageMap(); renderMedalsUI();
+  const card = document.getElementById("friendGateCard"), title = document.getElementById("gateTitle"), desc = document.getElementById("gateDesc"), area = document.getElementById("gateActionArea"), startBtn = document.getElementById("mainStartBtn");
+  startBtn.disabled = false;
+
+  if (needLiffLogin && isLiffReady) {
+    card.className = "gate-card locked"; title.innerText = "💚 請先登入 LINE 確認好友身分";
+    desc.innerText = "系統會自動確認您是否已加入「" + SITE_CONFIG.oaName + "」好友，確認後立即免費開玩！";
+    area.innerHTML = '<button class="big-btn btn-line" onclick="doLiffLogin()">💚 登入 LINE 驗證好友</button>';
+    startBtn.innerText = "💚 點此登入 LINE 並加入好友"; return;
+  }
+  if (isFriendVerified) {
+    card.className = "gate-card unlocked"; title.innerText = "✅ 已確認加入「" + SITE_CONFIG.oaName + "」好友，全功能已解鎖！";
+    desc.innerText = "5 大漸進關卡（含市場奇遇／幸運紅包／食安比價）、6 種親子互動、萬條筒麻將免費玩！";
+    area.innerHTML = ""; updateStartBtnText(); return;
+  }
+  card.className = "gate-card locked";
+  if (isLiffReady) {
+    title.innerText = "🔒 尚未加入「" + SITE_CONFIG.oaName + "」好友！";
+    desc.innerText = "請點下方按鈕按下「加入好友」（若曾封鎖請按解除封鎖），確認後立即解鎖！";
+    area.innerHTML = '<button class="big-btn btn-line" onclick="handleAddFriendClick()">💚 立即加入「' + escHtml(SITE_CONFIG.oaName) + '」好友</button><div class="gate-sub-actions"><button class="gate-mini-btn" onclick="checkLiffFriendshipNow(true)">🔄 我已加入好友，立即檢查解鎖</button></div>';
+    startBtn.innerText = "💚 點此立即加入好友解鎖";
+  } else {
+    title.innerText = "🔒 完成以下 2 步驟「確實加入好友」即可解鎖！";
+    desc.innerHTML = (liffInitError ? '<span style="color:#b91c1c;">⚠️ LIFF 連線異常：' + escHtml(liffInitError) + '<br>請確認 Endpoint URL 是否與目前網址相同！</span><br>' : '') +
+      "先按第 1 步前往 LINE 官方帳號按下「加入」，再輸入歡迎訊息裡的解鎖密語！";
+    const needCode = Boolean(SITE_CONFIG.unlockPasscode && SITE_CONFIG.unlockPasscode.trim());
+    area.innerHTML =
+      '<a class="big-btn btn-line" href="' + SITE_CONFIG.oaAddFriendUrl + '" target="_blank" rel="noopener noreferrer" onclick="handleNonLiffAddClick()">💚 第 1 步：點我加入「' + escHtml(SITE_CONFIG.oaName) + '」好友</a>' +
+      '<div class="gate-sub-actions"><button class="gate-mini-btn" onclick="copyOaId()">📋 複製官方帳號 ID（' + escHtml(SITE_CONFIG.oaId) + '）直接搜尋加入</button></div>' +
+      (needCode
+        ? '<div class="gate-step-box"><label class="gate-step-lbl" for="friendPasscodeInput">🔑 第 2 步：加入好友後，請輸入歡迎訊息裡的「解鎖密語」：</label><div class="gate-code-row"><input id="friendPasscodeInput" class="gate-code-input" type="text" placeholder="輸入解鎖密語" onkeydown="if(event.key===\'Enter\') verifyPasscodeUnlock()"><button class="gate-code-btn" onclick="verifyPasscodeUnlock()">✅ 驗證解鎖</button></div></div>'
+        : '<div class="gate-step-box"><div class="gate-step-lbl">👆 請先點上方第 1 步前往 LINE 按下「加入」成為好友後，再點下方確認：</div><button class="gate-code-btn" style="width:100%;" onclick="verifyManualAddReturn()">✅ 我已確實按下加入好友，立即進入！</button></div>');
+    startBtn.innerText = "👆 點此前往上方完成加入好友驗證";
+  }
+}
+
 function handleStartClick() {
   ensureAudioReady();
   if (isFriendVerified) { startLevel(selectedLevel); return; }
@@ -1237,7 +1279,7 @@ function handleStartClick() {
 async function handleAddFriendClick() {
   ensureAudioReady();
   if (!isLiffReady || typeof liff === "undefined") return;
-  if (!liff.isLoggedIn()) { liff.login({ redirectUri: window.location.href }); return; }
+  if (!liff.isLoggedIn()) { doLiffLogin(); return; }
   if (await checkLiffFriendshipNow(true)) return;
   try { if (typeof liff.requestFriendship === "function") { await liff.requestFriendship(); if (await checkLiffFriendshipNow(true)) return; } } catch(e) {}
   startFriendPolling(); openUrlPreferLiff(SITE_CONFIG.oaAddFriendUrl);
