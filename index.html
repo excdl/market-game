@@ -2288,38 +2288,123 @@ function renderMjTileHtml(t, sizeCls, extraCls, onClickAttr, badge) {
   const c = t.suit==="honor" ? '<div class="mj-honor-body"><div class="mj-honor-emo">' + pipSvg + '</div><div class="mj-honor-word">' + escHtml(t.word) + '</div></div>' : '<div class="mj-rank">' + escHtml(t.label) + '</div><div class="mj-pips pips-' + t.rank + '">' + pipsHtml + '</div>';
   return '<div class="mj-tile ' + sizeCls + ' suit-' + t.suit + ' ' + extraCls + '" ' + onClickAttr + '>' + (badge?'<span class="mj-drawn-badge">'+badge+'</span>':"") + c + '</div>';
 }
+// 渲染生鮮麻將牌桌（牌山剩餘數、三家對手資訊、牌海、手牌與吃/碰/胡操作列）
 function renderMahjongBoard() {
-  const oppRow=document.getElementById("mjOppRow"), seaGrid=document.getElementById("mjSeaGrid"), myMeldsEl=document.getElementById("mjMyMelds"), myHandEl=document.getElementById("mjMyHand"), actionRow=document.getElementById("mjActionRow"), waitHintEl=document.getElementById("mjWaitHint");
+  const oppRow = document.getElementById("mjOppRow");
+  const seaGrid = document.getElementById("mjSeaGrid");
+  const myMeldsEl = document.getElementById("mjMyMelds");
+  const myHandEl = document.getElementById("mjMyHand");
+  const actionRow = document.getElementById("mjActionRow");
+  const waitHintEl = document.getElementById("mjWaitHint");
   document.getElementById("mjWallLeftTxt").innerText = mjState.players.length ? mjState.wall.length : 44;
-  const deck = getActiveMjDeck(), defs = deck.tiles;
-  if (!mjState.players.length) {
-    oppRow.innerHTML = [{n:"林嬸(上家)",t:"7張"},{n:"王姐(對家)",t:"7張"},{n:"陳媽(下家)",t:"7張"}].map(function(o){return '<div class="mj-opp-card"><div class="mj-opp-name">'+o.n+'</div><div>手牌 '+o.t+'</div></div>';}).join("");
-    seaGrid.innerHTML = '<div style="color:rgba(255,255,255,.92);font-size:15px;font-weight:bold;margin:auto;text-align:center;line-height:1.55;">🀄 【' + escHtml(deck.name) + '】<br>' + escHtml(deck.desc) + '<br>點下方「開一桌生鮮麻將」發牌開打！</div>';
-    myMeldsEl.innerHTML=""; myHandEl.innerHTML=[defs[0],defs[1],defs[2],defs[5],defs[10],defs[15],defs[16]].map(function(d){return renderMjTileHtml(d,"hand");}).join("");
-    actionRow.innerHTML=""; waitHintEl.style.display="none"; return;
-  }
-  oppRow.innerHTML = [3,2,1].map(function(idx) { const opp = mjState.players[idx], isTurn = mjState.active && mjState.turn===idx, mt = opp.melds.map(function(m){return "碰"+(m.tiles[0].word||m.tiles[0].label);}).join(" "); return '<div class="mj-opp-card ' + (isTurn?"turn":"") + '"><div class="mj-opp-name">' + escHtml(opp.name) + '</div><div>剩 ' + opp.hand.length + ' 張</div><div class="mj-opp-melds">' + (mt||"暗牌中") + '</div></div>'; }).join("");
-  seaGrid.innerHTML = !mjState.discards.length ? '<div style="color:rgba(255,255,255,.85);font-size:15.5px;font-weight:bold;margin:auto;">尚未有人打出牌</div>' : mjState.discards.slice(-14).map(function(d,i,a){return renderMjTileHtml(d,"mini",i===a.length-1?"latest":"");}).join("");
-  const p0 = mjState.players[0];
-  myMeldsEl.innerHTML = p0.melds.map(function(m){return '<div class="mj-meld-group">' + m.tiles.map(function(t){return renderMjTileHtml(t,"mini");}).join("") + '</div>';}).join("");
-  let drawnTile = null; for(let i=0;i<p0.hand.length;i++) if(p0.hand[i].uid===mjState.lastDrawnUid) drawnTile = p0.hand[i];
-  const ord = (mjState.phase==="discard"&&drawnTile) ? sortMjHand(p0.hand.filter(function(t){return t.uid!==mjState.lastDrawnUid;})).concat([drawnTile]) : sortMjHand(p0.hand);
-  myHandEl.innerHTML = ord.map(function(t) { const sel=mjState.selectedUid===t.uid, dr=mjState.lastDrawnUid===t.uid&&mjState.phase==="discard"; return renderMjTileHtml(t,"hand",(sel?"selected ":"")+(dr?"just-drawn":""),'onclick="onMjTileClick(\''+t.uid+'\')"',dr?"新":""); }).join("");
-  const waits = getWaitingTiles(p0.hand, p0.melds.length);
-  if (mjState.active && waits.length) { waitHintEl.style.display="block"; waitHintEl.innerHTML="🎯 聽牌中！胡：" + waits.map(function(w){return "【"+w.fullName+"】";}).join(" "); } else waitHintEl.style.display = "none";
-  actionRow.innerHTML = "";
-  if (mjState.active && mjState.phase==="discard" && canMjWin(p0.hand, p0.melds.length)) {
-    actionRow.innerHTML = '<button class="mj-act-btn mj-act-hu" onclick="onMjAction(\'self_hu\')">🀄 自摸胡牌！</button>';
-  } else if (mjState.active && mjState.phase==="claim" && mjState.pendingDiscard) {
-    const dt = mjState.pendingDiscard.tile, fromIdx = mjState.pendingDiscard.fromIdx;
-    const canHu=canMjWin(p0.hand.concat([dt]),p0.melds.length), canP=p0.hand.filter(function(t){return t.id===dt.id;}).length>=2, chiO=(fromIdx===3)?getChiOptions(p0.hand,dt):[], dl=dt.fullName;
-    let h = "";
-    if (mjState.chiChoosing && chiO.length>1) h += chiO.map(function(pr,i){return '<button class="mj-act-btn mj-act-chi" onclick="onMjAction(\'chi\','+i+')">🥢 用 '+pr[0].label+'+'+pr[1].label+' 吃</button>';}).join("") + '<button class="mj-act-btn mj-act-pass" onclick="onMjAction(\'pass\')">⏭️ 過</button>';
-    else { if(canHu) h+='<button class="mj-act-btn mj-act-hu" onclick="onMjAction(\'hu\')">🀄 胡牌！</button>'; if(canP) h+='<button class="mj-act-btn mj-act-pong" onclick="onMjAction(\'pong\')">🔥 碰 '+dl+'</button>'; if(chiO.length) h+='<button class="mj-act-btn mj-act-chi" onclick="onMjAction(\'chi\',0)">🥢 吃 '+dl+'</button>'; h+='<button class="mj-act-btn mj-act-pass" onclick="onMjAction(\'pass\')">⏭️ 過</button>'; }
-    actionRow.innerHTML = h;
-  }
-}
 
+  const deck = getActiveMjDeck();
+  const defs = deck.tiles;
+
+  // 尚未開局時顯示預覽牌桌與引導按鈕
+  if (!mjState.players.length) {
+    oppRow.innerHTML = [
+      { n: "林嬸(上家)", t: "7張" },
+      { n: "王姐(對家)", t: "7張" },
+      { n: "陳媽(下家)", t: "7張" }
+    ].map(function (o) {
+      return '<div class="mj-opp-card"><div class="mj-opp-name">' + o.n + '</div><div>手牌 ' + o.t + '</div></div>';
+    }).join("");
+
+    seaGrid.innerHTML =
+      '<div style="color:rgba(255,255,255,.92);font-size:15px;font-weight:bold;margin:auto;text-align:center;line-height:1.55;">🀄 【' +
+      escHtml(deck.name) +
+      '】<br>' +
+      escHtml(deck.desc) +
+      '<br>點下方「開一桌生鮮麻將」發牌開打！</div>';
+
+    myMeldsEl.innerHTML = "";
+    myHandEl.innerHTML = [defs[0], defs[1], defs[2], defs[5], defs[10], defs[15], defs[16]]
+      .filter(Boolean)
+      .map(function (d) { return renderMjTileHtml(d, "hand"); })
+      .join("");
+    actionRow.innerHTML = "";
+    waitHintEl.style.display = "none";
+    return;
+  }
+
+  // 渲染三家對手狀態與吃/碰副露摘要
+  oppRow.innerHTML = [3, 2, 1].map(function (idx) {
+    const opp = mjState.players[idx];
+    const isTurn = mjState.active && mjState.turn === idx;
+    const mt = opp.melds.map(function (m) {
+      return (m.type === "chi" ? "吃" : "碰") + (m.tiles[0].word || m.tiles[0].label);
+    }).join(" ");
+    return (
+      '<div class="mj-opp-card ' + (isTurn ? "turn" : "") + '">' +
+      '<div class="mj-opp-name">' + escHtml(opp.name) + '</div>' +
+      '<div>剩 ' + opp.hand.length + ' 張</div>' +
+      '<div class="mj-opp-melds">' + (mt || "暗牌") + '</div>' +
+      '</div>'
+    );
+  }).join("");
+
+  // 渲染牌海（最多顯示最近 24 張，最新一張加上 latest 標記）
+  const recentDiscards = mjState.discards.slice(-24);
+  seaGrid.innerHTML = recentDiscards.length
+    ? recentDiscards.map(function (t, i) {
+        const isLatest = i === recentDiscards.length - 1;
+        return renderMjTileHtml(t, "mini", isLatest ? "latest" : "");
+      }).join("")
+    : '<div style="color:rgba(255,255,255,.72);font-size:14px;margin:auto;">牌海尚無打出的牌</div>';
+
+  // 渲染玩家已亮出的吃/碰牌組
+  const p0 = mjState.players[0];
+  myMeldsEl.innerHTML = p0.melds.map(function (m) {
+    return '<div class="mj-meld-group">' + m.tiles.map(function (t) { return renderMjTileHtml(t, "mini"); }).join("") + '</div>';
+  }).join("");
+
+  // 聽牌提示
+  const waiting = getWaitingTiles(p0.hand, p0.melds.length);
+  if (mjState.active && waiting.length) {
+    waitHintEl.style.display = "block";
+    waitHintEl.innerHTML = "🎯 聽牌中！胡牌張：" + waiting.map(function (w) { return "【" + escHtml(w.fullName) + "】"; }).join("、");
+  } else {
+    waitHintEl.style.display = "none";
+  }
+
+  // 渲染玩家手牌（標示剛摸入的「新」牌與選取狀態）
+  myHandEl.innerHTML = p0.hand.map(function (t) {
+    const isSel = mjState.selectedUid === t.uid;
+    const isDrawn = mjState.lastDrawnUid === t.uid && mjState.turn === 0 && mjState.phase === "discard";
+    const extra = (isSel ? "selected " : "") + (isDrawn ? "just-drawn " : "");
+    const safeUid = String(t.uid).replace(/'/g, "&#39;");
+    return renderMjTileHtml(t, "hand", extra, 'onclick="onMjTileClick(\'' + safeUid + '\')"', isDrawn ? "新" : "");
+  }).join("");
+
+  // 渲染自摸、胡、碰、吃、過操作按鈕
+  let actHtml = "";
+  if (mjState.active && !mjState.finished) {
+    if (mjState.turn === 0 && mjState.phase === "discard" && canMjWin(p0.hand, p0.melds.length)) {
+      actHtml += '<button class="mj-act-btn mj-act-hu" onclick="onMjAction(\'self_hu\')">🎊 自摸胡牌！</button>';
+    } else if (mjState.phase === "claim" && mjState.pendingDiscard) {
+      const dTile = mjState.pendingDiscard.tile;
+      if (canMjWin(p0.hand.concat([dTile]), p0.melds.length)) {
+        actHtml += '<button class="mj-act-btn mj-act-hu" onclick="onMjAction(\'hu\')">🀄 胡牌！</button>';
+      }
+      if (p0.hand.filter(function (t) { return t.id === dTile.id; }).length >= 2) {
+        actHtml += '<button class="mj-act-btn mj-act-pong" onclick="onMjAction(\'pong\')">🔥 碰！</button>';
+      }
+      const chiOpts = getChiOptions(p0.hand, dTile);
+      if (chiOpts.length > 0) {
+        if (mjState.chiChoosing && chiOpts.length > 1) {
+          chiOpts.forEach(function (pair, idx) {
+            actHtml += '<button class="mj-act-btn mj-act-chi" onclick="onMjAction(\'chi\',' + idx + ')">🥢 吃 ' + escHtml(pair[0].label + pair[1].label) + '</button>';
+          });
+        } else {
+          actHtml += '<button class="mj-act-btn mj-act-chi" onclick="onMjAction(\'chi\',0)">🥢 吃！</button>';
+        }
+      }
+      actHtml += '<button class="mj-act-btn mj-act-pass" onclick="onMjAction(\'pass\')">⏭️ 過</button>';
+    }
+  }
+  actionRow.innerHTML = actHtml;
+}
 // ===== 📒 買菜記帳本 =====
 const LEDGER_CATS = [{label:"🥬 蔬菜",defaultItem:"青菜"},{label:"🐟 魚肉",defaultItem:"鮮魚排骨"},{label:"🍎 水果",defaultItem:"當季水果"},{label:"🧻 日用品",defaultItem:"衛生紙雜貨"},{label:"🛒 團購商城",defaultItem:SITE_CONFIG.mallName}];
 let selectedLedgerCat = LEDGER_CATS[0].label;
