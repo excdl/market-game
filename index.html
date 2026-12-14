@@ -188,26 +188,29 @@
   .cook-ing-btn .ce { font-size:clamp(66px,17.5vw,82px); line-height:1; margin-bottom:4px; }
 
   /* 第 4 關推車大圖＋不擋視線軌道 */
-  .runner-aura-bar { background:#e0f2fe; border:2px solid #0284c7; color:#0369a1; border-radius:10px; padding:6px 8px; text-align:center; font-size:14.5px; font-weight:900; }
-  .runner-field { position:relative; height:340px; background:linear-gradient(180deg,#fffaf0,#fef3c7); border:3px solid var(--card-border); border-radius:18px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; }
-  .runner-track-guide { position:absolute; left:18px; right:18px; bottom:32px; height:8px; border-radius:99px; background:rgba(217,119,6,.18); pointer-events:none; }
-  .runner-item { position:absolute; width:112px; text-align:center; pointer-events:none; transform:translate(-50%,-50%); }
-  .runner-item .ri-e { font-size:clamp(70px,18vw,84px); line-height:1; display:inline-flex; align-items:center; justify-content:center; }
-  .runner-item .ri-t { display:block; margin:2px auto 0; width:fit-content; font-size:14px; font-weight:900; padding:2px 9px; border-radius:99px; background:rgba(255,255,255,.95); color:#1e293b; box-shadow:0 1px 3px rgba(0,0,0,.15); }
+  .runner-aura-bar { background:#e0f2fe; border:2px solid #0284c7; color:#0369a1; border-radius:10px; padding:5px 8px; text-align:center; font-size:14.5px; font-weight:900; }
+  .runner-field { position:relative; height:268px; background:linear-gradient(180deg,#fffaf0,#fef3c7); border:3px solid var(--card-border); border-radius:18px; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .runner-track-guide { position:absolute; left:14px; right:14px; bottom:30px; height:8px; border-radius:99px; background:rgba(217,119,6,.16); pointer-events:none; }
+  .runner-item { position:absolute; left:0; top:0; width:112px; text-align:center; pointer-events:none; will-change:transform; }
+  .runner-item .ri-e { font-size:clamp(66px,17vw,80px); line-height:1; display:inline-flex; align-items:center; justify-content:center; }
+  .runner-item .ri-t { display:block; margin:1px auto 0; width:fit-content; font-size:14px; font-weight:900; padding:2px 8px; border-radius:99px; background:rgba(255,255,255,.95); color:#1e293b; box-shadow:0 1px 3px rgba(0,0,0,.15); }
   .runner-item.bad .ri-t { background:#fee2e2; color:#b91c1c; } .runner-item.magnet .ri-t { background:#dbeafe; color:#1d4ed8; } .runner-item.shield .ri-t { background:#dcfce7; color:#15803d; } .runner-item.star2x .ri-t { background:#fef08a; color:#b45309; }
-  .runner-cart { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); text-align:center; pointer-events:none; will-change:left; }
-  .runner-cart-inner { display:inline-flex; flex-direction:column; align-items:center; background:#fff; border:3px solid var(--accent); border-radius:16px; padding:4px 18px; box-shadow:0 5px 12px rgba(0,0,0,.18); transition:transform .12s; }
+  .runner-cart { position:absolute; bottom:10px; left:0; text-align:center; pointer-events:none; will-change:transform; }
+  .runner-cart-inner { display:inline-flex; flex-direction:column; align-items:center; background:#fff; border:3px solid var(--accent); border-radius:16px; padding:4px 18px; box-shadow:0 5px 12px rgba(0,0,0,.18); }
   .runner-cart.magnet-on .runner-cart-inner { border-color:#0284c7; box-shadow:0 0 18px rgba(2,132,199,.6); }
   .runner-cart.shield-on .runner-cart-inner { border-color:#16a34a; box-shadow:0 0 18px rgba(22,163,74,.55); }
-  .runner-pad-wrap { background:#fff; border:2.5px solid var(--accent); border-radius:16px; padding:8px 10px; box-shadow:0 4px 10px rgba(0,0,0,.08); touch-action:none; user-select:none; -webkit-user-select:none; }
-  .runner-pad-title { text-align:center; font-size:14px; font-weight:900; color:var(--accent-dark); margin-bottom:6px; }
-  .runner-pad-track { position:relative; height:56px; background:linear-gradient(90deg,#ffedd5,#fef3c7,#ffedd5); border:2px solid #fdba74; border-radius:99px; touch-action:none; cursor:ew-resize; display:flex; align-items:center; justify-content:space-between; padding:0 14px; font-size:15px; font-weight:900; color:#9a3412; }
-  .runner-pad-knob { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:80px; height:48px; background:linear-gradient(180deg,#ff8f00,#e65100); border:2.5px solid #fff; border-radius:99px; box-shadow:0 3px 8px rgba(0,0,0,.28); display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; font-weight:900; pointer-events:none; }
+  .runner-pad-wrap { background:#fff; border:2.5px solid var(--accent); border-radius:16px; padding:7px 9px; box-shadow:0 4px 10px rgba(0,0,0,.08); touch-action:none; user-select:none; -webkit-user-select:none; }
+  .runner-pad-track { position:relative; height:48px; background:linear-gradient(90deg,#ffedd5,#fef3c7,#ffedd5); border:2px solid #fdba74; border-radius:99px; touch-action:none; cursor:ew-resize; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; color:#9a3412; margin-bottom:7px; }
+  .runner-pad-knob { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:76px; height:40px; background:linear-gradient(180deg,#ff8f00,#e65100); border:2.5px solid #fff; border-radius:99px; box-shadow:0 3px 8px rgba(0,0,0,.25); display:flex; align-items:center; justify-content:center; color:#fff; font-size:16px; font-weight:900; pointer-events:none; }
+  .runner-btn-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .runner-dir-btn { padding:11px 6px; border:none; border-radius:12px; background:linear-gradient(180deg,#ffedd5,#fed7aa); border:2px solid #fb923c; color:#9a3412; font-size:18px; font-weight:900; box-shadow:0 3px 0 #ea580c; touch-action:none; min-height:48px; }
+  .runner-dir-btn:active, .runner-dir-btn.pressed { transform:translateY(2px); box-shadow:none; background:#fdba74; }
   .runner-pad-wrap.kids-pad { border-color:#ec4899; }
-  .runner-pad-wrap.kids-pad .runner-pad-title { color:#9d174d; }
   .runner-pad-wrap.kids-pad .runner-pad-track { background:linear-gradient(90deg,#fce7f3,#fef9c3,#fce7f3); border-color:#f9a8d4; color:#9d174d; }
   .runner-pad-wrap.kids-pad .runner-pad-knob { background:linear-gradient(180deg,#ec4899,#be185d); }
-  .runner-slide-hint { text-align:center; font-size:14px; font-weight:900; color:var(--accent-dark); background:#fffaf0; border:2px dashed var(--card-border); border-radius:12px; padding:6px; }
+  .runner-pad-wrap.kids-pad .runner-dir-btn { background:linear-gradient(180deg,#fce7f3,#fbcfe8); border-color:#f472b6; color:#9d174d; box-shadow:0 3px 0 #db2777; }
+  .runner-pad-wrap.kids-pad .runner-dir-btn:active, .runner-pad-wrap.kids-pad .runner-dir-btn.pressed { background:#f9a8d4; box-shadow:none; }
+  .runner-slide-hint { text-align:center; font-size:13.5px; font-weight:900; color:var(--accent-dark); background:#fffaf0; border:2px dashed var(--card-border); border-radius:12px; padding:5px; }
 
   /* 第 5 關大圖記憶＋九宮格 */
   .memo-box { background:#fff; border:3px solid var(--card-border); border-radius:20px; padding:18px 13px; text-align:center; margin:auto 0; box-shadow:0 8px 20px rgba(46,125,50,.12); }
@@ -1617,35 +1620,167 @@ function startCookLevel() {
   arcadeTickTimer = setInterval(function() { timeLeft--; updateArcadeHud(); if (timeLeft<=activeEvent.rushAt && !doubleRushActive) { doubleRushActive=true; startBgBeat(true); playTone("warning"); } if (timeLeft<=0) handleStageFinished(); }, 1000);
 }
 
-function bindCatchControls(fieldEl, padTrackEl, getX, setX, isAlive) {
-  let padDrag = false, fieldDrag = false, lastClientX = 0;
+function setupSmoothCatchEngine(opts) {
+  const fieldEl = opts.fieldEl, cartEl = opts.cartEl, padTrack = opts.padTrack, padKnob = opts.padKnob;
+  const leftBtn = opts.leftBtn, rightBtn = opts.rightBtn, isAlive = opts.isAlive;
+  let targetX = 50, cartX = 50, holdDir = 0, padDrag = false, fieldDrag = false, lastClientX = 0;
   const clamp = function(v) { return Math.max(12, Math.min(88, v)); };
-  const moveByPad = function(cx) { const r = padTrackEl.getBoundingClientRect(); if (!r.width) return; const ratio = Math.max(0, Math.min(1, (cx - r.left) / r.width)); setX(12 + ratio * 76); };
-  const moveByDelta = function(cx) { const r = fieldEl.getBoundingClientRect(); if (!r.width) return; const dxPct = ((cx - lastClientX) / r.width) * 115; lastClientX = cx; setX(clamp(getX() + dxPct)); };
-  if (padTrackEl) {
+  const mapPad = function(cx) {
+    const r = padTrack.getBoundingClientRect(); if (!r.width) return;
+    const margin = 24, usable = Math.max(20, r.width - margin * 2);
+    const ratio = Math.max(0, Math.min(1, (cx - r.left - margin) / usable));
+    targetX = 12 + ratio * 76;
+  };
+  const mapFieldTap = function(cx) {
+    const r = fieldEl.getBoundingClientRect(); if (!r.width) return;
+    targetX = clamp(((cx - r.left) / r.width) * 100);
+  };
+  const moveFieldDelta = function(cx) {
+    const r = fieldEl.getBoundingClientRect(); if (!r.width) return;
+    const dxPct = ((cx - lastClientX) / r.width) * 135;
+    lastClientX = cx; targetX = clamp(targetX + dxPct);
+  };
+
+  if (padTrack) {
     if (window.PointerEvent) {
-      padTrackEl.addEventListener("pointerdown", function(e) { if (!isAlive()) return; padDrag = true; try { padTrackEl.setPointerCapture(e.pointerId); } catch(err){} moveByPad(e.clientX); });
-      padTrackEl.addEventListener("pointermove", function(e) { if (padDrag && isAlive()) moveByPad(e.clientX); });
-      const endP = function() { padDrag = false; }; padTrackEl.addEventListener("pointerup", endP); padTrackEl.addEventListener("pointercancel", endP);
+      padTrack.addEventListener("pointerdown", function(e) { if (!isAlive()) return; padDrag = true; try { padTrack.setPointerCapture(e.pointerId); } catch(err){} mapPad(e.clientX); });
+      padTrack.addEventListener("pointermove", function(e) { if (padDrag && isAlive()) mapPad(e.clientX); });
+      const endP = function() { padDrag = false; }; padTrack.addEventListener("pointerup", endP); padTrack.addEventListener("pointercancel", endP);
     } else {
-      padTrackEl.addEventListener("touchstart", function(e) { if (isAlive() && e.touches[0]) { padDrag=true; moveByPad(e.touches[0].clientX); } }, {passive:true});
-      padTrackEl.addEventListener("touchend", function() { padDrag=false; });
+      padTrack.addEventListener("touchstart", function(e) { if (isAlive() && e.touches[0]) { padDrag=true; mapPad(e.touches[0].clientX); } }, {passive:true});
+      padTrack.addEventListener("touchend", function() { padDrag=false; });
     }
-    padTrackEl.addEventListener("touchmove", function(e) { if (e.cancelable) e.preventDefault(); if (padDrag && isAlive() && e.touches[0]) moveByPad(e.touches[0].clientX); }, {passive:false});
+    padTrack.addEventListener("touchmove", function(e) { if (e.cancelable) e.preventDefault(); if (padDrag && isAlive() && e.touches[0]) mapPad(e.touches[0].clientX); }, {passive:false});
   }
   if (fieldEl) {
     if (window.PointerEvent) {
-      fieldEl.addEventListener("pointerdown", function(e) { if (!isAlive()) return; fieldDrag = true; lastClientX = e.clientX; try { fieldEl.setPointerCapture(e.pointerId); } catch(err){} });
-      fieldEl.addEventListener("pointermove", function(e) { if (fieldDrag && isAlive()) moveByDelta(e.clientX); });
+      fieldEl.addEventListener("pointerdown", function(e) { if (!isAlive()) return; fieldDrag = true; lastClientX = e.clientX; mapFieldTap(e.clientX); try { fieldEl.setPointerCapture(e.pointerId); } catch(err){} });
+      fieldEl.addEventListener("pointermove", function(e) { if (fieldDrag && isAlive()) moveFieldDelta(e.clientX); });
       const endF = function() { fieldDrag = false; }; fieldEl.addEventListener("pointerup", endF); fieldEl.addEventListener("pointercancel", endF);
     } else {
-      fieldEl.addEventListener("touchstart", function(e) { if (isAlive() && e.touches[0]) { fieldDrag=true; lastClientX=e.touches[0].clientX; } }, {passive:true});
+      fieldEl.addEventListener("touchstart", function(e) { if (isAlive() && e.touches[0]) { fieldDrag=true; lastClientX=e.touches[0].clientX; mapFieldTap(e.touches[0].clientX); } }, {passive:true});
       fieldEl.addEventListener("touchend", function() { fieldDrag=false; });
     }
-    fieldEl.addEventListener("touchmove", function(e) { if (e.cancelable) e.preventDefault(); if (fieldDrag && isAlive() && e.touches[0]) moveByDelta(e.touches[0].clientX); }, {passive:false});
+    fieldEl.addEventListener("touchmove", function(e) { if (e.cancelable) e.preventDefault(); if (fieldDrag && isAlive() && e.touches[0]) moveFieldDelta(e.touches[0].clientX); }, {passive:false});
   }
-  const keyFn = function(e) { if (!isAlive()) return; if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { e.preventDefault(); setX(clamp(getX() - 8)); } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { e.preventDefault(); setX(clamp(getX() + 8)); } };
-  window.addEventListener("keydown", keyFn); return keyFn;
+
+  const bindDirBtn = function(btn, dir) {
+    if (!btn) return;
+    const startH = function(e) { if (e && e.cancelable) e.preventDefault(); if (!isAlive()) return; holdDir = dir; targetX = clamp(targetX + dir * 7); btn.classList.add("pressed"); };
+    const stopH = function() { if (holdDir === dir) holdDir = 0; btn.classList.remove("pressed"); };
+    if (window.PointerEvent) {
+      btn.addEventListener("pointerdown", startH); btn.addEventListener("pointerup", stopH); btn.addEventListener("pointercancel", stopH); btn.addEventListener("pointerleave", stopH);
+    } else {
+      btn.addEventListener("touchstart", startH, {passive:false}); btn.addEventListener("touchend", stopH); btn.addEventListener("touchcancel", stopH);
+    }
+  };
+  bindDirBtn(leftBtn, -1); bindDirBtn(rightBtn, 1);
+
+  const keyDownFn = function(e) {
+    if (!isAlive()) return;
+    if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { e.preventDefault(); holdDir = -1; }
+    else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { e.preventDefault(); holdDir = 1; }
+  };
+  const keyUpFn = function(e) {
+    if ((e.key === "ArrowLeft" || e.key === "a" || e.key === "A") && holdDir === -1) holdDir = 0;
+    else if ((e.key === "ArrowRight" || e.key === "d" || e.key === "D") && holdDir === 1) holdDir = 0;
+  };
+  window.addEventListener("keydown", keyDownFn); window.addEventListener("keyup", keyUpFn);
+
+  const renderCart = function(fieldW) {
+    if (cartEl) cartEl.style.transform = "translate3d(" + ((cartX / 100) * fieldW) + "px,0,0) translateX(-50%)";
+    if (padKnob) padKnob.style.left = (((cartX - 12) / 76) * 80 + 10) + "%";
+  };
+
+  return {
+    step: function(dt, fieldW) {
+      if (holdDir !== 0) targetX = clamp(targetX + holdDir * 95 * dt);
+      cartX += (targetX - cartX) * Math.min(1, 22 * dt);
+      renderCart(fieldW);
+      return cartX;
+    },
+    getX: function() { return cartX; },
+    cleanup: function() { window.removeEventListener("keydown", keyDownFn); window.removeEventListener("keyup", keyUpFn); }
+  };
+}
+
+function startRunnerLevel() {
+  timeLeft = activePhaseCfg.roundSeconds; isPlaying = true; beatStep = 0;
+  document.getElementById("arcadeLevelTitle").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
+  document.getElementById("arcadeTargetGoal").innerText = "達標：" + activePhaseCfg.targetScore + " 元";
+  document.getElementById("arcadeComment").innerText = "階段 " + activePhaseIdx + "【" + activePhaseCfg.name + "】：可按「往左／往右」或滑動軌道接好菜！";
+  updateArcadeHud(); showScreen("screenArcade"); playTone("target"); startBgBeat(false);
+  let magnetSec = 0, star2xSec = 0, shieldCount = 0, falling = [], spawnTimer = 0, lastTs = performance.now(); const th = getThemeObj();
+  document.getElementById("arcadeBody").innerHTML =
+    '<div id="runnerAuraBar" class="runner-aura-bar">👇 可用滑動軌道、按下方左右鍵、或直接點畫面移動推車！</div>' +
+    '<div id="runnerField" class="runner-field"><div class="runner-track-guide"></div><div id="runnerEntities"></div><div id="runnerCart" class="runner-cart"><div class="runner-cart-inner"><span style="font-size:48px;line-height:1;">' + renderPic("🛒") + '</span><small id="runnerCartTag" style="font-size:12.5px;font-weight:900;color:#bf360c;">接鮮貨區</small></div></div></div>' +
+    '<div class="runner-pad-wrap"><div id="runnerPadTrack" class="runner-pad-track"><span>◀ 左右滑這條軌道（不擋畫面） ▶</span><div id="runnerPadKnob" class="runner-pad-knob" style="left:50%;">◀ 滑 ▶</div></div><div class="runner-btn-row"><button id="runnerLeftBtn" class="runner-dir-btn">⬅️ 按住往左</button><button id="runnerRightBtn" class="runner-dir-btn">按住往右 ➡️</button></div></div>' +
+    '<div class="runner-slide-hint">🧲磁鐵吸菜 5 秒｜🛡️護盾擋壞菜｜🌟雙倍星分數 ×2！</div>';
+  const fieldEl = document.getElementById("runnerField"), cartEl = document.getElementById("runnerCart"), entBox = document.getElementById("runnerEntities");
+  const ctrl = setupSmoothCatchEngine({ fieldEl:fieldEl, cartEl:cartEl, padTrack:document.getElementById("runnerPadTrack"), padKnob:document.getElementById("runnerPadKnob"), leftBtn:document.getElementById("runnerLeftBtn"), rightBtn:document.getElementById("runnerRightBtn"), isAlive:function(){return isPlaying;} });
+  runnerKeyHandler = ctrl.cleanup;
+
+  const syncCartUI = function() {
+    if (!cartEl) return;
+    cartEl.classList.toggle("magnet-on", magnetSec > 0); cartEl.classList.toggle("shield-on", shieldCount > 0);
+    const tag = document.getElementById("runnerCartTag");
+    if (tag) tag.innerText = (shieldCount>0?"🛡️護盾 ":"") + (star2xSec>0?"🌟×2 ":"") + (magnetSec>0?"🧲"+magnetSec+"s":"接鮮貨區");
+    const a = document.getElementById("runnerAuraBar");
+    if (a) {
+      if (star2xSec > 0) a.innerText = "🌟 雙倍金星發威中（剩 " + star2xSec + " 秒）！所有好菜分數 × 2！";
+      else if (magnetSec > 0) a.innerText = "🧲 吸菜磁鐵啟動中（剩 " + magnetSec + " 秒）！好貨自動吸進籃子！";
+      else if (shieldCount > 0) a.innerText = "🛡️ 菜籃防護罩已開啟（可自動擋掉 1 次壞菜）！";
+      else a.innerText = "👇 可用滑動軌道、按下方左右鍵、或直接點畫面移動推車！";
+    }
+  };
+  const baseSpd = activePhaseCfg.fallSpeed;
+  const spawnFalling = function() {
+    if (!entBox) return;
+    const xPos = 14 + Math.random()*72, r = Math.random(), sp = activeEvent.specialBoost;
+    let obj;
+    if (r < 0.08 + sp*0.5) obj = {x:xPos,y:0,speed:baseSpd,kind:"magnet",emoji:"🧲",label:"吸菜磁鐵",pts:20};
+    else if (r < 0.14 + sp*0.8) obj = {x:xPos,y:0,speed:baseSpd+6,kind:"shield",emoji:"🛡️",label:"護盾",pts:15};
+    else if (r < 0.20 + sp) obj = {x:xPos,y:0,speed:baseSpd+8,kind:"star2x",emoji:"🌟",label:"雙倍星",pts:25};
+    else if (r < 0.28 + sp) obj = {x:xPos,y:0,speed:baseSpd+10,kind:"special",emoji:th.specialItem.emoji,label:th.specialItem.name,pts:th.specialItem.pts};
+    else if (r < 0.28 + sp + activePhaseCfg.badRate) { const b=pickOne(ITEMS_BAD); obj = {x:xPos,y:0,speed:baseSpd+5,kind:"bad",emoji:b.emoji,label:b.name,pts:b.pts}; }
+    else { const g=pickOne(roundGoodPool); obj = {x:xPos,y:0,speed:baseSpd+Math.random()*14,kind:"good",emoji:g.emoji,label:g.name,pts:g.pts + activeEvent.goodBonus}; }
+    const el = document.createElement("div");
+    el.className = "runner-item " + obj.kind;
+    el.innerHTML = '<span class="ri-e">' + renderPic(obj.emoji) + '</span><span class="ri-t">' + (obj.kind==="bad"?escHtml(obj.label):"+"+obj.pts) + '</span>';
+    el.style.transform = "translate3d(-999px,-999px,0)";
+    entBox.appendChild(el);
+    obj.el = el; falling.push(obj);
+  };
+  const loop = function(now) {
+    if (!isPlaying) return;
+    const dt = Math.min(0.05, (now - lastTs)/1000); lastTs = now; spawnTimer += dt;
+    const fieldW = fieldEl ? fieldEl.clientWidth : 380, fieldH = fieldEl ? fieldEl.clientHeight : 268;
+    const cartX = ctrl.step(dt, fieldW);
+    if (spawnTimer >= (doubleRushActive ? activePhaseCfg.spawnSec*0.8 : activePhaseCfg.spawnSec)) { spawnTimer = 0; spawnFalling(); }
+    const nextList = [], catchTop = fieldH - 96, catchBot = fieldH - 10;
+    for (let idx=0; idx<falling.length; idx++) {
+      const it = falling[idx]; it.y += it.speed * (doubleRushActive ? 1.12 : 1) * dt;
+      if (magnetSec > 0 && it.kind !== "bad" && it.y > 55) it.x += (cartX - it.x) * Math.min(1, 8.5 * dt);
+      if (it.y >= catchTop && it.y <= catchBot && Math.abs(it.x - cartX) <= 19.5) {
+        if (it.el) it.el.remove();
+        if (it.kind === "bad") {
+          if (shieldCount > 0) { shieldCount--; playTone("tap"); syncCartUI(); spawnFloatBurst(cartEl, "🛡️ 擋掉了!", false); document.getElementById("arcadeComment").innerText = "🛡️ 護盾幫你擋掉了「" + it.label + "」！"; }
+          else { combo=0; stageScore=Math.max(0,stageScore+it.pts); playTone("bad"); spawnFloatBurst(cartEl, it.pts + "元", true); document.getElementById("arcadeComment").innerText="💀 撞到"+it.label+" ("+it.pts+"元)！"; }
+        } else if (it.kind === "magnet") { magnetSec=5; stageScore+=it.pts; playTone("fever"); syncCartUI(); spawnFloatBurst(cartEl,"🧲 吸菜!",false); document.getElementById("arcadeComment").innerText="🧲 吸菜磁鐵發威！5 秒內好貨自動吸進車！"; }
+        else if (it.kind === "shield") { shieldCount=Math.min(2, shieldCount+1); stageScore+=it.pts; playTone("target"); syncCartUI(); spawnFloatBurst(cartEl,"🛡️ +護盾!",false); document.getElementById("arcadeComment").innerText="🛡️ 獲得菜籃護盾！可抵擋 1 次壞菜！"; }
+        else if (it.kind === "star2x") { star2xSec=4; stageScore+=it.pts; playTone("bonus"); syncCartUI(); spawnFloatBurst(cartEl,"🌟 雙倍!",false); document.getElementById("arcadeComment").innerText="🌟 雙倍金星！4 秒內所有好菜得分翻倍！"; }
+        else { combo++; recordComboAchievements(combo); const gain=it.pts * (doubleRushActive?2:1) * (star2xSec>0?2:1); stageScore+=gain; playComboNote(combo); spawnFloatBurst(cartEl, "+" + gain + "元", false); document.getElementById("arcadeComment").innerText="🛒 接住「"+it.label+"」+"+gain+" 元！"; }
+        updateArcadeHud(); continue;
+      }
+      if (it.y < fieldH + 22) {
+        if (it.el) it.el.style.transform = "translate3d(" + ((it.x / 100) * fieldW) + "px," + it.y + "px,0) translate(-50%,-50%)";
+        nextList.push(it);
+      } else { if (it.el) it.el.remove(); }
+    }
+    falling = nextList; arcadeAnimFrame = requestAnimationFrame(loop);
+  };
+  spawnFalling(); arcadeAnimFrame = requestAnimationFrame(loop);
+  arcadeTickTimer = setInterval(function() { timeLeft--; if (magnetSec>0) magnetSec--; if (star2xSec>0) star2xSec--; syncCartUI(); updateArcadeHud(); if (timeLeft<=activeEvent.rushAt&&!doubleRushActive) { doubleRushActive=true; startBgBeat(true); playTone("warning"); } if (timeLeft<=0) handleStageFinished(); }, 1000);
 }
 
 function startRunnerLevel() {
@@ -2557,42 +2692,58 @@ function renderKidsStage() {
       { title:"🍳 收集營養早餐！", good:[{e:"🥛",n:"鮮牛奶"},{e:"🥚",n:"土雞蛋"},{e:"🍞",n:"香吐司"},{e:"🌽",n:"甜玉米"}], bad:[{e:"🥐",n:"發霉舊麵包"},{e:"🧊",n:"冰塊"}] }
     ];
     const ts = pickOne(themeSets);
-    let cartX = 50, caught = 0, sec = 24, falling = [], spawnT = 0, lastT = performance.now(), active = true;
+    let caught = 0, sec = 26, falling = [], spawnT = 0, lastT = performance.now(), active = true;
     card.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#9d174d;margin-bottom:8px;font-size:16px;"><span>🧺 已收集：<b id="kcCount">0</b> / 8 個</span><span>⏰ 剩 <b id="kcTime">24</b> 秒</span></div>' +
-      '<div id="kcBanner" class="runner-aura-bar" style="background:#fdf2f8;border-color:#ec4899;color:#9d174d;margin-bottom:8px;">👇 滑動「下方粉紅軌道」控制籃子！' + escHtml(ts.title) + '</div>' +
-      '<div id="kcField" class="runner-field" style="height:295px;border-color:#f472b6;"><div class="runner-track-guide" style="background:rgba(236,72,153,.22);"></div><div id="kcEnt"></div><div id="kcCart" class="runner-cart" style="left:50%;"><div class="runner-cart-inner" style="border-color:#ec4899;"><span style="font-size:48px;line-height:1;">' + renderPic("🧺") + '</span><small style="font-size:12.5px;font-weight:900;color:#9d174d;">接水果區</small></div></div></div>' +
-      '<div class="runner-pad-wrap kids-pad" style="margin-top:8px;"><div class="runner-pad-title">👆 在這裡左右滑動控制籃子（手指不遮擋螢幕！）</div><div id="kcPadTrack" class="runner-pad-track"><span>⬅️ 左</span><div id="kcPadKnob" class="runner-pad-knob" style="left:50%;">◀ 滑 ▶</div><span>右 ➡️</span></div></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;font-weight:900;color:#9d174d;margin-bottom:7px;font-size:16px;"><span>🧺 已收集：<b id="kcCount">0</b> / 8 個</span><span>⏰ 剩 <b id="kcTime">26</b> 秒</span></div>' +
+      '<div id="kcBanner" class="runner-aura-bar" style="background:#fdf2f8;border-color:#ec4899;color:#9d174d;margin-bottom:7px;">👇 按住左右鍵或滑軌道控制籃子！' + escHtml(ts.title) + '</div>' +
+      '<div id="kcField" class="runner-field" style="height:245px;border-color:#f472b6;"><div class="runner-track-guide" style="background:rgba(236,72,153,.22);"></div><div id="kcEnt"></div><div id="kcCart" class="runner-cart"><div class="runner-cart-inner" style="border-color:#ec4899;"><span style="font-size:48px;line-height:1;">' + renderPic("🧺") + '</span><small style="font-size:12.5px;font-weight:900;color:#9d174d;">接水果區</small></div></div></div>' +
+      '<div class="runner-pad-wrap kids-pad" style="margin-top:8px;"><div id="kcPadTrack" class="runner-pad-track"><span>◀ 左右滑這條軌道 ▶</span><div id="kcPadKnob" class="runner-pad-knob" style="left:50%;">◀ 滑 ▶</div></div><div class="runner-btn-row"><button id="kcLeftBtn" class="runner-dir-btn">⬅️ 按住往左</button><button id="kcRightBtn" class="runner-dir-btn">按住往右 ➡️</button></div></div>' +
       '<button id="kcAgainBtn" class="big-btn btn-start" style="display:none;margin-top:10px;" onclick="renderKidsStage()">🌟 換新主題再玩一次</button>';
-    const kcField = document.getElementById("kcField"), kcCart = document.getElementById("kcCart"), kcPadTrack = document.getElementById("kcPadTrack"), kcPadKnob = document.getElementById("kcPadKnob");
-    const updateKcPos = function(pct) { cartX = pct; if (kcCart) kcCart.style.left = cartX + "%"; if (kcPadKnob) kcPadKnob.style.left = (((cartX - 12) / 76) * 82 + 9) + "%"; };
-    kidsKeyHandler = bindCatchControls(kcField, kcPadTrack, function(){return cartX;}, updateKcPos, function(){return active && kidsMode === "catch";});
+    const kcField = document.getElementById("kcField"), kcCart = document.getElementById("kcCart"), kcEnt = document.getElementById("kcEnt");
+    const ctrl = setupSmoothCatchEngine({ fieldEl:kcField, cartEl:kcCart, padTrack:document.getElementById("kcPadTrack"), padKnob:document.getElementById("kcPadKnob"), leftBtn:document.getElementById("kcLeftBtn"), rightBtn:document.getElementById("kcRightBtn"), isAlive:function(){return active && kidsMode === "catch";} });
+    kidsKeyHandler = ctrl.cleanup;
+
     const endKidsCatch = function(won) {
       active = false; clearInterval(kidsCatchTimer); cancelAnimationFrame(kidsCatchAnim);
-      if (kidsKeyHandler) { window.removeEventListener("keydown", kidsKeyHandler); kidsKeyHandler = null; }
+      if (kidsKeyHandler) { kidsKeyHandler(); kidsKeyHandler = null; }
       const b = document.getElementById("kcBanner"), again = document.getElementById("kcAgainBtn");
       if (won) { playTone("bonus"); addKidsStar(2); speakKidsText("哇！寶貝收集滿籃子囉，好厲害！"); if (b) b.innerText = "🎊 太棒啦！收集滿 8 個，獲得 2 顆星星 🌟🌟"; }
       else { playTone("target"); if (caught >= 4) { addKidsStar(1); if (b) b.innerText = "👏 接到了 " + caught + " 個，獲得 1 顆星星 🌟"; } else if (b) b.innerText = "💪 接到了 " + caught + " 個，再試一次一定更好！"; }
       if (again) again.style.display = "block";
     };
+    const spawnK = function() {
+      if (!kcEnt) return;
+      const xPos=14+Math.random()*72, r=Math.random(); let obj;
+      if (r < 0.14) obj = {x:xPos,y:0,isBad:false,isStar:true,e:"🌟",n:"加倍星星"};
+      else if (r < 0.34) { const item=pickOne(ts.bad); obj = {x:xPos,y:0,isBad:true,isStar:false,e:item.e,n:item.n}; }
+      else { const item=pickOne(ts.good); obj = {x:xPos,y:0,isBad:false,isStar:false,e:item.e,n:item.n}; }
+      const el = document.createElement("div");
+      el.className = "runner-item " + (obj.isBad?"bad":"");
+      el.innerHTML = '<span class="ri-e">' + renderPic(obj.e) + '</span><span class="ri-t">' + escHtml(obj.n) + '</span>';
+      el.style.transform = "translate3d(-999px,-999px,0)";
+      kcEnt.appendChild(el); obj.el = el; falling.push(obj);
+    };
     const loop = function(now) {
-      if (!active || kidsMode !== "catch" || !document.getElementById("kcEnt")) return;
+      if (!active || kidsMode !== "catch" || !kcEnt) return;
       const dt = Math.min(0.05, (now - lastT)/1000); lastT = now; spawnT += dt;
-      const kcH = kcField ? kcField.clientHeight : 295;
-      if (spawnT >= 0.90) { spawnT = 0; const xPos=14+Math.random()*72, r=Math.random(); if (r < 0.12) falling.push({x:xPos,y:0,isBad:false,isStar:true,e:"🌟",n:"加倍星星"}); else if (r < 0.32) { const item=pickOne(ts.bad); falling.push({x:xPos,y:0,isBad:true,isStar:false,e:item.e,n:item.n}); } else { const item=pickOne(ts.good); falling.push({x:xPos,y:0,isBad:false,isStar:false,e:item.e,n:item.n}); } }
-      const next = []; let html = "";
+      const kcW = kcField ? kcField.clientWidth : 360, kcH = kcField ? kcField.clientHeight : 245;
+      const cartX = ctrl.step(dt, kcW);
+      if (spawnT >= 0.90) { spawnT = 0; spawnK(); }
+      const next = [];
       for (let i=0;i<falling.length;i++) {
-        const f = falling[i]; f.y += 80 * dt;
-        if (f.y >= kcH - 92 && f.y <= kcH - 12 && Math.abs(f.x - cartX) <= 18) {
+        const f = falling[i]; f.y += 76 * dt;
+        if (f.y >= kcH - 92 && f.y <= kcH - 10 && Math.abs(f.x - cartX) <= 20) {
+          if (f.el) f.el.remove();
           if (f.isBad) { playTone("bad"); spawnFloatBurst(kcCart,"😅 閃開!",true); document.getElementById("kcBanner").innerText = "哎呀！閃開 " + f.n + " 喔～"; }
           else { caught = Math.min(8, caught + (f.isStar?2:1)); playComboNote(caught); spawnFloatBurst(kcCart, f.isStar?"🌟 +2":"💖 +1", false); document.getElementById("kcCount").innerText = caught; document.getElementById("kcBanner").innerText = f.isStar ? "🌟 接到加倍星星 +2！" : "🎉 接到 " + f.n + "！好棒喔！"; if (caught >= 8) { endKidsCatch(true); return; } }
           continue;
         }
-        if (f.y < kcH + 16) { next.push(f); html += '<div class="runner-item ' + (f.isBad?"bad":"") + '" style="left:' + f.x + '%;top:' + f.y + 'px;"><span class="ri-e">' + renderPic(f.e) + '</span><span class="ri-t">' + escHtml(f.n) + '</span></div>'; }
+        if (f.y < kcH + 22) { if (f.el) f.el.style.transform = "translate3d(" + ((f.x / 100) * kcW) + "px," + f.y + "px,0) translate(-50%,-50%)"; next.push(f); }
+        else { if (f.el) f.el.remove(); }
       }
-      falling = next; const ent = document.getElementById("kcEnt"); if (ent) ent.innerHTML = html; kidsCatchAnim = requestAnimationFrame(loop);
+      falling = next; kidsCatchAnim = requestAnimationFrame(loop);
     };
-    kidsCatchAnim = requestAnimationFrame(loop);
+    spawnK(); kidsCatchAnim = requestAnimationFrame(loop);
     kidsCatchTimer = setInterval(function() { if (!active || kidsMode !== "catch") { clearInterval(kidsCatchTimer); return; } sec--; const tEl=document.getElementById("kcTime"); if(tEl) tEl.innerText=sec; if (sec<=0) endKidsCatch(caught>=8); }, 1000);
     return;
   }
