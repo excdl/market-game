@@ -428,12 +428,15 @@
   .kids-sort-card { padding:7px 3px; border-radius:15px; border:2.5px solid #f9a8d4; background:rgba(255,255,255,.96); display:flex; flex-direction:column; align-items:center; font-size:15.5px; font-weight:900; color:#1e293b; min-height:116px; justify-content:center; }
   .kids-sort-card .se { font-size:72px; line-height:1; margin-bottom:3px; }
   .kids-sort-card.picked { background:#dcfce7 !important; border-color:#16a34a; color:#166534; transform:scale(.97); } .kids-sort-card.wrong { background:#fee2e2 !important; border-color:#dc2626; }
-  .flip-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:4px; }
-  .flip-grid.cols-4 { grid-template-columns:repeat(4,1fr); gap:5px; }
-  .flip-card { min-height:106px; aspect-ratio:1/1.05; border-radius:14px; border:3px solid #cbd5e1; background:linear-gradient(135deg,#fff3e0,#ffe0b2); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:44px; font-weight:900; color:#bf360c; padding:2px; }
-  .flip-card .flip-pic { font-size:70px; line-height:1; } .flip-grid.cols-4 .flip-card .flip-pic { font-size:58px; }
+  .flip-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-bottom:4px; width:100%; }
+  .flip-grid.cols-4 { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+  .flip-card { width:100%; min-width:0; min-height:100px; aspect-ratio:1/1.05; border-radius:14px; border:3px solid #cbd5e1; background:linear-gradient(135deg,#fff3e0,#ffe0b2); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:40px; font-weight:900; color:#bf360c; padding:3px 2px; overflow:hidden; }
+  .flip-grid.cols-4 .flip-card { min-height:78px; border-width:2.5px; border-radius:12px; padding:3px 1px; }
+  .flip-card .flip-pic { font-size:clamp(50px,15vw,68px); line-height:1; }
+  .flip-grid.cols-4 .flip-card .flip-pic { font-size:clamp(38px,11vw,52px); }
   .flip-card.open { background:#fff; border-color:#fb923c; } .flip-card.matched { background:#dcfce7; border-color:#22c55e; }
-  .flip-card .fn { font-size:14.5px; color:#3e2723; margin-top:2px; font-weight:900; line-height:1.15; }
+  .flip-card .fn { font-size:14px; color:#3e2723; margin-top:2px; font-weight:900; line-height:1.12; max-width:100%; word-break:break-all; text-align:center; }
+  .flip-grid.cols-4 .flip-card .fn { font-size:clamp(11px,3vw,13px); }
 
   .bubble-field { position:relative; height:245px; background:rgba(224,242,254,.52); border:3px solid #f472b6; border-radius:16px; overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none; width:100%; }
   .fruit-bubble { position:absolute; left:0; top:0; width:92px; height:92px; border-radius:50%; background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.95),rgba(255,255,255,.45) 55%,rgba(236,72,153,.22) 100%); border:3px solid rgba(255,255,255,.92); box-shadow:inset 0 -6px 12px rgba(236,72,153,.18), 0 6px 14px rgba(15,23,42,.15); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; will-change:transform; z-index:2; }
@@ -694,7 +697,8 @@
     .story-theater { min-height:368px; height:auto; } .story-hero { font-size:114px; } .story-prop { font-size:102px; }
     .kids-opt-btn { min-height:142px; } .kids-opt-btn .ke { font-size:94px; }
     .kids-sort-card { min-height:136px; } .kids-sort-card .se { font-size:84px; }
-    .flip-card { min-height:128px; } .flip-card .flip-pic { font-size:84px; }
+    .flip-card { min-height:124px; } .flip-card .flip-pic { font-size:82px; }
+    .flip-grid.cols-4 .flip-card { min-height:102px; } .flip-grid.cols-4 .flip-card .flip-pic { font-size:62px; }
     .mj-tile.hand { max-width:72px; height:94px; }
     .mj-tile.hand .pips-1 span { font-size:44px; } .mj-tile.hand .pips-2 span { font-size:26px; } .mj-tile.hand .pips-3 span { font-size:21px; } .mj-tile.hand .pips-4 span { font-size:19px; } .mj-tile.hand .pips-5 span { font-size:17px; } .mj-tile.hand .mj-honor-emo { font-size:42px; }
     .mj-tile.mini { width:58px; height:76px; } .mj-tile.dex { height:auto; } .mj-sea { min-height:175px; }
