@@ -152,9 +152,9 @@
 
   .sort-card-timer-track { width:88%; height:8px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin-top:6px; flex-shrink:0; }
   .sort-card-timer-fill { height:100%; width:100%; background:linear-gradient(90deg,#22c55e,#f59e0b,#ef4444); transition:width .06s linear; }
-  .sort-queue-bar { display:flex; align-items:center; justify-content:center; background:#fff; border:2px solid var(--card-border); border-radius:11px; padding:5px 8px; font-size:15px; font-weight:900; color:#6d4c41; flex-shrink:0; }
-  .sort-queue-bar > * + * { margin-left:7px; }
-  .sort-next-chip { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:9px; padding:2px 6px; font-size:42px; line-height:1; display:inline-flex; align-items:center; justify-content:center; }
+  .sort-queue-bar { display:flex; align-items:center; justify-content:center; background:#fff; border:2px solid var(--card-border); border-radius:11px; padding:5px 8px; font-size:15.5px; font-weight:900; color:#6d4c41; flex-shrink:0; }
+  .sort-queue-bar > * + * { margin-left:8px; }
+  .sort-next-chip { background:#f8fafc; border:2px solid #cbd5e1; border-radius:11px; padding:3px 8px; font-size:52px; line-height:1; display:inline-flex; align-items:center; justify-content:center; }
   .sort-card-arena { flex:1 1 auto; min-height:220px; max-height:365px; background:#fff; border:3.5px solid var(--card-border); border-radius:22px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px; box-shadow:0 6px 16px rgba(0,0,0,.07); transition:transform .14s,background .14s,border-color .25s,box-shadow .25s; touch-action:pan-y; overflow:hidden; position:relative; }
   .sort-card-arena.tint-good { background:radial-gradient(circle at center,#ffffff,#f0fdf4); }
   .sort-card-arena.tint-bad { background:radial-gradient(circle at center,#fff5f5,#fee2e2); border-color:#fca5a5; }
@@ -170,7 +170,7 @@
   .sort-act-good { background:linear-gradient(180deg,#22c55e,#15803d); } .sort-act-bad { background:linear-gradient(180deg,#ef4444,#b91c1c); }
 
   .arcade-bubble-arena { position:relative; height:320px; flex:1 1 auto; min-height:280px; max-height:390px; border-radius:20px; border:3.5px solid #38bdf8; background:linear-gradient(180deg,#0284c7 0%,#38bdf8 48%,#bae6fd 88%,#ecfeff 100%); overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none; box-shadow:inset 0 6px 18px rgba(12,74,110,.22); transition:border-color .25s,box-shadow .25s; }
-  .arcade-bubble { position:absolute; left:0; top:0; width:92px; height:92px; border-radius:50%; background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.96),rgba(255,255,255,.55) 56%,rgba(34,197,94,.26) 100%); border:3px solid rgba(255,255,255,.95); box-shadow:inset 0 -7px 12px rgba(22,163,74,.22), 0 6px 14px rgba(15,23,42,.2); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; will-change:transform; z-index:2; }
+  .arcade-bubble { position:absolute; left:0; top:0; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.96),rgba(255,255,255,.55) 56%,rgba(34,197,94,.26) 100%); border:3px solid rgba(255,255,255,.95); box-shadow:inset 0 -7px 12px rgba(22,163,74,.22), 0 6px 14px rgba(15,23,42,.2); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; will-change:transform; z-index:2; }
   .arcade-bubble:active { transform:scale(.88); }
   .arcade-bubble.bad { background:radial-gradient(circle at 30% 25%,#fff1f2,#fecaca 60%,#ef4444 100%); border-color:#dc2626; box-shadow:inset 0 -6px 12px rgba(185,28,28,.3), 0 5px 12px rgba(0,0,0,.22); }
   .arcade-bubble.gift { background:radial-gradient(circle at 30% 25%,#ffffff,#fef08a 58%,#f59e0b 100%); border-color:#fbbf24; }
@@ -210,10 +210,10 @@
   .sort-memo-card.revealed-safe-bomb { background:#f1f5f9; border-color:#94a3b8; opacity:.74; pointer-events:none; }
   @keyframes bombShake { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-8px) rotate(-4deg);} 45%{transform:translateX(8px) rotate(4deg);} 70%{transform:translateX(-5px) rotate(-2deg);} }
 
-  .blast-meta { display:flex; justify-content:space-between; align-items:center; gap:6px; background:#fff; border:2px solid var(--card-border); border-radius:12px; padding:6px 10px; font-size:15px; font-weight:900; color:#4e342e; }
-  .blast-target-pill { background:linear-gradient(90deg,#fefce8,#fef08a); border:2px solid #f59e0b; border-radius:99px; padding:4px 10px; font-size:15px; font-weight:900; color:#92400e; display:flex; align-items:center; gap:5px; }
-  .blast-target-pill .btp-e { font-size:28px; line-height:1; display:inline-flex; }
-  .blast-shuffle-btn { background:#eff6ff; border:2px solid #60a5fa; color:#1d4ed8; border-radius:99px; padding:6px 12px; font-size:14.5px; font-weight:900; flex-shrink:0; }
+  .blast-meta { display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff; border:2.5px solid var(--card-border); border-radius:14px; padding:7px 10px; font-size:16px; font-weight:900; color:#4e342e; }
+  .blast-target-pill { background:linear-gradient(90deg,#fefce8,#fef08a); border:2.5px solid #f59e0b; border-radius:14px; padding:6px 12px; font-size:17.5px; font-weight:900; color:#92400e; display:flex; align-items:center; gap:8px; flex:1; box-shadow:0 3px 8px rgba(245,158,11,.22); }
+  .blast-target-pill .btp-e { font-size:48px; line-height:1; display:inline-flex; flex-shrink:0; }
+  .blast-shuffle-btn { background:#eff6ff; border:2px solid #60a5fa; color:#1d4ed8; border-radius:99px; padding:8px 12px; font-size:14.5px; font-weight:900; flex-shrink:0; }
   .blast-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; background:#fff3e0; padding:6px; border-radius:16px; border:2.5px solid var(--card-border); transition:border-color .2s,box-shadow .2s; }
   .blast-cell { min-height:82px; aspect-ratio:1/1; border-radius:14px; border:2.5px solid #cbd5e1; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 3px 0 rgba(0,0,0,.09); padding:2px; overflow:hidden; transition:transform .14s; }
   .blast-cell.blast-drop { animation:blastDrop .22s cubic-bezier(.2,1.3,.4,1); }
@@ -226,20 +226,21 @@
   .blast-cell.c-1 { background:linear-gradient(180deg,#ffedd5,#fed7aa); border-color:#ea580c; }
   .blast-cell.c-2 { background:linear-gradient(180deg,#dbeafe,#bfdbfe); border-color:#2563eb; }
   .blast-cell.c-3 { background:linear-gradient(180deg,#fae8ff,#f3e8ff); border-color:#9333ea; }
+  .blast-cell.c-4 { background:linear-gradient(180deg,#fce7f3,#fbcfe8); border-color:#db2777; }
   .blast-cell.c-target-glow { box-shadow:0 0 0 2.5px #f59e0b, 0 3px 8px rgba(245,158,11,.35); }
   .blast-cell.c-bomb { background:linear-gradient(135deg,#fee2e2,#fef08a); border-color:#ef4444; }
   .blast-cell.c-rainbow { background:linear-gradient(135deg,#fde047,#f472b6,#60a5fa,#4ade80); border-color:#db2777; }
   .blast-cell.c-bad { background:#e2e8f0; border-color:#64748b; opacity:.95; }
   .blast-cell small { font-size:12.5px; font-weight:900; color:#1e293b; margin-top:2px; line-height:1.1; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; flex-shrink:0; }
 
-  .slice-pot-hud { background:linear-gradient(135deg,#fffbeb,#ffedd5); border:2.5px solid #f59e0b; border-radius:14px; padding:7px 9px; display:flex; flex-direction:column; gap:5px; flex-shrink:0; }
+  .slice-pot-hud { background:linear-gradient(135deg,#fffbeb,#ffedd5); border:2.5px solid #f59e0b; border-radius:16px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
   .slice-dish-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
-  .slice-dish-name { font-size:16px; font-weight:900; color:#9a3412; }
-  .slice-pot-count { font-size:13.5px; font-weight:900; color:#b45309; background:#fef3c7; border:1.5px solid #f59e0b; border-radius:99px; padding:2px 9px; }
-  .cook-recipe-slots { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
-  .cook-recipe-slots.cols-2 { grid-template-columns:repeat(2,1fr); }
-  .cook-slot { background:#fff; border:2px dashed #fb923c; border-radius:11px; padding:4px 6px; display:flex; align-items:center; justify-content:center; gap:5px; font-size:13.5px; font-weight:900; color:#78350f; transition:all .16s; }
-  .cook-slot .cs-e { font-size:24px; line-height:1; display:inline-flex; }
+  .slice-dish-name { font-size:18.5px; font-weight:900; color:#9a3412; }
+  .slice-pot-count { font-size:14.5px; font-weight:900; color:#b45309; background:#fef3c7; border:1.5px solid #f59e0b; border-radius:99px; padding:3px 10px; flex-shrink:0; }
+  .cook-recipe-slots { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+  .cook-recipe-slots.cols-2, .cook-recipe-slots.cols-4 { grid-template-columns:repeat(2,1fr); }
+  .cook-slot { background:#fff; border:2.5px dashed #fb923c; border-radius:13px; padding:6px 8px; display:flex; align-items:center; justify-content:center; gap:7px; font-size:16px; font-weight:900; color:#78350f; transition:all .16s; min-height:56px; }
+  .cook-slot .cs-e { font-size:clamp(38px,10.5vw,48px); line-height:1; display:inline-flex; flex-shrink:0; }
   .cook-slot.got { background:#dcfce7; border-style:solid; border-color:#16a34a; color:#15803d; animation:freshBounce .38s ease-out; }
   .cook-slot.shake { animation:bombShake .36s ease-out; background:#fee2e2; border-color:#ef4444; }
 
@@ -286,13 +287,14 @@
   .memo-card { background:#f1f8e9; border:2.5px solid #66bb6a; border-radius:16px; padding:11px 6px; }
   .memo-card .e { font-size:96px; line-height:1.05; } .memo-card .n { font-size:20px; font-weight:900; color:#1b5e20; margin-top:4px; }
   .memo-countdown { font-size:22px; font-weight:900; color:var(--accent); }
-  .memory-bar { background:#f1f8e9; border:2px solid #81c784; border-radius:12px; padding:6px 9px; margin-bottom:5px; }
-  .memory-bar-top { display:flex; justify-content:space-between; align-items:center; font-size:14.5px; font-weight:900; color:#2e7d32; margin-bottom:4px; }
+  .memory-bar { background:#f1f8e9; border:2.5px solid #81c784; border-radius:12px; padding:6px 9px; margin-bottom:5px; }
+  .memory-bar-top { display:flex; justify-content:space-between; align-items:center; font-size:14.5px; font-weight:900; color:#2e7d32; margin-bottom:5px; }
   .peek-btn { background:#fff; border:1.5px solid #66bb6a; color:#2e7d32; border-radius:99px; padding:4px 10px; font-size:14px; font-weight:900; }
-  .memory-slots { display:flex; flex-wrap:wrap; margin:-2.5px; }
-  .memory-slot { flex:1; min-width:96px; margin:2.5px; background:#fff; border:2px dashed #a5d6a7; border-radius:8px; padding:4px; text-align:center; font-size:15px; font-weight:900; color:#558b2f; display:flex; align-items:center; justify-content:center; }
+  .memory-slots { display:flex; flex-wrap:wrap; margin:-3px; }
+  .memory-slot { flex:1; min-width:108px; margin:3px; background:#fff; border:2px dashed #a5d6a7; border-radius:10px; padding:5px 7px; text-align:center; font-size:16.5px; font-weight:900; color:#558b2f; display:flex; align-items:center; justify-content:center; }
+  .memory-slot .pic-inline, .order-strip .pic-inline { font-size:2.05em; }
   .memory-slot.found { background:#c8e6c9; border-style:solid; border-color:#2e7d32; color:#1b5e20; }
-  .order-strip { min-height:38px; border-radius:10px; padding:4px 8px; margin-bottom:4px; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:900; background:#fff3e0; border:1.5px solid #ffe0b2; color:#6d4c41; text-align:center; }
+  .order-strip { min-height:42px; border-radius:10px; padding:5px 8px; margin-bottom:4px; display:flex; align-items:center; justify-content:center; font-size:16.5px; font-weight:900; background:#fff3e0; border:1.5px solid #ffe0b2; color:#6d4c41; text-align:center; }
   .order-strip.active { background:linear-gradient(90deg,#fff1f2,#ffe4e6); border:2px solid #f43f5e; color:#be123c; }
   .stall-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; flex:1; align-content:start; padding:4px; border-radius:18px; border:2px solid transparent; transition:border-color .25s,box-shadow .25s; }
   .stall-cell { min-height:120px; aspect-ratio:1/1.05; background:#f5ebd6; border:3px solid #d7ccc8; border-radius:16px; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; box-shadow:inset 0 -4px 0 rgba(141,110,99,.18); cursor:pointer; }
@@ -535,6 +537,52 @@
   .story-catch-item.bad small { color:#b91c1c; }
   .story-catch-counter { position:absolute; top:4px; left:50%; transform:translateX(-50%); background:rgba(255,255,255,.92); border:2px solid #f59e0b; color:#92400e; border-radius:99px; padding:2px 12px; font-size:13.5px; font-weight:900; z-index:7; pointer-events:none; white-space:nowrap; }
 
+  /* 新增 5 種故事互動元件樣式 */
+  .story-pull-box { width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; z-index:4; }
+  .story-pull-track { width:86%; height:16px; background:rgba(255,255,255,.88); border:2px solid #f59e0b; border-radius:99px; overflow:hidden; box-shadow:inset 0 2px 4px rgba(0,0,0,.15); }
+  .story-pull-fill { height:100%; background:linear-gradient(90deg,#fb923c,#facc15,#22c55e); transition:width .16s ease-out; }
+  .story-pull-btn { background:rgba(255,255,255,.96); border:4px solid #f59e0b; border-radius:24px; padding:10px 24px; display:flex; flex-direction:column; align-items:center; box-shadow:0 7px 0 #d97706, 0 10px 20px rgba(0,0,0,.2); cursor:pointer; }
+  .story-pull-btn:active { transform:translateY(4px) scale(.95); box-shadow:0 3px 0 #d97706; }
+  .story-pull-btn .spb-e { font-size:74px; line-height:1; }
+  .story-pull-btn small { font-size:15px; font-weight:900; color:#b45309; margin-top:4px; }
+
+  .story-combine-box { width:100%; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:4; }
+  .story-combine-cauldron { display:flex; align-items:center; justify-content:center; gap:6px; background:rgba(255,255,255,.94); border:3px solid #f59e0b; border-radius:18px; padding:7px 10px; width:96%; }
+  .story-combine-slot { width:62px; height:62px; border-radius:14px; border:2.5px dashed #fb923c; background:#fffaf0; display:flex; align-items:center; justify-content:center; font-size:38px; line-height:1; }
+  .story-combine-slot.filled { border-style:solid; border-color:#16a34a; background:#dcfce7; animation:freshBounce .38s ease-out; }
+  .story-combine-res { width:72px; height:64px; border-radius:14px; background:linear-gradient(135deg,#fef08a,#fed7aa); border:2.5px solid #ea580c; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:34px; line-height:1; }
+  .story-combine-res small { font-size:10.5px; font-weight:900; color:#9a3412; margin-top:1px; }
+  .story-combine-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; width:100%; }
+  .story-mini-card { background:rgba(255,255,255,.96); border:2.5px solid #f472b6; border-radius:14px; padding:6px 3px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:84px; box-shadow:0 3px 0 rgba(0,0,0,.12); cursor:pointer; }
+  .story-mini-card:active { transform:scale(.93); }
+  .story-mini-card .smc-i { font-size:40px; line-height:1; }
+  .story-mini-card small { font-size:12px; font-weight:900; color:#831843; margin-top:3px; text-align:center; line-height:1.15; }
+  .story-mini-card.used { background:#dcfce7; border-color:#16a34a; opacity:.68; pointer-events:none; }
+  .story-mini-card.bad-shake { animation:bombShake .38s ease-out; background:#fee2e2; border-color:#ef4444; }
+
+  .story-feed-box { width:100%; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:4; }
+  .story-feed-hero { background:rgba(255,255,255,.94); border:3px solid #ec4899; border-radius:20px; padding:6px 16px; display:flex; align-items:center; gap:10px; box-shadow:0 5px 12px rgba(0,0,0,.14); }
+  .story-feed-hero .sfh-e { font-size:66px; line-height:1; }
+  .story-feed-meter { font-size:15px; font-weight:900; color:#9d174d; text-align:left; line-height:1.35; }
+  .story-feed-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; width:100%; }
+
+  .story-hide-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; max-width:340px; z-index:4; }
+  .story-hide-btn { background:rgba(255,255,255,.94); border:3px dashed #3b82f6; border-radius:17px; padding:8px 6px; min-height:92px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,.15); cursor:pointer; }
+  .story-hide-btn .shb-e { font-size:48px; line-height:1; }
+  .story-hide-btn small { font-size:12.5px; font-weight:900; color:#1d4ed8; margin-top:3px; line-height:1.15; text-align:center; }
+  .story-hide-btn.decoy { background:#f1f5f9; border-style:solid; border-color:#94a3b8; opacity:.82; }
+  .story-hide-btn.decoy small { color:#475569; }
+  .story-hide-btn.found { background:#dcfce7; border-style:solid; border-color:#16a34a; animation:freshBounce .45s ease-out; }
+  .story-hide-btn.found small { color:#15803d; }
+
+  .story-rhythm-box { width:100%; display:flex; flex-direction:column; align-items:center; gap:8px; z-index:4; }
+  .story-rhythm-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; width:100%; }
+  .story-pad-btn { background:rgba(255,255,255,.88); border:3px solid #cbd5e1; border-radius:16px; padding:10px 4px; min-height:96px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 4px 0 rgba(0,0,0,.15); cursor:pointer; transition:transform .12s, box-shadow .15s; }
+  .story-pad-btn .sp-e { font-size:46px; line-height:1; }
+  .story-pad-btn small { font-size:12.5px; font-weight:900; color:#475569; margin-top:4px; }
+  .story-pad-btn.lit { background:linear-gradient(180deg,#fef08a,#fde047); border-color:#ea580c; box-shadow:0 0 18px #fde047, 0 4px 0 #c2410c; transform:scale(1.06); animation:pulse .4s infinite alternate; }
+  .story-pad-btn.lit small { color:#9a3412; }
+
   .story-win-panel { z-index:6; background:rgba(255,255,255,.96); border:3px solid #22c55e; border-radius:18px; padding:10px 12px; text-align:center; box-shadow:0 8px 20px rgba(0,0,0,.22); max-width:92%; animation:popUp .22s ease-out; }
   .story-win-panel-btns { display:flex; gap:8px; margin-top:8px; }
   .story-win-panel-btns button { flex:1; border:none; border-radius:10px; padding:9px 8px; font-size:15px; font-weight:900; }
@@ -696,8 +744,10 @@
     .mode-tab-btn { font-size:16.5px; min-height:64px; } .mode-tab-btn .ti { font-size:26px; }
     .hero-emoji { font-size:70px; } .hero-card h1 { font-size:25px; } .hero-card p, .gate-desc, .stage-preview { font-size:17.5px; }
     .stage-btn { font-size:15.5px; min-height:68px; }
-    .sort-card-arena { min-height:255px; max-height:390px; } .sort-emoji { font-size:190px; }
-    .arcade-bubble-arena { height:365px; max-height:430px; } .arcade-bubble { width:104px; height:104px; } .arcade-bubble .ab-e { font-size:56px; }
+    .sort-card-arena { min-height:255px; max-height:390px; } .sort-emoji { font-size:190px; } .sort-next-chip { font-size:62px; }
+    .blast-target-pill { font-size:20px; } .blast-target-pill .btp-e { font-size:58px; }
+    .slice-dish-name { font-size:21px; } .cook-slot { font-size:18px; min-height:68px; } .cook-slot .cs-e { font-size:56px; }
+    .arcade-bubble-arena { height:365px; max-height:430px; } .arcade-bubble { width:100px; height:100px; } .arcade-bubble .ab-e { font-size:54px; }
     .slice-arena { height:358px; max-height:420px; } .slice-item { width:86px; height:86px; } .slice-item .si-e { font-size:48px; }
     .sort-memo-card { min-height:126px; } .sort-memo-card .smc-e { font-size:66px; }
     .blast-cell { min-height:112px; padding:4px 3px; } .blast-cell > span { font-size:74px; } .blast-cell small { font-size:15px; margin-top:3px; }
@@ -795,7 +845,7 @@
 
   <section id="screenArcade" class="screen">
     <div id="arcadeStepper" class="stage-stepper"></div>
-    <div class="lvl-banner"><span id="arcadeLevelTitle">第 1 關</span><span id="arcadeTargetGoal">達標：110 元</span></div>
+    <div class="lvl-banner"><span id="arcadeLevelTitle">第 1 關</span><span id="arcadeTargetGoal">達標：150 元</span></div>
     <div id="arcadeEventBadge" class="event-pill">✨ 市場奇遇載入中...</div>
     <div class="hud-row">
       <div class="hud-box"><div class="hud-lbl">⏰ 剩餘時間</div><div id="arcadeTimeDisplay" class="hud-val">24 秒</div></div>
@@ -823,7 +873,7 @@
 
   <section id="screenGame" class="screen">
     <div id="whackStepper" class="stage-stepper"></div>
-    <div class="lvl-banner"><span id="gameLevelTitle">第 5 關</span><span id="gameTargetGoal">達標：145 元</span></div>
+    <div class="lvl-banner"><span id="gameLevelTitle">第 5 關</span><span id="gameTargetGoal">達標：195 元</span></div>
     <div id="whackEventBadge" class="event-pill">✨ 市場奇遇載入中...</div>
     <div class="hud-row">
       <div class="hud-box"><div class="hud-lbl">⏰ 剩餘時間</div><div id="timeDisplay" class="hud-val">24 秒</div></div>
@@ -831,7 +881,7 @@
     </div>
     <div id="whackRhythmBar" class="rhythm-rule-bar">
       <div class="rhythm-left"><span class="rhythm-beat-dot"></span><span id="whackTempoBadge" class="rhythm-tempo-badge tier-0">🟢 穩健起拍</span></div>
-      <span id="whackRuleTxt" class="rhythm-rule-txt">點空扣8元，達標再換下一張！</span>
+      <span id="whackRuleTxt" class="rhythm-rule-txt">點空扣10元，達標再換下一張！</span>
     </div>
     <div class="memory-bar">
       <div class="memory-bar-top"><span>📝 找齊清單 +70元（達標省時+5元/秒）</span><button id="peekBtn" class="peek-btn" onclick="peekMemoryHint()">👀 偷看提示</button></div>
@@ -1108,7 +1158,6 @@ const REAL_DRAWERS = {
   "🚩": function(ec){ return wrapSvg('<line x1="16" y1="8" x2="16" y2="58" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><polygon points="18,10 56,22 18,35" fill="url(#gRed)" stroke="#991b1b" stroke-width="2.2" stroke-linejoin="round"/><circle cx="16" cy="8" r="4" fill="#fde047" stroke="#b45309" stroke-width="1.6"/>', ec); },
   "☂": function(ec){ return wrapSvg('<path d="M8 32 A24 24 0 0 1 56 32 Q48 27 40 32 Q32 27 24 32 Q16 27 8 32 Z" fill="#ec4899" stroke="#9d174d" stroke-width="2.2"/><path d="M32 8 L32 49 C32 56,41 56,41 50" fill="none" stroke="#78350f" stroke-width="3.2" stroke-linecap="round"/>', ec); },
   "💨": function(ec){ return wrapSvg('<path d="M8 24 H38 A7 7 0 1 0 31 17 M6 36 H48 A7 7 0 1 1 41 43 M14 48 H34 A5 5 0 1 1 29 53" fill="none" stroke="#38bdf8" stroke-width="4.2" stroke-linecap="round"/>', ec); },
-
   "🦴": function(ec){ return wrapSvg(dShadow(23,56)+'<path d="M6 33 C7 19,20 14,29 21 L26 33 L29 45 C20 52,7 47,6 33 Z" fill="url(#gFishBad)" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 38 L19 36 L12 43 Z" fill="#1e293b"/><polygon points="11,38 13,35 15,38" fill="#fff"/><polygon points="15,37 17,34 19,37" fill="#fff"/><circle cx="16" cy="27" r="3.6" fill="#fef08a" stroke="#1e293b" stroke-width="1.4"/><path d="M14.5 25.5 L17.5 28.5 M17.5 25.5 L14.5 28.5" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/><path d="M27 33 Q39 31 51 33" fill="none" stroke="#334155" stroke-width="4.2" stroke-linecap="round"/><path d="M27 33 Q39 31 51 33" fill="none" stroke="url(#gBone)" stroke-width="2.4" stroke-linecap="round"/><path d="M33 21 L32 45 M39 20 L38 46 M45 22 L44 44" stroke="#334155" stroke-width="3.6" stroke-linecap="round"/><path d="M33 21 L32 45 M39 20 L38 46 M45 22 L44 44" stroke="url(#gBone)" stroke-width="1.9" stroke-linecap="round"/><path d="M50 33 L60 21 L57 33 L60 45 Z" fill="url(#gFishBad)" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>', ec); },
   "🥀": function(ec){ return wrapSvg(dShadow(19,58)+'<path d="M12 36 C7 22,19 9,33 13 C48 9,59 23,51 39 C47 47,42 53,33 53 C22 54,15 47,12 36 Z" fill="url(#gWilt)" stroke="#451a03" stroke-width="2.2"/><path d="M33 55 L29 44 L36 44 L33 55 Z" fill="#451a03"/><path d="M14 26 Q23 22 28 31 M49 25 Q41 21 37 31 M19 42 Q26 36 30 44" fill="none" stroke="#3f2b11" stroke-width="1.8" stroke-linecap="round"/>'+kawaiiFace("bad",31,32,.8), ec); },
   "🐛": function(ec){ return wrapSvg(dShadow(19,58)+'<path d="M32 18 C20 12,9 23,11 39 C13 53,24 59,32 56 C40 59,51 53,53 39 C55 23,44 12,32 18 Z" fill="#a16207" stroke="#451a03" stroke-width="2.2"/><circle cx="40" cy="35" r="8" fill="#451a03"/><path d="M37 37 C41 29,51 28,53 35 C54 41,47 46,39 42 Z" fill="#84cc16" stroke="#3f6212" stroke-width="2"/><circle cx="48" cy="34" r="1.8" fill="#1e293b"/>'+kawaiiFace("bad",23,36,.68), ec); },
@@ -1262,44 +1311,44 @@ const GOODS_BY_THEME = {
 const ITEMS_BAD = parseGoods("🥀枯黃菜葉:-12|🦴魚頭魚骨:-18|🐛蟲蛀爛果:-15|🥫生鏽膨罐頭:-20|🥐發霉舊麵包:-16|🍳破殼臭雞蛋:-18|🪰臭酸剩菜:-20|🧊退冰變質:-18|🧃過期飲品:-20|🤢發霉食材:-22");
 
 const STAGES = [
-  { level:1, mode:"sort", short:"挑菜王", title:"第 1 關｜⚡ 聰明挑菜王", desc:"三階段節奏訓練：①變速分好壞 ②節奏鮮貨泡泡爆破 ③九宮格炸彈王！",
+  { level:1, mode:"sort", short:"挑菜王", title:"第 1 關｜⚡ 聰明挑菜王", desc:"三階段高難度節奏：①極速分好壞 ②泡泡鮮貨快搶 ③九宮格炸彈王（蓋牌放慢好記憶）！",
     phases:[
-      {name:"變速分好壞", roundSeconds:24, targetScore:110, badRate:.35, feverAt:5, subMode:"binary"},
-      {name:"節奏泡泡鮮貨", roundSeconds:26, targetScore:140, badRate:.25, feverAt:4, subMode:"bubble_pop"},
-      {name:"九宮格炸彈王", roundSeconds:28, targetScore:185, badCount:3, feverAt:4, subMode:"memobomb"}
+      {name:"變速分好壞", roundSeconds:24, targetScore:150, badRate:.42, feverAt:5, subMode:"binary"},
+      {name:"節奏泡泡鮮貨", roundSeconds:26, targetScore:195, badRate:.33, feverAt:4, subMode:"bubble_pop"},
+      {name:"九宮格炸彈王", roundSeconds:28, targetScore:235, badCount:4, feverAt:4, subMode:"memobomb"}
     ]
   },
-  { level:2, mode:"blast", short:"消消樂", title:"第 2 關｜💥 鮮貨消消樂", desc:"節奏漸進連線：①三色純享 ②四色加壞菜震碎 ③主打連消大爆破！",
+  { level:2, mode:"blast", short:"消消樂", title:"第 2 關｜💥 鮮貨消消樂", desc:"節奏漸進連線：①四色暖身 ②四色多壞菜 ③五色大挑戰＋多雷爆破！",
     phases:[
-      {name:"三色暖身消",roundSeconds:25,targetScore:115,typeCount:3,maxBad:0,targetMoves:3},
-      {name:"四色混壞菜",roundSeconds:27,targetScore:165,typeCount:4,maxBad:1,targetMoves:3},
-      {name:"多雷爆破王",roundSeconds:29,targetScore:220,typeCount:4,maxBad:3,targetMoves:2}
+      {name:"四色暖身消",roundSeconds:25,targetScore:165,typeCount:4,maxBad:1,targetMoves:2},
+      {name:"四色多壞菜",roundSeconds:26,targetScore:225,typeCount:4,maxBad:3,targetMoves:2},
+      {name:"五色爆破王",roundSeconds:28,targetScore:285,typeCount:5,maxBad:4,targetMoves:2}
     ]
   },
-  { level:3, mode:"cook", short:"切炒王", title:"第 3 關｜🔪 總舖師切菜爆炒王", desc:"看準上方食譜備齊指定食材！切錯料扣分、集滿進 4 段大火甩鍋！",
+  { level:3, mode:"cook", short:"切炒王", title:"第 3 關｜🔪 總舖師切菜爆炒王", desc:"看準上方放大食譜備齊食材！階段 3 升級 4 料滿漢全席＋5 段大火甩鍋！",
     phases:[
-      {name:"雙料暖身食譜", roundSeconds:27, targetScore:140, badRate:0.16, grav:390, recipeCount:2},
-      {name:"三料盲測快炒", roundSeconds:29, targetScore:190, badRate:0.24, grav:430, recipeCount:3},
-      {name:"總舖師大廚秀", roundSeconds:31, targetScore:245, badRate:0.30, grav:470, recipeCount:3}
+      {name:"三料暖身食譜", roundSeconds:27, targetScore:185, badRate:0.24, grav:440, recipeCount:3},
+      {name:"三料盲測快炒", roundSeconds:28, targetScore:245, badRate:0.30, grav:490, recipeCount:3},
+      {name:"四料總舖師秀", roundSeconds:30, targetScore:300, badRate:0.35, grav:540, recipeCount:4}
     ]
   },
-  { level:4, mode:"conveyor", short:"輸送帶", title:"第 4 關｜🍣 鮮貨輸送帶搶鮮", desc:"從2條帶進階到3條帶，輸送帶隨音樂節拍漸進加速，連點破冰拿大獎！",
+  { level:4, mode:"conveyor", short:"輸送帶", title:"第 4 關｜🍣 鮮貨輸送帶搶鮮", desc:"輸送帶高速急轉，階段 2 起全面加入冰封破冰搶鮮，閃開壞菜拿大獎！",
     phases:[
-      {name:"雙帶暖身", roundSeconds:25, targetScore:115, lanes:2, speedPx:72, spawnSec:0.86, badRate:0.24, hasIce:false},
-      {name:"三帶交錯", roundSeconds:27, targetScore:170, lanes:3, speedPx:86, spawnSec:0.70, badRate:0.29, hasIce:false},
-      {name:"加速破冰搶", roundSeconds:29, targetScore:225, lanes:3, speedPx:98, spawnSec:0.58, badRate:0.32, hasIce:true}
+      {name:"雙帶急轉", roundSeconds:25, targetScore:165, lanes:2, speedPx:92, spawnSec:0.72, badRate:0.30, hasIce:false},
+      {name:"三帶破冰", roundSeconds:26, targetScore:225, lanes:3, speedPx:112, spawnSec:0.58, badRate:0.34, hasIce:true},
+      {name:"極速冰封搶", roundSeconds:28, targetScore:285, lanes:3, speedPx:130, spawnSec:0.48, badRate:0.38, hasIce:true}
     ]
   },
-  { level:5, mode:"whack", short:"九宮格", title:"第 5 關｜👑 終極九宮格大決戰", desc:"清單記憶從 2 樣升到 4 樣，達標才提前過關，否則換新清單繼續搶！",
+  { level:5, mode:"whack", short:"九宮格", title:"第 5 關｜👑 終極九宮格大決戰", desc:"清單記憶 3 到 4 樣，攤位閃出更快、壞菜更狡猾，達標才能提早過關！",
     phases:[
-      {name:"2樣清單入門",memoCount:2,memoSeconds:4,roundSeconds:24,spawnMs:760,stayMs:2400,badRate:.25,bonusRate:.16,magicRate:.14,targetScore:145},
-      {name:"3樣清單急單",memoCount:3,memoSeconds:4.5,roundSeconds:26,spawnMs:660,stayMs:2100,badRate:.30,bonusRate:.17,magicRate:.14,targetScore:205},
-      {name:"4樣大師決戰",memoCount:4,memoSeconds:5,roundSeconds:28,spawnMs:580,stayMs:1850,badRate:.34,bonusRate:.17,magicRate:.14,targetScore:265}
+      {name:"3樣清單快手",memoCount:3,memoSeconds:3.5,roundSeconds:24,spawnMs:620,stayMs:1850,badRate:.32,bonusRate:.14,magicRate:.12,targetScore:195},
+      {name:"3樣急單狂潮",memoCount:3,memoSeconds:3.5,roundSeconds:26,spawnMs:520,stayMs:1550,badRate:.36,bonusRate:.14,magicRate:.12,targetScore:255},
+      {name:"4樣雀神決戰",memoCount:4,memoSeconds:4.0,roundSeconds:28,spawnMs:450,stayMs:1320,badRate:.40,bonusRate:.14,magicRate:.12,targetScore:320}
     ]
   }
 ];
 
-let liveRhythm = { progress:0, beatMs:395, pitch:0.96, spdMult:1.00, tier:0, scoreMult:1 };
+let liveRhythm = { progress:0, beatMs:380, pitch:0.96, spdMult:1.00, tier:0, scoreMult:1 };
 const TEMPO_LABELS = ["🟢 穩健起拍", "🟡 輕快加速", "🟠 熱血快拍", "🔴 ⚡極速衝刺"];
 function updateRhythmUI() {
   const t = liveRhythm.tier || 0;
@@ -1327,17 +1376,17 @@ function pulseRhythmBeatDot() {
     dot.classList.add("beat");
   });
 }
-function resetRhythmState() { liveRhythm = { progress:0, beatMs:395, pitch:0.96, spdMult:1.00, tier:0, scoreMult:1 }; doubleRushActive = false; updateRhythmUI(); }
+function resetRhythmState() { liveRhythm = { progress:0, beatMs:380, pitch:0.96, spdMult:1.00, tier:0, scoreMult:1 }; doubleRushActive = false; updateRhythmUI(); }
 function syncStageRhythm(totalSec, rushAt, minProgress) {
   const elapsed = Math.max(0, totalSec - Math.max(0, timeLeft));
   let p = Math.min(1, elapsed / Math.max(1, totalSec));
   if (typeof minProgress === "number") p = Math.max(p, Math.min(1, minProgress));
   liveRhythm.progress = Math.max(liveRhythm.progress, p);
   const prog = liveRhythm.progress;
-  liveRhythm.spdMult = Number((1.0 + prog * 0.72).toFixed(2));
-  liveRhythm.beatMs = Math.max(165, Math.round(395 - prog * 215));
-  liveRhythm.pitch = Number((0.96 + prog * 0.18).toFixed(3));
-  liveRhythm.tier = prog >= 0.72 ? 3 : (prog >= 0.48 ? 2 : (prog >= 0.24 ? 1 : 0));
+  liveRhythm.spdMult = Number((1.0 + prog * 0.95).toFixed(2));
+  liveRhythm.beatMs = Math.max(145, Math.round(380 - prog * 230));
+  liveRhythm.pitch = Number((0.96 + prog * 0.20).toFixed(3));
+  liveRhythm.tier = prog >= 0.68 ? 3 : (prog >= 0.42 ? 2 : (prog >= 0.20 ? 1 : 0));
   liveRhythm.scoreMult = 1;
   doubleRushActive = false;
   updateRhythmUI();
@@ -1354,7 +1403,7 @@ function getEarnedMedals() { try{return new Set(JSON.parse(localStorage.getItem(
 function awardMedal(id) { const s=getEarnedMedals(); if(!s.has(id)){s.add(id);localStorage.setItem(STORAGE_KEYS.medals,JSON.stringify(Array.from(s)));const m=MEDALS.find(function(x){return x.id===id;});if(m)showToast("🏅 解鎖榮譽勳章："+m.icon+" "+m.name+"！");} }
 function renderMedalsUI() { const box=document.getElementById("medalStrip"); if(!box) return; const s=getEarnedMedals(); box.innerHTML=MEDALS.map(function(m){const ok=s.has(m.id);return '<span class="medal-chip '+(ok?"earned":"")+'">'+(ok?m.icon:"🔒")+' '+m.name+'</span>';}).join(""); }
 
-const DAILY_MISSION_POOL = [{id:"dm_score",text:"今日任務：單輪累積得分突破 350 元",check:"score350"},{id:"dm_clear",text:"今日任務：任意通過 1 大關（3 階段）",check:"clear1"},{id:"dm_combo",text:"今日任務：遊戲中達成 6 連擊以上",check:"combo6"}];
+const DAILY_MISSION_POOL = [{id:"dm_score",text:"今日任務：單輪累積得分突破 450 元",check:"score450"},{id:"dm_clear",text:"今日任務：任意通過 1 大關（3 階段）",check:"clear1"},{id:"dm_combo",text:"今日任務：遊戲中達成 6 連擊以上",check:"combo6"}];
 function getDailyMissionState() { const t=getTodayStr(); try{const d=JSON.parse(localStorage.getItem(STORAGE_KEYS.dailyMission)||"null");if(d&&d.date===t)return d;}catch(e){} const pick=DAILY_MISSION_POOL[(new Date().getDate())%DAILY_MISSION_POOL.length]; const init={date:t,id:pick.id,text:pick.text,check:pick.check,done:false}; localStorage.setItem(STORAGE_KEYS.dailyMission,JSON.stringify(init)); return init; }
 function completeDailyMission(type) { const st=getDailyMissionState(); if(!st.done&&st.check===type){st.done=true;localStorage.setItem(STORAGE_KEYS.dailyMission,JSON.stringify(st));showToast("🎉 完成今日任務！下次挑戰手氣更旺！");renderDailyMissionUI();} }
 function renderDailyMissionUI() { const el=document.getElementById("dailyQuestCard"); if(!el) return; const st=getDailyMissionState(); el.className="daily-quest-bar"+(st.done?" done":""); el.innerHTML='<span>'+(st.done?"✅ ":"📋 ")+escHtml(st.text)+'</span><span class="dq-badge">'+(st.done?"已達成":"進行中")+'</span>'; }
@@ -1637,7 +1686,7 @@ function startBgBeat() {
       }
       beatStep++;
     }
-    beatTimer = setTimeout(scheduleBeat, Math.max(155, liveRhythm.beatMs || 380));
+    beatTimer = setTimeout(scheduleBeat, Math.max(145, liveRhythm.beatMs || 380));
   };
   beatTimer = setTimeout(scheduleBeat, 60);
 }
@@ -1749,7 +1798,7 @@ function refreshStartScreenUI(needLiffLogin) {
   userBadge.innerHTML = isFriendVerified ? '<div class="gate-user-pill">✅ 狀態：已加好友</div>' : '<div class="gate-user-pill" style="border-color:#f59e0b;color:#b45309;background:#fffbeb;">❌ 狀態：未加好友</div>';
   if (isFriendVerified) {
     card.className = "gate-card unlocked"; title.innerText = "✅ 已加「" + SITE_CONFIG.oaName + "」好友，全功能已解鎖！";
-    desc.innerText = "5 大護眼節奏關卡（含泡泡爆破、食譜切炒、冰箱分類、五感辨鮮）、4 大章互動探險繪本、放大麻將與買菜記帳全數免費暢玩！";
+    desc.innerText = "5 大高難度護眼節奏關卡、多元互動探險繪本屋、放大麻將與買菜記帳全數免費暢玩！";
     area.innerHTML = ""; updateStartBtnText(); return;
   }
   const directAddUrl = "https://line.me/R/ti/p/" + encodeURIComponent(SITE_CONFIG.oaId);
@@ -1843,23 +1892,23 @@ function updateArcadeHud() {
 }
 function recordComboAchievements(c) { if (c >= 6) { awardMedal("m_combo"); completeDailyMission("combo6"); } }
 
-/* ==================== 第 1 關：挑菜王 ==================== */
+/* ==================== 第 1 關：挑菜王（難度升級＋炸彈關蓋牌放慢） ==================== */
 function startSortLevel() {
   timeLeft = activePhaseCfg.roundSeconds; isPlaying = true; beatStep = 0;
   const subMode = activePhaseCfg.subMode || "binary";
   document.getElementById("arcadeLevelTitle").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
   document.getElementById("arcadeTargetGoal").innerText = "達標：" + activePhaseCfg.targetScore + " 元";
-  window.__curArcadeRule = subMode === "binary" ? "錯邊扣15元且短暫暈眩！" : (subMode === "bubble_pop" ? "點空扣8元，壞泡泡扣18元！" : "避開炸彈(-25元)翻出鮮貨！");
+  window.__curArcadeRule = subMode === "binary" ? "錯邊扣20元且暈眩！逾時扣8元！" : (subMode === "bubble_pop" ? "點空扣10元，壞泡泡扣22元！" : "慢蓋牌好記憶，避開炸彈(-30元)翻鮮貨！");
   updateRhythmUI(); updateArcadeHud(); showScreen("screenArcade"); playTone("target");
   let pauseClock = false;
   startBgBeat();
 
   if (subMode === "binary") {
-    document.getElementById("arcadeComment").innerText = "階段 1【變速分好壞】：好菜收左邊、壞菜丟右邊！";
+    document.getElementById("arcadeComment").innerText = "階段 1【極速分好壞】：好菜收左邊、壞菜丟右邊！";
     let cardsCleared = 0, cardStartTs = performance.now(), locked = false;
-    const getCardProgressBoost = function() { return Math.min(1, cardsCleared / 16); };
+    const getCardProgressBoost = function() { return Math.min(1, cardsCleared / 15); };
     const makeCard = function() {
-      const r = Math.random(), giftRate = 0.12 + activeEvent.specialBoost * 0.5;
+      const r = Math.random(), giftRate = 0.10 + activeEvent.specialBoost * 0.45;
       if (r < giftRate) return {isGood:true,isMystery:true,emoji:"🎁",name:"驚喜禮物盒",pts:40 + Math.floor(Math.random()*26)};
       if (r < giftRate + activePhaseCfg.badRate) { const b=pickOne(ITEMS_BAD); return {isGood:false,emoji:b.emoji,name:b.name,pts:20}; }
       const g = pickOne(roundGoodPool); return {isGood:true,isMystery:false,emoji:g.emoji,name:g.name,pts:g.pts + activeEvent.goodBonus};
@@ -1869,7 +1918,7 @@ function startSortLevel() {
     const renderBinary = function() {
       syncStageRhythm(activePhaseCfg.roundSeconds, activeEvent.rushAt, getCardProgressBoost());
       const cur = queue[0], spd = liveRhythm.spdMult;
-      const animSec = Math.max(0.09, 0.30 / spd).toFixed(2) + "s";
+      const animSec = Math.max(0.09, 0.28 / spd).toFixed(2) + "s";
       const tintCls = cur.isMystery ? "tint-mystery" : (cur.isGood ? "tint-good" : "tint-bad");
       cardStartTs = performance.now();
       document.getElementById("arcadeBody").innerHTML =
@@ -1888,19 +1937,19 @@ function startSortLevel() {
       let extraDelay = 0;
       if (cur.isGood === chooseGood) {
         combo++; recordComboAchievements(combo);
-        const gain = cur.pts; stageScore += gain;
+        const gain = cur.pts + (combo >= 5 ? 4 : 0); stageScore += gain;
         playTone(cur.isMystery ? "bonus" : "good"); spawnFloatBurst(arena, (cur.isMystery?"🎁 禮物 ":"+") + gain + " 元！", false);
         document.getElementById("arcadeComment").innerText = cur.isMystery ? "🎁 拆開驚喜禮物盒！+" + gain + " 元！" : (chooseGood ? "✅ 挑得好！「" + cur.name + "」+" + gain + " 元" : "🗑️ 清掉「" + cur.name + "」+" + gain + " 元");
         if (arena) arena.style.transform = chooseGood ? "translateX(-28px) rotate(-4deg)" : "translateX(28px) rotate(4deg)";
       } else {
-        combo = 0; stageScore = Math.max(0, stageScore - 15); stunUntil = Date.now() + 450; extraDelay = 260;
-        playTone("bad"); triggerFumbleStun(arena); spawnFloatBurst(arena, "錯邊 -15元!", true);
-        document.getElementById("arcadeComment").innerText = cur.isGood ? "😵 「" + cur.name + "」是好菜卻丟掉 (-15元)！" : "😵 「" + cur.name + "」壞掉要丟廚餘 (-15元)！";
+        combo = 0; stageScore = Math.max(0, stageScore - 20); stunUntil = Date.now() + 550; extraDelay = 300;
+        playTone("bad"); triggerFumbleStun(arena); spawnFloatBurst(arena, "錯邊 -20元!", true);
+        document.getElementById("arcadeComment").innerText = cur.isGood ? "😵 「" + cur.name + "」是好菜卻丟掉 (-20元)！" : "😵 「" + cur.name + "」壞掉要丟廚餘 (-20元)！";
         if (arena) arena.style.background = "#fee2e2";
       }
       syncStageRhythm(activePhaseCfg.roundSeconds, activeEvent.rushAt, getCardProgressBoost());
       updateArcadeHud();
-      const dealDelay = Math.max(60, Math.round(300 / liveRhythm.spdMult)) + extraDelay;
+      const dealDelay = Math.max(55, Math.round(250 / liveRhythm.spdMult)) + extraDelay;
       peekTimer = setTimeout(function() {
         if (!isPlaying) return;
         queue.shift(); queue.push(makeCard()); locked = false;
@@ -1912,16 +1961,17 @@ function startSortLevel() {
     const tickCardTimer = function(now) {
       if (!isPlaying) return;
       if (!locked) {
-        const lifeMs = Math.max(1350, Math.round(4150 / liveRhythm.spdMult));
+        const lifeMs = Math.max(1050, Math.round(3300 / liveRhythm.spdMult));
         const pct = Math.max(0, 1 - (now - cardStartTs) / lifeMs);
         const fill = document.getElementById("sortCardTimerFill");
         if (fill) fill.style.width = (pct * 100) + "%";
         if (pct <= 0) {
           locked = true; combo = 0; cardsCleared++;
-          playWoodblock(520 + liveRhythm.tier * 100, 0.22);
-          document.getElementById("arcadeComment").innerText = "⏰ 換下一張牌！快手挑出來！";
+          stageScore = Math.max(0, stageScore - 8);
+          playTone("bad"); updateArcadeHud();
+          document.getElementById("arcadeComment").innerText = "⏰ 太慢囉逾時 -8 元！快手挑出來！";
           queue.shift(); queue.push(makeCard());
-          const dealDelay = Math.max(60, Math.round(300 / liveRhythm.spdMult));
+          const dealDelay = Math.max(55, Math.round(250 / liveRhythm.spdMult));
           peekTimer = setTimeout(function() { if (!isPlaying) return; locked = false; renderBinary(); }, dealDelay);
         }
       }
@@ -1931,7 +1981,7 @@ function startSortLevel() {
     arcadeAnimFrame = requestAnimationFrame(tickCardTimer);
 
   } else if (subMode === "bubble_pop") {
-    document.getElementById("arcadeComment").innerText = "階段 2【節奏泡泡鮮貨】：點破好泡泡加分！點空扣 8 元！";
+    document.getElementById("arcadeComment").innerText = "階段 2【節奏泡泡鮮貨】：點破好泡泡加分！點空扣 10 元！";
     let bubbles = [], spawnT = 0, lastTs = performance.now(), idSeq = 1;
     document.getElementById("arcadeBody").innerHTML =
       '<div class="catch-hud-bar"><span id="bubbleBuffTxt">🫧 準確點破好食物泡泡！別亂點空水面！</span><span id="bubbleComboTxt">連破 0</span></div>' +
@@ -1949,10 +1999,10 @@ function startSortLevel() {
     arenaEl.onpointerdown = function(e) {
       if (!isPlaying || Date.now() < uiGuardUntil || Date.now() < stunUntil) return;
       const ar = arenaEl.getBoundingClientRect();
-      combo = 0; stageScore = Math.max(0, stageScore - 8);
+      combo = 0; stageScore = Math.max(0, stageScore - 10);
       playTone("bad");
-      spawnPointBurst(arenaEl, e.clientX - ar.left, e.clientY - ar.top, "點空水花 -8元!", true);
-      document.getElementById("arcadeComment").innerText = "💦 沒點到泡泡！亂點水花扣 8 元！";
+      spawnPointBurst(arenaEl, e.clientX - ar.left, e.clientY - ar.top, "點空水花 -10元!", true);
+      document.getElementById("arcadeComment").innerText = "💦 沒點到泡泡！亂點水花扣 10 元！";
       updateArcadeHud(); syncBubbleHud();
     };
 
@@ -1961,16 +2011,16 @@ function startSortLevel() {
       const aw = arenaEl.clientWidth || 360, ah = arenaEl.clientHeight || 320;
       const r = Math.random(), sp = activeEvent.specialBoost;
       let obj;
-      if (r < 0.09 + sp * 0.5) obj = { kind:"star2x", e:"🌟", lbl:"幸運星+35", pts:35 };
-      else if (r < 0.17 + sp) obj = { kind:"gift", e:"🎁", lbl:"大禮+45", pts:45 };
-      else if (r < 0.17 + sp + activePhaseCfg.badRate) {
-        const useBomb = Math.random() < 0.35, b = pickOne(ITEMS_BAD);
-        obj = { kind:"bad", e:useBomb ? "💣" : b.emoji, lbl:useBomb ? "炸彈!" : b.name, pts:-18 };
+      if (r < 0.08 + sp * 0.45) obj = { kind:"star2x", e:"🌟", lbl:"幸運星+35", pts:35 };
+      else if (r < 0.15 + sp * 0.9) obj = { kind:"gift", e:"🎁", lbl:"大禮+45", pts:45 };
+      else if (r < 0.15 + sp * 0.9 + activePhaseCfg.badRate) {
+        const useBomb = Math.random() < 0.42, b = pickOne(ITEMS_BAD);
+        obj = { kind:"bad", e:useBomb ? "💣" : b.emoji, lbl:useBomb ? "炸彈!" : b.name, pts:-22 };
       } else {
         const g = pickOne(roundGoodPool);
         obj = { kind:"good", e:g.emoji, lbl:g.name, pts:g.pts + activeEvent.goodBonus + 10 };
       }
-      const x = 52 + Math.random() * Math.max(40, aw - 104), dirVx = (Math.random() - 0.5) * 76, baseVy = 74 + Math.random() * 26;
+      const x = 52 + Math.random() * Math.max(40, aw - 104), dirVx = (Math.random() - 0.5) * 90, baseVy = 88 + Math.random() * 34;
       const el = document.createElement("div");
       el.className = "arcade-bubble" + (obj.kind === "bad" ? " bad" : (obj.kind === "gift" ? " gift" : (obj.kind === "star2x" ? " star2x" : "")));
       el.innerHTML = '<span class="ab-e">' + renderPic(obj.e) + '</span><span class="ab-t">' + (obj.kind === "bad" ? escHtml(obj.lbl) : (obj.kind === "good" ? "+" + obj.pts : escHtml(obj.lbl))) + '</span>';
@@ -1983,7 +2033,7 @@ function startSortLevel() {
         bObj.dead = true; el.remove();
         spawnPopRing(bObj.x, bObj.y, bObj.kind === "bad");
         if (bObj.kind === "bad") {
-          combo = 0; stageScore = Math.max(0, stageScore + bObj.pts); stunUntil = Date.now() + 500;
+          combo = 0; stageScore = Math.max(0, stageScore + bObj.pts); stunUntil = Date.now() + 550;
           playTone("bad"); triggerFumbleStun(arenaEl);
           spawnPointBurst(arenaEl, bObj.x, bObj.y, "💥 " + bObj.pts + "元!", true);
           document.getElementById("arcadeComment").innerText = "💥 戳破壞泡泡「" + bObj.lbl + "」(" + bObj.pts + "元)！手忙腳亂半秒！";
@@ -2003,12 +2053,12 @@ function startSortLevel() {
       if (!isPlaying) return;
       const dt = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
       const spdMult = liveRhythm.spdMult; spawnT += dt;
-      if (spawnT >= (0.80 / spdMult)) { spawnT = 0; spawnBubble(); }
+      if (spawnT >= (0.66 / spdMult)) { spawnT = 0; spawnBubble(); }
       const aw = arenaEl ? arenaEl.clientWidth : 360, next = [];
       for (let i = 0; i < bubbles.length; i++) {
         const b = bubbles[i]; if (b.dead) continue;
-        b.y -= b.vy * spdMult * dt; b.phase += dt * 3.4 * spdMult;
-        b.x += b.vx * spdMult * dt + Math.sin(b.phase) * 24 * spdMult * dt;
+        b.y -= b.vy * spdMult * dt; b.phase += dt * 3.8 * spdMult;
+        b.x += b.vx * spdMult * dt + Math.sin(b.phase) * 30 * spdMult * dt;
         if (b.x < 48) { b.x = 48; b.vx = Math.abs(b.vx); } else if (b.x > aw - 48) { b.x = aw - 48; b.vx = -Math.abs(b.vx); }
         if (b.y < -58) { if (b.el) b.el.remove(); continue; }
         if (b.el) b.el.style.transform = "translate3d(" + b.x + "px," + b.y + "px,0) translate(-50%,-50%)";
@@ -2024,24 +2074,25 @@ function startSortLevel() {
     return;
 
   } else {
-    let cards = [], boardState = "preview", boardHits = 0, clearedBoards = 0, previewMs = 1750, previewLeftMs = 1750;
+    let cards = [], boardState = "preview", boardHits = 0, clearedBoards = 0, previewMs = 3400, previewLeftMs = 3400;
     const coverIcon = getThemeObj().specialItem.emoji === "🎟️" ? "🧺" : getThemeObj().specialItem.emoji;
 
     const dealMemoBombBoard = function() {
       clearTimeout(peekTimer); clearInterval(window.__memoBarTimer);
       boardState = "preview"; boardHits = 0; pauseClock = true;
-      const badCnt = clearedBoards >= 1 ? 4 : (activePhaseCfg.badCount || 3), goodCnt = 9 - badCnt;
-      previewMs = Math.max(1100, Math.round((clearedBoards >= 1 ? 1450 : 1750) / Math.sqrt(liveRhythm.spdMult)));
+      const badCnt = clearedBoards >= 2 ? 5 : (activePhaseCfg.badCount || 4), goodCnt = 9 - badCnt;
+      // 放慢蓋牌速度：首盤 3.4 秒、後續 2.8 秒，最低保留 2.2 秒記憶時間
+      previewMs = Math.max(2200, Math.round((clearedBoards >= 1 ? 2800 : 3400) / Math.pow(liveRhythm.spdMult, 0.35)));
       previewLeftMs = previewMs;
       const list = [];
       for (let i=0; i<goodCnt; i++) {
         if (i === 0 && Math.random() < (0.28 + activeEvent.specialBoost)) list.push({isGood:true,isGift:true,emoji:"🎁",name:"驚喜禮物",pts:45,flipped:false,exploded:false});
-        else { const g = pickOne(roundGoodPool); list.push({isGood:true,isGift:false,emoji:g.emoji,name:g.name,pts:g.pts + activeEvent.goodBonus + 8,flipped:false,exploded:false}); }
+        else { const g = pickOne(roundGoodPool); list.push({isGood:true,isGift:false,emoji:g.emoji,name:g.name,pts:g.pts + activeEvent.goodBonus + 10,flipped:false,exploded:false}); }
       }
       const badPool = ITEMS_BAD.slice().sort(function(){return Math.random()-0.5;});
-      for (let j=0; j<badCnt; j++) { const b = badPool[j % badPool.length]; list.push({isGood:false,isGift:false,emoji:"💣",badName:b.name,name:"炸彈("+b.name.slice(0,2)+")",pts:-25,flipped:false,exploded:false}); }
+      for (let j=0; j<badCnt; j++) { const b = badPool[j % badPool.length]; list.push({isGood:false,isGift:false,emoji:"💣",badName:b.name,name:"炸彈("+b.name.slice(0,2)+")",pts:-30,flipped:false,exploded:false}); }
       cards = list.sort(function(){return Math.random()-0.5;});
-      document.getElementById("arcadeComment").innerText = "💣 炸彈遊戲！快記住 " + badCnt + " 顆「💣 炸彈」位置！(" + (previewMs/1000).toFixed(1) + " 秒後蓋牌)";
+      document.getElementById("arcadeComment").innerText = "💣 慢速看仔細！記住 " + badCnt + " 顆「💣 炸彈」位置！(" + (previewMs/1000).toFixed(1) + " 秒後才蓋牌)";
       renderMemoBomb();
 
       window.__memoBarTimer = setInterval(function() {
@@ -2073,26 +2124,26 @@ function startSortLevel() {
         const remGood = cards.filter(function(x){ return x.isGood && !x.flipped; }).length;
         if (remGood === 0) {
           boardState = "clearing"; pauseClock = true;
-          const sweepBonus = boardHits === 0 ? 30 : 10; stageScore += sweepBonus;
+          const sweepBonus = boardHits === 0 ? 35 : 10; stageScore += sweepBonus;
           playTone(boardHits === 0 ? "bonus" : "target");
-          document.getElementById("arcadeComment").innerText = (boardHits === 0 ? "🏆 零失誤完美排雷！加碼 +30 元！" : "✨ 鮮貨全翻出來！加碼 +10 元！") + " 進入下一盤！";
+          document.getElementById("arcadeComment").innerText = (boardHits === 0 ? "🏆 零失誤完美排雷！加碼 +35 元！" : "✨ 鮮貨全翻出來！加碼 +10 元！") + " 進入下一盤！";
           clearedBoards++; updateArcadeHud(); renderMemoBomb();
           peekTimer = setTimeout(function() { if (isPlaying) dealMemoBombBoard(); }, Math.max(460, Math.round(700 / liveRhythm.spdMult)));
           return;
         }
         document.getElementById("arcadeComment").innerText = "👍 翻對「" + c.name + "」+" + gain + " 元！本盤剩 " + remGood + " 樣好貨！";
       } else {
-        c.exploded = true; combo = 0; boardHits++; stageScore = Math.max(0, stageScore - 25); stunUntil = Date.now() + 450;
+        c.exploded = true; combo = 0; boardHits++; stageScore = Math.max(0, stageScore - 30); stunUntil = Date.now() + 500;
         playTone("bad"); playSoftKick(0.55); playNoiseClick(950, 0.32, 0.12, 0.02);
-        spawnFloatBurst(btnEl, "💥 炸彈 -25元!", true);
+        spawnFloatBurst(btnEl, "💥 炸彈 -30元!", true);
         if (boardHits >= 2) {
           boardState = "clearing"; pauseClock = true;
-          document.getElementById("arcadeComment").innerText = "💥 連踩 2 顆 💣 炸彈 (-25元)！九宮格強制重洗！";
+          document.getElementById("arcadeComment").innerText = "💥 連踩 2 顆 💣 炸彈 (-30元)！九宮格強制重洗！";
           updateArcadeHud(); renderMemoBomb();
           peekTimer = setTimeout(function() { if (isPlaying) dealMemoBombBoard(); }, Math.max(500, Math.round(760 / liveRhythm.spdMult)));
           return;
         }
-        document.getElementById("arcadeComment").innerText = "💥 砰！踩到「💣 炸彈」(-25元)！再錯 1 顆本盤重洗！";
+        document.getElementById("arcadeComment").innerText = "💥 砰！踩到「💣 炸彈」(-30元)！再錯 1 顆本盤重洗！";
       }
       updateArcadeHud(); renderMemoBomb();
     };
@@ -2101,7 +2152,7 @@ function startSortLevel() {
       const remGood = cards.filter(function(x){ return x.isGood && !x.flipped; }).length;
       const bombCnt = cards.filter(function(x){ return !x.isGood; }).length;
       const barHtml = boardState === "preview"
-        ? '<div class="sort-memo-bar"><span>💣 記住 <b>' + bombCnt + ' 顆炸彈</b> 位置！（第 ' + (clearedBoards+1) + ' 盤）</span><button class="sort-memo-skip" onclick="window.__startMemoFlip()">⚡ 開翻</button></div><div class="memo-preview-track"><div id="memoPreviewFill" class="memo-preview-fill" style="width:' + ((previewLeftMs/previewMs)*100) + '%;"></div></div>'
+        ? '<div class="sort-memo-bar"><span>💣 慢慢記住 <b>' + bombCnt + ' 顆炸彈</b>！（第 ' + (clearedBoards+1) + ' 盤）</span><button class="sort-memo-skip" onclick="window.__startMemoFlip()">⚡ 開翻</button></div><div class="memo-preview-track"><div id="memoPreviewFill" class="memo-preview-fill" style="width:' + ((previewLeftMs/previewMs)*100) + '%;"></div></div>'
         : '<div class="sort-memo-bar"><span>🃏 剩 <b>' + remGood + '</b> 鮮貨（藏 ' + bombCnt + ' 顆💣・錯' + boardHits + '/2）</span><span style="color:#059669;">已過 ' + clearedBoards + ' 盤</span></div>';
       const gridHtml = '<div class="sort-memo-grid">' + cards.map(function(c, idx) {
         if (boardState === "preview") {
@@ -2111,7 +2162,7 @@ function startSortLevel() {
         if (boardState === "clearing" && !c.flipped && !c.isGood) return '<div class="sort-memo-card revealed-safe-bomb"><span class="smc-e">' + renderPic(c.emoji) + '</span><span class="smc-n">' + escHtml(c.name) + '</span><span class="smc-tag">💣 躲過!</span></div>';
         if (!c.flipped) return '<button class="sort-memo-card covered" onclick="window.__tapMemoBomb(' + idx + ',this)"><span class="smc-e">' + renderPic(coverIcon) + '</span><span class="smc-n">蓋牌中</span><span class="smc-tag">👆 點開</span></button>';
         if (c.isGood) return '<div class="sort-memo-card ' + (c.isGift?"revealed-gift":"revealed-ok") + '"><span class="smc-e">' + renderPic(c.emoji) + '</span><span class="smc-n">' + escHtml(c.name) + '</span><span class="smc-tag">' + (c.isGift?"🎁 +45元":"✅ 新鮮") + '</span></div>';
-        return '<div class="sort-memo-card revealed-bomb"><span class="smc-e">' + renderPic(c.emoji) + '</span><span class="smc-n">' + escHtml(c.name) + '</span><span class="smc-tag">💥 -25</span></div>';
+        return '<div class="sort-memo-card revealed-bomb"><span class="smc-e">' + renderPic(c.emoji) + '</span><span class="smc-n">' + escHtml(c.name) + '</span><span class="smc-tag">💥 -30</span></div>';
       }).join("") + '</div>';
       document.getElementById("arcadeBody").innerHTML = barHtml + gridHtml;
     };
@@ -2127,22 +2178,22 @@ function startSortLevel() {
   }, 1000);
 }
 
-/* ==================== 第 2 關：鮮貨消消樂 ==================== */
+/* ==================== 第 2 關：鮮貨消消樂（放大提示卡＋5色高難度） ==================== */
 function startBlastLevel() {
   timeLeft = activePhaseCfg.roundSeconds; isPlaying = true; beatStep = 0;
   document.getElementById("arcadeLevelTitle").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
   document.getElementById("arcadeTargetGoal").innerText = "達標：" + activePhaseCfg.targetScore + " 元";
-  document.getElementById("arcadeComment").innerText = "階段 " + activePhaseIdx + "：點相鄰 2 顆以上才消！單顆亂點扣 12 元！";
-  window.__curArcadeRule = "單顆亂點扣12元，5連出炸彈！";
+  document.getElementById("arcadeComment").innerText = "階段 " + activePhaseIdx + "：點相鄰 2 顆以上才消！單顆亂點扣 15 元！";
+  window.__curArcadeRule = "單顆亂點扣15元，5連出炸彈！";
   updateRhythmUI(); updateArcadeHud(); showScreen("screenArcade"); playTone("target");
   startBgBeat();
 
   const typeCount = activePhaseCfg.typeCount || 4, types = roundGoodPool.slice(0, typeCount), ROWS = 5, COLS = 4;
-  const maxTargetMoves = activePhaseCfg.targetMoves || 3;
+  const maxTargetMoves = activePhaseCfg.targetMoves || 2;
   let board = [], badHitsLeft = activePhaseCfg.maxBad, targetTypeIdx = 0, targetMovesLeft = maxTargetMoves, popping = false, lastMatchTs = 0;
 
   const newCell = function(allowBad) {
-    if (allowBad && badHitsLeft > 0 && Math.random() < 0.12) { badHitsLeft--; const b=pickOne(ITEMS_BAD); return {kind:"bad",emoji:b.emoji,name:b.name,freshDrop:true}; }
+    if (allowBad && badHitsLeft > 0 && Math.random() < 0.16) { badHitsLeft--; const b=pickOne(ITEMS_BAD); return {kind:"bad",emoji:b.emoji,name:b.name,freshDrop:true}; }
     const i = Math.floor(Math.random() * typeCount);
     return {kind:"tile",tIdx:i,emoji:types[i].emoji,name:types[i].name,freshDrop:true};
   };
@@ -2172,7 +2223,7 @@ function startBlastLevel() {
   };
   const rotateTargetIfNeeded = function(hitTarget) { targetMovesLeft--; if (hitTarget || targetMovesLeft <= 0) { targetTypeIdx = (targetTypeIdx + 1 + Math.floor(Math.random()*(typeCount-1))) % typeCount; targetMovesLeft = maxTargetMoves; } };
 
-  window.__blastShuffle = function() { if (!isPlaying || popping) return; playTone("tap"); stageScore = Math.max(0, stageScore - 5); initBoard(); updateArcadeHud(); renderBlastUI(); showToast("🔄 已重洗盤面（-5 元）"); };
+  window.__blastShuffle = function() { if (!isPlaying || popping) return; playTone("tap"); stageScore = Math.max(0, stageScore - 8); initBoard(); updateArcadeHud(); renderBlastUI(); showToast("🔄 已重洗盤面（-8 元）"); };
   window.__blastTap = function(r, c, btnEl) {
     if (!isPlaying || popping || Date.now() < stunUntil) return; const cell = board[r][c]; if (!cell) return;
     const spdMult = liveRhythm.spdMult, popMs = Math.max(95, Math.round(170 / spdMult));
@@ -2182,9 +2233,9 @@ function startBlastLevel() {
       setTimeout(function() { if (!isPlaying) { popping = false; return; } coords.forEach(function(pt) { if (board[pt[0]]) board[pt[0]][pt[1]] = null; }); if (postFn) postFn(); collapse(); popping = false; updateArcadeHud(); renderBlastUI(); }, popMs);
     };
     if (cell.kind === "bad") {
-      combo = 0; stageScore = Math.max(0, stageScore - 15); stunUntil = Date.now() + 450;
-      playTone("bad"); triggerFumbleStun(document.getElementById("blastGrid")); spawnFloatBurst(btnEl, "誤觸壞菜 -15元!", true);
-      document.getElementById("arcadeComment").innerText = "💀 硬點壞菜 (-15元)！試著在壞菜旁邊消好菜順便震碎它！";
+      combo = 0; stageScore = Math.max(0, stageScore - 20); stunUntil = Date.now() + 500;
+      playTone("bad"); triggerFumbleStun(document.getElementById("blastGrid")); spawnFloatBurst(btnEl, "誤觸壞菜 -20元!", true);
+      document.getElementById("arcadeComment").innerText = "💀 硬點壞菜 (-20元)！試著在壞菜旁邊消好菜順便震碎它！";
       animClearAndCollapse([[r,c]]); return;
     }
     if (cell.kind === "bomb") { const coords = []; [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ const nr=r+d[0], nc=c+d[1]; if(board[nr]&&board[nr][nc]) coords.push([nr,nc]); }); const gain = coords.length * 14; stageScore += gain; playTone("bonus"); spawnFloatBurst(btnEl,"🧨 +"+gain+"元",false); document.getElementById("arcadeComment").innerText="🧨 十字炸彈爆破 "+coords.length+" 格！+"+gain+" 元！"; animClearAndCollapse(coords); return; }
@@ -2192,12 +2243,12 @@ function startBlastLevel() {
 
     const grp = getGroup(r, c);
     if (grp.length < 2) {
-      combo = 0; stageScore = Math.max(0, stageScore - 12);
-      playTone("bad"); triggerKawaiiTap(btnEl); spawnFloatBurst(btnEl, "單顆不能消 -12元!", true);
-      document.getElementById("arcadeComment").innerText = "💥 單顆不能消 (-12元)！至少 2 顆相鄰才能消喔！";
+      combo = 0; stageScore = Math.max(0, stageScore - 15);
+      playTone("bad"); triggerKawaiiTap(btnEl); spawnFloatBurst(btnEl, "單顆不能消 -15元!", true);
+      document.getElementById("arcadeComment").innerText = "💥 單顆不能消 (-15元)！至少 2 顆相鄰才能消喔！";
       updateArcadeHud(); return;
     }
-    const now = performance.now(), quickWindow = 2800 / spdMult;
+    const now = performance.now(), quickWindow = 2500 / spdMult;
     combo = (now - lastMatchTs <= quickWindow) ? (combo + 1) : 1; lastMatchTs = now;
     recordComboAchievements(combo);
 
@@ -2221,7 +2272,7 @@ function startBlastLevel() {
 
   const renderBlastUI = function() {
     const tgt = types[targetTypeIdx];
-    let html = '<div class="blast-meta"><div class="blast-target-pill"><span class="btp-e">' + renderPic(tgt.emoji) + '</span><span>主打消【' + escHtml(tgt.name) + '】+15</span></div><button class="blast-shuffle-btn" onclick="window.__blastShuffle()">🔄 換盤(-5)</button></div><div class="blast-grid" id="blastGrid">';
+    let html = '<div class="blast-meta"><div class="blast-target-pill"><span class="btp-e">' + renderPic(tgt.emoji) + '</span><span>🎯 主打消【' + escHtml(tgt.name) + '】+15</span></div><button class="blast-shuffle-btn" onclick="window.__blastShuffle()">🔄 換盤(-8)</button></div><div class="blast-grid" id="blastGrid">';
     for (let r=0;r<ROWS;r++) for (let c=0;c<COLS;c++) {
       const cell=board[r][c]; if (!cell) { html += '<div class="blast-cell"></div>'; continue; }
       const isTgt = cell.kind==="tile" && cell.tIdx===targetTypeIdx;
@@ -2239,50 +2290,48 @@ function startBlastLevel() {
   }, 1000);
 }
 
-/* ==================== 第 3 關：主題食譜切菜爆炒王 ==================== */
+/* ==================== 第 3 關：總舖師切菜爆炒王（放大食譜＋4料高難度） ==================== */
 function startCookLevel() {
   timeLeft = activePhaseCfg.roundSeconds; isPlaying = true; beatStep = 0;
   window.__cookWaveTimers = [];
   const recipeCount = activePhaseCfg.recipeCount || 3;
   const isBlindMode = activePhaseIdx >= 2;
+  const tossTarget = activePhaseIdx >= 2 ? 5 : 4;
   document.getElementById("arcadeLevelTitle").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
   document.getElementById("arcadeTargetGoal").innerText = "達標：" + activePhaseCfg.targetScore + " 元";
-  document.getElementById("arcadeComment").innerText = isBlindMode ? "階段 " + activePhaseIdx + "【盲測食譜】：對照上方食譜切料！切錯扣 12 元！" : "階段 1：依照上方 2 樣食譜切料，集滿進入 4 段甩鍋！";
-  window.__curArcadeRule = "只切食譜尚缺料！切錯-12，炸彈-25！";
+  document.getElementById("arcadeComment").innerText = isBlindMode ? "階段 " + activePhaseIdx + "【盲測食譜】：對準上方大字食譜切料！切錯扣 15 元！" : "階段 1：照上方食譜切 3 樣料，集滿大火甩鍋！";
+  window.__curArcadeRule = "只切食譜尚缺料！切錯-15，炸彈-30！";
   updateRhythmUI(); updateArcadeHud(); showScreen("screenArcade"); playTone("target");
   startBgBeat();
 
-  const DISHES_2 = [
-    { name:"🍅 番茄滑蛋", req:[{e:"🍅",n:"牛番茄"},{e:"🥚",n:"土雞蛋"}], tip:"🍅 加油拌炒番茄，茄紅素吸收滿分！" },
-    { name:"🥬 鮮蔬炒梅花肉", req:[{e:"🥬",n:"高麗菜"},{e:"🥩",n:"梅花豬肉"}], tip:"🥬 大火快炒保留爽脆口感與維生素 C！" },
-    { name:"🐟 鮮菇魚片湯", req:[{e:"🐟",n:"現撈鮮魚"},{e:"🍄",n:"新社香菇"}], tip:"🐟 鮮魚配香菇熬湯鮮甜護腦又好消化！" },
-    { name:"🍎 蘋果鮮蝦沙拉", req:[{e:"🍎",n:"富士蘋果"},{e:"🦐",n:"新鮮白蝦"}], tip:"🍎 蘋果甜脆搭配白蝦，爽口無負擔！" }
-  ];
   const DISHES_3 = [
     { name:"🍅 番茄滑蛋蝦仁", req:[{e:"🍅",n:"牛番茄"},{e:"🥚",n:"土雞蛋"},{e:"🦐",n:"新鮮白蝦"}], tip:"🍅 加油爆炒番茄，茄紅素吸收更好！" },
     { name:"🥬 鮮蔬爆炒梅花肉", req:[{e:"🥬",n:"高麗菜"},{e:"🥩",n:"梅花豬肉"},{e:"🍄",n:"新社香菇"}], tip:"🥬 大火快炒保留爽脆口感與維生素 C！" },
     { name:"🐟 鮮菇彩蔬魚片鍋", req:[{e:"🐟",n:"現撈鮮魚"},{e:"🍄",n:"新社香菇"},{e:"🌽",n:"甜玉米"}], tip:"🐟 鮮魚含豐富 DHA 護腦又好消化！" },
     { name:"🍎 蘋果鮮蝦青花菜", req:[{e:"🍎",n:"富士蘋果"},{e:"🦐",n:"新鮮白蝦"},{e:"🥦",n:"青花菜"}], tip:"🥦 青花菜配優質蛋白，營養均衡滿分！" }
   ];
-  const dishPool = recipeCount === 2 ? DISHES_2 : DISHES_3;
-  let dish = pickOne(dishPool), gotSet = [], wokFever = false, tossLeft = 4;
+  const DISHES_4 = [
+    { name:"🍲 海陸總匯黃金鍋", req:[{e:"🐟",n:"現撈鮮魚"},{e:"🦐",n:"新鮮白蝦"},{e:"🥬",n:"高麗菜"},{e:"🍄",n:"新社香菇"}], tip:"🍲 海鮮配蔬菜香菇，鮮甜滿桌零負擔！" },
+    { name:"🥩 總舖師豪華四寶", req:[{e:"🥩",n:"梅花豬肉"},{e:"🥚",n:"土雞蛋"},{e:"🍅",n:"牛番茄"},{e:"🌽",n:"甜玉米"}], tip:"🥩 蛋白質與維生素雙重補給，活力滿滿！" },
+    { name:"🥦 五色鮮蝦嫩雞盤", req:[{e:"🍗",n:"去骨雞腿"},{e:"🦐",n:"新鮮白蝦"},{e:"🥦",n:"青花菜"},{e:"🥕",n:"紅蘿蔔"}], tip:"🥕 紅綠金白四色齊全，主廚級均衡美味！" }
+  ];
+  const dishPool = recipeCount >= 4 ? DISHES_4 : DISHES_3;
+  let dish = pickOne(dishPool), gotSet = [], wokFever = false, tossLeft = tossTarget;
   let items = [], spawnT = 0, lastTs = performance.now(), idSeq = 1, isSlicing = false;
-
-  const WOK_STEP_LABELS = ["🔥 熱鍋爆香！(剩 4 下)", "💨 大火收汁！(剩 3 下)", "✨ 起鍋提鮮！(剩 2 下)", "🛎️ 完美上菜！(最後 1 下)"];
 
   document.getElementById("arcadeBody").innerHTML =
     '<div class="slice-pot-hud">' +
       '<div class="slice-dish-top"><div class="slice-dish-name" id="sliceDishName">' + escHtml(dish.name) + '</div><span class="slice-pot-count" id="slicePotCount">備料 0/' + recipeCount + '</span></div>' +
-      '<div class="cook-recipe-slots ' + (recipeCount===2?"cols-2":"") + '" id="cookRecipeSlots"></div>' +
+      '<div class="cook-recipe-slots ' + (recipeCount===4?"cols-4":(recipeCount===2?"cols-2":"")) + '" id="cookRecipeSlots"></div>' +
     '</div>' +
     '<div id="sliceArena" class="slice-arena">' +
       '<div id="sliceLayer" style="position:relative;width:100%;height:100%;"></div>' +
       '<div id="wokTossOverlay" class="wok-toss-overlay">' +
-        '<div style="font-size:18px;font-weight:900;color:#fde047;margin-bottom:10px;">🔥 食譜料齊啦！快狂點炒鍋 4 段甩鍋！</div>' +
-        '<button class="wok-toss-btn" id="wokTossBtn" onclick="window.__wokTossTap(this)"><span class="wt-pic">' + renderPic("🍲") + '</span><span id="wokTossBtnTxt">' + WOK_STEP_LABELS[0] + '</span></button>' +
+        '<div style="font-size:18px;font-weight:900;color:#fde047;margin-bottom:10px;">🔥 食譜料齊啦！快狂點炒鍋 ' + tossTarget + ' 下甩鍋！</div>' +
+        '<button class="wok-toss-btn" id="wokTossBtn" onclick="window.__wokTossTap(this)"><span class="wt-pic">' + renderPic("🍲") + '</span><span id="wokTossBtnTxt">🔥 熱鍋爆香！(剩 ' + tossTarget + ' 下)</span></button>' +
       '</div>' +
     '</div>' +
-    '<div id="sliceTipPill" class="cook-tip-pill">' + (isBlindMode ? '⚠️ 盲測模式：不標提示標籤！對準上方食譜切料，切錯料或重複料 -12 元！' : '👆 切食譜尚缺的料 +35 元！✨萬用秘料自動補1樣，閃開炸彈壞菜！') + '</div>';
+    '<div id="sliceTipPill" class="cook-tip-pill">' + (isBlindMode ? '⚠️ 盲測模式：不標提示標籤！對準上方大圖食譜切料，切錯料或重複料 -15 元！' : '👆 切食譜尚缺的料 +35 元！✨萬用秘料自動補1樣，閃開炸彈壞菜！') + '</div>';
 
   const arenaEl = document.getElementById("sliceArena"), layerEl = document.getElementById("sliceLayer"), wokOv = document.getElementById("wokTossOverlay");
 
@@ -2295,11 +2344,11 @@ function startCookLevel() {
     if (dn) dn.innerText = dish.name;
     if (pc) pc.innerText = "備料 " + gotSet.length + "/" + dish.req.length;
     if (slotsEl) {
-      slotsEl.className = "cook-recipe-slots " + (dish.req.length === 2 ? "cols-2" : "");
+      slotsEl.className = "cook-recipe-slots " + (dish.req.length === 4 ? "cols-4" : (dish.req.length === 2 ? "cols-2" : ""));
       slotsEl.innerHTML = dish.req.map(function(r, idx) {
         const isGot = gotSet.indexOf(normIconKey(r.e)) >= 0;
         const shakeCls = (shakeLast && idx === gotSet.length) ? " shake" : "";
-        return '<div class="cook-slot ' + (isGot ? "got" : "") + shakeCls + '"><span class="cs-e">' + renderPic(r.e) + '</span><span>' + (isGot ? "✅ 已備" : escHtml(r.n.slice(0,3))) + '</span></div>';
+        return '<div class="cook-slot ' + (isGot ? "got" : "") + shakeCls + '"><span class="cs-e">' + renderPic(r.e) + '</span><span>' + (isGot ? "✅ 已備" : escHtml(r.n.slice(0,4))) + '</span></div>';
       }).join("");
     }
   };
@@ -2309,7 +2358,7 @@ function startCookLevel() {
     clearTimeout(window.__cookFeverTimer);
     wokFever = false; gotSet = [];
     if (wokOv) wokOv.classList.remove("open");
-    const dishBonus = 60;
+    const dishBonus = recipeCount >= 4 ? 75 : 60;
     stageScore += dishBonus;
     playTone("bonus");
     spawnFloatBurst(arenaEl, "🛎️ 完美上菜! +" + dishBonus + "元", false);
@@ -2323,37 +2372,37 @@ function startCookLevel() {
 
   window.__wokTossTap = function(btnEl) {
     if (!isPlaying || !wokFever) return;
-    const gain = 15, stepIdx = 4 - tossLeft;
+    const gain = 15;
     stageScore += gain; tossLeft--; combo++; recordComboAchievements(combo);
     playTone("fry"); triggerKawaiiTap(btnEl, "🔥 +" + gain + "元!");
     const bt = document.getElementById("wokTossBtnTxt");
-    if (bt && tossLeft > 0) bt.innerText = WOK_STEP_LABELS[4 - tossLeft] || ("🔥 甩鍋 (剩" + tossLeft + "下)");
-    document.getElementById("arcadeComment").innerText = (WOK_STEP_LABELS[stepIdx] || "🔥 甩鍋！") + " +" + gain + " 元！";
+    if (bt && tossLeft > 0) bt.innerText = "🔥 大火爆炒！(剩 " + tossLeft + " 下)";
+    document.getElementById("arcadeComment").innerText = "🔥 甩鍋爆香！+" + gain + " 元！";
     updateArcadeHud();
     if (tossLeft <= 0) finishWokToss();
   };
 
   const triggerWokToss = function() {
-    wokFever = true; tossLeft = 4;
+    wokFever = true; tossLeft = tossTarget;
     items.forEach(function(it){ it.dead = true; if (it.el) it.el.remove(); }); items = [];
     const bt = document.getElementById("wokTossBtnTxt");
-    if (bt) bt.innerText = WOK_STEP_LABELS[0];
+    if (bt) bt.innerText = "🔥 熱鍋爆香！(剩 " + tossTarget + " 下)";
     if (wokOv) wokOv.classList.add("open");
     playTone("fever");
-    document.getElementById("arcadeComment").innerText = "🔥 料備齊啦！快狂點炒鍋完成 4 段甩鍋上菜！";
+    document.getElementById("arcadeComment").innerText = "🔥 料備齊啦！快狂點炒鍋完成 " + tossTarget + " 段甩鍋上菜！";
     clearTimeout(window.__cookFeverTimer);
-    window.__cookFeverTimer = setTimeout(function() { if (isPlaying && wokFever) finishWokToss(); }, 3200);
+    window.__cookFeverTimer = setTimeout(function() { if (isPlaying && wokFever) finishWokToss(); }, 2800);
   };
 
   const sliceItemHit = function(it) {
     if (!isPlaying || wokFever || it.dead || Date.now() < stunUntil) return;
     it.dead = true; if (it.el) it.el.remove();
     if (it.kind === "bad") {
-      combo = 0; stageScore = Math.max(0, stageScore - 25); stunUntil = Date.now() + 500;
+      combo = 0; stageScore = Math.max(0, stageScore - 30); stunUntil = Date.now() + 550;
       const knocked = gotSet.length > 0 ? gotSet.pop() : null;
       playTone("bad"); triggerFumbleStun(arenaEl);
-      spawnPointBurst(arenaEl, it.x, it.y, knocked ? "💥 -25元! 震飛1料!" : "💥 -25元!", true);
-      document.getElementById("arcadeComment").innerText = "💥 切到「" + it.lbl + "」(-25元)" + (knocked ? "！鍋裡 1 樣備料被震飛了！" : "！");
+      spawnPointBurst(arenaEl, it.x, it.y, knocked ? "💥 -30元! 震飛1料!" : "💥 -30元!", true);
+      document.getElementById("arcadeComment").innerText = "💥 切到「" + it.lbl + "」(-30元)" + (knocked ? "！鍋裡 1 樣備料被震飛了！" : "！");
       updateArcadeHud(); syncCookHud(Boolean(knocked));
       return;
     }
@@ -2382,11 +2431,11 @@ function startCookLevel() {
       updateArcadeHud(); syncCookHud(false);
       if (gotSet.length >= dish.req.length) triggerWokToss();
     } else {
-      combo = 0; stageScore = Math.max(0, stageScore - 12);
+      combo = 0; stageScore = Math.max(0, stageScore - 15);
       const isDup = dish.req.some(function(r){ return normIconKey(r.e) === normIconKey(it.e); });
       playTone("bad");
-      spawnPointBurst(arenaEl, it.x, it.y, (isDup ? "重複料" : "切錯料") + " -12元!", true);
-      document.getElementById("arcadeComment").innerText = (isDup ? "❌「" + it.lbl + "」已經備齊重複了 (-12元)！" : "❌「" + it.lbl + "」不是這道食譜要的料 (-12元)！");
+      spawnPointBurst(arenaEl, it.x, it.y, (isDup ? "重複料" : "切錯料") + " -15元!", true);
+      document.getElementById("arcadeComment").innerText = (isDup ? "❌「" + it.lbl + "」已經備齊重複了 (-15元)！" : "❌「" + it.lbl + "」不是這道食譜要的料 (-15元)！");
       updateArcadeHud();
     }
   };
@@ -2428,14 +2477,15 @@ function startCookLevel() {
     const startX = minX + Math.random() * Math.max(0, maxX - minX);
 
     const activeBads = items.filter(function(x){ return !x.dead && x.kind === "bad"; }).length;
+    const maxActiveBads = activePhaseIdx >= 2 ? 2 : 1;
     const still = getStillNeeded();
     const r = Math.random(), sp = activeEvent.specialBoost;
     let obj;
-    if (r < 0.08 + sp * 0.5) obj = { kind:"special", e:"✨", lbl:"萬用秘料", isNeed:true };
-    else if (activeBads < 1 && r < 0.08 + sp * 0.5 + activePhaseCfg.badRate) {
-      const useBomb = Math.random() < 0.5, b = pickOne(ITEMS_BAD);
+    if (r < 0.07 + sp * 0.45) obj = { kind:"special", e:"✨", lbl:"萬用秘料", isNeed:true };
+    else if (activeBads < maxActiveBads && r < 0.07 + sp * 0.45 + activePhaseCfg.badRate) {
+      const useBomb = Math.random() < 0.55, b = pickOne(ITEMS_BAD);
       obj = { kind:"bad", e:useBomb ? "💣" : b.emoji, lbl:useBomb ? "炸彈!" : b.name, isNeed:false };
-    } else if (still.length && Math.random() < 0.58) {
+    } else if (still.length && Math.random() < 0.55) {
       const reqPick = pickOne(still);
       obj = { kind:"good", e:reqPick.e, lbl:reqPick.n, isNeed:true };
     } else {
@@ -2445,9 +2495,9 @@ function startCookLevel() {
     }
 
     const peakH = ah * (0.58 + Math.random() * 0.20);
-    const gAcc = Math.round(activePhaseCfg.grav * 0.84 * Math.pow(liveRhythm.spdMult, 0.55));
+    const gAcc = Math.round(activePhaseCfg.grav * 0.88 * Math.pow(liveRhythm.spdMult, 0.58));
     const vy0 = -Math.sqrt(2 * gAcc * peakH);
-    const vx = (Math.random() - 0.5) * 16;
+    const vx = (Math.random() - 0.5) * 18;
 
     const el = document.createElement("div");
     const showHintBadge = (!isBlindMode && obj.kind === "good" && obj.isNeed);
@@ -2466,7 +2516,7 @@ function startCookLevel() {
     const dt = Math.min(0.045, (now - lastTs) / 1000); lastTs = now;
     if (!wokFever) {
       spawnT += dt;
-      const intervalSec = Math.max(0.36, (0.56 - (activePhaseIdx - 1) * 0.06) / Math.pow(liveRhythm.spdMult, 0.55));
+      const intervalSec = Math.max(0.32, (0.48 - (activePhaseIdx - 1) * 0.06) / Math.pow(liveRhythm.spdMult, 0.55));
       if (spawnT >= intervalSec) { spawnT = 0; launchOneFreeLane(); }
       const ah = arenaEl ? arenaEl.clientHeight : 320, next = [];
       for (let i = 0; i < items.length; i++) {
@@ -2496,8 +2546,8 @@ function startConveyorLevel() {
   timeLeft = activePhaseCfg.roundSeconds; isPlaying = true; beatStep = 0;
   document.getElementById("arcadeLevelTitle").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
   document.getElementById("arcadeTargetGoal").innerText = "達標：" + activePhaseCfg.targetScore + " 元";
-  document.getElementById("arcadeComment").innerText = "階段 " + activePhaseIdx + "：搶點輸送帶好菜！點空帶扣 8 元！";
-  window.__curArcadeRule = "點空帶-8元，誤觸壞菜-20元且暈眩！";
+  document.getElementById("arcadeComment").innerText = "階段 " + activePhaseIdx + "：搶點高速輸送帶好菜！點空帶扣 10 元！";
+  window.__curArcadeRule = "點空帶-10元，誤觸壞菜-24元且暈眩！";
   updateRhythmUI(); updateArcadeHud(); showScreen("screenArcade"); playTone("target");
   startBgBeat();
 
@@ -2521,9 +2571,9 @@ function startConveyorLevel() {
       le.onpointerdown = function(e) {
         if (!isPlaying || Date.now() < uiGuardUntil || Date.now() < stunUntil) return;
         const r = le.getBoundingClientRect();
-        combo = 0; stageScore = Math.max(0, stageScore - 8);
-        playTone("bad"); spawnPointBurst(le, e.clientX - r.left, e.clientY - r.top, "點空帶 -8元!", true);
-        document.getElementById("arcadeComment").innerText = "💨 哎呀點空輸送帶！扣 8 元！";
+        combo = 0; stageScore = Math.max(0, stageScore - 10);
+        playTone("bad"); spawnPointBurst(le, e.clientX - r.left, e.clientY - r.top, "點空帶 -10元!", true);
+        document.getElementById("arcadeComment").innerText = "💨 哎呀點空輸送帶！扣 10 元！";
         updateArcadeHud();
       };
     }
@@ -2545,12 +2595,12 @@ function startConveyorLevel() {
     if (chosenLane < 0) return;
     const dir = (chosenLane % 2 === 0) ? 1 : -1, startX = dir === 1 ? -55 : fieldW + 55, r = Math.random(), sp = activeEvent.specialBoost;
     let obj;
-    if (r < 0.05) obj = {kind:"magnet",emoji:"🧲",label:"吸全場!",pts:20,hp:1};
-    else if (r < 0.11 + sp*0.5) obj = {kind:"shield",emoji:"🛡️",label:"護盾",pts:15,hp:1};
-    else if (r < 0.18 + sp*0.7) obj = {kind:"star2x",emoji:"🌟",label:"幸運星",pts:35,hp:1};
-    else if (r < 0.25 + sp) obj = {kind:"special",emoji:th.specialItem.emoji,label:th.specialItem.name,pts:th.specialItem.pts,hp:1};
-    else if (activePhaseCfg.hasIce && r < 0.37) { const g=pickOne(roundGoodPool); obj = {kind:"iced",emoji:g.emoji,label:"🧊 點2下",realName:g.name,pts:(g.pts+activeEvent.goodBonus)*2,hp:2}; }
-    else if (r < 0.37 + activePhaseCfg.badRate) { const b=pickOne(ITEMS_BAD); obj = {kind:"bad",emoji:b.emoji,label:b.name,pts:-20,hp:1}; }
+    if (r < 0.04) obj = {kind:"magnet",emoji:"🧲",label:"吸全場!",pts:20,hp:1};
+    else if (r < 0.10 + sp*0.45) obj = {kind:"shield",emoji:"🛡️",label:"護盾",pts:15,hp:1};
+    else if (r < 0.16 + sp*0.65) obj = {kind:"star2x",emoji:"🌟",label:"幸運星",pts:35,hp:1};
+    else if (r < 0.22 + sp*0.9) obj = {kind:"special",emoji:th.specialItem.emoji,label:th.specialItem.name,pts:th.specialItem.pts,hp:1};
+    else if (activePhaseCfg.hasIce && r < 0.35) { const g=pickOne(roundGoodPool); obj = {kind:"iced",emoji:g.emoji,label:"🧊 點2下",realName:g.name,pts:(g.pts+activeEvent.goodBonus)*2,hp:2}; }
+    else if (r < 0.35 + activePhaseCfg.badRate) { const b=pickOne(ITEMS_BAD); obj = {kind:"bad",emoji:b.emoji,label:b.name,pts:-24,hp:1}; }
     else { const g=pickOne(roundGoodPool); obj = {kind:"good",emoji:g.emoji,label:g.name,pts:g.pts+activeEvent.goodBonus,hp:1}; }
 
     const item = Object.assign({id:idSeq++, lane:chosenLane, dir:dir, x:startX, fieldW:fieldW, dead:false}, obj);
@@ -2565,7 +2615,7 @@ function startConveyorLevel() {
       if (item.kind === "bad") {
         if (shieldCount > 0) { shieldCount--; playTone("tap"); syncAuraUI(); spawnFloatBurst(el, "🛡️ 擋掉了!", false); document.getElementById("arcadeComment").innerText = "🛡️ 護盾擋掉了「" + item.label + "」！"; }
         else {
-          combo = 0; stageScore = Math.max(0, stageScore + item.pts); stunUntil = Date.now() + 500;
+          combo = 0; stageScore = Math.max(0, stageScore + item.pts); stunUntil = Date.now() + 550;
           playTone("bad"); triggerFumbleStun(stackEl); spawnFloatBurst(el, item.pts + "元!", true);
           document.getElementById("arcadeComment").innerText = "💀 誤點「" + item.label + "」(" + item.pts + "元)！手忙腳亂停頓半秒！";
         }
@@ -2627,15 +2677,15 @@ function beginWhackPicking() {
     const c=document.createElement("div"); c.className="stall-cell"; c.dataset.active="0";
     c.onclick = function(e) {
       if (!isPlaying || e.target !== c || c.dataset.active === "1" || Date.now() < stunUntil) return;
-      combo = 0; stageScore = Math.max(0, stageScore - 8);
-      playTone("bad"); spawnFloatBurst(c, "點空 -8元!", true);
-      document.getElementById("commentBanner").innerText = "💨 攤位還沒擺菜就點！空點扣 8 元！";
+      combo = 0; stageScore = Math.max(0, stageScore - 10);
+      playTone("bad"); spawnFloatBurst(c, "點空 -10元!", true);
+      document.getElementById("commentBanner").innerText = "💨 攤位還沒擺菜就點！空點扣 10 元！";
       updateWhackHud();
     };
     grid.appendChild(c);
   }
   timeLeft = activePhaseCfg.roundSeconds; beatStep = 0; isPlaying = true; rushOrder = null; nextOrderInSec = 4;
-  window.__curWhackRule = "點空扣8元，壞菜暈眩，達標才省時過關！";
+  window.__curWhackRule = "點空扣10元，壞菜-24元暈眩，達標再換下一張！";
   resetRhythmState();
   document.getElementById("gameLevelTitle").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
   document.getElementById("gameTargetGoal").innerText = "達標：" + activePhaseCfg.targetScore + " 元";
@@ -2647,11 +2697,11 @@ function beginWhackPicking() {
 
   const scheduleNextSpawn = function() {
     if (!isPlaying) return;
-    const delay = Math.max(240, Math.round(activePhaseCfg.spawnMs / liveRhythm.spdMult));
+    const delay = Math.max(210, Math.round(activePhaseCfg.spawnMs / liveRhythm.spdMult));
     window.__whackSpawnTimeout = setTimeout(function() {
       if (!isPlaying) return;
       const fO = Boolean(rushOrder && Math.random() < 0.45);
-      const fT = !fO && foundTargets.size < memoryTargets.length && Math.random() < 0.44;
+      const fT = !fO && foundTargets.size < memoryTargets.length && Math.random() < 0.40;
       spawnWhackItem(fT, fO);
       scheduleNextSpawn();
     }, delay);
@@ -2681,12 +2731,12 @@ function spawnWhackItem(preferTarget, preferOrder) {
   const cell = pickOne(cells), th = getThemeObj(), r = Math.random();
   const unfound = memoryTargets.filter(function(t) { return !foundTargets.has(t.name); });
   let kind = "good", itemData, isTarget = false, isOrderItem = false, magicType = "";
-  const mRate = activePhaseCfg.magicRate + activeEvent.specialBoost*0.5;
+  const mRate = activePhaseCfg.magicRate + activeEvent.specialBoost*0.45;
   if (preferOrder && rushOrder) { itemData = rushOrder.item; isOrderItem = true; isTarget = memoryTargets.some(function(t){return t.name === itemData.name;}); }
   else if (preferTarget && unfound.length) { itemData = pickOne(unfound); isTarget = true; }
   else if (r < mRate) { kind = "magic"; const mr = Math.random(); magicType = mr<0.38?"sweep":(mr<0.72?"time":"gift"); itemData = magicType==="sweep"?{emoji:"🧺",name:"一籃全收",pts:20}:(magicType==="time"?{emoji:"⏰",name:"加時3秒",pts:15}:{emoji:"🎁",name:"驚喜禮物盒",pts:35}); }
   else if (r < mRate + activePhaseCfg.bonusRate) { kind = "bonus"; itemData = th.specialItem; }
-  else if (r < mRate + activePhaseCfg.bonusRate + activePhaseCfg.badRate) { kind = "bad"; itemData = pickOne(ITEMS_BAD); }
+  else if (r < mRate + activePhaseCfg.bonusRate + activePhaseCfg.badRate) { kind = "bad"; const bd = pickOne(ITEMS_BAD); itemData = {emoji:bd.emoji,name:bd.name,pts:-24}; }
   else { const g = pickOne(roundGoodPool); itemData = {emoji:g.emoji,name:g.name,pts:g.pts+activeEvent.goodBonus}; isTarget = memoryTargets.some(function(t){return t.name === itemData.name;}); }
   let pts = (kind === "good" && isTarget) ? itemData.pts * 2 : itemData.pts;
   cell.dataset.active = "1"; cell.dataset.kind = kind; cell.dataset.itemName = itemData.name; cell.dataset.pts = String(pts); cell.dataset.isTarget = isTarget ? "1" : "0";
@@ -2714,7 +2764,7 @@ function spawnWhackItem(preferTarget, preferOrder) {
         if (foundTargets.size === memoryTargets.length) clearNow = true;
       }
     } else if (kind === "bad") {
-      stageScore = Math.max(0, stageScore + pts); combo = 0; stunUntil = Date.now() + 500;
+      stageScore = Math.max(0, stageScore + pts); combo = 0; stunUntil = Date.now() + 550;
       playTone("bad"); triggerFumbleStun(document.getElementById("stallGrid")); spawnFloatBurst(btn, pts+"元 暈!", true);
       document.getElementById("commentBanner").innerText = "🤢 抓到「" + itemData.name + "」(" + pts + "元)！手忙腳亂停頓半秒！";
     } else {
@@ -2746,7 +2796,7 @@ function spawnWhackItem(preferTarget, preferOrder) {
     cell.className = "stall-cell"; cell.innerHTML = ""; updateWhackHud();
   };
   cell.innerHTML = ""; cell.appendChild(btn);
-  const dynStay = Math.max(820, Math.round(activePhaseCfg.stayMs / Math.pow(liveRhythm.spdMult, 0.72)));
+  const dynStay = Math.max(680, Math.round(activePhaseCfg.stayMs / Math.pow(liveRhythm.spdMult, 0.72)));
   cell._hideTimer = setTimeout(function() { if (cell.dataset.active==="1") { cell.dataset.active="0"; cell.className="stall-cell"; cell.innerHTML=""; } }, dynStay);
 }
 function updateWhackHud() { document.getElementById("timeDisplay").innerText = Math.max(0, timeLeft) + " 秒"; document.getElementById("scoreDisplay").innerText = stageScore + " 元" + (stageScore >= activePhaseCfg.targetScore ? " ✅" : ""); }
@@ -2757,9 +2807,9 @@ function handleStageFinished() {
     playTone("fail");
     document.getElementById("stageCheckTitle").innerText = "第 " + activeCfg.level + " 關・第 " + activePhaseIdx + " 階段【" + activePhaseCfg.name + "】未達標";
     document.getElementById("stageCheckScore").innerText = stageScore + " 元";
-    const sortTip = activePhaseIdx === 1 ? "提示：好菜和「🎁 禮物盒」收左邊，壞菜丟右邊，錯邊會扣15元！"
-      : (activePhaseIdx === 2 ? "提示：準確點破好食物泡泡，別亂點空水面(-8元)與紅框壞食材(-18元)！" : "提示：蓋牌前盯緊「💣 炸彈」位置，蓋牌後只翻鮮貨！");
-    const tips = { sort:sortTip, blast:"提示：相鄰 2 顆以上才可消，點單顆孤立菜會扣 12 元！5 連出炸彈、7 連出彩虹！", cook:"提示：對準上方食譜切尚缺食材(+35元)，切錯料或重複料扣 12 元，炸彈震飛 1 料！", conveyor:"提示：準確點好菜收籃，點空輸送帶扣 8 元！搶點「🧲 大磁鐵」與「🧊 冰封鮮貨」！", whack:"提示：優先點黃框清單食材(+70元)，別點空攤位(-8元)或壞菜，達標才提前過關！" };
+    const sortTip = activePhaseIdx === 1 ? "提示：好菜和「🎁 禮物盒」收左邊，壞菜丟右邊，錯邊扣20元、逾時扣8元！"
+      : (activePhaseIdx === 2 ? "提示：準確點破好食物泡泡，別亂點空水面(-10元)與紅框壞食材(-22元)！" : "提示：慢速蓋牌時盯緊「💣 炸彈」位置，蓋牌後只翻鮮貨！");
+    const tips = { sort:sortTip, blast:"提示：相鄰 2 顆以上才可消，單顆亂點扣 15 元！善用 5 連炸彈與 7 連彩虹！", cook:"提示：對準上方放大食譜切尚缺食材(+35元)，切錯料扣 15 元，炸彈震飛 1 料！", conveyor:"提示：準確點好菜收籃，點空帶扣 10 元！搶點「🧲 大磁鐵」與「🧊 冰封鮮貨」！", whack:"提示：優先點黃框清單食材(+70元)，別點空攤位(-10元)或壞菜(-24元)，達標才提前過關！" };
     document.getElementById("stageCheckTip").innerHTML = "本階段需達 <b>" + target + " 元</b> 才能進下一階段！<br>" + tips[activeCfg.mode];
     showScreen("screenStageCheck"); return;
   }
@@ -3138,7 +3188,7 @@ function renderLuckyBags() {
     if (luckyBonusDrawn) return; luckyBonusDrawn = true; const prize = prizes[idx]; levelTotalScore += prize;
     const todayBest = updateTodayBest(levelTotalScore);
     if (levelTotalScore > bestScore) { bestScore = levelTotalScore; localStorage.setItem(STORAGE_KEYS.bestScore, String(bestScore)); }
-    if (levelTotalScore >= 350) completeDailyMission("score350");
+    if (levelTotalScore >= 450) completeDailyMission("score450");
     playTone("bonus"); launchConfettiBurst("party");
     [0,1,2].forEach(function(i){ const b = document.getElementById("lBag"+i); if (!b) return; b.classList.add(i===idx ? "opened" : "dimmed"); b.innerHTML = '<span class="lb-pic">' + renderPic(i===idx?"🌟":"🧧") + '</span><span>' + (i===idx?"中 +" + prizes[i] + " 元!":"+" + prizes[i] + " 元") + '</span>'; });
     spawnFloatBurst(document.getElementById("lBag"+idx), "🧧 +"+prize+"元!", false);
@@ -3150,11 +3200,11 @@ function endRoundResult() {
   playTone("finish"); launchConfettiBurst("party"); const todayBest = updateTodayBest(levelTotalScore);
   if (levelTotalScore > bestScore) { bestScore = levelTotalScore; localStorage.setItem(STORAGE_KEYS.bestScore, String(bestScore)); }
   markLevelCleared(activeCfg.level); if (activeCfg.level < 5 && activeCfg.level >= unlockedLevel) { unlockedLevel = activeCfg.level + 1; localStorage.setItem(STORAGE_KEYS.unlockedLevel, String(unlockedLevel)); }
-  awardMedal("m_first"); completeDailyMission("clear1"); if (levelTotalScore >= 350) completeDailyMission("score350");
+  awardMedal("m_first"); completeDailyMission("clear1"); if (levelTotalScore >= 450) completeDailyMission("score450");
   const clSize = getClearedSet().size; if (clSize >= 3) awardMedal("m_clear3"); if (clSize >= 5) awardMedal("m_all5");
   const th = getThemeObj(), basePts = levelTotalScore - memoryBonusTotal - speedBonusTotal - intermissionBonusTotal;
   document.getElementById("resultBadge").innerText = th.short + "挑菜神手";
-  document.getElementById("resultLevelStatus").innerText = activeCfg.level === 5 ? "🎊 恭喜全破 5 大關卡（共 15 階段）！本輪累計獲得" : "🎉 " + activeCfg.title + "（3 階段）全部破關！累計獲得";
+  document.getElementById("resultLevelStatus").innerText = activeCfg.level === 5 ? "🎊 恭喜全破 5 大高難度關卡（共 15 階段）！本輪累計獲得" : "🎉 " + activeCfg.title + "（3 階段）全部破關！累計獲得";
   document.getElementById("finalScore").innerText = "NT$ " + levelTotalScore; document.getElementById("resTodayBest").innerText = todayBest + " 元"; document.getElementById("resAllBest").innerText = bestScore + " 元";
   document.getElementById("resultBreakdown").innerText = "3 階段挑菜得分 " + basePts + " 元 ＋ 穿插益智/省時獎金 " + (memoryBonusTotal+speedBonusTotal+intermissionBonusTotal) + " 元";
   document.getElementById("resultMsg").innerText = "太厲害啦！抽完紅包再去「" + SITE_CONFIG.mallName + "」逛逛今日" + th.short + "精選特價吧！";
@@ -3165,9 +3215,9 @@ function endRoundResult() {
   showScreen("screenResult");
 }
 function playNextOrRetry() { startLevel(Number(document.getElementById("nextLevelBtn").dataset.targetLevel || selectedLevel)); }
-function shareToSisters() { playTone("tap"); const th = getThemeObj(); copyText("姐妹們來挑戰《" + th.headerTitle + "》！還有 4 大章親子探險繪本跟大字麻將～我今日最高分拿到 " + getTodayBest() + " 元，加入「" + SITE_CONFIG.oaName + "」好友免費玩 👉 " + window.location.href, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！"); }
+function shareToSisters() { playTone("tap"); const th = getThemeObj(); copyText("姐妹們來挑戰《" + th.headerTitle + "》！還有 4 大章超有趣親子互動繪本跟大字麻將～我今日最高分拿到 " + getTodayBest() + " 元，加入「" + SITE_CONFIG.oaName + "」好友免費玩 👉 " + window.location.href, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！"); }
 
-/* ==================== 親子同樂（多點互動＋防重複梗＋追擊跳象限＋泡泡加料） ==================== */
+/* ==================== 親子同樂（新增 5 種故事互動機制＋幽默對話反應） ==================== */
 let kidsMode = "story", recentKidsQIds = [], activeStoryIdx = 0, activeStoryStep = 0, storySolved = false, storySceneProg = 0;
 
 function getStoryBag() {
@@ -3289,58 +3339,63 @@ function getKidsStoriesList() {
     {
       saga:true, chapId:"s1", relic:"key", relicIcon:"🔑", relicName:"翡翠鑰匙", nextLabel:"🚀 帶翡翠鑰匙・出發第 2 章！",
       title:"🗺️ 第1章：神秘菜籃與翡翠鑰匙", chip:"🗺️1.神秘菜籃",
-      takeaway:"🌱 第 1 章收穫：勇於清理阻礙、挑對合作夥伴並勇敢趕走壞習慣，就是最棒的小冒險家！",
+      takeaway:"🌱 第 1 章收穫：勇於清理阻礙、用團隊合作拔出難題，就是最棒的小冒險家！",
       parentChat:"💬 親子聊聊天：猜猜看下一章去海港魚市場，這把翡翠鑰匙會打開什麼神秘密室呢？",
       scenes:[
-        sc("第1幕・移開雜物尋魔法竹籃","👆 老樹下被雜物遮住了！點掉這 3 樣東西找出發光寶物！","story-sky-day","☀️","✨","🐰","🧺","清晨太陽升起，小兔波比聽見市場角落老樹下有嗡嗡發光的聲音！快把擋在前面的落葉、木柴與破草堆移開吧！",{type:"in_sweep",goalE:"🧺",goalLbl:"魔法竹籃＋藏寶圖！",covers:[{e:"🍂",lbl:"金黃落葉",react:"🍂 撥開沙沙作響的落葉，好像看到竹籃的一角！"},{e:"🪵",lbl:"小木柴",react:"🪵 嘿咻！搬開圓滾滾的小木柴！"},{e:"🥀",lbl:"乾草叢",react:"🥀 清掉乾草叢，魔法竹籃亮起來囉！"}],bubble:"🐰 哇！樹底下有東西在發光，快幫忙移開看看！",doneTxt:"找到了！菜籃精靈醒過來了：『快帶上藏寶圖去救彩虹市集吧！』"}),
+        sc("第1幕・移開雜物尋魔法竹籃","👆 老樹下被雜物遮住了！點掉這 3 樣東西找出發光寶物！","story-sky-day","☀️","✨","🐰","🧺","清晨太陽升起，小兔波比聽見市場角落老樹下有嗡嗡發光的聲音！快把擋在前面的落葉、木柴與乾草移開吧！",{type:"in_sweep",goalE:"🧺",goalLbl:"魔法竹籃＋藏寶圖！",covers:[{e:"🍂",lbl:"金黃落葉",react:"🍂 撥開沙沙作響的落葉，看到竹籃一角了！"},{e:"🪵",lbl:"小木柴",react:"🪵 嘿咻！搬開圓滾滾的小木柴！"},{e:"🥀",lbl:"乾草叢",react:"🥀 清掉乾草叢，魔法竹籃亮起來囉！"}],bubble:"🐰 哇！樹底下有東西在發光，快幫忙移開看看！",doneTxt:"找到了！菜籃精靈醒過來了：『快帶上藏寶圖去救彩虹市集吧！』"}),
         sc("第2幕・挑選你的探險小夥伴","👆 在繪本裡挑一位最喜歡的夥伴一起組隊冒險！","story-sky-day","🌈","☁️","🐰","🧭","冒險路上需要互相幫忙的好朋友！直接在畫面上點選一位最想邀請的夥伴，他會陪你一起闖過第 4 章喔！",{type:"story_choice",bubble:"🐰 你想邀請哪位好夥伴一起出發呢？",choices:[
           {e:"🐧",n:"小企鵝圓圓",ok:true,saveComp:{e:"🐧",n:"小企鵝圓圓"},react:"🐧 圓圓敬禮：太棒了！海港路線我最熟！"},
           {e:"🦊",n:"小狐狸阿福",ok:true,saveComp:{e:"🦊",n:"小狐狸阿福"},react:"🦊 阿福舉起羅盤：有我在絕對不會迷路！"},
           {e:"🐢",n:"烏龜爺爺",ok:true,saveComp:{e:"🐢",n:"烏龜爺爺"},react:"🐢 爺爺笑呵呵：我背了彩虹百寶藥草袋！"}
         ],doneTxt:"冒險小隊成軍啦！大家擊掌出發！"}),
-        sc("第3幕・空中搶救吹散的裝備","👆 刮大風啦！接住飄散的 4 樣探險裝備（閃開怪風）！","story-sky-day","💨","☁️","🐰","🗺️","突然吹來一陣呼呼怪風，把包包裡的藏寶圖、羅盤跟水果都吹飛到天上了！快點空中飄飛的 4 樣裝備搶救回來！",{type:"in_catch",targetCount:4,good:[{e:"🗺️",n:"藏寶圖",react:"🗺️ 搶回藏寶圖！路線清清楚楚！"},{e:"🧭",n:"小羅盤",react:"🧭 接住小羅盤！不會迷路囉！"},{e:"🍎",n:"補給蘋果",react:"🍎 接到香甜紅蘋果！肚子餓有東西吃！"},{e:"🧺",n:"魔法竹籃",react:"🧺 接回竹籃！裝備全放進去！"}],bad:[{e:"💨",n:"搗蛋強風",react:"💨 呼呼！那是調皮怪風，差點把帽子吹飛！"}],bubble:"💨 快接住飛起來的裝備，別點到搗蛋強風喔！",doneTxt:"呼～好險！藏寶圖、羅盤跟補給蘋果都接回來了！"}),
+        sc("第3幕・嘿咻拔出老樹根寶盒","👆 藏寶圖卡在泥土裡啦！連點 6 下幫波比一起拔出來！","story-sky-day","☀️","🌱","🐰","🗺️","糟糕！藏寶圖捲軸被頑皮的老樹根緊緊抓住了！大家一起喊『一、二、三、嘿咻！』連點畫面上的大捲軸 6 下拔出來！",{type:"in_pull",targetE:"🗺️",targetLbl:"👆 用力拔出藏寶圖！",pullsNeeded:6,pullLines:["🐰 嘿咻！捲軸動了一下下！","🐰 再大力一點！泥土快鬆開囉！","🐰 哇～看到藏寶圖的金邊了！","🐰 最後兩下！大家一起拉！","🐰 差一點點！拉出來啦！"],bubble:"🐰 樹根卡得好緊呀，快幫我一起連點拔出來！",doneTxt:"波一聲！藏寶圖跟小羅盤一起跳出來，上面閃著金色路線！"}),
         sc("第4幕・追擊搶寶物的壞烏鴉","👆 壞烏鴉飛來飛去想搶鑰匙！追點牠 3 下奪回寶物！","story-sky-warm","☀️","✨","🐰","🔑","一隻黑烏鴉嘎嘎飛來叼走了翡翠鑰匙！快追點畫面上跳來跳去的烏鴉 3 下，把鑰匙搶回來！",{type:"in_chase",hero:"🐰",foe:"🦅",foeName:"搶圖烏鴉",hitsNeeded:3,speed:1.05,hitLines:["🦅 嘎嘎！想抓我沒這麼容易，我飛去對面！","🦅 哎喲好痛！你手腳怎麼這麼快，我再閃！","🦅 投降啦！鑰匙還給你們，我飛回家了！"],bubble:"🐰 烏鴉別跑！快幫我點住牠 3 下！",doneTxt:"嘎嘎～烏鴉嚇得飛走了，叮噹掉出『🗝️ 翡翠鑰匙』！"}),
-        sc("第5幕・解開藏寶圖下一站","👆 直接在繪本裡選出正確答案，帶著翡翠鑰匙前往第 2 章！","story-sky-day","🗺","🔑","🐰","🔑","藏寶圖背面浮現謎語：『聽見海浪嘩啦啦，還有新鮮的魚和蝦！』請問下一章要去哪裡呢？",{type:"in_riddle",isFinal:true,bubble:"🗺️ 猜猜下一章要去哪裡尋寶呢？",opts:[{e:"🐟",n:"海港魚市場",ok:true},{e:"🛋",n:"客廳沙發",ok:false},{e:"🏔",n:"高山雪頂",ok:false}],winText:"推理滿分！收進『🗝️ 翡翠鑰匙』，出發第 2 章海港追擊！"})
+        sc("第5幕・解開藏寶圖下一站","👆 選出正確答案，帶著翡翠鑰匙前往第 2 章！","story-sky-day","🗺","🔑","🐰","🔑","藏寶圖背面浮現謎語：『聽見海浪嘩啦啦，還有新鮮的魚和蝦！』請問下一章要去哪裡呢？",{type:"in_riddle",isFinal:true,bubble:"🗺️ 猜猜下一章要去哪裡尋寶呢？",opts:[{e:"🐟",n:"海港魚市場",ok:true},{e:"🛋",n:"客廳沙發",ok:false,react:"🛋 沙發上只有抱枕跟遙控器，沒有魚和蝦啦！"},{e:"🏔",n:"高山雪頂",ok:false,react:"🏔 高山雪頂冷冰冰，海浪在海港才聽得到喔！"}],winText:"推理滿分！收進『🗝️ 翡翠鑰匙』，出發第 2 章海港追擊！"})
       ]
     },
     {
       saga:true, chapId:"s2", relic:"shell", relicIcon:"🐚", relicName:"藍寶石海螺", nextLabel:"🚀 帶雙寶物・進入第 3 章魔法森林！",
       title:"🌊 第2章：海港迷霧與珍珠海螺", chip:"🌊2.海港追擊",
-      takeaway:"🌱 第 2 章收穫：學會挑「外殼透明、沒有黑頭」的好白蝦，遇到困難也能合作解決！",
+      takeaway:"🌱 第 2 章收穫：學會挑「外殼透明、沒有黑頭」的好白蝦，躲貓貓觀察力也變超強！",
       parentChat:"💬 親子聊聊天：藍寶石海螺傳來森林的求救聲，下一章食物怎麼會突然沒有味道呢？",
       scenes:[
-        sc("第1幕・整理漁港碼頭開通道","👆 碼頭被海草跟漁具擋住了！移開這 3 樣東西露出碼頭！","story-sky-sea","☁️","☀️",compE,"🌊","小船靠岸海港魚市場，可是碼頭上堆著貝殼、漂流木跟濃霧！快幫忙移開這 3 樣東西開出道路！",{type:"in_sweep",goalE:"🌊",goalLbl:"閃亮海港碼頭！",covers:[{e:"🐚",lbl:"大空貝殼",react:"🐚 輕輕推開亮晶晶的空貝殼！"},{e:"🪵",lbl:"漂流木頭",react:"🪵 嘿咻！把海上漂來的木頭搬到旁邊！"},{e:"☁️",lbl:"海港白霧",react:"☁️ 呼～吹散最後一片海霧，太陽照進來囉！"}],bubble:compE + " 快幫我清理碼頭，露出海港市集！",doneTxt:"太陽照進海港，漁港碼頭立刻熱鬧起來了！"}),
-        sc("第2幕・依順序打開冰塊寶箱","👆 照密碼順序 ① → ② → ③ 點圖案，打開冰塊寶箱！","story-sky-sea","🌊","🔑",compE,"🐚","碼頭出現一個結冰寶箱！上面畫著解鎖順序：『先用鑰匙開鎖 → 再灑溫海水融冰 → 最後打開海螺！』快依序點點看！",{type:"in_sequence",bubble:"🐚 照著 ①開鎖 → ②融冰 → ③開海螺 點點看！",steps:[{e:"🔑",n:"①翡翠鑰匙",order:1},{e:"💧",n:"②溫海水",order:2},{e:"🐚",n:"③珍珠海螺",order:3}],doneTxt:"咔嚓！冰塊寶箱打開啦，裡面睡著白蝦精靈！"}),
-        sc("第3幕・辨別真假白蝦精靈","👆 在繪本裡幫" + compN + "挑出真正透明新鮮的白蝦精靈！","story-sky-sea","🧊","✨",compE,"🦐","海螺守護神考驗大家：「只有外殼透明發亮、頭沒有發黑變紅的白蝦，才能喚醒海螺喔！」快挑出來！",{type:"story_choice",bubble:compE + " 哪一隻才是真正新鮮的『白蝦精靈』？",choices:[{e:"🦐",n:"透明新鮮大白蝦",ok:true,react:"✨ 答對了！白蝦精靈醒過來送出藍寶石光芒！"},{e:"🤢",n:"黑頭發臭壞蝦子",ok:false}],doneTxt:"白蝦精靈轉圈圈，幫大家指引出海螺的下落！"}),
+        sc("第1幕・海港貝殼躲貓貓","👆 海港霧茫茫，白蝦精靈躲在其中一個貝殼後面！快翻找出來！","story-sky-sea","☁️","☀️",compE,"🐚","小船靠岸海港，岸邊擺了 4 個會搖晃的大貝殼與海桶！白蝦精靈就躲在裡面，快點點看誰躲在裡面！",{type:"in_hide_seek",bubble:compE + " 猜猜白蝦精靈躲在哪一個貝殼裡面呢？",spots:[{coverE:"🐚",coverLbl:"大白貝殼",revealE:"🦐",revealTxt:"✨ 嘻嘻！被你找到啦，我是透明亮晶晶的白蝦精靈！",ok:true},{coverE:"🐚",coverLbl:"花紋貝殼",revealE:"🦀",revealTxt:"🦀 喀嚓！我是來曬太陽的寄居蟹，白蝦精靈不在這喔！"},{coverE:"🫧",coverLbl:"大泡泡堆",revealE:"🐟",revealTxt:"🐟 咕嚕咕嚕！我是路過吹泡泡的小藍魚，再找下一個！"},{coverE:"🪨",coverLbl:"海邊礁石",revealE:"🦪",revealTxt:"🦪 啪！我是正在午睡的大生蠔，噓～別吵醒我！"}],doneTxt:"找到白蝦精靈啦！牠開心跳起來幫大家點亮海港燈塔！"}),
+        sc("第2幕・依順序打開冰塊寶箱","👆 照密碼順序 ① → ② → ③ 點圖案，打開冰塊寶箱！","story-sky-sea","🌊","🔑",compE,"🐚","碼頭出現一個結冰寶箱！上面畫著解鎖順序：『先用鑰匙開鎖 → 再灑溫海水融冰 → 最後打開海螺！』快依序點點看！",{type:"in_sequence",bubble:"🐚 照著 ①開鎖 → ②融冰 → ③開海螺 點點看！",steps:[{e:"🔑",n:"①翡翠鑰匙",order:1},{e:"💧",n:"②溫海水",order:2},{e:"🐚",n:"③珍珠海螺",order:3}],doneTxt:"咔嚓！冰塊寶箱打開啦，裡面睡著兩隻蝦子考驗！"}),
+        sc("第3幕・辨別真假白蝦精靈","👆 在繪本裡幫" + compN + "挑出真正透明新鮮的白蝦精靈！","story-sky-sea","🧊","✨",compE,"🦐","海螺守護神考驗大家：「只有外殼透明發亮、頭沒有發黑變紅的白蝦，才能喚醒海螺喔！」快挑出來！",{type:"story_choice",bubble:compE + " 哪一隻才是真正新鮮的『白蝦精靈』？",choices:[{e:"🦐",n:"透明新鮮大白蝦",ok:true,react:"✨ 答對了！白蝦精靈醒過來送出藍寶石光芒！"},{e:"🤢",n:"黑頭發臭壞蝦子",ok:false,react:"🤢 哎喲好臭！頭都黑黑的壞蝦子不能吃喔！"}],doneTxt:"白蝦精靈轉圈圈，幫大家指引出海螺的下落！"}),
         sc("第4幕・海港追擊夾夾蟹","👆 調皮夾夾蟹夾住海螺跑來跑去！追點牠 3 下救出珍珠海螺！","story-sky-sea","🌊","🐚",compE,"🦀","糟糕！沙灘上橫著走的『🦀 夾夾蟹』看海螺閃閃發亮，用大螯夾住就跑！快點住牠 3 下讓牠鬆開螯吧！",{type:"in_chase",hero:compE,foe:"🦀",foeName:"夾夾蟹",hitsNeeded:3,speed:1.08,hitLines:["🦀 咔嚓咔嚓！我是橫著走大王，你抓不到我！","🦀 哎呀！被點到背殼了好癢喔，快溜去別邊！","🦀 好啦好啦別搔癢了，『🐚 藍寶石海螺』還給你！"],bubble:compE + " 夾夾蟹跑好快，快點住牠 3 下救出海螺！",doneTxt:"夾夾蟹噗通跳回海水裡，把『🐚 藍寶石海螺』交出來了！"}),
         sc("第5幕・海浪中撈起求救音符","👆 海螺發出藍光！接住 4 個海裡傳訊小幫手聽秘密（閃開魚骨頭）！","story-sky-sea","🌊","🐚",compE,"🐟","海螺發出陣陣回音，海上飄出好多發光小海味傳遞聲音！快接住 4 個發光海產，拼出森林裡的求救訊息！",{type:"in_catch",targetCount:4,good:[{e:"🐚",n:"迴音螺",react:"🐚 聽見森林裡傳來的呼喊聲！"},{e:"🐟",n:"傳訊魚",react:"🐟 鮮魚游來說：森林湯鍋沒味道啦！"},{e:"💧",n:"海浪珠",react:"💧 晶瑩海浪珠傳送魔法音符！"},{e:"🌟",n:"海星光",react:"🌟 海星亮起來指出魔法森林方向！"}],bad:[{e:"🦴",n:"尖魚骨頭",react:"🦴 哎喲！魚骨頭好硬，不能撿進籃子！"}],bubble:"🌊 接住 4 個海裡傳訊寶貝，聽聽森林發生什麼事！",doneTxt:"原來森林食物的味道全被偷走了！快帶海螺去幫忙！"}),
-        sc("第6幕・海港小水手考驗","👆 在繪本內回答鮮魚特徵，領取『🐚 藍寶石海螺』前往第 3 章！","story-sky-sea","🐚","🌟",compE,"🐟","離開海港前最後考考小水手：白蝦精靈提醒大家，逛魚市場買魚時，魚眼睛要怎麼樣才新鮮呢？",{type:"in_riddle",isFinal:true,bubble:"🐟 買魚時，魚眼睛要長什麼樣子才新鮮？",opts:[{e:"🐟",n:"透明亮晶晶",ok:true},{e:"🧊",n:"白霧霧軟塌",ok:false},{e:"🦴",n:"只剩魚骨頭",ok:false}],winText:"一百分！收集『🐚 藍寶石海螺』！前往第 3 章魔法森林！"})
+        sc("第6幕・海港小水手考驗","👆 在繪本內回答鮮魚特徵，領取『🐚 藍寶石海螺』前往第 3 章！","story-sky-sea","🐚","🌟",compE,"🐟","離開海港前最後考考小水手：白蝦精靈提醒大家，逛魚市場買魚時，魚眼睛要怎麼樣才新鮮呢？",{type:"in_riddle",isFinal:true,bubble:"🐟 買魚時，魚眼睛要長什麼樣子才新鮮？",opts:[{e:"🐟",n:"透明亮晶晶",ok:true},{e:"🧊",n:"白霧霧軟塌",ok:false,react:"🧊 白霧霧又軟塌塌的魚放太久不新鮮囉！"},{e:"🦴",n:"只剩魚骨頭",ok:false,react:"🦴 哈哈哈，只剩魚骨頭已經被小貓吃掉啦！"}],winText:"一百分！收集『🐚 藍寶石海螺』！前往第 3 章魔法森林！"})
       ]
     },
     {
       saga:true, chapId:"s3", relic:"gem", relicIcon:"💎", relicName:"紅太陽寶石", nextLabel:"🚀 三寶石集齊！進入第 4 章大結局！",
       title:"🍲 第3章：無味森林與魔法料理鍋", chip:"🍲3.魔法森林",
-      takeaway:"🌱 第 3 章收穫：天然蔬菜的甘甜就是最棒的魔法，用玉米和紅蘿蔔熬湯不用味精也超好喝！",
+      takeaway:"🌱 第 3 章收穫：天然蔬菜的甘甜就是最棒的魔法，玉米配鮮奶煮濃湯不用味精也超好喝！",
       parentChat:"💬 親子聊聊天：三顆寶物都集齊了，最後一章雲端上的黃金巨龍會有什麼秘密呢？",
       scenes:[
-        sc("第1幕・空中接住四位味道精靈","👆 味道精靈嚇得飛起來！接住 4 位味道精靈放進魔法鍋！","story-sky-magic","✨","🌱","🐻","🍲","波比和" + compN + "趕進森林，看見甜味、酸味、鮮味精靈都躲在半空飄！快接住 4 位精靈跳進湯鍋（閃開生蒜頭）！",{type:"in_catch",targetCount:4,good:[{e:"🍓",n:"甜草莓",react:"🍓 甜甜草莓跳進鍋裡，冒出粉紅甜香！"},{e:"🍋",n:"香檸檬",react:"🍋 檸檬精靈擠出一滴清香！"},{e:"🍄",n:"鮮香菇",react:"🍄 香菇精靈帶來濃濃山林鮮味！"},{e:"🌽",n:"甜玉米",react:"🌽 金黃玉米讓整鍋湯自然回甘！"}],bad:[{e:"🧄",n:"生大蒜頭",react:"🧄 哇！這鍋是果香甜湯，生蒜頭先放旁邊喔！"}],bubble:"🍲 快把空中的 4 位味道精靈接進大湯鍋裡！",doneTxt:"噗通！大湯鍋開始冒出酸甜又鮮美的七彩泡泡！"}),
-        sc("第2幕・料理魔法黃金步驟","👆 照著大廚步驟 ①清洗 → ②下鍋 → ③大火熬煮 點選解鎖甜湯！","story-sky-warm","✨","🔥","🐻","🌽","味道精靈說要讓天然甜湯回甘，必須照著黃金料理順序操作才行！快照 ① → ② → ③ 順序啟動魔法鍋！",{type:"in_sequence",bubble:"👩‍🍳 照順序點 ①洗菜 → ②放玉米 → ③滾火熬湯！",steps:[{e:"💧",n:"①洗淨蔬菜",order:1},{e:"🌽",n:"②放甜玉米",order:2},{e:"🔥",n:"③大火熬湯",order:3}],doneTxt:"整座森林瞬間飄滿濃濃天然蔬菜甜香！"}),
-        sc("第3幕・抓到偷香味的影子精靈","👆 調皮影子精靈跑出來偷喝湯！在繪本裡追點牠 3 下收服牠！","story-sky-magic","💎","✨","🐻","😈","一個紫色調皮影子精靈被香味吸引出來，在森林裡跳來跳去想偷湯鍋！快追點牠 3 下！",{type:"in_chase",hero:"🐻",foe:"😈",foeName:"影子精靈",hitsNeeded:3,speed:1.15,hitLines:["😈 嘻嘻！好香的蔬菜湯，讓我偷喝一口再閃！","😈 嗚哇！被你按到肚子了，我跳去樹梢上！","😈 好好喝喔對不起，我把『💎 紅太陽寶石』還你們！"],bubble:"🐻 調皮影子精靈別跑！快幫我點住牠 3 下！",doneTxt:"影子精靈喝了熱湯感動道歉，雙手獻出『💎 紅太陽寶石』！"}),
-        sc("第4幕・掀開帳篷現出彩虹橋","👆 影子精靈把魔法材料都借給我們了！移開這 3 樣擋路的森林帳具開啟彩虹橋！","story-sky-magic","🌈","✨","🐻","💎","影子精靈唸起祝福咒語，可是入口還擺著乾枝葉、舊水壺跟帳篷幕遮住彩虹橋！快移開這 3 樣打開光芒吧！",{type:"in_sweep",goalE:"🌈",goalLbl:"閃亮七色彩虹橋！",covers:[{e:"🍂",lbl:"森林枯葉",react:"🍂 掃開落葉，地上閃出七彩光芒！"},{e:"🪵",lbl:"矮樹枝堆",react:"🪵 搬開矮樹枝，看見彩虹橋的台階！"},{e:"🌑",lbl:"影子黑幕",react:"🌑 掀開影子黑幕，彩虹橋閃耀登場！"}],bubble:"💎 移開這 3 樣森林阻礙，讓彩虹橋出現！",doneTxt:"咻──七色彩虹橋一直延伸到雲端慶典廣場！"}),
-        sc("第5幕・森林最終智慧謎題","👆 直接在繪本內選出聰明飲食秘訣，領取『💎 紅太陽寶石』進結局！","story-sky-magic","💎","🌈","🐰","💎","出發飛上雲端前考考小探險家：想讓自己頭腦靈光又有活力，平常要怎麼吃才最聰明呢？",{type:"in_riddle",isFinal:true,bubble:"💎 怎麼吃才能像超人一樣頭腦靈光？",opts:[{e:"🌈",n:"五色蔬果均衡吃",ok:true},{e:"🍬",n:"每天只吃糖果",ok:false},{e:"🪵",n:"啃樹枝喝白水",ok:false}],winText:"太神啦！收進『💎 紅太陽寶石』！準備飛上第 4 章大結局！"})
+        sc("第1幕・魔法湯鍋黃金合成","👆 森林湯鍋沒有味道了！從下面選「2 樣天然甜料」合成香濃玉米濃湯！","story-sky-warm","✨","🔥","🐻","🍲","波比和" + compN + "趕進森林，看見大湯鍋冷冷清清！快挑出能煮出『香甜玉米濃湯』的 2 樣黃金食材丟進合成鍋！",{type:"in_combine",resultE:"🍲",resultN:"玉米濃湯",bubble:"🐻 哪兩樣放進湯鍋會變成香甜玉米濃湯呢？",items:[{e:"🌽",n:"甜玉米",ok:true,react:"🌽 金黃甜玉米噗通進鍋裡了！"},{e:"🥛",n:"鮮牛奶",ok:true,react:"🥛 倒進香濃鮮奶，奶香味飄出來啦！"},{e:"🌶",n:"朝天椒",ok:false,react:"🌶️ 哇呀！這會變噴火辣湯，小朋友喝不了啦！"},{e:"🧄",n:"生蒜頭",ok:false,react:"🧄 噗！生蒜頭味太重了，甜甜濃湯不要這個！"}],doneTxt:"啵啵啵！天然香甜的黃金玉米濃湯香氣飄滿整座森林！"}),
+        sc("第2幕・敲響森林味道音符鈴","👆 跟著發光的音樂鈴鐺依序敲 4 下，喚醒沉睡的香味精靈！","story-sky-magic","✨","🔔","🐻","🌟","森林裡的香味精靈還在睡懶覺呢！看準畫面哪一個樂器在發光閃亮，依序點 4 下奏出魔法樂章吧！",{type:"in_rhythm",steps:4,bubble:"🔔 跟著發光的魔法樂器敲 4 下喚醒精靈！",pads:[{e:"🔔",n:"金鈴鐺"},{e:"🥁",n:"小木鼓"},{e:"🌟",n:"星星琴"},{e:"✨",n:"魔法棒"}],doneTxt:"叮叮咚咚～香味精靈伸伸懶腰全飛出來跳舞囉！"}),
+        sc("第3幕・抓到偷香味的影子精靈","👆 調皮影子精靈跑出來偷喝湯！追點牠 3 下收服牠！","story-sky-magic","💎","✨","🐻","😈","一個紫色調皮影子精靈被香味吸引出來，在森林裡跳來跳去想偷湯鍋！快追點牠 3 下！",{type:"in_chase",hero:"🐻",foe:"😈",foeName:"影子精靈",hitsNeeded:3,speed:1.15,hitLines:["😈 嘻嘻！好香的玉米湯，讓我偷喝一口再閃！","😈 嗚哇！被你按到肚子了，我跳去樹梢上！","😈 好好喝喔對不起，我把『💎 紅太陽寶石』還你們！"],bubble:"🐻 調皮影子精靈別跑！快幫我點住牠 3 下！",doneTxt:"影子精靈喝了熱湯感動道歉，雙手獻出『💎 紅太陽寶石』！"}),
+        sc("第4幕・掀開帳篷現出彩虹橋","👆 移開這 3 樣擋路的森林帳具開啟彩虹橋！","story-sky-magic","🌈","✨","🐻","💎","影子精靈唸起祝福咒語，可是入口還擺著乾枝葉、舊木頭跟黑幕遮住彩虹橋！快移開這 3 樣打開光芒吧！",{type:"in_sweep",goalE:"🌈",goalLbl:"閃亮七色彩虹橋！",covers:[{e:"🍂",lbl:"森林枯葉",react:"🍂 掃開落葉，地上閃出七彩光芒！"},{e:"🪵",lbl:"矮樹枝堆",react:"🪵 搬開矮樹枝，看見彩虹橋的台階！"},{e:"🌑",lbl:"影子黑幕",react:"🌑 掀開影子黑幕，彩虹橋閃耀登場！"}],bubble:"💎 移開這 3 樣森林阻礙，讓彩虹橋出現！",doneTxt:"咻──七色彩虹橋一直延伸到雲端慶典廣場！"}),
+        sc("第5幕・森林最終智慧謎題","👆 選出聰明飲食秘訣，領取『💎 紅太陽寶石』進大結局！","story-sky-magic","💎","🌈","🐰","💎","出發飛上雲端前考考小探險家：想讓自己頭腦靈光又有活力，平常要怎麼吃才最聰明呢？",{type:"in_riddle",isFinal:true,bubble:"💎 怎麼吃才能像超人一樣頭腦靈光？",opts:[{e:"🌈",n:"五色蔬果均衡吃",ok:true},{e:"🍬",n:"每天只吃糖果",ok:false,react:"🍬 天天只吃糖果牙齒會蛀光光，還沒力氣喔！"},{e:"🪵",n:"啃樹枝喝白水",ok:false,react:"🪵 哈哈哈，我們又不是小海狸，怎麼啃樹枝啦！"}],winText:"太神啦！收進『💎 紅太陽寶石』！準備飛上第 4 章大結局！"})
       ]
     },
     {
       saga:true, chapId:"s4", relic:"crown", relicIcon:"👑", relicName:"彩虹守護皇冠",
       title:"🐲 第4章(完結)：雲端慶典與黃金巨龍", chip:"🐲4.巨龍結局",
       takeaway:"🌱 大冒險完美落幕：不偏食、每天吃齊紅黃綠紫白五色食物，就能像小小探險英雄一樣充滿能量！",
-      parentChat:"💬 親子大歡呼：恭喜破完 4 大章 21 幕冒險！跟爸爸媽媽擊掌，今天晚餐一起找盤子裡的五色彩虹吧！",
+      parentChat:"💬 親子大歡呼：恭喜破完 4 大章冒險！跟爸爸媽媽擊掌，今天晚餐一起找盤子裡的五色彩虹吧！",
       scenes:[
         sc("第1幕・啟動三寶物召喚彩虹橋","👆 依序點亮背包三寶物 ①鑰匙 → ②海螺 → ③寶石，飛上雲端！","story-sky-magic","✨","🌈",compE,"🌈","站在森林山頂，需要把前面三章收集的寶物依序放上魔法石碑，才能啟動雲端傳送陣！快依 ① → ② → ③ 順序點亮！",{type:"in_sequence",bubble:"🌈 依序點亮 ①翡翠鑰匙 → ②藍海螺 → ③紅寶石！",steps:[{e:"🔑",n:"①翡翠鑰匙",order:1},{e:"🐚",n:"②藍海螺",order:2},{e:"💎",n:"③紅寶石",order:3}],doneTxt:"咻──三道光芒合而為一，我們飛上雲端廣場啦！"}),
-        sc("第2幕・三步驟安慰黃金小巨龍","👆 黃金小巨龍肚子餓哭哭了！依序點 ①擦眼淚 → ②喝暖湯 → ③摸頭約定！","story-sky-warm","🌈","☁️","🐲","🍲","大家看見一隻好可愛的黃金小巨龍趴在雲上摸肚子哭哭！原來牠不是壞龍，只是餓了好幾天！快依序用三個小動作安慰牠！",{type:"scene_collect",ordered:true,spots:[{e:"🧻",lbl:"①擦眼淚",react:"🧻 輕輕幫小巨龍擦乾眼淚：謝謝你們，其實我只是肚子好餓…"},{e:"🍲",lbl:"②喝暖湯",react:"🍲 小巨龍喝一口鮮蔬暖湯：哇～好溫暖，這就是媽媽的味道！"},{e:"🥬",lbl:"③摸頭約定",react:"🥬 小巨龍開心地搖尾巴：我們約定好，馬上端上五色健康大餐！"}],pill:"🐲 依序點 ①擦眼淚 → ②喝暖湯 → ③摸頭約定！",doneTxt:"小巨龍破涕為笑，搖著尾巴等大家端出彩虹大餐！"}),
+        sc("第2幕・餵飽哭哭的黃金小巨龍","👆 小巨龍肚子餓咕嚕叫！從下面挑「3 樣健康食物」餵牠吃飽飽！","story-sky-warm","🌈","☁️","🐲","🍲","大家看見黃金小巨龍趴在雲上摸肚子哭哭！原來牠只是肚子好餓！快點選健康好菜餵牠吃飽（閃開硬石頭）！",{type:"in_feed",charE:"🐲",charName:"黃金小巨龍",need:3,bubble:"🐲 嗚嗚我好餓喔，請餵我吃 3 樣營養好食物！",foods:[
+          {e:"🥬",n:"翠綠青菜",ok:true,react:"🐲 咬一口咔滋咔滋：青菜好脆甜，肚子舒服多囉！"},
+          {e:"🐟",n:"現撈鮮魚",ok:true,react:"🐲 咕嚕大口吃魚：哇！腦袋瞬間亮晶晶的！"},
+          {e:"🍎",n:"香甜蘋果",ok:true,react:"🐲 啊姆一口蘋果：臉頰紅通通力氣回來一半啦！"},
+          {e:"🪨",n:"硬邦邦石頭",ok:false,react:"🐲 呸呸呸！這個石頭太硬了，差點崩掉我的小門牙啦！"}
+        ],doneTxt:"小巨龍打了一個香噴噴的飽嗝，開心地原地轉三個圈！"}),
         sc("第3幕・空中端菜湊齊五色大餐","👆 快在繪本裡接住 4 道飛來的營養健康好菜端給小巨龍！","story-sky-warm","✨","💖","🐲","🧺","雲端小廚房出菜囉！一盤盤熱騰騰的青菜、番茄、鮮魚跟蘋果飛出來了！快點住 4 道好菜端給小巨龍（閃開臭酸剩菜）！",{type:"in_catch",targetCount:4,good:[{e:"🥬",n:"翠綠青菜",react:"🥬 小巨龍咬一口脆脆青菜：好清爽喔！"},{e:"🍅",n:"紅牛番茄",react:"🍅 多汁番茄讓小巨龍眼睛發亮！"},{e:"🐟",n:"現撈鮮魚",react:"🐟 鮮魚補腦力，小巨龍聰明倍增！"},{e:"🍎",n:"紅蘋果",react:"🍎 香甜蘋果讓小巨龍臉蛋紅通通！"}],bad:[{e:"🪰",n:"臭酸剩菜",react:"🪰 哎呀這盤菜酸掉了，快倒進廚餘桶別端給巨龍！"}],bubble:"🍲 接住 4 道營養好菜端給小巨龍吃飽飽！",doneTxt:"小巨龍大口吃得津津有味，背上鱗片閃耀起七彩金光！"}),
-        sc("第4幕・巨龍與孩子們的約定","👆 小巨龍開心飛舞！在繪本裡選出最棒的健康約定打勾勾！","story-sky-day","🌈","✨","🐲","👑","吃飽喝足的小巨龍轉了三個圈，把雲端慶典燈火全點亮！牠想跟大家打勾勾做約定，快選對的約定吧！",{type:"story_choice",bubble:"🐲 我們一起打勾勾做什麼約定呢？",choices:[{e:"💖",n:"不挑食・愛惜食物",ok:true,react:"🐲 小巨龍開心地噴出七彩愛心煙火：約定好囉！"},{e:"😈",n:"把青菜偷藏抽屜",ok:false}],doneTxt:"七彩煙火在天空炸開！菜籃精靈飛出來準備加冕啦！"}),
-        sc("第5幕・守護者榮耀加冕典禮","👆 在繪本內答對最後大考驗，領取『👑 彩虹守護皇冠』！","story-sky-day","🎆","🌈",compE,"👑","太感動了！菜市場恢復了滿滿的生氣與鮮甜！最後問問最棒的小探險家：我們為什麼要每天吃五種不同顏色的蔬果呢？",{type:"in_riddle",isFinal:true,bubble:"👑 每天吃五色彩虹蔬果會怎麼樣呢？",opts:[{e:"👑",n:"強壯充滿活力！",ok:true},{e:"🪨",n:"變成硬石頭",ok:false},{e:"🤢",n:"肚子痛想睡",ok:false}],winText:"🎊 恭喜破完 4 大章冒險！獲得『👑 彩虹守護皇冠』與 2 顆星星！"})
+        sc("第4幕・雲端慶典煙火交響曲","👆 跟著發光樂器敲出 4 下慶典節奏，放滿整片七彩煙火！","story-sky-magic","🎆","🌈","🐲","👑","吃飽喝足的小巨龍想邀請大家一起演奏慶典歌曲！看準發亮的符號連敲 4 下，把天空點滿祝福煙火吧！",{type:"in_rhythm",steps:4,bubble:"🎆 跟著發光慶典樂器敲 4 下，放起七彩煙火！",pads:[{e:"🥁",n:"歡呼鼓"},{e:"🔔",n:"祝福鈴"},{e:"🎆",n:"煙火砲"},{e:"💖",n:"愛心音"}],doneTxt:"砰！七彩煙火在雲端炸開，菜籃精靈飛出來準備加冕啦！"}),
+        sc("第5幕・守護者榮耀加冕典禮","👆 答對最後大考驗，領取『👑 彩虹守護皇冠』！","story-sky-day","🎆","🌈",compE,"👑","太感動了！菜市場恢復了滿滿的生氣與鮮甜！最後問問最棒的小探險家：我們為什麼要每天吃五種不同顏色的蔬果呢？",{type:"in_riddle",isFinal:true,bubble:"👑 每天吃五色彩虹蔬果會怎麼樣呢？",opts:[{e:"👑",n:"強壯充滿活力！",ok:true},{e:"🪨",n:"變成硬石頭",ok:false,react:"🪨 哈哈哈！吃彩虹蔬果只會長高變健康，不會變石頭啦！"},{e:"🤢",n:"肚子痛想睡",ok:false,react:"🤢 錯囉！均衡吃蔬果肚子最順暢、精神最好！"}],winText:"🎊 恭喜破完 4 大章冒險！獲得『👑 彩虹守護皇冠』與 2 顆星星！"})
       ]
     }
   ];
@@ -3351,11 +3406,11 @@ function getKidsStoriesList() {
       takeaway:"🌱 今日小收穫：懂得「分工合作」和「分享祝福」，節日餐桌會變得更溫暖喔！",
       parentChat:"💬 親子共讀聊聊天：今年聖誕節，寶貝最想送什麼小祝福給家人呢？",
       scenes:[
-        sc("第1幕・點亮聖誕樹飾品","👆 在繪本裡點這 3 樣飾品，幫雪地聖誕樹穿上新衣服！","story-sky-xmas","❄️","🌟","🎅","🎄","平安夜雪花飄呀飄，聖誕樹還沒點亮。快把畫面上的金鈴、星星跟禮物盒掛上聖誕樹吧！",{type:"scene_collect",spots:[{e:"🔔",lbl:"掛金鈴",react:"🔔 叮叮噹！金鈴鐺在樹枝上搖晃好清脆！"},{e:"🌟",lbl:"亮星星",react:"🌟 金色大星星戴在聖誕樹頂端，好耀眼！"},{e:"🎁",lbl:"放禮物",react:"🎁 禮物盒整整齊齊排在樹底下！"}],pill:"🎄 把 3 樣飾品掛上聖誕樹！",doneTxt:"叮叮噹！聖誕樹閃閃發光，整個雪村都亮起來了！"}),
-        sc("第2幕・打開禮物箱找薑餅烤盤","👆 餐桌上堆著禮物包裝盒！移開這 3 樣包裝物露出香噴噴烤火雞！","story-sky-xmas","❄️","🔔","🎅","🍗","聖誕老公公準備開飯啦，可是烤火雞盤子還被包裝紙、松木跟冰花遮住！快移開這 3 樣找出大餐！",{type:"in_sweep",goalE:"🍗",goalLbl:"金色烤火雞大餐！",covers:[{e:"🎁",lbl:"大包裝盒",react:"🎁 拆開紅色緞帶大紙盒！"},{e:"🪵",lbl:"壁爐松木",react:"🪵 把備用的壁爐松木收好！"},{e:"❄️",lbl:"窗邊雪花",react:"❄️ 擦掉窗邊的冰霜雪花，烤火雞出爐囉！"}],bubble:"🎅 快幫我整理餐桌，端出香噴噴的烤火雞！",doneTxt:"哇！金黃酥脆的聖誕烤火雞端上大圓桌了！"}),
-        sc("第3幕・接住蛋糕上的大草莓","👆 空中飄下好多甜點裝飾！接住 4 樣蛋糕美味（閃開魚骨頭）！","story-sky-warm","🍓","✨","🎅","🎂","雪白蛋糕就快完成了！快點繪本空中飄下來的 4 樣蛋糕水果與點心裝飾，小心別點到魚骨頭喔！",{type:"in_catch",targetCount:4,good:[{e:"🍓",n:"大草莓",react:"🍓 酸甜大草莓擺上蛋糕最漂亮！"},{e:"🍎",n:"紅蘋果",react:"🍎 切幾片香脆蘋果片配蛋糕！"},{e:"🍪",n:"薑餅人",react:"🍪 小薑餅人站上奶油山頂啦！"},{e:"✨",n:"糖霜星",react:"✨ 灑上亮晶晶糖霜星星！"}],bad:[{e:"🦴",n:"魚骨頭",react:"🦴 呀！魚骨頭跑進甜點區了，快揮開！"}],bubble:"🎂 接住 4 樣甜點水果裝飾雪白蛋糕！",doneTxt:"一顆顆大草莓擺上去，聖誕蛋糕看起來太幸福了！"}),
-        sc("第4幕・熱可可泡泡加料派對","👆 戳破飄浮的 4 個甜滋滋熱可可加料泡泡！（小心閃開朝天椒與生蒜頭）","story-sky-xmas","🥛","🍪","🐧","🍫","小企鵝想喝暖呼呼的熱可可！快點擊空中飄浮的『🍬 方糖、🥛 鮮奶精、🍫 可可粉、🍪 薑餅人』泡泡加進杯子！",{type:"in_catch",targetCount:4,good:[{e:"🍬",n:"方糖泡泡",react:"🍬 撲通！加進方糖，可可變得甜滋滋又順口！"},{e:"🥛",n:"鮮奶精泡泡",react:"🥛 咕嚕！倒入香濃鮮奶精，奶香撲鼻好好喝！"},{e:"🍫",n:"可可粉泡泡",react:"🍫 撒上頂級可可粉，醇厚巧克力香飄滿屋！"},{e:"🍪",n:"薑餅人泡泡",react:"🍪 咔滋！配上一口脆脆薑餅人幸福爆表！"}],bad:[{e:"🌶",n:"朝天椒",react:"🌶️ 阿呀！朝天椒掉進去會辣到噴火啦，快閃開！"},{e:"🧄",n:"生蒜頭",react:"🧄 救命！生蒜頭配熱可可味道太可怕了，別點我！"}],bubble:"☕ 戳破 4 顆甜料泡泡加進熱可可！閃開辣椒跟蒜頭！",doneTxt:"大家捧著香濃特調熱可可乾杯，屋裡充滿溫暖笑聲！"}),
-        sc("第5幕・幸福禮物問答","👆 在繪本內選出正確答案就能收集 2 顆星星喔！","story-sky-xmas","🎁","🌟","🎅","🍰","大家唱完聖誕歌準備睡覺了！聖誕老公公會把給乖寶寶的驚喜藏在哪裡呢？",{type:"in_riddle",isFinal:true,bubble:"🎅 聖誕驚喜會藏在哪裡呢？",opts:[{e:"🎁",n:"蝴蝶結禮物盒",ok:true},{e:"🥦",n:"花椰菜",ok:false},{e:"🦴",n:"魚骨頭",ok:false}],winText:"太棒了！聖誕老公公祝你平安快樂，獲得 2 顆星星！"})
+        sc("第1幕・點亮聖誕樹飾品","👆 點這 3 樣飾品，幫雪地聖誕樹穿上新衣服！","story-sky-xmas","❄️","🌟","🎅","🎄","平安夜雪花飄呀飄，聖誕樹還沒點亮。快把金鈴、星星跟禮物盒掛上聖誕樹吧！",{type:"scene_collect",spots:[{e:"🔔",lbl:"掛金鈴",react:"🔔 叮叮噹！金鈴鐺搖晃好清脆！"},{e:"🌟",lbl:"亮星星",react:"🌟 金色大星星戴在樹頂好耀眼！"},{e:"🎁",lbl:"放禮物",react:"🎁 禮物盒整整齊齊排在樹下！"}],pill:"🎄 把 3 樣飾品掛上聖誕樹！",doneTxt:"叮叮噹！聖誕樹閃閃發光，整個雪村都亮起來了！"}),
+        sc("第2幕・雪地禮物躲貓貓","👆 聖誕老人把烤雞食譜藏在雪堆裡了！翻找這 4 個雪堆找出來！","story-sky-xmas","❄️","🔔","🎅","🎁","哎呀！雪地上有 4 個發亮的禮物箱與雪堆，哪一個裡面藏著真正的『🍗 聖誕烤雞大餐』呢？點點看！",{type:"in_hide_seek",bubble:"🎅 幫我看看哪一個盒子藏著香噴噴烤火雞？",spots:[{coverE:"🎁",coverLbl:"紅緞帶禮盒",revealE:"🍗",revealTxt:"🍗 找到了！金黃酥脆的聖誕烤火雞冒出熱氣囉！",ok:true},{coverE:"❄️",coverLbl:"鬆軟雪球堆",revealE:"🐧",revealTxt:"🐧 哈囉！我是來堆雪人的小企鵝，烤雞不在這喔！"},{coverE:"🎁",coverLbl:"綠絲帶禮盒",revealE:"🍪",revealTxt:"🍪 咔滋！裡面裝滿可愛薑餅人餅乾，再找找！"},{coverE:"🎄",coverLbl:"小聖誕樹",revealE:"🔔",revealTxt:"🔔 叮噹！這裡只掛著小鈴鐺，快開別的！"}],doneTxt:"哇！金黃酥脆的聖誕烤火雞端上大圓桌了！"}),
+        sc("第3幕・雪白草莓蛋糕魔法合成","👆 挑出「2 樣甜蜜材料」放進魔法點心台，做出聖誕草莓蛋糕！","story-sky-warm","🍓","✨","🎅","🎂","準備做聖誕甜點囉！下面有四樣食材，請挑出『🍓 大草莓』＋『🍰 海綿蛋糕』合成美味大蛋糕！",{type:"in_combine",resultE:"🎂",resultN:"聖誕蛋糕",bubble:"🎂 挑出哪 2 樣材料能做成草莓聖誕蛋糕？",items:[{e:"🍓",n:"大湖草莓",ok:true,react:"🍓 紅通通大草莓擺上去超漂亮！"},{e:"🍰",n:"鬆軟蛋糕體",ok:true,react:"🍰 奶香鬆軟蛋糕放上點心盤啦！"},{e:"🐟",n:"生魚片",ok:false,react:"🐟 哎喲！鮮魚放上奶油蛋糕味道怪怪的啦！"},{e:"🧄",n:"生蒜頭",ok:false,react:"🧄 哈哈哈，蒜頭口味蛋糕會把馴鹿薰暈喔！"}],doneTxt:"一顆顆大草莓擺上去，聖誕蛋糕看起來太幸福了！"}),
+        sc("第4幕・熱可可泡泡加料派對","👆 戳破飄浮的 4 個甜滋滋熱可可加料泡泡（閃開辣椒與蒜頭）！","story-sky-xmas","🥛","🍪","🐧","🍫","小企鵝想喝暖呼呼的熱可可！快點擊空中飄浮的 4 顆甜料泡泡加進杯子！",{type:"in_catch",targetCount:4,good:[{e:"🍬",n:"方糖泡泡",react:"🍬 撲通！加進方糖甜滋滋又順口！"},{e:"🥛",n:"鮮奶精",react:"🥛 咕嚕！倒入香濃鮮奶精好香喔！"},{e:"🍫",n:"可可粉",react:"🍫 撒上頂級可可粉濃郁滿分！"},{e:"🍪",n:"薑餅人",react:"🍪 咔滋！配一口脆脆薑餅人超幸福！"}],bad:[{e:"🌶",n:"朝天椒",react:"🌶️ 阿呀！朝天椒掉進去會辣到噴火啦！"},{e:"🧄",n:"生蒜頭",react:"🧄 救命！生蒜頭配熱可可味道太可怕了！"}],bubble:"☕ 戳破 4 顆甜料泡泡加進熱可可！閃開辣椒跟蒜頭！",doneTxt:"大家捧著香濃特調熱可可乾杯，屋裡充滿溫暖笑聲！"}),
+        sc("第5幕・幸福禮物問答","👆 選出正確答案就能收集 2 顆星星喔！","story-sky-xmas","🎁","🌟","🎅","🍰","大家唱完聖誕歌準備睡覺了！聖誕老公公會把給乖寶寶的驚喜藏在哪裡呢？",{type:"in_riddle",isFinal:true,bubble:"🎅 聖誕驚喜會藏在哪裡呢？",opts:[{e:"🎁",n:"蝴蝶結禮物盒",ok:true},{e:"🥦",n:"花椰菜",ok:false,react:"🥦 花椰菜很健康，但聖誕驚喜通常會用禮物盒裝喔！"},{e:"🦴",n:"魚骨頭",ok:false,react:"🦴 魚骨頭是小貓咪才愛，小寶寶要禮物盒啦！"}],winText:"太棒了！聖誕老公公祝你平安快樂，獲得 2 顆星星！"})
       ]
     }],
     cny: [{
@@ -3364,10 +3419,10 @@ function getKidsStoriesList() {
       parentChat:"💬 親子共讀聊聊天：今年圍爐時，寶貝最想幫媽媽端哪一道吉祥菜上桌呢？",
       scenes:[
         sc("第1幕・接住四樣喜氣年貨泡泡","👆 點這 4 個飛舞的喜氣年貨迎接新春好運（閃開枯葉）！","story-sky-cny","🏮","✨","🐯","🧨","除夕一大早，街上掛滿紅燈籠！快接住空中飛舞的 4 樣喜氣年貨紅包，迎接旺旺新年吧！",{type:"in_catch",targetCount:4,good:[{e:"🧨",n:"紅鞭炮",react:"🧨 劈哩啪啦！點響鞭炮趕走壞運氣！"},{e:"🧧",n:"開運紅包",react:"🧧 接到開運紅包！祝你荷包滿滿！"},{e:"🏮",n:"紅燈籠",react:"🏮 紅燈籠高高掛，照亮全家平安路！"},{e:"🍊",n:"大橘子",react:"🍊 接到大橘子，新年大吉大利！"}],bad:[{e:"🥀",n:"枯黃葉",react:"🥀 過年不要枯葉喔，快掃到門外！"}],bubble:"🐯 快接住 4 樣喜氣新年好物！",doneTxt:"劈哩啪啦！新年快樂，全家喜氣洋洋！"}),
-        sc("第2幕・依序煮出阿嬤的金元寶","👆 照順序 ①水滾 → ②下元寶水餃 → ③端大鍋 點點看！","story-sky-cny","🍊","🏮","🐯","🥟","阿嬤說水餃長得像亮晶晶的金元寶！照順序點 ①熱湯水 → ②元寶水餃 → ③上桌熱鍋，煮出一鍋金元寶！",{type:"in_sequence",bubble:"🥟 照 ①熱水 → ②下水餃 → ③熱騰騰上桌 點！",steps:[{e:"💧",n:"①滾熱水",order:1},{e:"🥟",n:"②金元寶",order:2},{e:"🍲",n:"③好團圓",order:3}],doneTxt:"白胖胖的水餃浮起來了，像一鍋亮晶晶的金元寶！"}),
-        sc("第3幕・挑選大吉大利水果","👆 在繪本裡幫小老虎選出唸起來像「大吉」的吉祥水果！","story-sky-cny","🧧","✨","🐯","🍲","媽媽說客廳果盤還要擺一種黃澄澄、唸起來像「大吉大利」的水果，請問要挑哪一個呢？",{type:"story_choice",bubble:"🐯 哪一種圓圓水果代表『大吉大利』？",choices:[{e:"🍊",n:"大吉柑橘",ok:true,react:"🍊 大吉大利！果盤擺上橘子好喜氣！"},{e:"🍋",n:"酸檸檬",ok:false}],doneTxt:"挑得真準！明年一定大吉大利！"}),
-        sc("第4幕・趕走偷吃年菜的小蟲","👆 糟了！有隻壞蟲想偷啃長年菜，在繪本裡追點牠 3 下趕跑！","story-sky-cny","🏮","🧧","🐯","🐟","桌上擺滿年年有餘清蒸鮮魚和長年菜，突然跳出一隻小蟲想搗蛋！快點住牠 3 下趕跑牠！",{type:"in_chase",hero:"🐯",foe:"🐛",foeName:"偷吃蟲",hitsNeeded:3,speed:1.05,hitLines:["🐛 嘿嘿！長年菜葉子綠油油的好想咬一口！","🐛 哇！小老虎手好快，我鑽到桌子底下！","🐛 不敢吃了不敢吃了，祝你們年年有餘！"],bubble:"🐯 小蟲別偷吃年菜！快點住牠 3 下！",doneTxt:"小蟲嚇得跑光光！阿公笑說年年有餘福氣滿滿！"}),
-        sc("第5幕・除夕祝福小考驗","👆 在繪本內選出代表「平平安安」的水果領 2 顆星！","story-sky-cny","🎆","🧧","🐯","🍎","領紅包囉！考考聰明的小老虎，過年吃紅通通的蘋果，是祝福大家什麼呢？",{type:"in_riddle",isFinal:true,bubble:"🍎 過年吃蘋果代表什麼祝福呢？",opts:[{e:"🍎",n:"平平安安",ok:true},{e:"🌶",n:"火辣辣",ok:false},{e:"🧊",n:"冷冰冰",ok:false}],winText:"恭喜答對！祝寶貝跟全家平平安安，獲得 2 顆星星！"})
+        sc("第2幕・依序煮出阿嬤的金元寶","👆 照順序 ①水滾 → ②下元寶水餃 → ③端大鍋 點點看！","story-sky-cny","🍊","🏮","🐯","🥟","阿嬤說水餃長得像亮晶晶的金元寶！照順序點 ①熱湯水 → ②元寶水餃 → ③上桌熱鍋！",{type:"in_sequence",bubble:"🥟 照 ①熱水 → ②下水餃 → ③熱騰騰上桌 點！",steps:[{e:"💧",n:"①滾熱水",order:1},{e:"🥟",n:"②金元寶",order:2},{e:"🍲",n:"③好團圓",order:3}],doneTxt:"白胖胖的水餃浮起來了，像一鍋亮晶晶的金元寶！"}),
+        sc("第3幕・除夕舞獅迎財神敲大鼓","👆 跟著發光的紅包大鼓連敲 4 下，把財神爺跟好運氣請進門！","story-sky-cny","🧧","🎆","🐯","🥁","除夕夜大街小巷咚咚鏘！快看準發光的喜氣樂器敲 4 下，把好運財氣迎進家門！",{type:"in_rhythm",steps:4,bubble:"🥁 跟著發光大鼓節奏敲 4 下迎財神！",pads:[{e:"🥁",n:"大紅鼓"},{e:"🧨",n:"響鞭炮"},{e:"🧧",n:"金紅包"},{e:"🏮",n:"大燈籠"}],doneTxt:"咚咚鏘！財神爺笑呵呵送出滿滿大紅包囉！"}),
+        sc("第4幕・趕走偷吃年菜的小蟲","👆 糟了！有隻壞蟲想偷啃長年菜，追點牠 3 下趕跑！","story-sky-cny","🏮","🧧","🐯","🐟","桌上擺滿年年有餘清蒸鮮魚和長年菜，突然跳出一隻小蟲想搗蛋！快點住牠 3 下趕跑牠！",{type:"in_chase",hero:"🐯",foe:"🐛",foeName:"偷吃蟲",hitsNeeded:3,speed:1.05,hitLines:["🐛 嘿嘿！長年菜葉子綠油油的好想咬一口！","🐛 哇！小老虎手好快，我鑽到桌子底下！","🐛 不敢吃了不敢吃了，祝你們年年有餘！"],bubble:"🐯 小蟲別偷吃年菜！快點住牠 3 下！",doneTxt:"小蟲嚇得跑光光！阿公笑說年年有餘福氣滿滿！"}),
+        sc("第5幕・除夕祝福小考驗","👆 選出代表「平平安安」的水果領 2 顆星！","story-sky-cny","🎆","🧧","🐯","🍎","領紅包囉！考考聰明的小老虎，過年吃紅通通的蘋果，是祝福大家什麼呢？",{type:"in_riddle",isFinal:true,bubble:"🍎 過年吃蘋果代表什麼祝福呢？",opts:[{e:"🍎",n:"平平安安",ok:true},{e:"🌶",n:"火辣辣",ok:false,react:"🌶️ 哈哈，辣椒才火辣辣，蘋果是平安喔！"},{e:"🧊",n:"冷冰冰",ok:false,react:"🧊 冰塊才冷冰冰，過年要暖呼呼平平安安！"}],winText:"恭喜答對！祝寶貝跟全家平平安安，獲得 2 顆星星！"})
       ]
     }],
     lantern: [{
@@ -3375,11 +3430,11 @@ function getKidsStoriesList() {
       takeaway:"🌱 今日小收穫：認識元宵節兩大習俗——「提花燈猜燈謎」和「吃湯圓求團圓」！",
       parentChat:"💬 親子共讀聊聊天：如果自己設計一盞元宵花燈，寶貝想畫什麼小動物在上面呢？",
       scenes:[
-        sc("第1幕・點亮夜市花燈街","👆 直接在繪本點這 3 盞花燈，把夜市街道點亮！","story-sky-lantern","🌕","✨","🐇","🏮","正月十五元宵夜，路邊的花燈還沒通電呢！快幫忙一盞一盞點亮花燈吧！",{type:"scene_collect",spots:[{e:"🏮",lbl:"紅燈籠",react:"🏮 紅燈籠亮起暖紅光芒！"},{e:"🌟",lbl:"星花燈",react:"🌟 星星花燈閃閃發亮好浪漫！"},{e:"🎈",lbl:"兔兔燈",react:"🎈 兔兔燈籠跳起來超可愛！"}],pill:"🏮 點亮這 3 盞亮晶晶小花燈！",doneTxt:"整條花燈大道五彩繽紛亮起來了！"}),
-        sc("第2幕・燈謎小擂台","👆 在繪本裡猜對燈謎，選出夜空中眨眼睛的朋友！","story-sky-lantern","✨","🏮","🐇","🌟","燈謎寫著：『黑夜裡眨眨眼睛，遠遠掛在月亮旁，亮晶晶像小鑽石！』猜哪一個？",{type:"story_choice",bubble:"🐇 誰在黑夜裡一閃一閃眨眼睛呢？",choices:[{e:"🌟",n:"閃亮星星",ok:true,react:"🌟 猜對燈謎！老闆送你一支星星仙女棒！"},{e:"🧄",n:"白蒜頭",ok:false},{e:"🥀",n:"枯黃菜葉",ok:false}],doneTxt:"叮咚！老闆叔叔送給小玉兔一支星星仙女棒！"}),
-        sc("第3幕・接住甜滋滋元宵湯圓","👆 熱湯圓浮上來囉！快點住 4 碗桂花芝麻湯圓（閃開融化冰塊）！","story-sky-warm","🏮","✨","🐇","🥣","老婆婆煮了一大鍋熱呼呼的桂花芝麻湯圓！快接住空中飛出的 4 個香甜湯圓與熱茶！",{type:"in_catch",targetCount:4,good:[{e:"🍡",n:"芝麻湯圓",react:"🍡 咬一口流出香濃黑芝麻餡！"},{e:"🥣",n:"桂花湯圓",react:"🥣 桂花清香配湯圓暖到心坎裡！"},{e:"🍵",n:"熱烏龍茶",react:"🍵 喝一口烏龍茶解甜又爽口！"},{e:"🍊",n:"甜橘子",react:"🍊 多汁橘子吃得笑嘻嘻！"}],bad:[{e:"🧊",n:"冷冰塊",react:"🧊 哎喲湯圓要吃熱的，別把冰塊丟進去！"}],bubble:"🥣 快接住 4 樣元宵甜甜美味！",doneTxt:"QQ 軟軟又甜滋滋，心頭整個暖起來了！"}),
-        sc("第4幕・整理天空露出元宵大圓月","👆 天空有燈謎紙跟夜雲遮住月亮！移開這 3 樣東西賞滿月！","story-sky-lantern","🌕","✨","🐇","🌕","回家的路上突然有彩帶、風箏跟雲朵遮住了元宵月亮，快移開它們賞圓月吧！",{type:"in_sweep",goalE:"🌕",goalLbl:"圓滾滾大滿月！",covers:[{e:"🎈",lbl:"高飛氣球",react:"🎈 把飛高的氣球輕輕拉下來！"},{e:"☁️",lbl:"棉花糖雲",react:"☁️ 呼～吹散像棉花糖的夜雲！"},{e:"🌑",lbl:"黑影雲層",react:"🌑 撥開黑影雲，元宵滿月照亮大家囉！"}],bubble:"🐇 移開擋路的氣球跟雲朵，讓圓月露臉！",doneTxt:"圓圓的大月亮眨眨眼，把祝福灑滿回家的路！"}),
-        sc("第5幕・元宵團圓大問答","👆 在繪本內選出元宵節代表團圓的點心拿 2 顆星！","story-sky-lantern","🌕","✨","🐇","🍡","最後考考小探險家：元宵節大家最喜歡一起吃哪一種圓滾滾、代表全家團圓的傳統點心呢？",{type:"in_riddle",isFinal:true,bubble:"🍡 元宵節吃什麼代表全家團圓呢？",opts:[{e:"🍡",n:"圓圓湯圓",ok:true},{e:"🥦",n:"青花菜",ok:false},{e:"🦴",n:"魚骨頭",ok:false}],winText:"答對了！吃了湯圓全家圓圓滿滿，獲得 2 顆星星！"})
+        sc("第1幕・點亮夜市花燈街","👆 點這 3 盞花燈，把夜市街道點亮！","story-sky-lantern","🌕","✨","🐇","🏮","正月十五元宵夜，路邊的花燈還沒通電呢！快幫忙一盞一盞點亮花燈吧！",{type:"scene_collect",spots:[{e:"🏮",lbl:"紅燈籠",react:"🏮 紅燈籠亮起暖紅光芒！"},{e:"🌟",lbl:"星花燈",react:"🌟 星星花燈閃閃發亮好浪漫！"},{e:"🎈",lbl:"兔兔燈",react:"🎈 兔兔燈籠跳起來超可愛！"}],pill:"🏮 點亮這 3 盞亮晶晶小花燈！",doneTxt:"整條花燈大道五彩繽紛亮起來了！"}),
+        sc("第2幕・魔法桂花湯圓合成鍋","👆 挑出「2 樣材料」丟進熱鍋，煮出一碗香甜桂花湯圓！","story-sky-warm","🏮","✨","🐇","🥣","肚子有點餓了！老婆婆說選對『🍡 芝麻湯圓』配『🍵 桂花茶湯底』才能煮出甜而不膩的元宵湯圓！",{type:"in_combine",resultE:"🥣",resultN:"桂花湯圓",bubble:"🥣 挑哪 2 樣能煮成香噴噴桂花湯圓？",items:[{e:"🍡",n:"芝麻湯圓",ok:true,react:"🍡 圓滾滾芝麻湯圓下鍋啦！"},{e:"🍵",n:"桂花茶湯",ok:true,react:"🍵 陣陣桂花清香飄出來囉！"},{e:"🦀",n:"生大螃蟹",ok:false,react:"🦀 螃蟹會把湯圓夾破啦，先放回海產攤！"},{e:"🧊",n:"冷冰塊",ok:false,react:"🧊 冰塊會讓湯圓變硬梆梆，我們要喝熱湯喔！"}],doneTxt:"QQ 軟軟又甜滋滋，心頭整個暖起來了！"}),
+        sc("第3幕・花燈街躲貓貓找兔兔燈","👆 小玉兔的金色兔兔燈混在燈海裡了！掀開 4 盞花燈找出來！","story-sky-lantern","🌕","✨","🐇","🌟","燈會現場掛滿漂亮花燈，快點點看哪一盞下面藏著發亮的『🐇 金色小玉兔』！",{type:"in_hide_seek",bubble:"🐇 猜猜哪一盞燈籠裡面藏著我的兔兔燈？",spots:[{coverE:"🏮",coverLbl:"大紅花燈",revealE:"🐇",revealTxt:"🐇 叮咚！找到啦！這就是會發亮的兔兔燈籠！",ok:true},{coverE:"🏮",coverLbl:"圓圓燈籠",revealE:"🐥",revealTxt:"🐥 啾啾！我是小雞燈籠，兔兔在別盞燈喔！"},{coverE:"🎈",coverLbl:"彩繪氣球燈",revealE:"🐟",revealTxt:"🐟 嘩啦！我是游來游去的小金魚燈籠！"},{coverE:"🌟",coverLbl:"星星紙燈",revealE:"🦊",revealTxt:"🦊 嘿嘿！我是小狐狸花燈，再找看看！"}],doneTxt:"提著亮晶晶兔兔燈逛大街，太開心了！"}),
+        sc("第4幕・整理天空露出元宵大圓月","👆 移開遮住月亮的 3 樣東西賞滿月！","story-sky-lantern","🌕","✨","🐇","🌕","回家的路上突然有彩帶與夜雲遮住了元宵月亮，快移開它們賞圓月吧！",{type:"in_sweep",goalE:"🌕",goalLbl:"圓滾滾大滿月！",covers:[{e:"🎈",lbl:"高飛氣球",react:"🎈 把飛高的氣球輕輕拉下來！"},{e:"☁️",lbl:"棉花糖雲",react:"☁️ 呼～吹散像棉花糖的夜雲！"},{e:"🌑",lbl:"黑影雲層",react:"🌑 撥開黑影雲，元宵滿月照亮大家囉！"}],bubble:"🐇 移開擋路的氣球跟雲朵，讓圓月露臉！",doneTxt:"圓圓的大月亮眨眨眼，把祝福灑滿回家的路！"}),
+        sc("第5幕・元宵團圓大問答","👆 選出元宵節代表團圓的點心拿 2 顆星！","story-sky-lantern","🌕","✨","🐇","🍡","最後考考小探險家：元宵節大家最喜歡一起吃哪一種圓滾滾、代表全家團圓的傳統點心呢？",{type:"in_riddle",isFinal:true,bubble:"🍡 元宵節吃什麼代表全家團圓呢？",opts:[{e:"🍡",n:"圓圓湯圓",ok:true},{e:"🥦",n:"青花菜",ok:false,react:"🥦 青花菜像小樹，湯圓才像圓月亮代表團圓喔！"},{e:"🦴",n:"魚骨頭",ok:false,react:"🦴 哈哈哈，誰元宵節會啃魚骨頭啦！"}],winText:"答對了！吃了湯圓全家圓圓滿滿，獲得 2 顆星星！"})
       ]
     }],
     mother: [{
@@ -3387,11 +3442,16 @@ function getKidsStoriesList() {
       takeaway:"🌱 今日小收穫：平時媽媽照顧大家最辛苦了，一句「謝謝媽媽我愛妳」加上擁抱就是最棒的禮物！",
       parentChat:"💬 親子共讀聊聊天：故事說完後，一起抱抱身邊的媽媽或阿嬤說一聲謝謝吧！",
       scenes:[
-        sc("第1幕・花園採花綁花束","👆 在繪本花圃裡點這 3 樣花材，綁成感恩康乃馨花束！","story-sky-mother","☀️","💖","👧","💐","母親節早晨陽光灑滿花園，快幫忙小美把康乃馨跟愛心小卡收集起來綁成花束！",{type:"scene_collect",spots:[{e:"💐",lbl:"紅康乃馨",react:"💐 採下鮮豔的紅色康乃馨！"},{e:"🌺",lbl:"粉康乃馨",react:"🌺 粉紅花瓣散發淡淡花香！"},{e:"💖",lbl:"愛心小卡",react:"💖 寫上：謝謝媽媽我愛妳！"}],pill:"💐 點這 3 樣綁成漂亮感恩花束！",doneTxt:"香香又繽紛的愛心康乃馨花束完成了！"}),
-        sc("第2幕・依序裝進秘密愛心禮盒","👆 照順序 ①畫卡片 → ②裝禮物 → ③綁上花束 送給媽媽！","story-sky-mother","💐","💖","👧","🎁","小美要準備驚喜禮物盒給媽媽！照著 ① → ② → ③ 順序幫忙準備好吧！",{type:"in_sequence",bubble:"👧 照 ①愛心卡 → ②蝴蝶結禮盒 → ③康乃馨 點點看！",steps:[{e:"💖",n:"①愛心卡片",order:1},{e:"🎁",n:"②包裝禮盒",order:2},{e:"💐",n:"③花束驚喜",order:3}],doneTxt:"滿滿心意的愛心禮盒比什麼寶石都珍貴！"}),
-        sc("第3幕・挑選甜蜜下午茶點心","👆 在繪本裡幫小美選出香香甜甜的母親節蛋糕！","story-sky-warm","💐","💖","👧","🍰","下午茶時間到了！桌上有兩樣東西，哪一個才是適合配花茶的母親節甜點呢？",{type:"story_choice",bubble:"👧 媽媽最愛哪一個下午茶點心呢？",choices:[{e:"🍰",n:"草莓鮮蛋糕",ok:true,react:"🍰 鬆軟鮮奶油蛋糕，媽媽吃得好開心！"},{e:"🌶",n:"火辣朝天椒",ok:false}],doneTxt:"草莓蛋糕香甜鬆軟，媽媽笑得像太陽一樣燦爛！"}),
-        sc("第4幕・接住滿滿愛心抱抱","👆 小美給媽媽一個大擁抱！接住 4 個幸福下午茶驚喜（閃開辣洋蔥）！","story-sky-mother","☀️","💖","👧","💐","媽媽看見禮物和熱茶開心極了，屋裡飄起滿滿的幸福愛心泡泡！快點住 4 個愛心好禮送給媽媽！",{type:"in_catch",targetCount:4,good:[{e:"💖",n:"幸福愛心",react:"💖 給媽媽一個大大的幸福抱抱！"},{e:"💐",n:"康乃馨",react:"💐 送上滿滿感恩花香！"},{e:"🍵",n:"花草茶",react:"🍵 熱花草茶讓媽媽放鬆一下！"},{e:"🍯",n:"甜蜂蜜",react:"🍯 加一匙百花蜂蜜甜在心頭！"}],bad:[{e:"🧅",n:"辣洋蔥",react:"🧅 切洋蔥會流眼淚，先收到廚房櫃子裡！"}],bubble:"👧 快接住 4 個愛心驚喜，讓媽媽開心微笑！",doneTxt:"媽媽緊緊抱住小美，整間屋子充滿愛與笑聲！"}),
-        sc("第5幕・感恩花語小問答","👆 在繪本內選出象徵感謝媽媽的花束領取 2 顆星！","story-sky-mother","💖","✨","👧","🌺","最後考考貼心的小寶貝：每年母親節大家最常用哪一種美麗的花束感謝媽媽的愛呢？",{type:"in_riddle",isFinal:true,bubble:"💐 母親節代表感謝媽媽的是什麼花呢？",opts:[{e:"💐",n:"康乃馨花束",ok:true},{e:"🧄",n:"白蒜頭",ok:false},{e:"🥀",n:"枯黃菜葉",ok:false}],winText:"媽媽笑得好幸福！寶貝真孝順，獲得 2 顆星星！"})
+        sc("第1幕・花園採花綁花束","👆 點這 3 樣花材，綁成感恩康乃馨花束！","story-sky-mother","☀️","💖","👧","💐","母親節早晨陽光灑滿花園，快幫忙小美把康乃馨跟愛心小卡收集起來綁成花束！",{type:"scene_collect",spots:[{e:"💐",lbl:"紅康乃馨",react:"💐 採下鮮豔的紅色康乃馨！"},{e:"🌺",lbl:"粉康乃馨",react:"🌺 粉紅花瓣散發淡淡花香！"},{e:"💖",lbl:"愛心小卡",react:"💖 寫上：謝謝媽媽我愛妳！"}],pill:"💐 點這 3 樣綁成漂亮感恩花束！",doneTxt:"香香又繽紛的愛心康乃馨花束完成了！"}),
+        sc("第2幕・愛心下午茶魔法合成","👆 挑「2 樣甜蜜好料」合成送給媽媽的母親節下午茶組！","story-sky-warm","💐","💖","👧","🍰","小美想泡一壺蜂蜜花茶配蛋糕給媽媽！請從下面選出『🍰 草莓蛋糕』＋『🍯 百花蜂蜜』放進托盤！",{type:"in_combine",resultE:"🍰",resultN:"甜蜜下午茶",bubble:"👧 挑出哪 2 樣能做成媽媽的幸福下午茶？",items:[{e:"🍰",n:"草莓蛋糕",ok:true,react:"🍰 鬆軟香甜的草莓蛋糕放上花盤！"},{e:"🍯",n:"百花蜂蜜",ok:true,react:"🍯 淋上金黃蜂蜜花茶，媽媽一定愛死啦！"},{e:"🌶",n:"朝天椒",ok:false,react:"🌶️ 哎喲！母親節請媽媽吃辣椒會嚇一跳啦！"},{e:"🦴",n:"魚骨頭",ok:false,react:"🦴 這是廚餘，不能端給親愛的媽媽喔！"}],doneTxt:"哇！擺滿花香蜂蜜跟草莓蛋糕的下午茶完成囉！"}),
+        sc("第3幕・請媽媽享用甜蜜點心","👆 點這 3 樣媽媽最愛的甜蜜禮物與點心送給媽媽吃一口（閃開生蒜頭）！","story-sky-mother","☀️","💖","👧","🎁","媽媽坐上花園餐桌囉！快從餐桌上點 3 樣甜蜜好物送給媽媽（別拿生蒜頭喔）！",{type:"in_feed",charE:"👧",charName:"親愛的媽媽",need:3,bubble:"💖 媽媽辛苦了，快挑 3 樣甜蜜好禮送給媽媽！",foods:[
+          {e:"🍰",n:"草莓蛋糕",ok:true,react:"💖 媽媽笑瞇瞇：哇，小美挑的草莓蛋糕好綿密喔！"},
+          {e:"🍯",n:"百花蜂蜜",ok:true,react:"💖 媽媽喝一口：蜂蜜花茶喝完整個人都放鬆了！"},
+          {e:"💐",n:"康乃馨",ok:true,react:"💖 媽媽緊抱住小美：謝謝貼心的寶貝，我愛你！"},
+          {e:"🧄",n:"生大蒜頭",ok:false,react:"👧 哈哈哈！吃完草莓蛋糕配生蒜頭味道太刺激啦！"}
+        ],doneTxt:"媽媽臉上笑出像太陽一樣溫暖的光芒！"}),
+        sc("第4幕・接住滿滿愛心抱抱","👆 接住 4 個幸福下午茶驚喜（閃開辣洋蔥）！","story-sky-mother","☀️","💖","👧","💐","屋裡飄起滿滿的幸福愛心泡泡！快點住 4 個愛心好禮送給媽媽！",{type:"in_catch",targetCount:4,good:[{e:"💖",n:"幸福愛心",react:"💖 給媽媽一個大大的幸福抱抱！"},{e:"💐",n:"康乃馨",react:"💐 送上滿滿感恩花香！"},{e:"🍵",n:"花草茶",react:"🍵 熱花草茶讓媽媽放鬆一下！"},{e:"🍯",n:"甜蜂蜜",react:"🍯 加一匙百花蜂蜜甜在心頭！"}],bad:[{e:"🧅",n:"辣洋蔥",react:"🧅 切洋蔥會流眼淚，先收到廚房櫃子裡！"}],bubble:"👧 快接住 4 個愛心驚喜，讓媽媽開心微笑！",doneTxt:"媽媽緊緊抱住小美，整間屋子充滿愛與笑聲！"}),
+        sc("第5幕・感恩花語小問答","👆 選出象徵感謝媽媽的花束領取 2 顆星！","story-sky-mother","💖","✨","👧","🌺","最後考考貼心的小寶貝：每年母親節大家最常用哪一種美麗的花束感謝媽媽的愛呢？",{type:"in_riddle",isFinal:true,bubble:"💐 母親節代表感謝媽媽的是什麼花呢？",opts:[{e:"💐",n:"康乃馨花束",ok:true},{e:"🧄",n:"白蒜頭",ok:false,react:"🧄 白蒜頭拿來炒青菜才對，送媽媽要香香花束！"},{e:"🥀",n:"枯黃菜葉",ok:false,react:"🥀 枯黃菜葉丟進廚餘桶，我們送媽媽漂亮康乃馨！"}],winText:"媽媽笑得好幸福！寶貝真孝順，獲得 2 顆星星！"})
       ]
     }],
     dragonboat: [{
@@ -3399,11 +3459,11 @@ function getKidsStoriesList() {
       takeaway:"🌱 今日小收穫：端午節「划龍舟、吃肉粽、午時立蛋」都充滿團隊合作與祝福平安的意義！",
       parentChat:"💬 親子共讀聊聊天：今年端午節中午 12 點，我們也一起拿顆雞蛋試試能不能立起來吧！",
       scenes:[
-        sc("第1幕・河上龍舟大奪標","👆 龍舟出發囉！依序點 ①敲戰鼓 → ②齊划槳 → ③衝冠軍彩帶！","story-sky-river","☀️","🌊","🐲","🛶","五月五日慶端午，藍藍的河面上排滿五彩龍舟！快依序幫忙打鼓、划槳再衝向冠軍終點旗！",{type:"scene_collect",ordered:true,spots:[{e:"🥁",lbl:"①敲戰鼓",react:"🥁 咚咚鏘！鼓聲整齊響亮，隊員全部抬起頭準備出發！"},{e:"🛶",lbl:"②齊划槳",react:"🛶 嘿咻嘿咻！大家同心協力划動船槳，龍舟飛快往前衝！"},{e:"🚩",lbl:"③衝彩帶",react:"🚩 耶！龍舟搶先奪下紅旗彩帶，拿下第一名大冠軍！"}],pill:"🐉 依序點 ①敲戰鼓 → ②齊划槳 → ③衝終點旗！",doneTxt:"全隊團結一致，龍舟划出第一名的好成績！"}),
-        sc("第2幕・依序包進澎湃肉粽料","👆 照順序 ①滷肉 → ②香菇蛋黃 → ③綁好肉粽 蒸出香氣！","story-sky-warm","☀️","✨","🐲","🫔","划完龍舟阿嬤在摺青綠粽葉：「照順序把配料放進來才好吃喔！」照 ① → ② → ③ 順序點點看！",{type:"in_sequence",bubble:"🫔 照 ①滷肉 → ②香菇 → ③熱肉粽 點點看！",steps:[{e:"🥩",n:"①五花肉",order:1},{e:"🍄",n:"②香菇",order:2},{e:"🫔",n:"③大肉粽",order:3}],doneTxt:"竹葉清香包著五花肉跟香菇，蒸出來香飄整條街！"}),
-        sc("第3幕・流汗吃水果降溫","👆 在繪本裡幫汗流浹背的小青龍挑一樣冰涼多汁的水果！","story-sky-river","☀️","💧","🐲","🍉","太陽公公好熱情，小青龍額頭直冒汗！快挑一樣水分多多、清涼消暑的水果吧！",{type:"story_choice",bubble:"🐲 太陽好大流好多汗，吃哪樣最消暑？",choices:[{e:"🍉",n:"多汁大西瓜",ok:true,react:"🍉 咔嚓咬一口冰涼大西瓜，全身瞬間清涼！"},{e:"🌶",n:"火辣朝天椒",ok:false}],doneTxt:"咔嚓一口咬下冰甜大西瓜，全身瞬間涼快！"}),
-        sc("第4幕・整理桌子挑戰午時立蛋","👆 桌上放著粽葉、水珠跟貝殼飾品！移開這 3 樣讓雞蛋穩穩立起來！","story-sky-river","☀️","⏰","🐲","🥚","中午 12 點到啦！要先清空桌面上的多餘物品，才能挑戰神奇的午時立蛋奇蹟！快移開這 3 樣東西！",{type:"in_sweep",goalE:"🥚",goalLbl:"奇蹟！雞蛋立起來了！",covers:[{e:"🫔",lbl:"剩餘粽葉",react:"🫔 把包完粽子的剩餘粽葉收好！"},{e:"💧",lbl:"桌面水珠",react:"💧 拿紙巾把桌面上的水珠擦乾！"},{e:"🐚",lbl:"裝飾小貝殼",react:"🐚 移開裝飾貝殼，雞蛋穩穩站起來囉！"}],bubble:"🥚 移開桌上雜物並擦乾，讓雞蛋穩穩站起來！",doneTxt:"奇蹟發生了！雞蛋穩穩立在桌上，好運一整年！"}),
-        sc("第5幕・端午習俗小挑戰","👆 在繪本內選出中午 12 點大家會立起來的東西領 2 顆星！","story-sky-river","⏰","☀️","🐲","🥚","除了吃肉粽跟划龍舟，端午節中午 12 點大家還會比賽把什麼東西立在地上呢？",{type:"in_riddle",isFinal:true,bubble:"🥚 端午節中午 12 點大家會比賽立什麼？",opts:[{e:"🥚",n:"生雞蛋",ok:true},{e:"🍌",n:"彎香蕉",ok:false},{e:"🐟",n:"鮮魚",ok:false}],winText:"好運旺旺來！獲得 2 顆星星！"})
+        sc("第1幕・河上龍舟大奪標","👆 依序點 ①敲戰鼓 → ②齊划槳 → ③衝冠軍彩帶！","story-sky-river","☀️","🌊","🐲","🛶","五月五日慶端午，藍藍的河面上排滿五彩龍舟！快依序幫忙打鼓、划槳再衝向冠軍終點旗！",{type:"scene_collect",ordered:true,spots:[{e:"🥁",lbl:"①敲戰鼓",react:"🥁 咚咚鏘！鼓聲整齊響亮，隊員準備出發！"},{e:"🛶",lbl:"②齊划槳",react:"🛶 嘿咻嘿咻！龍舟飛快往前衝！"},{e:"🚩",lbl:"③衝彩帶",react:"🚩 耶！龍舟搶先奪下紅旗彩帶！"}],pill:"🐉 依序點 ①敲戰鼓 → ②齊划槳 → ③衝終點旗！",doneTxt:"全隊團結一致，龍舟準備最後衝刺啦！"}),
+        sc("第2幕・全力划槳衝過終點線","👆 對手追上來囉！連點畫面上的龍舟 7 下全力划槳拿第一名！","story-sky-river","🌊","🚩","🐲","🛶","最後一百公尺，旁邊的紅色龍舟快追上來了！大家一起喊『一、二、殺！』連點龍舟 7 下衝過去！",{type:"in_pull",targetE:"🛶",targetLbl:"👆 全力划槳衝呀！",pullsNeeded:7,pullLines:["🛶 嘿咻！船頭往前衝一大截！","🛶 水花濺起來啦，速度好快！","🛶 超越旁邊的龍舟了，加油！","🛶 看見紅色的終點線囉！","🛶 最後兩下，衝啊！！"],bubble:"🐲 快連點龍舟幫忙划槳，拿第一名！",doneTxt:"哇哈哈！龍舟咻一聲搶先衝過終點線拿下總冠軍！"}),
+        sc("第3幕・依序包進澎湃肉粽料","👆 照順序 ①滷肉 → ②香菇蛋黃 → ③綁好肉粽！","story-sky-warm","☀️","✨","🐲","🫔","划完龍舟阿嬤在摺青綠粽葉：『照順序把配料放進來才好吃喔！』照 ① → ② → ③ 順序點點看！",{type:"in_sequence",bubble:"🫔 照 ①滷肉 → ②香菇 → ③熱肉粽 點點看！",steps:[{e:"🥩",n:"①五花肉",order:1},{e:"🍄",n:"②香菇",order:2},{e:"🫔",n:"③大肉粽",order:3}],doneTxt:"竹葉清香包著五花肉跟香菇，蒸出來香飄整條街！"}),
+        sc("第4幕・整理桌子挑戰午時立蛋","👆 移開這 3 樣讓雞蛋穩穩立起來！","story-sky-river","☀️","⏰","🐲","🥚","中午 12 點到啦！要先清空桌面上的多餘物品，才能挑戰神奇的午時立蛋奇蹟！快移開這 3 樣東西！",{type:"in_sweep",goalE:"🥚",goalLbl:"奇蹟！雞蛋立起來了！",covers:[{e:"🫔",lbl:"剩餘粽葉",react:"🫔 把包完粽子的剩餘粽葉收好！"},{e:"💧",lbl:"桌面水珠",react:"💧 拿紙巾把桌面上的水珠擦乾！"},{e:"🐚",lbl:"裝飾小貝殼",react:"🐚 移開裝飾貝殼，雞蛋穩穩站起來囉！"}],bubble:"🥚 移開桌上雜物並擦乾，讓雞蛋穩穩站起來！",doneTxt:"奇蹟發生了！雞蛋穩穩立在桌上，好運一整年！"}),
+        sc("第5幕・端午習俗小挑戰","👆 選出中午 12 點大家會立起來的東西領 2 顆星！","story-sky-river","⏰","☀️","🐲","🥚","除了吃肉粽跟划龍舟，端午節中午 12 點大家還會比賽把什麼東西立在地上呢？",{type:"in_riddle",isFinal:true,bubble:"🥚 端午節中午 12 點大家會比賽立什麼？",opts:[{e:"🥚",n:"生雞蛋",ok:true},{e:"🍌",n:"彎香蕉",ok:false,react:"🍌 彎彎香蕉滾來滾去，好難立起來喔！"},{e:"🐟",n:"鮮魚",ok:false,react:"🐟 鮮魚滑溜溜會跳走啦，大家是立雞蛋！"}],winText:"好運旺旺來！獲得 2 顆星星！"})
       ]
     }],
     moon: [{
@@ -3411,12 +3471,16 @@ function getKidsStoriesList() {
       takeaway:"🌱 今日小收穫：中秋節抬頭賞圓月、剝柚子、吃月餅，最重要的就是全家人團聚在一起！",
       parentChat:"💬 親子共讀聊聊天：晚上看月亮時，寶貝覺得大圓月亮像不像香香的大煎餅呢？",
       scenes:[
-        sc("第1幕・布置月亮野餐桌","👆 在繪本裡點這 3 處把中秋賞月好物擺上庭院野餐桌！","story-sky-moon","🌕","🌟","🐇","🌽","中秋夜涼風徐徐，快幫忙玉兔哥哥把滿月燈光、蛋黃酥跟文旦擺上餐桌吧！",{type:"scene_collect",spots:[{e:"🌕",lbl:"亮滿月",react:"🌕 圓圓的滿月掛在夜空中好明亮！"},{e:"🥮",lbl:"擺月餅",react:"🥮 香酥蛋黃酥切好擺進漂亮瓷盤！"},{e:"🍊",lbl:"放文旦",react:"🍊 多汁老欉文旦剝好放桌上了！"}],pill:"🌕 點 3 處擺好中秋賞月好料！",doneTxt:"蛋黃酥配老欉文旦，還有大滿月當背景，太幸福了！"}),
-        sc("第2幕・接住剛烤好的串燒美味","👆 炭火烤肉出爐囉！接住 4 份香噴噴烤肉串（閃開臭酸剩菜）！","story-sky-moon","🌕","🔥","🐇","🦐","炭火架滋滋作響，烤大白蝦跟甜玉米起鍋囉！快在畫面上接住 4 份烤肉美味（小心別點到飛蟲剩菜）！",{type:"in_catch",targetCount:4,good:[{e:"🦐",n:"烤白蝦",react:"🦐 烤白蝦變紅變香脆，好好吃！"},{e:"🌽",n:"甜玉米",react:"🌽 刷上烤肉醬的甜玉米最受歡迎！"},{e:"🥩",n:"燒肉片",react:"🥩 滋滋作響的燒肉片配生菜最讚！"},{e:"🍄",n:"烤香菇",react:"🍄 多汁烤香菇鮮甜不油膩！"}],bad:[{e:"🪰",n:"臭酸剩菜",react:"🪰 哎呀蒼蠅飛過來了，趕快蓋好食物別點這盤！"}],bubble:"🔥 快接住 4 份剛烤好的中秋美食！",doneTxt:"烤白蝦配上甜玉米，大人小孩都吃得津津有味！"}),
-        sc("第3幕・趕跑偷吃月餅的小毛蟲","👆 糟了！一隻嘴饞毛毛蟲想偷吃蛋黃酥！追點牠 3 下趕跑牠！","story-sky-moon","🌕","✨","🐇","🐛","庭院花叢裡爬出了一隻貪吃『🐛 月餅小偷』，鬼鬼祟祟想咬一口金黃蛋黃酥！快點住牠 3 下！",{type:"in_chase",hero:"🐇",foe:"🐛",foeName:"月餅小偷",hitsNeeded:3,speed:1.1,hitLines:["🐛 嘿嘿！這塊蛋黃酥好香，我先舔一口再躲！","🐛 哎喲被兔子抓到了，我溜到柚子後面！","🐛 饒命啦我不偷吃了，祝大家中秋快樂！"],bubble:"🐇 月餅小偷別想偷吃！快點住牠 3 下！",doneTxt:"月餅小偷溜走啦，蛋黃酥完好無缺閃閃發亮！"}),
-        sc("第4幕・挑選賞月茶點","👆 在繪本裡幫玉兔哥哥挑出圓滾滾的金黃蛋黃酥！","story-sky-moon","🌕","✨","🐇","🥮","吃完烤肉要配茶點了！哪一個才是像月亮一樣圓滾滾的中秋月餅呢？",{type:"story_choice",bubble:"🐇 哪一個是香香圓圓的金黃蛋黃酥？",choices:[{e:"🥮",n:"金黃蛋黃酥",ok:true,react:"🥮 外酥內軟的蛋黃酥，跟滿月一樣圓！"},{e:"🧊",n:"冷冰塊",ok:false},{e:"🥫",n:"生鏽罐頭",ok:false}],doneTxt:"香酥外皮配上豆沙蛋黃，太美味了！"}),
-        sc("第5幕・清理天空戴柚子帽唱歌","👆 夜空有氣球跟雲遮住月亮！移開這 3 樣露出月光讓大家唱歌！","story-sky-moon","🌕","🍊","🐇","✨","大家把老欉文旦皮戴在頭上變成柚子帽！快幫忙移開遮住月光的樹葉、夜雲跟影子！",{type:"in_sweep",goalE:"🌕",goalLbl:"閃亮月光派對！",covers:[{e:"🍂",lbl:"晚風飄葉",react:"🍂 輕輕撥開飛過來的秋風落葉！"},{e:"☁️",lbl:"棉絮夜雲",react:"☁️ 吹散軟綿綿的夜雲，月光灑下來了！"},{e:"🌑",lbl:"黑影雲團",react:"🌑 掃開最後一朵烏雲，滿月照亮柚子帽派對！"}],bubble:"🐇 移開擋住月光的東西，讓大家開心合唱！",doneTxt:"大家戴著香香柚子帽在月光下唱團圓歌，笑翻天了！"}),
-        sc("第6幕・月亮傳說小問答","👆 在繪本內選出住在月亮上的可愛動物領 2 顆星！","story-sky-moon","🌕","✨","🐇","🐇","最後考考大家：古老傳說裡，圓圓亮亮的月亮上面住著哪一位可愛的小動物呢？",{type:"in_riddle",isFinal:true,bubble:"🌕 月亮上住著哪位可愛小動物？",opts:[{e:"🐇",n:"玉兔",ok:true},{e:"🦀",n:"大螃蟹",ok:false},{e:"🐮",n:"大乳牛",ok:false}],winText:"中秋節快樂！願全家團圓幸福，獲得 2 顆星星！"})
+        sc("第1幕・布置月亮野餐桌","👆 點這 3 處把中秋賞月好物擺上庭院野餐桌！","story-sky-moon","🌕","🌟","🐇","🌽","中秋夜涼風徐徐，快幫忙玉兔哥哥把滿月燈光、蛋黃酥跟文旦擺上餐桌吧！",{type:"scene_collect",spots:[{e:"🌕",lbl:"亮滿月",react:"🌕 圓圓的滿月掛在夜空中好明亮！"},{e:"🥮",lbl:"擺月餅",react:"🥮 香酥蛋黃酥擺進漂亮瓷盤！"},{e:"🍊",lbl:"放文旦",react:"🍊 多汁老欉文旦剝好放桌上了！"}],pill:"🌕 點 3 處擺好中秋賞月好料！",doneTxt:"蛋黃酥配老欉文旦，還有大滿月當背景，太幸福了！"}),
+        sc("第2幕・雲朵後面找搗藥小玉兔","👆 派對要開始了，小玉兔躲在雲朵後面玩躲貓貓！翻找這 4 處找出來！","story-sky-moon","🌕","☁️","🐇","✨","咦？說好一起烤肉的可愛玉兔躲到哪朵雲後面了呢？快點開看看！",{type:"in_hide_seek",bubble:"🌕 快看看哪朵雲後面躲著我們的玉兔哥哥？",spots:[{coverE:"☁️",coverLbl:"棉花糖雲",revealE:"🐇",revealTxt:"🐇 哇！被你發現了，我剛搗好月餅餡準備開烤囉！",ok:true},{coverE:"☁️",coverLbl:"月亮邊小雲",revealE:"🐮",revealTxt:"🐮 哞～我是來賞月散步的小乳牛，再去翻翻別朵！"},{coverE:"🏮",coverLbl:"庭院燈籠",revealE:"🐝",revealTxt:"🐝 嗡嗡！燈籠好亮，我們小蜜蜂來湊熱鬧！"},{coverE:"🌳",coverLbl:"大柚子樹",revealE:"🍊",revealTxt:"🍊 咚！掉下一顆圓滾滾文旦柚，不是玉兔啦！"}],doneTxt:"找到玉兔哥哥囉！大家圍在炭火爐旁準備開烤！"}),
+        sc("第3幕・月光烤肉餵飽玉兔哥哥","👆 烤肉香噴噴！快點 3 串烤玉米與鮮蔬餵玉兔吃飽飽（閃開發霉麵包）！","story-sky-moon","🌕","🔥","🐇","🌽","烤肉架發出滋滋美味聲！快挑 3 樣香噴噴健康烤肉美食請玉兔哥哥吃（別拿發霉舊麵包）！",{type:"in_feed",charE:"🐇",charName:"玉兔哥哥",need:3,bubble:"🐇 烤肉好香喔！快拿 3 樣健康中秋好料給我吃！",foods:[
+          {e:"🌽",n:"烤甜玉米",ok:true,react:"🐇 咬一口甜玉米：刷上醬汁又甜又多汁，超讚！"},
+          {e:"🦐",n:"烤大白蝦",ok:true,react:"🐇 喀嚓吃烤蝦：蝦殼好脆肉好彈，再來一隻！"},
+          {e:"🍊",n:"老欉文旦",ok:true,react:"🐇 吃片柚子：清爽解膩！帽子還可以戴頭上喔！"},
+          {e:"🥐",n:"發霉舊麵包",ok:false,react:"🐇 哎喲長綠毛發霉了，快丟掉不可以吃喔！"}
+        ],doneTxt:"玉兔哥哥吃得肚子圓滾滾，戴上柚子帽跳起月亮舞！"}),
+        sc("第4幕・趕跑偷吃月餅的小毛蟲","👆 糟了！一隻嘴饞毛毛蟲想偷吃蛋黃酥！追點牠 3 下趕跑牠！","story-sky-moon","🌕","✨","🐇","🐛","庭院花叢裡爬出了一隻貪吃『🐛 月餅小偷』，鬼鬼祟祟想咬一口金黃蛋黃酥！快點住牠 3 下！",{type:"in_chase",hero:"🐇",foe:"🐛",foeName:"月餅小偷",hitsNeeded:3,speed:1.1,hitLines:["🐛 嘿嘿！這塊蛋黃酥好香，我先舔一口再躲！","🐛 哎喲被兔子抓到了，我溜到柚子後面！","🐛 饒命啦我不偷吃了，祝大家中秋快樂！"],bubble:"🐇 月餅小偷別想偷吃！快點住牠 3 下！",doneTxt:"月餅小偷溜走啦，蛋黃酥完好無缺閃閃發亮！"}),
+        sc("第5幕・月亮傳說小問答","👆 選出住在月亮上的可愛動物領 2 顆星！","story-sky-moon","🌕","✨","🐇","🐇","最後考考大家：古老傳說裡，圓圓亮亮的月亮上面住著哪一位可愛的小動物呢？",{type:"in_riddle",isFinal:true,bubble:"🌕 月亮上住著哪位可愛小動物？",opts:[{e:"🐇",n:"玉兔",ok:true},{e:"🦀",n:"大螃蟹",ok:false,react:"🦀 螃蟹住在海邊沙灘裡，月亮上面住玉兔喔！"},{e:"🐮",n:"大乳牛",ok:false,react:"🐮 哈哈，大乳牛在草地上吃草，不是月亮啦！"}],winText:"中秋節快樂！願全家團圓幸福，獲得 2 顆星星！"})
       ]
     }]
   };
@@ -3427,11 +3491,16 @@ function getKidsStoriesList() {
       takeaway:"🌱 今日小收穫：每天吃進「紅、黃、綠、紫、白」五色彩虹蔬果，身體就能像超人一樣健康！",
       parentChat:"💬 親子共讀聊聊天：今天晚餐盤子裡，我們一起數數看收集到幾種顏色的蔬果吧！",
       scenes:[
-        sc("第1幕・依序種出彩虹小嫩芽","👆 照順序 ①挖土撒種 → ②澆水水 → ③小嫩芽長大 點點看！","story-sky-day","☀️","💧","🐢","🌱","烏龜爺爺的土裡埋了神奇種子！快照著 ① → ② → ③ 順序在繪本裡幫忙照顧種子長大吧！",{type:"in_sequence",bubble:"🐢 照 ①小種子 → ②清涼水 → ③綠嫩芽 點點看！",steps:[{e:"🫘",n:"①播種子",order:1},{e:"💧",n:"②澆清水",order:2},{e:"🌱",n:"③長嫩芽",order:3}],doneTxt:"啵一聲！小嫩芽伸出綠葉對大家揮揮手！"}),
-        sc("第2幕・種出紅黃綠彩虹菜","👆 在繪本菜圃點這 3 處，種出紅、黃、綠三色蔬果！","story-sky-day","🌈","☁️","🐢","🧺","烏龜爺爺拿出彩虹種子：「每天吃齊不同顏色的菜才不會偏食喔！」快種進這 3 塊菜圃！",{type:"scene_collect",spots:[{e:"🥬",lbl:"綠翠青菜",react:"🥬 綠油油葉菜幫肚子消化順暢不卡卡！"},{e:"🍅",lbl:"紅牛番茄",react:"🍅 紅通通牛番茄富含茄紅素！"},{e:"🌽",lbl:"黃甜玉米",react:"🌽 金黃玉米粒一顆顆排好整齊！"}],pill:"🌱 點 3 處種出紅黃綠彩虹蔬果！",doneTxt:"太陽一照，菜園裡結滿了紅紅綠綠黃黃的可愛蔬果！"}),
-        sc("第3幕・趕走偷吃菜的小毛蟲","👆 糟了！有隻小蟲想偷啃果園，在繪本裡追點牠 3 下趕跑！","story-sky-day","🐝","☀️","🐢","🍎","菜園太香了，跑來一隻調皮毛毛蟲想偷咬草莓跟蘋果！快在繪本裡點住牠 3 下趕跑牠！",{type:"in_chase",hero:"🐢",foe:"🐛",foeName:"貪吃蟲",hitsNeeded:3,speed:0.95,hitLines:["🐛 哇哈哈！草莓跟蘋果聞起來好香甜！","🐛 哎喲烏龜爺爺手好靈活，我爬去高處！","🐛 投降投降，我去啃外面野草不偷吃菜園啦！"],bubble:"🐢 貪吃蟲別啃我的菜！快點住牠 3 下！",doneTxt:"毛毛蟲溜走啦，果園裡的蘋果亮晶晶的像紅寶石！"}),
-        sc("第4幕・大豐收接住彩虹鮮果","👆 菜園大豐收囉！接住 4 樣五色營養好菜進籃子（閃開過期飲品）！","story-sky-day","🌈","☀️","🐢","✨","烏龜爺爺笑呵呵地搖搖彩虹樹，好多五顏六色的營養好蔬果掉下來囉！快接住 4 樣收進菜籃！",{type:"in_catch",targetCount:4,good:[{e:"🥬",n:"綠青菜",react:"🥬 綠青菜收進竹籃！"},{e:"🍅",n:"紅番茄",react:"🍅 紅番茄超營養！"},{e:"🌽",n:"黃玉米",react:"🌽 黃玉米甜滋滋！"},{e:"🍆",n:"紫茄子",react:"🍆 紫茄子保護力滿分！"}],bad:[{e:"🧃",n:"過期飲品",react:"🧃 過期的飲料不能喝，快丟進回收桶！"}],bubble:"🌈 快接住 4 種不同顏色的健康蔬果！",doneTxt:"大家都把爺爺的『彩虹蔬果魔法』牢牢記在心裡了！"}),
-        sc("第5幕・紫色超人猜猜看","👆 在繪本內選出長條形、紫得發亮的蔬菜領 2 顆星！","story-sky-day","🌈","✨","🐢","🍆","彩虹菜園集齊了紅、黃、綠，還差最後一位紫色超人！哪一種長條形、紫得發亮的蔬菜是保護大家的好幫手呢？",{type:"in_riddle",isFinal:true,bubble:"🍆 哪一種蔬菜是長條形、紫得發亮的呢？",opts:[{e:"🍆",n:"紫色茄子",ok:true},{e:"🍅",n:"紅牛番茄",ok:false},{e:"🍌",n:"黃香蕉",ok:false}],winText:"太棒了！集滿五色彩虹蔬果超人，獲得 2 顆星星！"})
+        sc("第1幕・依序種出彩虹小嫩芽","👆 照順序 ①播種子 → ②澆清水 → ③長嫩芽 點點看！","story-sky-day","☀️","💧","🐢","🌱","烏龜爺爺的土裡埋了神奇種子！快照著 ① → ② → ③ 順序幫忙照顧種子長大吧！",{type:"in_sequence",bubble:"🐢 照 ①小種子 → ②清涼水 → ③綠嫩芽 點點看！",steps:[{e:"🫘",n:"①播種子",order:1},{e:"💧",n:"②澆清水",order:2},{e:"🌱",n:"③長嫩芽",order:3}],doneTxt:"啵一聲！小嫩芽伸出綠葉對大家揮揮手！"}),
+        sc("第2幕・嘿咻！拔出超級大蘿蔔","👆 紅蘿蔔長得跟大象一樣大！連點 6 下幫烏龜爺爺拔出來！","story-sky-day","☀️","🌱","🐢","🥕","哎呀不得了！土裡的橘色紅蘿蔔吸滿陽光長得超大顆！快跟著烏龜爺爺喊『嘿咻嘿咻』連點 6 下拔出來！",{type:"in_pull",targetE:"🥕",targetLbl:"👆 拔呀拔蘿蔔！",pullsNeeded:6,pullLines:["🐢 嘿咻！紅蘿蔔葉子搖晃起來了！","🐢 再大力一點！看到橘色肩膀囉！","🐢 哇！這根紅蘿蔔比爺爺還胖！","🐢 加油！快要拔離泥土了！","🐢 最後一下！用力拉──！"],bubble:"🐢 這顆大蘿蔔重死了，快連點幫爺爺一起拔！",doneTxt:"波──！一根亮晶晶的巨無霸紅蘿蔔飛出來啦！"}),
+        sc("第3幕・趕走偷吃菜的小毛蟲","👆 糟了！有隻小蟲想偷啃果園，追點牠 3 下趕跑！","story-sky-day","🐝","☀️","🐢","🍎","菜園太香了，跑來一隻調皮毛毛蟲想偷咬草莓跟蘋果！快點住牠 3 下趕跑牠！",{type:"in_chase",hero:"🐢",foe:"🐛",foeName:"貪吃蟲",hitsNeeded:3,speed:0.95,hitLines:["🐛 哇哈哈！草莓跟蘋果聞起來好香甜！","🐛 哎喲烏龜爺爺手好靈活，我爬去高處！","🐛 投降投降，我去啃外面野草不偷吃菜園啦！"],bubble:"🐢 貪吃蟲別啃我的菜！快點住牠 3 下！",doneTxt:"毛毛蟲溜走啦，果園裡的蘋果亮晶晶的像紅寶石！"}),
+        sc("第4幕・菜園野餐餵飽烏龜爺爺","👆 大豐收！挑選 3 樣五色新鮮蔬果請烏龜爺爺吃（閃開硬石頭）！","story-sky-day","🌈","☀️","🐢","🧺","菜園大豐收，烏龜爺爺擦擦汗肚子也餓了！快餵爺爺吃 3 樣五色彩虹好菜（別餵硬石頭喔）！",{type:"in_feed",charE:"🐢",charName:"烏龜爺爺",need:3,bubble:"🐢 爺爺好喜歡五色蔬果，快拿 3 樣請我吃！",foods:[
+          {e:"🥬",n:"翠綠青菜",ok:true,react:"🐢 咬一口：綠青菜好清爽，爺爺眼睛亮晶晶！"},
+          {e:"🍅",n:"紅牛番茄",ok:true,react:"🐢 咬一口：紅番茄好多汁酸甜好好吃！"},
+          {e:"🌽",n:"黃甜玉米",ok:true,react:"🐢 咬一口：金黃玉米嚼起來香甜又有力氣！"},
+          {e:"🪨",n:"小石頭",ok:false,react:"🐢 咳咳！爺爺牙齒會咬不動小石頭啦！"}
+        ],doneTxt:"烏龜爺爺吃得笑呵呵，把彩虹魔法送給大家！"}),
+        sc("第5幕・紫色超人猜猜看","👆 選出長條形、紫得發亮的蔬菜領 2 顆星！","story-sky-day","🌈","✨","🐢","🍆","彩虹菜園集齊了紅、黃、綠，還差最後一位紫色超人！哪一種長條形、紫得發亮的蔬菜是保護大家的好幫手呢？",{type:"in_riddle",isFinal:true,bubble:"🍆 哪一種蔬菜是長條形、紫得發亮的呢？",opts:[{e:"🍆",n:"紫色茄子",ok:true},{e:"🍅",n:"紅牛番茄",ok:false,react:"🍅 牛番茄是紅通通的紅色超人喔，再找紫色的！"},{e:"🍌",n:"黃香蕉",ok:false,react:"🍌 香蕉黃澄澄又甜，不是紫色的蔬菜喔！"}],winText:"太棒了！集滿五色彩虹蔬果超人，獲得 2 顆星星！"})
       ]
     }
   ];
@@ -3449,6 +3518,10 @@ function renderStoryModeStage(card) {
     : (tk.type === "scene_collect" || tk.type === "in_sweep" || tk.type === "in_sequence") ? decoCount >= (tk.spots || tk.covers || tk.steps).length
     : (tk.type === "in_chase") ? storySceneProg >= (tk.hitsNeeded || 3)
     : (tk.type === "in_catch") ? storySceneProg >= (tk.targetCount || 4)
+    : (tk.type === "in_pull") ? storySceneProg >= (tk.pullsNeeded || 6)
+    : (tk.type === "in_combine") ? decoCount >= 2
+    : (tk.type === "in_feed") ? decoCount >= (tk.need || 3)
+    : (tk.type === "in_rhythm") ? storySceneProg >= (tk.steps || 4)
     : storySceneProg >= 100;
 
   let bubbleHtml = "";
@@ -3519,6 +3592,72 @@ function renderStoryModeStage(card) {
     stageCenter = '<div class="story-catch-field" id="sCatchField">' +
       '<div class="story-catch-counter" id="sCatchCounter">🎯 收集進度：' + storySceneProg + ' / ' + (tk.targetCount || 4) + '</div>' +
     '</div>';
+  } else if (tk.type === "in_pull") {
+    const need = tk.pullsNeeded || 6, pct = Math.min(100, Math.round((storySceneProg / need) * 100));
+    stageCenter = '<div class="story-pull-box">' +
+      '<div class="story-pull-track"><div class="story-pull-fill" id="sPullFill" style="width:' + pct + '%;"></div></div>' +
+      '<button class="story-pull-btn" id="sPullBtn" onclick="window.__tapStoryPull(this)"><span class="spb-e">' + renderPic(tk.targetE) + '</span><small id="sPullLbl">' + escHtml(tk.targetLbl) + ' (' + storySceneProg + '/' + need + ')</small></button>' +
+    '</div>';
+  } else if (tk.type === "in_combine") {
+    if (window.__storyFindKey !== decoKey || !window.__storyFindCache) {
+      window.__storyFindKey = decoKey;
+      window.__storyFindCache = tk.items.slice().sort(function(){ return Math.random() - 0.5; });
+    }
+    const pickedArr = window.__storyDecoDone[decoKey] || [];
+    const s1 = pickedArr[0] !== undefined ? window.__storyFindCache[pickedArr[0]] : null;
+    const s2 = pickedArr[1] !== undefined ? window.__storyFindCache[pickedArr[1]] : null;
+    stageCenter = '<div class="story-combine-box">' +
+      '<div class="story-combine-cauldron">' +
+        '<div class="story-combine-slot ' + (s1?"filled":"") + '" id="sCombS1">' + (s1 ? renderPic(s1.e) : "❓") + '</div>' +
+        '<span style="font-size:24px;font-weight:900;color:#c2410c;">＋</span>' +
+        '<div class="story-combine-slot ' + (s2?"filled":"") + '" id="sCombS2">' + (s2 ? renderPic(s2.e) : "❓") + '</div>' +
+        '<span style="font-size:22px;font-weight:900;color:#c2410c;">＝</span>' +
+        '<div class="story-combine-res">' + (pickedArr.length>=2 ? renderPic(tk.resultE) : "✨") + '<small>' + escHtml(pickedArr.length>=2 ? tk.resultN : "合成中") + '</small></div>' +
+      '</div>' +
+      '<div class="story-combine-grid">' + window.__storyFindCache.map(function(it, idx){
+        const used = pickedArr.indexOf(idx) >= 0;
+        return '<button class="story-mini-card ' + (used?"used":"") + '" id="sCombBtn'+idx+'" onclick="window.__tapStoryCombine('+idx+',this)"><span class="smc-i">' + renderPic(it.e) + '</span><small>' + escHtml(it.n) + '</small></button>';
+      }).join("") + '</div>' +
+    '</div>';
+  } else if (tk.type === "in_feed") {
+    if (window.__storyFindKey !== decoKey || !window.__storyFindCache) {
+      window.__storyFindKey = decoKey;
+      window.__storyFindCache = tk.foods.slice().sort(function(){ return Math.random() - 0.5; });
+    }
+    const fedArr = window.__storyDecoDone[decoKey] || [], need = tk.need || 3;
+    stageCenter = '<div class="story-feed-box">' +
+      '<div class="story-feed-hero" id="sFeedHero"><span class="sfh-e kawaii-idle">' + renderPic(tk.charE) + '</span><div class="story-feed-meter"><b>' + escHtml(tk.charName) + '</b><br>飽足度：<span id="sFeedCnt">' + fedArr.length + '</span> / ' + need + '</div></div>' +
+      '<div class="story-feed-grid">' + window.__storyFindCache.map(function(fd, idx){
+        const used = fedArr.indexOf(idx) >= 0;
+        return '<button class="story-mini-card ' + (used?"used":"") + '" id="sFeedBtn'+idx+'" onclick="window.__tapStoryFeed('+idx+',this)"><span class="smc-i">' + renderPic(fd.e) + '</span><small>' + (used?"✅已吃光":escHtml(fd.n)) + '</small></button>';
+      }).join("") + '</div>' +
+    '</div>';
+  } else if (tk.type === "in_hide_seek") {
+    if (window.__storyFindKey !== decoKey || !window.__storyFindCache) {
+      window.__storyFindKey = decoKey;
+      window.__storyFindCache = tk.spots.slice().sort(function(){ return Math.random() - 0.5; });
+    }
+    const openedArr = window.__storyDecoDone[decoKey] || [];
+    stageCenter = '<div class="story-hide-grid">' + window.__storyFindCache.map(function(sp, idx){
+      const isOpen = openedArr.indexOf(idx) >= 0;
+      if (!isOpen) return '<button class="story-hide-btn" id="sHideBtn'+idx+'" onclick="window.__tapStoryHide('+idx+',this)"><span class="shb-e">' + renderPic(sp.coverE) + '</span><small>👆 ' + escHtml(sp.coverLbl) + '</small></button>';
+      return '<div class="story-hide-btn ' + (sp.ok?"found":"decoy") + '"><span class="shb-e">' + renderPic(sp.revealE) + '</span><small>' + (sp.ok?"🌟 找到了!":"😅 原來是你") + '</small></div>';
+    }).join("") + '</div>';
+  } else if (tk.type === "in_rhythm") {
+    const steps = tk.steps || 4;
+    if (window.__storyRhyKey !== decoKey) {
+      window.__storyRhyKey = decoKey;
+      window.__storyRhySeq = [];
+      for (let i=0; i<steps; i++) window.__storyRhySeq.push((i + Math.floor(Math.random()*tk.pads.length)) % tk.pads.length);
+    }
+    const targetPad = window.__storyRhySeq[Math.min(storySceneProg, steps-1)];
+    stageCenter = '<div class="story-rhythm-box">' +
+      '<div style="background:rgba(255,255,255,.92);border:2px solid #f59e0b;border-radius:99px;padding:3px 14px;font-size:14px;font-weight:900;color:#92400e;" id="sRhyCnt">🎵 魔法樂章進度：' + storySceneProg + ' / ' + steps + '</div>' +
+      '<div class="story-rhythm-grid">' + tk.pads.map(function(pd, idx){
+        const isLit = !isFinishedTask && idx === targetPad;
+        return '<button class="story-pad-btn ' + (isLit?"lit":"") + '" onclick="window.__tapStoryRhythm('+idx+',this)"><span class="sp-e">' + renderPic(pd.e) + '</span><small>' + (isLit?"👆 快點我!":escHtml(pd.n)) + '</small></button>';
+      }).join("") + '</div>' +
+    '</div>';
   }
 
   const skyTriplet = getSkyDecoTriplet(sc);
@@ -3555,7 +3694,7 @@ function renderStoryModeStage(card) {
     const spk = card.querySelector(".story-sparkles"), tb = card.querySelector(".story-text-box"), bb = document.getElementById("sBubble");
     if (bb) bb.innerText = "✨ " + doneLine; if (spk) spk.innerText = "✅ 完成！獲得 1 顆星星！準備翻下一頁…"; if (tb) tb.innerText = doneLine;
     const nextSc = st.scenes[activeStoryStep + 1]; speakKidsText((doneLine ? doneLine + "。" : "") + (nextSc ? nextSc.text : ""));
-    window.__storyAutoTimer = setTimeout(function() { if (kidsMode !== "story") return; if (activeStoryStep < st.scenes.length - 1) activeStoryStep++; storySceneProg = 0; window.__storyTransitioning = false; window.__storyFindKey = ""; window.__storySeqKey = ""; window.__storyChoiceReact = ""; renderKidsStage(); }, 2000);
+    window.__storyAutoTimer = setTimeout(function() { if (kidsMode !== "story") return; if (activeStoryStep < st.scenes.length - 1) activeStoryStep++; storySceneProg = 0; window.__storyTransitioning = false; window.__storyFindKey = ""; window.__storySeqKey = ""; window.__storyRhyKey = ""; window.__storyChoiceReact = ""; renderKidsStage(); }, 2000);
   };
 
   if (tk.type === "in_chase" && !isFinishedTask) {
@@ -3650,6 +3789,86 @@ function renderStoryModeStage(card) {
     }
   }
 
+  window.__tapStoryPull = function(el) {
+    if (window.__storyTransitioning || tk.type !== "in_pull") return; ensureAudioReady();
+    storySceneProg++; const need = tk.pullsNeeded || 6;
+    playComboNote(storySceneProg); triggerKawaiiTap(el, "💪 嘿咻!"); spawnStoryParticles(tk.targetE, 3, "sTheaterFx");
+    const fill = document.getElementById("sPullFill"), lbl = document.getElementById("sPullLbl"), bb = document.getElementById("sBubble");
+    if (fill) fill.style.width = Math.min(100, Math.round((storySceneProg / need) * 100)) + "%";
+    if (lbl) lbl.innerText = tk.targetLbl + " (" + storySceneProg + "/" + need + ")";
+    const line = (tk.pullLines && tk.pullLines[storySceneProg - 1]) ? tk.pullLines[storySceneProg - 1] : ("嘿咻！就快成功了！");
+    if (bb) bb.innerText = line;
+    if (storySceneProg >= need) completeSceneAndAdvance(tk.doneTxt);
+    else if (storySceneProg % 2 === 1) speakKidsText(line, true);
+  };
+
+  window.__tapStoryCombine = function(idx, el) {
+    if (window.__storyTransitioning || tk.type !== "in_combine") return; ensureAudioReady();
+    if (!window.__storyDecoDone[decoKey]) window.__storyDecoDone[decoKey] = [];
+    const arr = window.__storyDecoDone[decoKey], item = window.__storyFindCache[idx], bb = document.getElementById("sBubble");
+    if (!item || arr.indexOf(idx) >= 0) return;
+    if (item.ok) {
+      arr.push(idx); playComboNote(arr.length + 1); triggerKawaiiTap(el, "✅ 入鍋!"); spawnStoryParticles(item.e, 4, "sTheaterFx");
+      if (bb) bb.innerText = item.react;
+      if (arr.length >= 2) { renderKidsStage(); completeSceneAndAdvance(tk.doneTxt); }
+      else { speakKidsText(item.react, true); renderKidsStage(); }
+    } else {
+      playTone("bad"); el.classList.add("bad-shake"); setTimeout(function(){ el.classList.remove("bad-shake"); }, 420);
+      spawnFloatBurst(el, "😅 不搭!", true);
+      if (bb) bb.innerText = item.react;
+      speakKidsText(item.react, true);
+    }
+  };
+
+  window.__tapStoryFeed = function(idx, el) {
+    if (window.__storyTransitioning || tk.type !== "in_feed") return; ensureAudioReady();
+    if (!window.__storyDecoDone[decoKey]) window.__storyDecoDone[decoKey] = [];
+    const arr = window.__storyDecoDone[decoKey], fd = window.__storyFindCache[idx], bb = document.getElementById("sBubble"), hero = document.getElementById("sFeedHero");
+    if (!fd || arr.indexOf(idx) >= 0) return;
+    if (fd.ok) {
+      arr.push(idx); playTone("pop"); triggerKawaiiTap(hero || el, "😋 好好吃!"); spawnStoryParticles(fd.e, 4, "sTheaterFx");
+      if (bb) bb.innerText = fd.react;
+      if (arr.length >= (tk.need || 3)) { renderKidsStage(); completeSceneAndAdvance(tk.doneTxt); }
+      else { speakKidsText(fd.react, true); renderKidsStage(); }
+    } else {
+      playTone("bad"); el.classList.add("bad-shake"); setTimeout(function(){ el.classList.remove("bad-shake"); }, 420);
+      spawnFloatBurst(hero || el, "😝 不能吃!", true);
+      if (bb) bb.innerText = fd.react;
+      speakKidsText(fd.react, true);
+    }
+  };
+
+  window.__tapStoryHide = function(idx, el) {
+    if (window.__storyTransitioning || tk.type !== "in_hide_seek") return; ensureAudioReady();
+    if (!window.__storyDecoDone[decoKey]) window.__storyDecoDone[decoKey] = [];
+    const arr = window.__storyDecoDone[decoKey], sp = window.__storyFindCache[idx], bb = document.getElementById("sBubble");
+    if (!sp || arr.indexOf(idx) >= 0) return;
+    arr.push(idx);
+    if (sp.ok) {
+      storySceneProg = 100; playTone("bonus"); spawnStoryParticles(sp.revealE, 6, "sTheaterFx");
+      renderKidsStage();
+      if (bb) bb.innerText = sp.revealTxt;
+      completeSceneAndAdvance(tk.doneTxt);
+    } else {
+      playTone("tap"); renderKidsStage();
+      const bb2 = document.getElementById("sBubble"); if (bb2) bb2.innerText = sp.revealTxt;
+      speakKidsText(sp.revealTxt, true);
+    }
+  };
+
+  window.__tapStoryRhythm = function(idx, el) {
+    if (window.__storyTransitioning || tk.type !== "in_rhythm") return; ensureAudioReady();
+    const seq = window.__storyRhySeq || [0,1,2,3], steps = tk.steps || 4, expected = seq[storySceneProg];
+    if (idx === expected) {
+      storySceneProg++; playComboNote(storySceneProg + 1); triggerKawaiiTap(el, "🎵 叮咚!"); spawnStoryParticles(tk.pads[idx].e, 4, "sTheaterFx");
+      if (storySceneProg >= steps) { renderKidsStage(); completeSceneAndAdvance(tk.doneTxt); }
+      else renderKidsStage();
+    } else {
+      playTone("bad"); triggerKawaiiTap(el, "看亮燈!");
+      const bb = document.getElementById("sBubble"); if (bb) bb.innerText = "🎵 哎呀按錯囉！找正在一閃一閃發亮的圖案點點看！";
+    }
+  };
+
   window.__tapStorySweep = function(idx, el) {
     if (window.__storyTransitioning || tk.type !== "in_sweep") return; ensureAudioReady();
     if (!window.__storyDecoDone[decoKey]) window.__storyDecoDone[decoKey] = [];
@@ -3713,15 +3932,17 @@ function renderStoryModeStage(card) {
       }
     } else {
       if (btn) btn.classList.add("no"); playTone("bad"); triggerKawaiiTap(btn, "😅");
-      speakKidsText("不是「" + chosen.n + "」喔，再想想看！", true);
-      setTimeout(function(){ if(btn) btn.classList.remove("no"); }, 500);
+      const failLine = chosen.react || ("不是「" + chosen.n + "」喔，再想想看！");
+      const bb = document.getElementById("sBubble"); if (bb) bb.innerText = failLine;
+      speakKidsText(failLine, true);
+      setTimeout(function(){ if(btn) btn.classList.remove("no"); }, 550);
     }
   };
-  window.__pickStory = function(idx) { ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false; activeStoryIdx = idx; activeStoryStep = 0; storySolved = false; storySceneProg = 0; window.__storyFindKey = ""; window.__storySeqKey = ""; window.__storyChoiceReact = ""; window.__storyDecoDone = {}; renderKidsStage(); speakKidsText(stories[activeStoryIdx].scenes[0].text); };
-  window.__replayStory = function() { ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false; activeStoryStep = 0; storySolved = false; storySceneProg = 0; window.__storyFindKey = ""; window.__storySeqKey = ""; window.__storyChoiceReact = ""; window.__storyDecoDone = {}; renderKidsStage(); speakKidsText(stories[activeStoryIdx].scenes[0].text); };
+  window.__pickStory = function(idx) { ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false; activeStoryIdx = idx; activeStoryStep = 0; storySolved = false; storySceneProg = 0; window.__storyFindKey = ""; window.__storySeqKey = ""; window.__storyRhyKey = ""; window.__storyChoiceReact = ""; window.__storyDecoDone = {}; renderKidsStage(); speakKidsText(stories[activeStoryIdx].scenes[0].text); };
+  window.__replayStory = function() { ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false; activeStoryStep = 0; storySolved = false; storySceneProg = 0; window.__storyFindKey = ""; window.__storySeqKey = ""; window.__storyRhyKey = ""; window.__storyChoiceReact = ""; window.__storyDecoDone = {}; renderKidsStage(); speakKidsText(stories[activeStoryIdx].scenes[0].text); };
   window.__readStoryNow = function() { ensureAudioReady(); speakKidsText(sc.text); };
-  window.__stepStory = function(d) { ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false; activeStoryStep = Math.max(0, Math.min(st.scenes.length-1, activeStoryStep + d)); storySceneProg = 0; window.__storyFindKey = ""; window.__storySeqKey = ""; window.__storyChoiceReact = ""; renderKidsStage(); speakKidsText(st.scenes[activeStoryStep].text); };
-  window.__nextStory = function() { ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false; activeStoryIdx = (activeStoryIdx + 1) % stories.length; activeStoryStep = 0; storySolved = false; storySceneProg = 0; window.__storyFindKey = ""; window.__storySeqKey = ""; window.__storyChoiceReact = ""; window.__storyDecoDone = {}; renderKidsStage(); speakKidsText(stories[activeStoryIdx].scenes[0].text); };
+  window.__stepStory = function(d) { ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false; activeStoryStep = Math.max(0, Math.min(st.scenes.length-1, activeStoryStep + d)); storySceneProg = 0; window.__storyFindKey = ""; window.__storySeqKey = ""; window.__storyRhyKey = ""; window.__storyChoiceReact = ""; renderKidsStage(); speakKidsText(st.scenes[activeStoryStep].text); };
+  window.__nextStory = function() { ensureAudioReady(); playTone("tap"); clearTimeout(window.__storyAutoTimer); window.__storyTransitioning = false; activeStoryIdx = (activeStoryIdx + 1) % stories.length; activeStoryStep = 0; storySolved = false; storySceneProg = 0; window.__storyFindKey = ""; window.__storySeqKey = ""; window.__storyRhyKey = ""; window.__storyChoiceReact = ""; window.__storyDecoDone = {}; renderKidsStage(); speakKidsText(stories[activeStoryIdx].scenes[0].text); };
 }
 
 function buildKidsCanvasShell(card, opts) {
@@ -4244,7 +4465,33 @@ function buildTiaoSvg(rank) {
     c = c || "#15803d"; hi = hi || "#86efac"; const x = cx - 4.2, y = cy - h / 2, seg = h / 2;
     return '<g><rect x="'+(x+1.4)+'" y="'+(y+1)+'" width="5.6" height="'+(h-2)+'" rx="2.2" fill="'+c+'"/><rect x="'+(x+0.3)+'" y="'+y+'" width="7.8" height="3.6" rx="1.6" fill="'+c+'"/><rect x="'+(x+0.3)+'" y="'+(y+seg-1.8)+'" width="7.8" height="3.6" rx="1.6" fill="'+c+'"/><rect x="'+(x+0.3)+'" y="'+(y+h-3.6)+'" width="7.8" height="3.6" rx="1.6" fill="'+c+'"/><line x1="'+(cx-0.8)+'" y1="'+(y+3)+'" x2="'+(cx-0.8)+'" y2="'+(y+h-3)+'" stroke="'+hi+'" stroke-width="1.4" stroke-linecap="round" opacity=".85"/><line x1="'+(x+1.5)+'" y1="'+(y+seg)+'" x2="'+(x+6.9)+'" y2="'+(y+seg)+'" stroke="#ffffff" stroke-width="1" opacity=".65"/></g>';
   };
-  if (rank === 1) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true"><path d="M12 64 Q30 58 48 64" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/><path d="M27 45 L18 71 L26 67 Z" fill="#15803d"/><path d="M31 46 L30 73 L36 69 Z" fill="#dc2626"/><path d="M35 45 L45 70 L38 66 Z" fill="#16a34a"/><path d="M26 11 Q31 4 36 10 Q40 7 40 13 Z" fill="#dc2626"/><circle cx="30" cy="18" r="6.8" fill="#15803d"/><polygon points="23.5,16.5 14.5,19 23.5,21.5" fill="#f59e0b"/><circle cx="27.5" cy="17" r="1.8" fill="#ffffff"/><circle cx="27.2" cy="17" r="0.9" fill="#111827"/><path d="M25 23 C19 31, 21 44, 30 48 C38 48, 42 39, 38 28 Z" fill="#16a34a"/><path d="M24 27 C21 34, 23 42, 29 45 C31 39, 29 31, 24 27 Z" fill="#fef08a"/><path d="M30 27 C41 25, 48 35, 43 48 C36 45, 32 37, 30 27 Z" fill="#15803d"/><path d="M37 32 C43 34, 46 41, 43 47 C39 44, 37 38, 37 32 Z" fill="#dc2626"/><line x1="27" y1="47" x2="25" y2="61" stroke="#b45309" stroke-width="2" stroke-linecap="round"/><line x1="34" y1="47" x2="36" y2="61" stroke="#b45309" stroke-width="2" stroke-linecap="round"/></svg>';
+  if (rank === 1) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' +
+    '<path d="M7 58 Q21 53 36 55" fill="none" stroke="#15803d" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<line x1="18" y1="53.5" x2="18.5" y2="56.9" stroke="#dcfce7" stroke-width="1.3" stroke-linecap="round"/>' +
+    '<path d="M10 56 C4 51 6 44 13 52 Z" fill="#16a34a"/>' +
+    '<path d="M11 58 C5 62 7 68 15 61 Z" fill="#15803d"/>' +
+    '<path d="M31 46 C31 56 29 65 26 72 C31 69 34 60 35 47 Z" fill="#15803d"/>' +
+    '<path d="M34 45 C36 57 35 66 33 74 C39 70 41 59 38 45 Z" fill="#dc2626"/>' +
+    '<path d="M36 44 C41 55 44 63 42 71 C47 66 46 55 40 43 Z" fill="#16a34a"/>' +
+    '<path d="M38 42 C45 49 49 56 50 63 C51 56 47 47 40 41 Z" fill="#1d4ed8"/>' +
+    '<path d="M24.5 46 L23 54.6 M23 54.6 L20.2 57.2 M23 54.6 L23.5 57.8 M23 54.6 L25.8 56.6" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M30 46 L29.5 54.4 M29.5 54.4 L27 57 M29.5 54.4 L30 57.6 M29.5 54.4 L32.2 56.4" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M24 12 C27 6 33 6 36 9 C33 10 31 11 30 13 Z" fill="#dc2626"/>' +
+    '<path d="M28 12 C32 7 38 8 40 12 C36 12 34 13 32 14 Z" fill="#b91c1c"/>' +
+    '<path d="M21 15 L11.5 17.6 L21 19.4 Z" fill="#f59e0b"/>' +
+    '<path d="M21 18.8 L14.5 20.4 L21.5 21.4 Z" fill="#d97706"/>' +
+    '<path d="M20.5 15 C22 10.5 30 10.5 33 15.5 C36 21 39 30 40 42 C38 47 31 49 23.5 47.5 C17 45.5 15.5 36 18.5 27 C20 22.5 19.5 19 20.5 15 Z" fill="#15803d"/>' +
+    '<path d="M20.5 22 C16.5 30 16.5 42 24.5 47.2 C28.5 47.5 31 42 29.5 32 C28 25.5 24 22 20.5 22 Z" fill="#fef08a"/>' +
+    '<path d="M19.5 30 Q23.5 32 27 29.5 M18.8 36 Q23 38.2 27.5 35.5 M20.5 42 Q24 44 27.5 41.5" fill="none" stroke="#d97706" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>' +
+    '<ellipse cx="26.2" cy="19.6" rx="2.8" ry="1.7" fill="#ffffff" opacity=".88"/>' +
+    '<circle cx="24.4" cy="16.2" r="2.6" fill="#ffffff"/>' +
+    '<circle cx="24" cy="16.2" r="1.45" fill="#111827"/>' +
+    '<circle cx="23.4" cy="15.6" r="0.55" fill="#ffffff"/>' +
+    '<path d="M26.5 24 C34.5 22.5 42.5 28.5 44 38.5 C37.5 37.5 31 33 26.5 24 Z" fill="#16a34a"/>' +
+    '<path d="M28 28.5 C35.5 29.5 41.5 34.5 44.5 43.5 C37.5 42.2 31.5 37.5 28 28.5 Z" fill="#dc2626"/>' +
+    '<path d="M28.5 33 C34 36.5 40 41.5 45.5 49 C38.5 47.8 32 42 28.5 33 Z" fill="#1e3a8a"/>' +
+    '<path d="M29 25.8 Q36 27.5 41.5 34" fill="none" stroke="#bbf7d0" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>' +
+    '</svg>';
   if (rank === 2) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + stalk(30,22,29) + stalk(30,58,29) + '</svg>';
   if (rank === 3) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + stalk(30,22,28) + stalk(19,57,28) + stalk(41,57,28) + '</svg>';
   if (rank === 4) return '<svg viewBox="0 0 60 80" width="100%" height="100%" aria-hidden="true">' + stalk(19,22,28) + stalk(41,22,28) + stalk(19,57,28) + stalk(41,57,28) + '</svg>';
@@ -4354,5 +4601,4 @@ checkLineVoiceBanner();
 </script>
 </body>
 </html>
-
 
