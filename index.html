@@ -150,29 +150,29 @@
   .comment-banner { text-align:center; font-size:15px; font-weight:900; color:var(--accent-dark); min-height:22px; margin-bottom:4px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .arcade-stage { flex:1; display:flex; flex-direction:column; min-height:0; } .arcade-stage > * + * { margin-top:6px; }
 
-  /* 第 1 關・第 1 階段：菜籃接鮮貨＋彈飛炸彈 */
-  .basket-arena { position:relative; height:325px; flex:1 1 auto; min-height:286px; max-height:395px; border-radius:20px; border:3.5px solid #f59e0b; background:linear-gradient(180deg,#fff7ed 0%,#ffedd5 55%,#fde68a 100%); overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; box-shadow:inset 0 6px 18px rgba(180,83,9,.12); transition:border-color .25s,box-shadow .25s; }
-  .basket-awning-top { position:absolute; top:0; left:0; right:0; height:14px; background:repeating-linear-gradient(90deg,#ea580c 0px,#ea580c 24px,#fff7ed 24px,#fff7ed 48px); opacity:.85; z-index:1; pointer-events:none; }
-  .basket-catcher { position:absolute; bottom:10px; left:50%; width:92px; height:64px; transform:translateX(-50%); background:linear-gradient(180deg,#fef3c7,#fbbf24); border:3px solid #92400e; border-radius:18px 18px 26px 26px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 14px rgba(120,53,15,.28); z-index:4; pointer-events:none; transition:border-color .2s; }
-  .basket-catcher.magnet-on { border-color:#2563eb; box-shadow:0 0 18px rgba(37,99,235,.55); background:linear-gradient(180deg,#dbeafe,#93c5fd); }
-  .basket-catcher.fever-on { border-color:#ec4899; box-shadow:0 0 18px rgba(236,72,153,.55); }
-  .basket-catcher .bc-ico { font-size:38px; line-height:1; }
-  .basket-catcher .bc-lbl { font-size:11px; font-weight:900; color:#78350f; margin-top:1px; }
-  .catch-drop { position:absolute; top:0; left:0; width:74px; height:74px; border-radius:50%; background:rgba(255,255,255,.94); border:3px solid #4ade80; box-shadow:0 5px 12px rgba(0,0,0,.18); display:flex; flex-direction:column; align-items:center; justify-content:center; will-change:transform; z-index:3; cursor:pointer; }
-  .catch-drop.bad { background:#fee2e2; border-color:#dc2626; }
-  .catch-drop.gift { background:linear-gradient(180deg,#fefce8,#fde047); border-color:#f59e0b; }
-  .catch-drop.magnet { background:linear-gradient(180deg,#eff6ff,#bfdbfe); border-color:#2563eb; }
-  .catch-drop.star { background:linear-gradient(180deg,#fdf2f8,#fbcfe8); border-color:#ec4899; }
-  .catch-drop .cd-e { font-size:40px; line-height:1; pointer-events:none; }
-  .catch-drop .cd-t { font-size:11px; font-weight:900; padding:1px 5px; border-radius:99px; background:#dcfce7; color:#15803d; margin-top:1px; pointer-events:none; white-space:nowrap; }
-  .catch-drop.bad .cd-t { background:#b91c1c; color:#fff; }
-  .catch-drop.gift .cd-t { background:#b45309; color:#fff; }
-  .catch-drop.magnet .cd-t { background:#1d4ed8; color:#fff; }
-  .catch-drop.star .cd-t { background:#be185d; color:#fff; }
-  .basket-ctrl-bar { display:grid; grid-template-columns:1fr 1.6fr 1fr; gap:7px; align-items:center; flex-shrink:0; }
-  .basket-move-btn { background:linear-gradient(180deg,#fff,#fed7aa); border:2.5px solid #ea580c; border-radius:14px; padding:11px 6px; font-size:18px; font-weight:900; color:#9a3412; box-shadow:0 3px 0 #c2410c; min-height:50px; }
-  .basket-move-btn:active { transform:translateY(2px); box-shadow:none; }
-  .basket-tip-pill { background:#fffbeb; border:2px dashed #f59e0b; border-radius:12px; padding:5px 6px; text-align:center; font-size:12.5px; font-weight:900; color:#92400e; line-height:1.3; }
+  /* 第 1 關・第 1 階段：🕹️ 鮮貨黃金夾娃娃（零遮擋・超爽快） */
+  .claw-arena { position:relative; height:305px; flex:1 1 auto; min-height:275px; max-height:380px; border-radius:20px; border:3.5px solid #f59e0b; background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 48%,#bae6fd 72%,#7dd3fc 100%); overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none; box-shadow:inset 0 6px 18px rgba(180,83,9,.12); transition:border-color .25s,box-shadow .25s; cursor:pointer; }
+  .claw-rail { position:absolute; top:0; left:0; right:0; height:26px; background:repeating-linear-gradient(90deg,#ea580c 0px,#ea580c 22px,#fff7ed 22px,#fff7ed 44px); border-bottom:3px solid #9a3412; z-index:4; pointer-events:none; }
+  .claw-carriage { position:absolute; top:6px; left:50%; transform:translateX(-50%); width:54px; height:24px; border-radius:10px; background:linear-gradient(180deg,#fef08a,#d97706); border:2.5px solid #78350f; z-index:5; pointer-events:none; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; color:#451a03; box-shadow:0 3px 6px rgba(0,0,0,.22); }
+  .claw-arm-pivot { position:absolute; top:26px; left:50%; width:0; height:0; z-index:4; pointer-events:none; transform-origin:0 0; will-change:transform; }
+  .claw-aim-line { position:absolute; top:0; left:-1.5px; width:3px; height:260px; background:repeating-linear-gradient(180deg,rgba(234,88,12,.58) 0px,rgba(234,88,12,.58) 8px,transparent 8px,transparent 16px); pointer-events:none; }
+  .claw-rope { position:absolute; top:0; left:-3px; width:6px; height:28px; background:linear-gradient(90deg,#94a3b8,#f8fafc,#64748b); border-radius:3px; box-shadow:0 2px 4px rgba(0,0,0,.25); }
+  .claw-head { position:absolute; left:-24px; top:22px; width:48px; height:36px; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+  .claw-pool-tag { position:absolute; left:8px; bottom:5px; font-size:11.5px; font-weight:900; color:#0369a1; background:rgba(255,255,255,.78); border-radius:99px; padding:1px 8px; z-index:2; pointer-events:none; }
+  .claw-item { position:absolute; top:0; left:0; width:66px; height:66px; border-radius:50%; background:rgba(255,255,255,.95); border:3px solid #4ade80; box-shadow:0 5px 10px rgba(0,0,0,.18); display:flex; flex-direction:column; align-items:center; justify-content:center; will-change:transform; z-index:3; pointer-events:none; }
+  .claw-item.bad { background:#fee2e2; border-color:#dc2626; }
+  .claw-item.gift { background:linear-gradient(180deg,#fefce8,#fde047); border-color:#f59e0b; box-shadow:0 0 12px rgba(245,158,11,.45); }
+  .claw-item.magnet { background:linear-gradient(180deg,#eff6ff,#bfdbfe); border-color:#2563eb; box-shadow:0 0 12px rgba(37,99,235,.4); }
+  .claw-item.star { background:linear-gradient(180deg,#fdf2f8,#fbcfe8); border-color:#ec4899; }
+  .claw-item.swim { border-color:#0284c7; background:rgba(240,249,255,.96); }
+  .claw-item .ci-pic { font-size:36px; line-height:1; }
+  .claw-item .ci-lbl { font-size:11px; font-weight:900; padding:1px 5px; border-radius:99px; background:#dcfce7; color:#15803d; margin-top:1px; white-space:nowrap; }
+  .claw-item.bad .ci-lbl { background:#b91c1c; color:#fff; }
+  .claw-item.gift .ci-lbl { background:#b45309; color:#fff; }
+  .claw-item.magnet .ci-lbl { background:#1d4ed8; color:#fff; }
+  .claw-item.star .ci-lbl { background:#be185d; color:#fff; }
+  .claw-fire-btn { width:100%; background:linear-gradient(180deg,#ff8f00,#e65100); border:3px solid #fde047; color:#fff; border-radius:16px; padding:12px 10px; font-size:19.5px; font-weight:900; box-shadow:0 4px 0 #9a3412; min-height:54px; flex-shrink:0; }
+  .claw-fire-btn:active { transform:translateY(3px); box-shadow:0 1px 0 #9a3412; }
 
   .arcade-bubble-arena { position:relative; height:320px; flex:1 1 auto; min-height:280px; max-height:390px; border-radius:20px; border:3.5px solid #38bdf8; background:linear-gradient(180deg,#0284c7 0%,#38bdf8 48%,#bae6fd 88%,#ecfeff 100%); overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none; box-shadow:inset 0 6px 18px rgba(12,74,110,.22); transition:border-color .25s,box-shadow .25s; }
   .arcade-bubble { position:absolute; left:0; top:0; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.96),rgba(255,255,255,.55) 56%,rgba(34,197,94,.26) 100%); border:3px solid rgba(255,255,255,.95); box-shadow:inset 0 -7px 12px rgba(22,163,74,.22), 0 6px 14px rgba(15,23,42,.2); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; will-change:transform; z-index:2; }
@@ -421,8 +421,12 @@
   .ship-item-btn.selected { background:#fefce8; border-color:#f59e0b; box-shadow:0 0 0 3px rgba(245,158,11,.28); }
   .ship-item-btn.correct { background:#dcfce7; border-color:#16a34a; } .ship-item-btn.wrong { background:#fee2e2; border-color:#dc2626; }
 
-  /* 過關抽獎：黃金幸運大轉盤 */
+  /* 過關抽獎：4 種隨機輪替多樣式抽獎中心 */
   .lucky-box { background:linear-gradient(135deg,#fff7ed,#fef3c7); border:3px solid #f59e0b; border-radius:18px; padding:12px 10px; margin-bottom:11px; text-align:center; box-shadow:0 5px 14px rgba(217,119,6,.16); }
+  .lucky-mode-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:8px 0 10px; }
+  .lucky-mode-btn { background:#fff; border:2px solid #fed7aa; border-radius:11px; padding:6px 2px; font-size:13px; font-weight:900; color:#78350f; line-height:1.25; }
+  .lucky-mode-btn.active { background:linear-gradient(180deg,#f59e0b,#d97706); border-color:#b45309; color:#fff; box-shadow:0 2px 6px rgba(180,83,9,.28); }
+  .lucky-mode-btn:disabled { opacity:.55; }
   .wheel-stage { position:relative; width:246px; height:246px; margin:10px auto 10px; display:flex; align-items:center; justify-content:center; }
   .wheel-pointer { position:absolute; top:-10px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:26px solid #dc2626; filter:drop-shadow(0 3px 3px rgba(0,0,0,.3)); z-index:6; }
   .wheel-pointer.tick { transform:translateX(-50%) rotate(-12deg); }
@@ -432,7 +436,33 @@
   .wheel-center-btn:active:not(:disabled) { transform:scale(.94); }
   .wheel-spin-btn { background:linear-gradient(180deg,#f59e0b,#d97706); border:2px solid #fff; color:#fff; border-radius:99px; padding:10px 24px; font-size:18px; font-weight:900; box-shadow:0 4px 0 #92400e; }
   .wheel-spin-btn:active:not(:disabled) { transform:translateY(2px); box-shadow:none; }
-  .wheel-res-banner { margin-top:8px; background:#dcfce7; border:2px solid #16a34a; color:#15803d; border-radius:12px; padding:8px 10px; font-size:17px; font-weight:900; display:none; animation:popUp .22s ease-out; }
+  .wheel-res-banner { margin-top:10px; background:#dcfce7; border:2px solid #16a34a; color:#15803d; border-radius:12px; padding:8px 10px; font-size:17px; font-weight:900; display:none; animation:popUp .22s ease-out; }
+
+  .redpack-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 0; }
+  .redpack-card { background:linear-gradient(180deg,#ef4444,#b91c1c); border:2.5px solid #fde047; border-radius:15px; padding:11px 4px; color:#fef08a; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:102px; box-shadow:0 4px 0 #7f1d1d; transition:transform .16s,opacity .2s; }
+  .redpack-card:active:not(:disabled) { transform:scale(.94); }
+  .redpack-card .rp-seal { width:38px; height:38px; border-radius:50%; background:#fde047; color:#991b1b; font-size:17px; font-weight:900; display:flex; align-items:center; justify-content:center; margin-bottom:5px; box-shadow:0 2px 5px rgba(0,0,0,.22); }
+  .redpack-card .rp-lbl { font-size:14px; font-weight:900; }
+  .redpack-card.picked { background:linear-gradient(180deg,#fef08a,#f59e0b); border-color:#dc2626; color:#7f1d1d; transform:scale(1.04); box-shadow:0 0 16px rgba(245,158,11,.6); }
+  .redpack-card.picked .rp-seal { background:#dc2626; color:#fef08a; }
+  .redpack-card.revealed { background:#fff1f2; border-color:#fca5a5; color:#991b1b; box-shadow:none; opacity:.78; }
+  .redpack-card.revealed .rp-seal { background:#fecaca; color:#b91c1c; font-size:13px; width:auto; padding:0 7px; border-radius:99px; height:26px; }
+
+  .egg-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:10px 0; }
+  .egg-card { background:linear-gradient(180deg,#fff,#fef9c3); border:2.5px solid #f59e0b; border-radius:18px; padding:12px 4px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:132px; box-shadow:0 4px 0 #d97706; transition:transform .16s; }
+  .egg-card:active:not(:disabled) { transform:scale(.93) rotate(-5deg); }
+  .egg-shell { width:56px; height:68px; border-radius:50% 50% 45% 45% / 60% 60% 40% 40%; background:radial-gradient(circle at 32% 28%,#ffffff 0%,#fef08a 35%,#f59e0b 78%,#b45309 100%); border:2.5px solid #92400e; box-shadow:inset -5px -6px 10px rgba(146,64,14,.28), 0 4px 8px rgba(0,0,0,.18); display:flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:6px; }
+  .egg-card.picked { background:linear-gradient(180deg,#dcfce7,#fef08a); border-color:#16a34a; box-shadow:0 0 18px rgba(34,197,94,.45); animation:freshBounce .5s ease-out; }
+  .egg-card.revealed { background:#f8fafc; border-color:#cbd5e1; opacity:.78; box-shadow:none; }
+
+  .slot-machine { background:linear-gradient(180deg,#dc2626,#991b1b); border:3.5px solid #fde047; border-radius:20px; padding:12px 10px; margin:8px 0 10px; box-shadow:0 6px 0 #7f1d1d, inset 0 2px 10px rgba(255,255,255,.25); }
+  .slot-reels { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:#450a0a; padding:9px; border-radius:14px; border:2.5px solid #fbbf24; margin-bottom:10px; }
+  .slot-reel { background:linear-gradient(180deg,#f8fafc 0%,#ffffff 50%,#e2e8f0 100%); border-radius:11px; height:86px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:48px; line-height:1; border:2px solid #cbd5e1; box-shadow:inset 0 5px 8px rgba(0,0,0,.12); overflow:hidden; }
+  .slot-reel.spinning { animation:slotFlicker .12s infinite alternate; background:linear-gradient(180deg,#fefce8,#fff,#fef08a); }
+  .slot-reel.locked { border-color:#22c55e; box-shadow:0 0 10px rgba(74,222,128,.55); animation:freshBounce .28s ease-out; }
+  @keyframes slotFlicker { from{transform:translateY(-2px) scale(.97);} to{transform:translateY(2px) scale(1.02);} }
+  .slot-pull-btn { width:100%; background:linear-gradient(180deg,#fde047,#f59e0b); border:2.5px solid #fff; color:#7f1d1d; border-radius:99px; padding:11px; font-size:19px; font-weight:900; box-shadow:0 4px 0 #b45309; }
+  .slot-pull-btn:active:not(:disabled) { transform:translateY(2px); box-shadow:none; }
 
   .kids-header-card { background:linear-gradient(135deg,#fdf2f8,#fef9c3); border:3px solid #ec4899; border-radius:18px; padding:11px; margin-bottom:10px; text-align:center; }
   .kids-fest-pill { display:inline-block; margin-top:5px; background:#fff; border:1.5px solid #f472b6; color:#9d174d; border-radius:99px; padding:4px 12px; font-size:14.5px; font-weight:900; cursor:pointer; }
@@ -767,7 +797,7 @@
     .mode-tab-btn { font-size:16.5px; min-height:64px; } .mode-tab-btn .ti { font-size:26px; }
     .hero-emoji { font-size:70px; } .hero-card h1 { font-size:25px; } .hero-card p, .gate-desc, .stage-preview { font-size:17.5px; }
     .stage-btn { font-size:15.5px; min-height:68px; }
-    .basket-arena { height:365px; max-height:430px; }
+    .claw-arena { height:355px; max-height:420px; }
     .blast-target-pill { font-size:20px; } .blast-target-pill .btp-e { font-size:58px; }
     .slice-dish-name { font-size:21px; } .cook-slot { font-size:18px; min-height:68px; } .cook-slot .cs-e { font-size:56px; }
     .arcade-bubble-arena { height:365px; max-height:430px; } .arcade-bubble { width:100px; height:100px; } .arcade-bubble .ab-e { font-size:54px; }
@@ -1349,9 +1379,9 @@ const GOODS_BY_THEME = {
 const ITEMS_BAD = parseGoods("🥀枯黃菜葉:-12|🦴魚頭魚骨:-18|🐛蟲蛀爛果:-15|🥫生鏽膨罐頭:-20|🥐發霉舊麵包:-16|🍳破殼臭雞蛋:-18|🪰臭酸剩菜:-20|🧊退冰變質:-18|🧃過期飲品:-20|🤢發霉食材:-22");
 
 const STAGES = [
-  { level:1, mode:"sort", short:"挑菜王", title:"第 1 關｜⚡ 聰明挑菜王", desc:"三階段熱血玩法：①滑籃接鮮貨＋點爆壞菜 ②泡泡鮮貨快搶 ③九宮格炸彈王！",
+  { level:1, mode:"sort", short:"挑菜王", title:"第 1 關｜⚡ 聰明挑菜王", desc:"三階段熱血玩法：①黃金夾娃娃搶鮮 ②泡泡鮮貨快搶 ③九宮格炸彈王！",
     phases:[
-      {name:"滑籃接鮮貨", roundSeconds:25, targetScore:150, badRate:.26, feverAt:5, subMode:"basket_catch"},
+      {name:"黃金夾娃娃", roundSeconds:25, targetScore:150, badRate:.22, feverAt:4, subMode:"claw_grab"},
       {name:"節奏泡泡鮮貨", roundSeconds:26, targetScore:195, badRate:.33, feverAt:4, subMode:"bubble_pop"},
       {name:"九宮格炸彈王", roundSeconds:28, targetScore:235, badCount:4, feverAt:4, subMode:"memobomb"}
     ]
@@ -1379,9 +1409,9 @@ const STAGES = [
   },
   { level:5, mode:"whack", short:"九宮格", title:"第 5 關｜👑 終極九宮格記憶王", desc:"先記住 3～4 樣採買清單，再到九宮格攤位搶點「⭐清單必搶」黃框好菜（集齊 +70 元），規則單純直覺！",
     phases:[
-      {name:"3樣清單快手",memoCount:3,memoSeconds:3.5,roundSeconds:24,spawnMs:600,stayMs:1850,badRate:.30,bonusRate:.14,magicRate:.12,targetScore:195},
-      {name:"3樣極速搶鮮",memoCount:3,memoSeconds:3.5,roundSeconds:26,spawnMs:500,stayMs:1550,badRate:.34,bonusRate:.14,magicRate:.12,targetScore:255},
-      {name:"4樣雀神決戰",memoCount:4,memoSeconds:4.0,roundSeconds:28,spawnMs:440,stayMs:1320,badRate:.38,bonusRate:.14,magicRate:.12,targetScore:320}
+      {name:"3樣清單快手",memoCount:3,memoSeconds:3.5,roundSeconds:26,spawnMs:900,stayMs:2800,badRate:.28,bonusRate:.14,magicRate:.12,targetScore:195},
+      {name:"3樣進階搶鮮",memoCount:3,memoSeconds:3.5,roundSeconds:28,spawnMs:780,stayMs:2450,badRate:.32,bonusRate:.14,magicRate:.12,targetScore:255},
+      {name:"4樣雀神決戰",memoCount:4,memoSeconds:4.0,roundSeconds:30,spawnMs:700,stayMs:2150,badRate:.35,bonusRate:.14,magicRate:.12,targetScore:320}
     ]
   }
 ];
@@ -1398,7 +1428,7 @@ function updateRhythmUI() {
   const aRule = document.getElementById("arcadeRuleTxt"), wRule = document.getElementById("whackRuleTxt");
   if (aRule && window.__curArcadeRule) aRule.innerText = window.__curArcadeRule;
   if (wRule && window.__curWhackRule) wRule.innerText = window.__curWhackRule;
-  ["basketArena", "bubbleArena", "blastGrid", "sliceArena", "conveyorStack", "stallGrid"].forEach(function(id) {
+  ["clawArena", "bubbleArena", "blastGrid", "sliceArena", "conveyorStack", "stallGrid"].forEach(function(id) {
     const box = document.getElementById(id); if (!box) return;
     box.classList.remove("rhythm-tier-1", "rhythm-tier-2", "rhythm-tier-3");
     if (t >= 1) box.classList.add("rhythm-tier-" + t);
@@ -1897,6 +1927,7 @@ function clearAllGameTimers() {
   clearTimeout(window.__whackNewListTimer);
   clearTimeout(window.__cookFeverTimer);
   cancelAnimationFrame(wheelAnimFrame);
+  clearInterval(window.__luckySlotTimer); clearTimeout(window.__luckyDrawTimer);
   if (Array.isArray(window.__cookWaveTimers)) { window.__cookWaveTimers.forEach(clearTimeout); window.__cookWaveTimers = []; }
   stopBgBeat(); clearInterval(memoTimer); clearInterval(countdownTimer); clearInterval(gameLoopTimer); clearInterval(arcadeTickTimer);
   cancelAnimationFrame(arcadeAnimFrame); clearInterval(kidsCatchTimer); cancelAnimationFrame(kidsCatchAnim);
@@ -1935,158 +1966,177 @@ function recordComboAchievements(c) { if (c >= 6) { awardMedal("m_combo"); compl
 /* ==================== 第 1 關：聰明挑菜王（階段1全新滑籃接鮮貨＋點爆壞菜） ==================== */
 function startSortLevel() {
   timeLeft = activePhaseCfg.roundSeconds; isPlaying = true; beatStep = 0;
-  const subMode = activePhaseCfg.subMode || "basket_catch";
+  const subMode = activePhaseCfg.subMode || "claw_grab";
   document.getElementById("arcadeLevelTitle").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
   document.getElementById("arcadeTargetGoal").innerText = "達標：" + activePhaseCfg.targetScore + " 元";
-  window.__curArcadeRule = subMode === "basket_catch" ? "拖曳或左右移動菜籃接鮮貨！點壞菜彈飛 +5 元！" : (subMode === "bubble_pop" ? "點空扣10元，壞泡泡扣22元！" : "慢蓋牌好記憶，避開炸彈(-30元)翻鮮貨！");
+  window.__curArcadeRule = subMode === "claw_grab" ? "瞄準擺動金爪，點下方按鈕下爪夾鮮貨！" : (subMode === "bubble_pop" ? "點空扣10元，壞泡泡扣22元！" : "慢蓋牌好記憶，避開炸彈(-30元)翻鮮貨！");
   updateRhythmUI(); updateArcadeHud(); showScreen("screenArcade"); playTone("target");
   let pauseClock = false;
   startBgBeat();
 
-  if (subMode === "basket_catch") {
-    document.getElementById("arcadeComment").innerText = "階段 1【滑籃接鮮貨】：手指滑動菜籃接好菜，壞菜直接點爆彈飛！";
-    let drops = [], spawnT = 0, lastTs = performance.now(), idSeq = 1;
-    let basketX = 180, targetX = 180, magnetUntil = 0;
+  if (subMode === "claw_grab") {
+    document.getElementById("arcadeComment").innerText = "階段 1【黃金夾娃娃】：看準準線下爪夾鮮貨，閃開炸彈壞菜！";
+    let items = [], state = "swing", angle = 0, angleDir = 1, ropeLen = 28, grabbed = null, lastTs = performance.now(), idSeq = 1;
     document.getElementById("arcadeBody").innerHTML =
-      '<div class="catch-hud-bar"><span id="bcBuffTxt">🧺 滑動畫面移菜籃接好菜！</span><span id="bcComboTxt">連接 0</span></div>' +
-      '<div id="basketArena" class="basket-arena">' +
-        '<div class="basket-awning-top"></div>' +
-        '<div id="basketDropLayer" style="position:relative;width:100%;height:100%;z-index:2;"></div>' +
-        '<div id="basketCatcher" class="basket-catcher"><span class="bc-ico">' + renderPic("🧺") + '</span><span class="bc-lbl" id="bcLbl">好菜籃</span></div>' +
+      '<div class="catch-hud-bar"><span id="clawBuffTxt">🕹️ 瞄準金爪，點畫面或下方大鈕下爪！</span><span id="clawComboTxt">連抓 0</span></div>' +
+      '<div id="clawArena" class="claw-arena">' +
+        '<div class="claw-rail"></div>' +
+        '<div class="claw-carriage">🪝</div>' +
+        '<div id="clawPivot" class="claw-arm-pivot">' +
+          '<div id="clawAim" class="claw-aim-line"></div>' +
+          '<div id="clawRope" class="claw-rope"></div>' +
+          '<div id="clawHead" class="claw-head"><svg viewBox="0 0 48 36" width="46" height="34"><path d="M24 2 V12" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M24 11 C13 13,8 22,12 31 L18 28 C16 23,19 17,24 16 C29 17,32 23,30 28 L36 31 C40 22,35 13,24 11 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="12" r="5" fill="#fef08a" stroke="#78350f" stroke-width="2"/></svg></div>' +
+        '</div>' +
+        '<div class="claw-pool-tag">🌊 冰鎮海鮮池（會游動喔！）</div>' +
+        '<div id="clawItemsLayer" style="position:relative;width:100%;height:100%;z-index:2;pointer-events:none;"></div>' +
       '</div>' +
-      '<div class="basket-ctrl-bar">' +
-        '<button class="basket-move-btn" onpointerdown="window.__nudgeBasket(-1)">⬅️ 左移</button>' +
-        '<div class="basket-tip-pill">👆 滑動接 🎁🧲🌟<br>💥 點壞菜炸彈彈飛 +5</div>' +
-        '<button class="basket-move-btn" onpointerdown="window.__nudgeBasket(1)">右移 ➡️</button>' +
-      '</div>';
+      '<button class="claw-fire-btn" id="clawFireBtn" onclick="window.__fireClaw()">🕹️ 下爪搶鮮！（點這或畫面任意處）</button>';
 
-    const arenaEl = document.getElementById("basketArena"), layerEl = document.getElementById("basketDropLayer"), catcherEl = document.getElementById("basketCatcher");
-    basketX = (arenaEl.clientWidth || 350) / 2; targetX = basketX;
+    const arenaEl = document.getElementById("clawArena"), layerEl = document.getElementById("clawItemsLayer");
+    const pivotEl = document.getElementById("clawPivot"), ropeEl = document.getElementById("clawRope"), headEl = document.getElementById("clawHead"), aimEl = document.getElementById("clawAim");
 
-    const syncBasketHud = function() {
-      const cb = document.getElementById("bcComboTxt"), bf = document.getElementById("bcBuffTxt"), lbl = document.getElementById("bcLbl");
-      const magOn = Date.now() < magnetUntil;
-      if (cb) cb.innerText = (combo >= 5 ? "🔥 連接 " : "連接 ") + combo;
-      if (bf) bf.innerText = magOn ? "🧲 磁鐵吸吸吸啟動中！" : (combo >= 5 ? "🔥 5 連狂熱！每份 +6 元！" : "🧺 滑動畫面移菜籃接好菜！");
-      if (lbl) lbl.innerText = magOn ? "🧲 磁吸中" : "好菜籃";
-      if (catcherEl) { catcherEl.classList.toggle("magnet-on", magOn); catcherEl.classList.toggle("fever-on", combo >= 5); }
-    };
+    const SLOTS = [
+      { xPct:0.18, yPct:0.41, swim:false }, { xPct:0.50, yPct:0.39, swim:false }, { xPct:0.82, yPct:0.41, swim:false },
+      { xPct:0.24, yPct:0.62, swim:false }, { xPct:0.52, yPct:0.60, swim:false }, { xPct:0.78, yPct:0.62, swim:false },
+      { xPct:0.20, yPct:0.83, swim:true  }, { xPct:0.50, yPct:0.84, swim:true  }, { xPct:0.80, yPct:0.83, swim:true  }
+    ];
+    const SWIM_POOL = [{emoji:"🐟",name:"現撈鮮魚",pts:30},{emoji:"🦐",name:"新鮮白蝦",pts:34},{emoji:"🦀",name:"活跳螃蟹",pts:38},{emoji:"🦪",name:"東石鮮蚵",pts:30}];
 
-    window.__nudgeBasket = function(dir) {
-      if (!isPlaying) return;
-      const aw = arenaEl ? arenaEl.clientWidth : 350;
-      targetX = Math.max(48, Math.min(aw - 48, targetX + dir * 68));
-      playTone("tap");
-    };
-
-    const moveToClientX = function(clientX) {
-      if (!arenaEl) return;
-      const r = arenaEl.getBoundingClientRect();
-      targetX = Math.max(48, Math.min(r.width - 48, clientX - r.left));
-    };
-    arenaEl.onpointerdown = function(e) { if (isPlaying) moveToClientX(e.clientX); };
-    arenaEl.onpointermove = function(e) { if (isPlaying && (e.buttons > 0 || e.pointerType === "touch")) moveToClientX(e.clientX); };
-
-    const spawnDrop = function() {
-      if (!arenaEl || !layerEl) return;
-      const aw = arenaEl.clientWidth || 350;
+    const spawnAtSlot = function(slotIdx) {
+      if (!isPlaying || !arenaEl || !layerEl) return;
+      if (items.some(function(x){ return !x.dead && x.slotIdx === slotIdx; })) return;
+      const aw = arenaEl.clientWidth || 350, ah = arenaEl.clientHeight || 305, sl = SLOTS[slotIdx];
+      const activeBads = items.filter(function(x){ return !x.dead && x.kind === "bad"; }).length;
       const r = Math.random(), sp = activeEvent.specialBoost;
       let obj;
-      if (r < 0.07 + sp * 0.35) obj = { kind:"magnet", e:"🧲", lbl:"磁鐵吸!", pts:20 };
-      else if (r < 0.14 + sp * 0.65) obj = { kind:"star", e:"🌟", lbl:"全場+35", pts:35 };
-      else if (r < 0.22 + sp * 0.9) obj = { kind:"gift", e:"🎁", lbl:"禮物+45", pts:45 };
-      else if (r < 0.22 + sp * 0.9 + activePhaseCfg.badRate) {
+      if (r < 0.09 + sp * 0.4) obj = { kind:"magnet", e:"🧲", lbl:"吸周圍!", pts:25 };
+      else if (r < 0.16 + sp * 0.7) obj = { kind:"star", e:"🌟", lbl:"幸運+40", pts:40 };
+      else if (r < 0.25 + sp) obj = { kind:"gift", e:"🎁", lbl:"大禮+45", pts:45 };
+      else if (activeBads < 2 && r < 0.25 + sp + activePhaseCfg.badRate) {
         const useBomb = Math.random() < 0.45, b = pickOne(ITEMS_BAD);
-        obj = { kind:"bad", e:useBomb ? "💣" : b.emoji, lbl:useBomb ? "點我彈飛!" : b.name, pts:-20 };
+        obj = { kind:"bad", e:useBomb ? "💣" : b.emoji, lbl:useBomb ? "別夾!" : "壞菜!", pts:-20 };
+      } else if (sl.swim) {
+        const sg = pickOne(SWIM_POOL);
+        obj = { kind:"good", e:sg.emoji, lbl:"+" + (sg.pts + activeEvent.goodBonus), realName:sg.name, pts:sg.pts + activeEvent.goodBonus };
       } else {
         const g = pickOne(roundGoodPool);
-        obj = { kind:"good", e:g.emoji, lbl:g.name, pts:g.pts + activeEvent.goodBonus + 6 };
+        obj = { kind:"good", e:g.emoji, lbl:"+" + (g.pts + activeEvent.goodBonus + 6), realName:g.name, pts:g.pts + activeEvent.goodBonus + 6 };
       }
-      const x = 44 + Math.random() * Math.max(40, aw - 88);
-      const vy = 112 + Math.random() * 44;
+      const x = Math.max(40, Math.min(aw - 40, sl.xPct * aw + (sl.swim ? 0 : (Math.random() - 0.5) * 18)));
+      const y = Math.max(105, Math.min(ah - 38, sl.yPct * ah + (sl.swim ? 0 : (Math.random() - 0.5) * 12)));
       const el = document.createElement("div");
-      el.className = "catch-drop " + obj.kind;
-      el.innerHTML = '<span class="cd-e">' + renderPic(obj.e) + '</span><span class="cd-t">' + (obj.kind==="bad" ? escHtml(obj.lbl) : (obj.kind==="good" ? "+" + obj.pts : escHtml(obj.lbl))) + '</span>';
-      el.style.transform = "translate3d(-999px,-999px,0)";
-
-      const dObj = Object.assign({ id:idSeq++, x:x, y:-34, vy:vy, phase:Math.random()*6.28, el:el, dead:false }, obj);
-      el.onpointerdown = function(e) {
-        e.stopPropagation();
-        if (!isPlaying || dObj.dead || Date.now() < stunUntil) return;
-        if (dObj.kind === "bad") {
-          dObj.dead = true; el.remove();
-          stageScore += 5; playTone("pop");
-          spawnPointBurst(arenaEl, dObj.x, dObj.y, "💨 彈飛壞菜 +5元!", false);
-          document.getElementById("arcadeComment").innerText = "💨 帥氣點飛壞菜「" + dObj.lbl + "」+5 元！";
-          updateArcadeHud();
-        } else {
-          moveToClientX(e.clientX);
-        }
-      };
-      layerEl.appendChild(el); drops.push(dObj);
+      el.className = "claw-item " + obj.kind + (sl.swim ? " swim" : "");
+      el.innerHTML = '<span class="ci-pic">' + renderPic(obj.e) + '</span><span class="ci-lbl">' + escHtml(obj.lbl) + '</span>';
+      el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) translate(-50%,-50%)";
+      layerEl.appendChild(el);
+      items.push(Object.assign({ id:idSeq++, slotIdx:slotIdx, x:x, y:y, vx:sl.swim ? ((slotIdx % 2 === 0 ? 1 : -1) * (32 + Math.random()*14)) : 0, el:el, dead:false }, obj));
     };
 
-    const catchLoop = function(now) {
+    const syncClawHud = function() {
+      const cb = document.getElementById("clawComboTxt"), bf = document.getElementById("clawBuffTxt");
+      if (cb) cb.innerText = (combo >= 4 ? "🔥 連抓 " : "連抓 ") + combo;
+      if (bf) bf.innerText = combo >= 4 ? "🔥 4 連搶鮮狂熱！每夾多 +5 元！" : "🕹️ 瞄準金爪，點畫面或下方大鈕下爪！";
+    };
+
+    window.__fireClaw = function() {
+      if (!isPlaying || state !== "swing" || Date.now() < stunUntil) return;
+      ensureAudioReady(); state = "shoot"; playWoodblock(560, 0.24);
+      if (aimEl) aimEl.style.display = "none";
+    };
+    arenaEl.onpointerdown = function(e) { e.preventDefault(); window.__fireClaw(); };
+
+    const finishClawReturn = function() {
+      state = "swing"; ropeLen = 28;
+      if (aimEl) aimEl.style.display = "block";
+      if (!grabbed) return;
+      const g = grabbed; grabbed = null; g.dead = true; if (g.el) g.el.remove();
+      const respawnSlot = g.slotIdx;
+      setTimeout(function() { if (isPlaying) spawnAtSlot(respawnSlot); }, 420);
+
+      if (g.kind === "bad") {
+        combo = 0; stageScore = Math.max(0, stageScore + g.pts); stunUntil = Date.now() + 380;
+        playTone("bad"); triggerFumbleStun(arenaEl);
+        spawnPointBurst(arenaEl, (arenaEl.clientWidth||340)/2, 56, "💥 夾到壞貨 " + g.pts + "元!", true);
+        document.getElementById("arcadeComment").innerText = "💥 哎呀夾到「" + (g.e === "💣" ? "炸彈" : "壞菜") + "」(" + g.pts + "元)！下次避開紅圈！";
+      } else if (g.kind === "magnet") {
+        let total = g.pts, pulled = 0;
+        items.forEach(function(o) {
+          if (!o.dead && o.kind !== "bad" && pulled < 3 && Math.hypot(o.x - g.ox, o.y - g.oy) <= 155) {
+            o.dead = true; if (o.el) o.el.remove(); total += o.pts; pulled++;
+            const sIdx = o.slotIdx; setTimeout(function() { if (isPlaying) spawnAtSlot(sIdx); }, 450);
+          }
+        });
+        combo++; recordComboAchievements(combo); stageScore += total; playTone("fever");
+        spawnPointBurst(arenaEl, (arenaEl.clientWidth||340)/2, 56, "🧲 磁鐵全吸 +" + total + "元!", false);
+        document.getElementById("arcadeComment").innerText = "🧲 大磁鐵神吸！順便吸走周圍 " + pulled + " 樣好貨 +" + total + " 元！";
+      } else {
+        combo++; recordComboAchievements(combo);
+        const feverAdd = combo >= 4 ? 5 : 0, gain = g.pts + feverAdd;
+        stageScore += gain;
+        playTone(g.kind === "good" ? "good" : "bonus");
+        spawnPointBurst(arenaEl, (arenaEl.clientWidth||340)/2, 56, (g.kind==="gift"?"🎁 +":(g.kind==="star"?"🌟 +":"🪝 +")) + gain + "元!", false);
+        document.getElementById("arcadeComment").innerText = "🪝 夾中「" + (g.realName || (g.kind==="gift"?"驚喜禮物":"好貨")) + "」！+" + gain + " 元！";
+      }
+      updateArcadeHud(); syncClawHud();
+    };
+
+    const clawLoop = function(now) {
       if (!isPlaying) return;
       const dt = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
-      const spdMult = liveRhythm.spdMult;
-      const aw = arenaEl ? arenaEl.clientWidth : 350, ah = arenaEl ? arenaEl.clientHeight : 325;
-      basketX += (targetX - basketX) * Math.min(1, dt * 18);
-      if (catcherEl) catcherEl.style.left = basketX + "px";
+      const aw = arenaEl ? arenaEl.clientWidth : 350, ah = arenaEl ? arenaEl.clientHeight : 305;
+      const pivotX = aw / 2, pivotY = 26, spdMult = liveRhythm.spdMult;
 
-      spawnT += dt;
-      if (spawnT >= (0.68 / Math.pow(spdMult, 0.72))) { spawnT = 0; spawnDrop(); }
-
-      const magOn = Date.now() < magnetUntil, catchY = ah - 54, next = [];
-      for (let i = 0; i < drops.length; i++) {
-        const d = drops[i]; if (d.dead) continue;
-        d.y += d.vy * Math.pow(spdMult, 0.75) * dt;
-        d.phase += dt * 3;
-        if (magOn && d.kind !== "bad") {
-          d.x += (basketX - d.x) * Math.min(1, dt * 6.5);
-        } else {
-          d.x += Math.sin(d.phase) * 16 * dt;
-        }
-        d.x = Math.max(38, Math.min(aw - 38, d.x));
-
-        if (d.y >= catchY - 26 && d.y <= ah - 12 && Math.abs(d.x - basketX) <= 56 && Date.now() >= stunUntil) {
-          d.dead = true; d.el.remove();
-          if (d.kind === "bad") {
-            combo = 0; stageScore = Math.max(0, stageScore + d.pts); stunUntil = Date.now() + 450;
-            playTone("bad"); triggerFumbleStun(arenaEl);
-            spawnPointBurst(arenaEl, basketX, catchY - 12, "💥 接到壞菜 " + d.pts + "元!", true);
-            document.getElementById("arcadeComment").innerText = "💥 哎呀接到「" + d.lbl + "」(" + d.pts + "元)！下次快閃開或點飛它！";
-          } else if (d.kind === "magnet") {
-            magnetUntil = Date.now() + 4200; combo++; recordComboAchievements(combo); stageScore += d.pts;
-            playTone("fever"); spawnPointBurst(arenaEl, basketX, catchY - 14, "🧲 磁鐵啟動 +" + d.pts + "元!", false);
-            document.getElementById("arcadeComment").innerText = "🧲 接到大磁鐵！好菜自動飛進菜籃 4 秒！";
-          } else if (d.kind === "star") {
-            let bonus = d.pts;
-            drops.forEach(function(o){ if (!o.dead && o.kind === "good") { o.dead = true; if (o.el) o.el.remove(); bonus += 10; } });
-            combo++; recordComboAchievements(combo); stageScore += bonus;
-            playTone("bonus"); spawnPointBurst(arenaEl, basketX, catchY - 14, "🌟 幸運星 +" + bonus + "元!", false);
-            document.getElementById("arcadeComment").innerText = "🌟 接到幸運星！場上好菜全進籃 +" + bonus + " 元！";
-          } else {
-            combo++; recordComboAchievements(combo);
-            const feverAdd = combo >= 5 ? 6 : 0, gain = d.pts + feverAdd;
-            stageScore += gain;
-            playTone(d.kind === "gift" ? "bonus" : "good");
-            triggerKawaiiTap(catcherEl, (d.kind==="gift" ? "🎁 +" : "+") + gain + "元");
-            document.getElementById("arcadeComment").innerText = (d.kind==="gift" ? "🎁 接到大禮物盒！" : "🧺 接住「" + d.lbl + "」！") + "+" + gain + " 元";
-          }
-          updateArcadeHud(); syncBasketHud();
-          continue;
-        }
-        if (d.y > ah + 44) { if (d.el) d.el.remove(); continue; }
-        if (d.el) d.el.style.transform = "translate3d(" + d.x.toFixed(1) + "px," + d.y.toFixed(1) + "px,0) translate(-50%,-50%)";
-        next.push(d);
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i]; if (it.dead || it === grabbed || !it.vx) continue;
+        it.x += it.vx * Math.pow(spdMult, 0.45) * dt;
+        if (it.x < 42) { it.x = 42; it.vx = Math.abs(it.vx); }
+        else if (it.x > aw - 42) { it.x = aw - 42; it.vx = -Math.abs(it.vx); }
+        if (it.el) it.el.style.transform = "translate3d(" + it.x.toFixed(1) + "px," + it.y.toFixed(1) + "px,0) translate(-50%,-50%)";
       }
-      drops = next; arcadeAnimFrame = requestAnimationFrame(catchLoop);
+
+      if (state === "swing") {
+        const swingSpd = 94 * Math.pow(spdMult, 0.42);
+        angle += angleDir * swingSpd * dt;
+        if (angle >= 60) { angle = 60; angleDir = -1; }
+        else if (angle <= -60) { angle = -60; angleDir = 1; }
+      } else if (state === "shoot") {
+        ropeLen += 740 * dt;
+        const rad = angle * Math.PI / 180;
+        const tipX = pivotX - Math.sin(rad) * (ropeLen + 14), tipY = pivotY + Math.cos(rad) * (ropeLen + 14);
+        for (let j = 0; j < items.length; j++) {
+          const it = items[j];
+          if (!it.dead && Math.hypot(tipX - it.x, tipY - it.y) <= 36) {
+            grabbed = it; grabbed.ox = it.x; grabbed.oy = it.y; state = "pull";
+            playTone("tick"); break;
+          }
+        }
+        if (state === "shoot" && (tipX < 18 || tipX > aw - 18 || tipY > ah - 14)) {
+          state = "pull"; playWoodblock(420, 0.14);
+        }
+      } else if (state === "pull") {
+        const pullSpd = grabbed ? 780 : 960;
+        ropeLen -= pullSpd * dt;
+        const rad = angle * Math.PI / 180;
+        const tipX = pivotX - Math.sin(rad) * (ropeLen + 14), tipY = pivotY + Math.cos(rad) * (ropeLen + 14);
+        if (grabbed && grabbed.el) {
+          grabbed.x = tipX; grabbed.y = tipY;
+          grabbed.el.style.transform = "translate3d(" + tipX.toFixed(1) + "px," + tipY.toFixed(1) + "px,0) translate(-50%,-50%)";
+        }
+        if (ropeLen <= 28) finishClawReturn();
+      }
+
+      if (pivotEl) pivotEl.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
+      if (ropeEl) ropeEl.style.height = ropeLen.toFixed(1) + "px";
+      if (headEl) headEl.style.top = (ropeLen - 6).toFixed(1) + "px";
+      items = items.filter(function(x){ return !x.dead; });
+      arcadeAnimFrame = requestAnimationFrame(clawLoop);
     };
-    spawnDrop(); spawnDrop(); arcadeAnimFrame = requestAnimationFrame(catchLoop);
+
+    for (let s = 0; s < SLOTS.length; s++) spawnAtSlot(s);
+    arcadeAnimFrame = requestAnimationFrame(clawLoop);
     arcadeTickTimer = setInterval(function() {
       timeLeft--; syncStageRhythm(activePhaseCfg.roundSeconds, activeEvent.rushAt);
-      syncBasketHud(); updateArcadeHud(); if (timeLeft <= 0) handleStageFinished();
+      syncClawHud(); updateArcadeHud(); if (timeLeft <= 0) handleStageFinished();
     }, 1000);
     return;
 
@@ -2717,6 +2767,7 @@ function beginWhackPicking() {
     const c=document.createElement("div"); c.className="stall-cell"; c.dataset.active="0";
     c.onclick = function(e) {
       if (!isPlaying || e.target !== c || c.dataset.active === "1" || Date.now() < stunUntil) return;
+      if (Date.now() - Number(c.dataset.expiredAt || 0) < 340) return;
       combo = 0; stageScore = Math.max(0, stageScore - 10);
       playTone("bad"); spawnFloatBurst(c, "點空 -10元!", true);
       document.getElementById("commentBanner").innerText = "💨 攤位還沒擺菜就點！空點扣 10 元！";
@@ -2737,7 +2788,7 @@ function beginWhackPicking() {
 
   const scheduleNextSpawn = function() {
     if (!isPlaying) return;
-    const delay = Math.max(210, Math.round(activePhaseCfg.spawnMs / liveRhythm.spdMult));
+    const delay = Math.max(460, Math.round(activePhaseCfg.spawnMs / Math.pow(liveRhythm.spdMult, 0.50)));
     window.__whackSpawnTimeout = setTimeout(function() {
       if (!isPlaying) return;
       const fT = foundTargets.size < memoryTargets.length && Math.random() < 0.44;
@@ -2831,8 +2882,8 @@ function spawnWhackItem(preferTarget) {
     cell.className = "stall-cell"; cell.innerHTML = ""; updateWhackHud();
   };
   cell.innerHTML = ""; cell.appendChild(btn);
-  const dynStay = Math.max(680, Math.round(activePhaseCfg.stayMs / Math.pow(liveRhythm.spdMult, 0.72)));
-  cell._hideTimer = setTimeout(function() { if (cell.dataset.active==="1") { cell.dataset.active="0"; cell.className="stall-cell"; cell.innerHTML=""; } }, dynStay);
+  const dynStay = Math.max(1450, Math.round(activePhaseCfg.stayMs / Math.pow(liveRhythm.spdMult, 0.42)));
+  cell._hideTimer = setTimeout(function() { if (cell.dataset.active==="1") { cell.dataset.active="0"; cell.dataset.expiredAt=String(Date.now()); cell.className="stall-cell"; cell.innerHTML=""; } }, dynStay);
 }
 function updateWhackHud() { document.getElementById("timeDisplay").innerText = Math.max(0, timeLeft) + " 秒"; document.getElementById("scoreDisplay").innerText = stageScore + " 元" + (stageScore >= activePhaseCfg.targetScore ? " ✅" : ""); }
 
@@ -2843,7 +2894,7 @@ function handleStageFinished() {
     playTone("fail");
     document.getElementById("stageCheckTitle").innerText = "第 " + activeCfg.level + " 關・第 " + activePhaseIdx + " 階段【" + activePhaseCfg.name + "】未達標";
     document.getElementById("stageCheckScore").innerText = stageScore + " 元";
-    const sortTip = activePhaseIdx === 1 ? "提示：滑動下方菜籃接好菜、禮物盒與大磁鐵！點爆壞菜或炸彈還能 +5 元！"
+    const sortTip = activePhaseIdx === 1 ? "提示：看準金爪虛線準心點「下爪搶鮮」，優先夾禮物盒、大磁鐵與游動海鮮！"
       : (activePhaseIdx === 2 ? "提示：準確點破好食物泡泡，別亂點空水面(-10元)與紅框壞食材(-22元)！" : "提示：慢速蓋牌時盯緊「💣 炸彈」位置，蓋牌後只翻鮮貨！");
     const tips = { sort:sortTip, blast:"提示：相鄰 2 顆以上才可消，單顆亂點扣 15 元！善用 5 連炸彈與 7 連彩虹！", cook:"提示：對準上方放大食譜切尚缺食材(+35元)，切錯料扣 15 元，炸彈震飛 1 料！", conveyor:"提示：準確點好菜收籃，點空帶扣 10 元！搶點「🧲 大磁鐵」與「🧊 冰封鮮貨」！", whack:"提示：優先搶點黃框「⭐清單必搶」集齊拿 +70 元，別點空攤位(-10元)或壞菜(-20元)！" };
     document.getElementById("stageCheckTip").innerHTML = "本階段需達 <b>" + target + " 元</b> 才能進下一階段！<br>" + tips[activeCfg.mode];
@@ -2867,7 +2918,7 @@ function handleStageFinished() {
       badge: "🎊 突破第 " + activeCfg.level + " 大關全部 3 階段！",
       iconHtml: "👑",
       title: "階段 3 獲得 NT$ " + stageScore + " 元！",
-      subHtml: "💰 三階段累計總分：<b>" + levelTotalScore + " 元</b><br>🧠 接下來連續挑戰 <b>" + qTotal + " 題破關益智加碼</b>（每題 +50 元），答完就能去轉【🎡 黃金幸運大轉盤】！",
+      subHtml: "💰 三階段累計總分：<b>" + levelTotalScore + " 元</b><br>🧠 接下來連續挑戰 <b>" + qTotal + " 題破關益智加碼</b>（每題 +50 元），答完就能去玩【🎁 破關幸運大抽獎】！",
       btnText: "🧠 開始大關破關益智挑戰（共 " + qTotal + " 題）👉",
       onConfirm: function() { startIntermissionSuite(qTotal); }
     });
@@ -3219,81 +3270,204 @@ function proceedAfterIntermission() {
 /* ==================== 過關抽獎：黃金幸運大轉盤 ==================== */
 function renderLuckyWheel() {
   const box = document.getElementById("luckyWheelBox"); if (!box) return;
-  const wedges = [
-    { val:40,  lbl:"+40元",     bg:"#fb923c", fg:"#fff" },
-    { val:120, lbl:"🌟+120",    bg:"#ec4899", fg:"#fff" },
-    { val:60,  lbl:"+60元",     bg:"#38bdf8", fg:"#fff" },
-    { val:200, lbl:"👑+200",    bg:"#dc2626", fg:"#fde047" },
-    { val:50,  lbl:"+50元",     bg:"#4ade80", fg:"#052e16" },
-    { val:100, lbl:"🎁+100",    bg:"#a855f7", fg:"#fff" },
-    { val:150, lbl:"🧧+150",    bg:"#f59e0b", fg:"#fff" },
-    { val:80,  lbl:"+80元",     bg:"#2563eb", fg:"#fff" }
-  ];
-  const sliceDeg = 360 / wedges.length, r = 100, cx = 100, cy = 100;
-  let paths = "";
-  wedges.forEach(function(w, i) {
-    const a1 = (i * sliceDeg - 90) * Math.PI / 180, a2 = ((i + 1) * sliceDeg - 90) * Math.PI / 180;
-    const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1), x2 = cx + r * Math.cos(a2), y2 = cy + r * Math.sin(a2);
-    const midDeg = i * sliceDeg + sliceDeg / 2;
-    paths += '<path d="M100,100 L' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A100,100 0 0,1 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' Z" fill="' + w.bg + '" stroke="#fff" stroke-width="2"/>';
-    paths += '<text x="100" y="34" text-anchor="middle" font-size="13.5" font-weight="900" fill="' + w.fg + '" transform="rotate(' + midDeg + ' 100 100)">' + escHtml(w.lbl) + '</text>';
-  });
+  const LUCKY_MODES = ["wheel", "redpack", "egg", "slot"];
+  let savedIdx = Number(localStorage.getItem("cx_mom_lucky_idx") || 0);
+  if (isNaN(savedIdx)) savedIdx = 0;
+  let activeLuckyMode = LUCKY_MODES[savedIdx % LUCKY_MODES.length];
+  localStorage.setItem("cx_mom_lucky_idx", String((savedIdx + 1) % LUCKY_MODES.length));
+  let luckyBusy = false;
 
-  box.innerHTML =
-    '<div style="font-size:17.5px;font-weight:900;color:#92400e;">🎡 破關幸運大轉盤！最高轉出 <b>👑 +200 元</b> 加碼獎金：</div>' +
-    '<div class="wheel-stage">' +
-      '<div id="wheelPointer" class="wheel-pointer"></div>' +
-      '<div class="wheel-ring"></div>' +
-      '<div id="wheelSvgWrap" class="wheel-svg-wrap"><svg viewBox="0 0 200 200" width="222" height="222">' + paths + '</svg></div>' +
-      '<button id="wheelCenterBtn" class="wheel-center-btn" onclick="window.__spinLuckyWheel()">點我<br>開轉</button>' +
-    '</div>' +
-    '<button id="wheelSpinBtn" class="wheel-spin-btn" onclick="window.__spinLuckyWheel()">🎰 啟動幸運大轉盤！</button>' +
-    '<div id="wheelResBanner" class="wheel-res-banner"></div>';
-
-  let spinning = false;
-  window.__spinLuckyWheel = function() {
-    if (luckyBonusDrawn || spinning) return;
-    ensureAudioReady(); spinning = true; luckyBonusDrawn = true;
-    const cBtn = document.getElementById("wheelCenterBtn"), sBtn = document.getElementById("wheelSpinBtn");
-    if (cBtn) { cBtn.disabled = true; cBtn.innerHTML = "轉動<br>中…"; }
-    if (sBtn) { sBtn.disabled = true; sBtn.innerText = "🎡 祝您中大獎..."; }
-
-    const winIdx = Math.floor(Math.random() * wedges.length), prize = wedges[winIdx].val;
-    const targetCenter = winIdx * sliceDeg + sliceDeg / 2 + (Math.random() - 0.5) * 18;
-    const finalAngle = 360 * 6 + (360 - targetCenter);
-    const durMs = 3400, startTs = performance.now(), wrapEl = document.getElementById("wheelSvgWrap"), ptrEl = document.getElementById("wheelPointer");
-    let lastSliceTick = -1;
-
-    const tickLoop = function(now) {
-      const t = Math.min(1, (now - startTs) / durMs);
-      const easeOut = 1 - Math.pow(1 - t, 3.6);
-      const curAngle = finalAngle * easeOut;
-      if (wrapEl) wrapEl.style.transform = "rotate(" + curAngle.toFixed(2) + "deg)";
-      const curSlice = Math.floor((curAngle % 360) / sliceDeg);
-      if (curSlice !== lastSliceTick) {
-        lastSliceTick = curSlice;
-        playWoodblock(780 + (curSlice % 4) * 90, 0.16);
-        if (ptrEl) { ptrEl.classList.add("tick"); setTimeout(function(){ if(ptrEl) ptrEl.classList.remove("tick"); }, 65); }
-      }
-      if (t < 1) { wheelAnimFrame = requestAnimationFrame(tickLoop); return; }
-
-      spinning = false;
-      levelTotalScore += prize;
-      const todayBest = updateTodayBest(levelTotalScore);
-      if (levelTotalScore > bestScore) { bestScore = levelTotalScore; localStorage.setItem(STORAGE_KEYS.bestScore, String(bestScore)); }
-      if (levelTotalScore >= 450) completeDailyMission("score450");
-      playCelebrationFanfare(prize >= 120); launchConfettiBurst(prize >= 150 ? "zimo" : "party");
-      if (cBtn) cBtn.innerHTML = "+" + prize + "<br>元!";
-      if (sBtn) sBtn.style.display = "none";
-      const resBanner = document.getElementById("wheelResBanner");
-      if (resBanner) { resBanner.style.display = "block"; resBanner.innerHTML = "🎊 轉盤指針停在【<b>" + escHtml(wedges[winIdx].lbl) + "</b>】！加碼 <b>+" + prize + " 元</b>！"; }
-      document.getElementById("finalScore").innerText = "NT$ " + levelTotalScore;
-      document.getElementById("resTodayBest").innerText = todayBest + " 元";
-      document.getElementById("resAllBest").innerText = bestScore + " 元";
-      showToast("🎡 幸運轉盤轉中 +" + prize + " 元大獎！");
-    };
-    wheelAnimFrame = requestAnimationFrame(tickLoop);
+  const finalizeLuckyPrize = function(prize, bannerHtml, isBig) {
+    luckyBonusDrawn = true; luckyBusy = false;
+    levelTotalScore += prize;
+    const todayBest = updateTodayBest(levelTotalScore);
+    if (levelTotalScore > bestScore) { bestScore = levelTotalScore; localStorage.setItem(STORAGE_KEYS.bestScore, String(bestScore)); }
+    if (levelTotalScore >= 450) completeDailyMission("score450");
+    playCelebrationFanfare(isBig); launchConfettiBurst(isBig ? "zimo" : "party");
+    box.querySelectorAll(".lucky-mode-btn").forEach(function(b){ b.disabled = true; });
+    const resBanner = document.getElementById("wheelResBanner");
+    if (resBanner) { resBanner.style.display = "block"; resBanner.innerHTML = bannerHtml; }
+    document.getElementById("finalScore").innerText = "NT$ " + levelTotalScore;
+    document.getElementById("resTodayBest").innerText = todayBest + " 元";
+    document.getElementById("resAllBest").innerText = bestScore + " 元";
+    showToast("🎁 幸運抽獎獲得 +" + prize + " 元大獎！");
   };
+
+  const renderLuckyBody = function() {
+    clearInterval(window.__luckySlotTimer); clearTimeout(window.__luckyDrawTimer); cancelAnimationFrame(wheelAnimFrame);
+    const tabs = [
+      { k:"wheel",   lbl:"🎡<br>黃金轉盤" },
+      { k:"redpack", lbl:"🧧<br>抽紅包" },
+      { k:"egg",     lbl:"🥚<br>敲金蛋" },
+      { k:"slot",    lbl:"🎰<br>拉霸機" }
+    ];
+    let headHtml =
+      '<div style="font-size:17.5px;font-weight:900;color:#92400e;">🎁 破關幸運大抽獎！最高領 <b>👑 +200 元</b>（可自由切換樣式）：</div>' +
+      '<div class="lucky-mode-tabs">' +
+        tabs.map(function(t){ return '<button class="lucky-mode-btn ' + (activeLuckyMode===t.k?"active":"") + '" onclick="window.__switchLuckyMode(\'' + t.k + '\')" ' + ((luckyBonusDrawn||luckyBusy)?'disabled':'') + '>' + t.lbl + '</button>'; }).join("") +
+      '</div>';
+
+    if (activeLuckyMode === "wheel") {
+      const wedges = [
+        { val:40,  lbl:"+40元",  bg:"#fb923c", fg:"#fff" },
+        { val:120, lbl:"🌟+120", bg:"#ec4899", fg:"#fff" },
+        { val:60,  lbl:"+60元",  bg:"#38bdf8", fg:"#fff" },
+        { val:200, lbl:"👑+200", bg:"#dc2626", fg:"#fde047" },
+        { val:50,  lbl:"+50元",  bg:"#4ade80", fg:"#052e16" },
+        { val:100, lbl:"🎁+100", bg:"#a855f7", fg:"#fff" },
+        { val:150, lbl:"🧧+150", bg:"#f59e0b", fg:"#fff" },
+        { val:80,  lbl:"+80元",  bg:"#2563eb", fg:"#fff" }
+      ];
+      const sliceDeg = 360 / wedges.length, r = 100;
+      let paths = "";
+      wedges.forEach(function(w, i) {
+        const a1 = (i * sliceDeg - 90) * Math.PI / 180, a2 = ((i + 1) * sliceDeg - 90) * Math.PI / 180;
+        const x1 = 100 + r * Math.cos(a1), y1 = 100 + r * Math.sin(a1), x2 = 100 + r * Math.cos(a2), y2 = 100 + r * Math.sin(a2);
+        const midDeg = i * sliceDeg + sliceDeg / 2;
+        paths += '<path d="M100,100 L' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A100,100 0 0,1 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' Z" fill="' + w.bg + '" stroke="#fff" stroke-width="2"/>';
+        paths += '<text x="100" y="34" text-anchor="middle" font-size="13.5" font-weight="900" fill="' + w.fg + '" transform="rotate(' + midDeg + ' 100 100)">' + escHtml(w.lbl) + '</text>';
+      });
+      box.innerHTML = headHtml +
+        '<div class="wheel-stage"><div id="wheelPointer" class="wheel-pointer"></div><div class="wheel-ring"></div>' +
+        '<div id="wheelSvgWrap" class="wheel-svg-wrap"><svg viewBox="0 0 200 200" width="222" height="222">' + paths + '</svg></div>' +
+        '<button id="wheelCenterBtn" class="wheel-center-btn" onclick="window.__spinLuckyWheel()">點我<br>開轉</button></div>' +
+        '<button id="wheelSpinBtn" class="wheel-spin-btn" onclick="window.__spinLuckyWheel()">🎰 啟動幸運大轉盤！</button>' +
+        '<div id="wheelResBanner" class="wheel-res-banner"></div>';
+
+      window.__spinLuckyWheel = function() {
+        if (luckyBonusDrawn || luckyBusy) return;
+        ensureAudioReady(); luckyBusy = true;
+        box.querySelectorAll(".lucky-mode-btn").forEach(function(b){ b.disabled = true; });
+        const cBtn = document.getElementById("wheelCenterBtn"), sBtn = document.getElementById("wheelSpinBtn");
+        if (cBtn) { cBtn.disabled = true; cBtn.innerHTML = "轉動<br>中…"; }
+        if (sBtn) { sBtn.disabled = true; sBtn.innerText = "🎡 祝您中大獎..."; }
+        const winIdx = Math.floor(Math.random() * wedges.length), prize = wedges[winIdx].val;
+        const targetCenter = winIdx * sliceDeg + sliceDeg / 2 + (Math.random() - 0.5) * 18;
+        const finalAngle = 360 * 6 + (360 - targetCenter), durMs = 3400, startTs = performance.now();
+        const wrapEl = document.getElementById("wheelSvgWrap"), ptrEl = document.getElementById("wheelPointer");
+        let lastSliceTick = -1;
+        const tickLoop = function(now) {
+          const t = Math.min(1, (now - startTs) / durMs), easeOut = 1 - Math.pow(1 - t, 3.6), curAngle = finalAngle * easeOut;
+          if (wrapEl) wrapEl.style.transform = "rotate(" + curAngle.toFixed(2) + "deg)";
+          const curSlice = Math.floor((curAngle % 360) / sliceDeg);
+          if (curSlice !== lastSliceTick) { lastSliceTick = curSlice; playWoodblock(780 + (curSlice % 4) * 90, 0.16); if (ptrEl) { ptrEl.classList.add("tick"); setTimeout(function(){ if(ptrEl) ptrEl.classList.remove("tick"); }, 65); } }
+          if (t < 1) { wheelAnimFrame = requestAnimationFrame(tickLoop); return; }
+          if (cBtn) cBtn.innerHTML = "+" + prize + "<br>元!";
+          if (sBtn) sBtn.style.display = "none";
+          finalizeLuckyPrize(prize, "🎊 轉盤指針停在【<b>" + escHtml(wedges[winIdx].lbl) + "</b>】！加碼 <b>+" + prize + " 元</b>！", prize >= 120);
+        };
+        wheelAnimFrame = requestAnimationFrame(tickLoop);
+      };
+    } else if (activeLuckyMode === "redpack") {
+      const prizes = [50, 60, 80, 100, 150, 200].sort(function(){ return Math.random() - 0.5; });
+      const words = ["大吉", "旺財", "如意", "納福", "平安", "招財"];
+      box.innerHTML = headHtml +
+        '<div style="font-size:15px;font-weight:900;color:#b91c1c;margin-bottom:4px;">👇 6 個喜氣紅包任選 1 包！最大包藏著 <b>+200 元</b>！</div>' +
+        '<div class="redpack-grid" id="rpGrid">' + prizes.map(function(v, i){
+          return '<button class="redpack-card" onclick="window.__pickRedpack(' + i + ')"><span class="rp-seal">' + words[i] + '</span><span class="rp-lbl">👆 拆紅包</span></button>';
+        }).join("") + '</div><div id="wheelResBanner" class="wheel-res-banner"></div>';
+
+      window.__pickRedpack = function(pickIdx) {
+        if (luckyBonusDrawn || luckyBusy) return;
+        ensureAudioReady(); luckyBusy = true;
+        const cards = document.querySelectorAll("#rpGrid .redpack-card");
+        cards.forEach(function(c, i) {
+          c.disabled = true;
+          if (i === pickIdx) {
+            c.classList.add("picked");
+            c.innerHTML = '<span class="rp-seal">中!</span><span class="rp-lbl">+' + prizes[i] + '元</span>';
+          } else {
+            c.classList.add("revealed");
+            c.innerHTML = '<span class="rp-seal">未選</span><span class="rp-lbl">+' + prizes[i] + '元</span>';
+          }
+        });
+        const winVal = prizes[pickIdx];
+        finalizeLuckyPrize(winVal, "🧧 拆開【" + words[pickIdx] + "紅包】！獲得 <b>+" + winVal + " 元</b>加碼獎金！", winVal >= 150);
+      };
+    } else if (activeLuckyMode === "egg") {
+      const prizes = [60, 120, 200].sort(function(){ return Math.random() - 0.5; });
+      const labels = ["金蛋 A", "金蛋 B", "金蛋 C"];
+      box.innerHTML = headHtml +
+        '<div style="font-size:15px;font-weight:900;color:#b45309;margin-bottom:4px;">🔨 3 顆黃金寶蛋挑 1 顆敲開！裡面有 <b>+60 / +120 / +200 元</b>！</div>' +
+        '<div class="egg-grid" id="eggGrid">' + prizes.map(function(v, i){
+          return '<button class="egg-card" onclick="window.__smashEgg(' + i + ')"><div class="egg-shell kawaii-idle">✨</div><div style="font-size:16px;font-weight:900;color:#92400e;">🔨 敲' + labels[i] + '</div></button>';
+        }).join("") + '</div><div id="wheelResBanner" class="wheel-res-banner"></div>';
+
+      window.__smashEgg = function(pickIdx) {
+        if (luckyBonusDrawn || luckyBusy) return;
+        ensureAudioReady(); luckyBusy = true;
+        playNoiseClick(2600, 0.35, 0.1, 0); playWoodblock(980, 0.3, 0.03);
+        const cards = document.querySelectorAll("#eggGrid .egg-card");
+        cards.forEach(function(c){ c.disabled = true; });
+        const winVal = prizes[pickIdx], winIcon = winVal >= 200 ? "👑" : (winVal >= 120 ? "💎" : "🐣");
+        cards[pickIdx].classList.add("picked");
+        cards[pickIdx].innerHTML = '<div style="font-size:48px;line-height:1;margin-bottom:4px;">' + winIcon + '</div><div style="font-size:18px;font-weight:900;color:#15803d;">+' + winVal + ' 元!</div>';
+        window.__luckyDrawTimer = setTimeout(function() {
+          cards.forEach(function(c, i) {
+            if (i !== pickIdx) {
+              c.classList.add("revealed");
+              c.innerHTML = '<div style="font-size:32px;line-height:1;margin-bottom:4px;">🥚</div><div style="font-size:14.5px;font-weight:900;color:#64748b;">藏 +' + prizes[i] + '元</div>';
+            }
+          });
+          finalizeLuckyPrize(winVal, "🔨 敲破金蛋開出【" + winIcon + " <b>+" + winVal + " 元</b>】驚喜大獎！", winVal >= 120);
+        }, 320);
+      };
+    } else {
+      const syms = ["🥬", "🐟", "🦐", "🍎", "🧧", "7️⃣"];
+      const combos = [
+        { reels:["7️⃣","7️⃣","7️⃣"], prize:200, desc:"👑 超級大滿貫 777！", big:true },
+        { reels:["🧧","🧧","🧧"], prize:150, desc:"🧧 三連紅包大吉！", big:true },
+        { reels:["🦐","🦐","🦐"], prize:120, desc:"🦐 三連大白蝦開運！", big:true },
+        { reels:["🍎","🍎","🍎"], prize:100, desc:"🍎 三連紅蘋果平安！", big:false },
+        { reels:["🐟","🐟","🥬"], prize:80,  desc:"🐟 雙鮮好運連線！", big:false },
+        { reels:["🥬","🍎","🥬"], prize:60,  desc:"🥬 健康滿籃獎！", big:false }
+      ];
+      box.innerHTML = headHtml +
+        '<div class="slot-machine">' +
+          '<div class="slot-reels"><div class="slot-reel" id="slotR0">7️⃣</div><div class="slot-reel" id="slotR1">🧧</div><div class="slot-reel" id="slotR2">🦐</div></div>' +
+          '<button id="slotPullBtn" class="slot-pull-btn" onclick="window.__pullSlot()">🎰 拉下幸運拉桿！</button>' +
+        '</div><div id="wheelResBanner" class="wheel-res-banner"></div>';
+
+      window.__pullSlot = function() {
+        if (luckyBonusDrawn || luckyBusy) return;
+        ensureAudioReady(); luckyBusy = true;
+        box.querySelectorAll(".lucky-mode-btn").forEach(function(b){ b.disabled = true; });
+        const btn = document.getElementById("slotPullBtn");
+        if (btn) { btn.disabled = true; btn.innerText = "🎰 滾輪高速轉動中..."; }
+        const pick = combos[Math.floor(Math.random() * combos.length)];
+        const reels = [document.getElementById("slotR0"), document.getElementById("slotR1"), document.getElementById("slotR2")];
+        const locked = [false, false, false];
+        reels.forEach(function(r){ if(r) { r.classList.remove("locked"); r.classList.add("spinning"); } });
+        playTone("tap");
+        let tick = 0;
+        window.__luckySlotTimer = setInterval(function() {
+          tick++;
+          for (let i = 0; i < 3; i++) if (!locked[i] && reels[i]) reels[i].innerText = syms[(tick + i * 2) % syms.length];
+          if (tick % 2 === 0) playWoodblock(720 + (tick % 3) * 80, 0.14);
+        }, 75);
+
+        const stopReel = function(idx, ms) {
+          setTimeout(function() {
+            locked[idx] = true;
+            if (reels[idx]) { reels[idx].classList.remove("spinning"); reels[idx].classList.add("locked"); reels[idx].innerText = pick.reels[idx]; }
+            playBell(idx === 2 ? 1046.5 : 783.99, 0.3, 0, 0.22);
+            if (idx === 2) {
+              clearInterval(window.__luckySlotTimer);
+              if (btn) btn.style.display = "none";
+              finalizeLuckyPrize(pick.prize, "🎰 " + pick.desc + " 贏得 <b>+" + pick.prize + " 元</b>！", pick.big);
+            }
+          }, ms);
+        };
+        stopReel(0, 900); stopReel(1, 1500); stopReel(2, 2150);
+      };
+    }
+  };
+
+  window.__switchLuckyMode = function(m) {
+    if (luckyBonusDrawn || luckyBusy || activeLuckyMode === m) return;
+    playTone("tap"); activeLuckyMode = m; renderLuckyBody();
+  };
+  renderLuckyBody();
 }
 
 function endRoundResult() {
@@ -4697,4 +4871,5 @@ checkLineVoiceBanner();
 </script>
 </body>
 </html>
+
 
