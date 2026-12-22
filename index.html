@@ -150,29 +150,30 @@
   .comment-banner { text-align:center; font-size:15px; font-weight:900; color:var(--accent-dark); min-height:22px; margin-bottom:4px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .arcade-stage { flex:1; display:flex; flex-direction:column; min-height:0; } .arcade-stage > * + * { margin-top:6px; }
 
-  /* 第 1 關・第 1 階段：🕹️ 鮮貨黃金夾娃娃（零遮擋・超爽快） */
-  .claw-arena { position:relative; height:305px; flex:1 1 auto; min-height:275px; max-height:380px; border-radius:20px; border:3.5px solid #f59e0b; background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 48%,#bae6fd 72%,#7dd3fc 100%); overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none; box-shadow:inset 0 6px 18px rgba(180,83,9,.12); transition:border-color .25s,box-shadow .25s; cursor:pointer; }
-  .claw-rail { position:absolute; top:0; left:0; right:0; height:26px; background:repeating-linear-gradient(90deg,#ea580c 0px,#ea580c 22px,#fff7ed 22px,#fff7ed 44px); border-bottom:3px solid #9a3412; z-index:4; pointer-events:none; }
-  .claw-carriage { position:absolute; top:6px; left:50%; transform:translateX(-50%); width:54px; height:24px; border-radius:10px; background:linear-gradient(180deg,#fef08a,#d97706); border:2.5px solid #78350f; z-index:5; pointer-events:none; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; color:#451a03; box-shadow:0 3px 6px rgba(0,0,0,.22); }
-  .claw-arm-pivot { position:absolute; top:26px; left:50%; width:0; height:0; z-index:4; pointer-events:none; transform-origin:0 0; will-change:transform; }
-  .claw-aim-line { position:absolute; top:0; left:-1.5px; width:3px; height:260px; background:repeating-linear-gradient(180deg,rgba(234,88,12,.58) 0px,rgba(234,88,12,.58) 8px,transparent 8px,transparent 16px); pointer-events:none; }
-  .claw-rope { position:absolute; top:0; left:-3px; width:6px; height:28px; background:linear-gradient(90deg,#94a3b8,#f8fafc,#64748b); border-radius:3px; box-shadow:0 2px 4px rgba(0,0,0,.25); }
-  .claw-head { position:absolute; left:-24px; top:22px; width:48px; height:36px; display:flex; align-items:center; justify-content:center; pointer-events:none; }
-  .claw-pool-tag { position:absolute; left:8px; bottom:5px; font-size:11.5px; font-weight:900; color:#0369a1; background:rgba(255,255,255,.78); border-radius:99px; padding:1px 8px; z-index:2; pointer-events:none; }
-  .claw-item { position:absolute; top:0; left:0; width:66px; height:66px; border-radius:50%; background:rgba(255,255,255,.95); border:3px solid #4ade80; box-shadow:0 5px 10px rgba(0,0,0,.18); display:flex; flex-direction:column; align-items:center; justify-content:center; will-change:transform; z-index:3; pointer-events:none; }
-  .claw-item.bad { background:#fee2e2; border-color:#dc2626; }
-  .claw-item.gift { background:linear-gradient(180deg,#fefce8,#fde047); border-color:#f59e0b; box-shadow:0 0 12px rgba(245,158,11,.45); }
-  .claw-item.magnet { background:linear-gradient(180deg,#eff6ff,#bfdbfe); border-color:#2563eb; box-shadow:0 0 12px rgba(37,99,235,.4); }
-  .claw-item.star { background:linear-gradient(180deg,#fdf2f8,#fbcfe8); border-color:#ec4899; }
-  .claw-item.swim { border-color:#0284c7; background:rgba(240,249,255,.96); }
-  .claw-item .ci-pic { font-size:36px; line-height:1; }
-  .claw-item .ci-lbl { font-size:11px; font-weight:900; padding:1px 5px; border-radius:99px; background:#dcfce7; color:#15803d; margin-top:1px; white-space:nowrap; }
-  .claw-item.bad .ci-lbl { background:#b91c1c; color:#fff; }
-  .claw-item.gift .ci-lbl { background:#b45309; color:#fff; }
-  .claw-item.magnet .ci-lbl { background:#1d4ed8; color:#fff; }
-  .claw-item.star .ci-lbl { background:#be185d; color:#fff; }
-  .claw-fire-btn { width:100%; background:linear-gradient(180deg,#ff8f00,#e65100); border:3px solid #fde047; color:#fff; border-radius:16px; padding:12px 10px; font-size:19.5px; font-weight:900; box-shadow:0 4px 0 #9a3412; min-height:54px; flex-shrink:0; }
-  .claw-fire-btn:active { transform:translateY(3px); box-shadow:0 1px 0 #9a3412; }
+  /* 第 1 關・第 1 階段：⚡ 快手左右挑菜（零冷卻・雙按鈕／左右滑動分揀） */
+  .fsort-stage { position:relative; flex:1 1 auto; min-height:270px; max-height:385px; border-radius:20px; border:3.5px solid #f59e0b; background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 58%,#fed7aa 100%); display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:10px 10px 12px; overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none; transition:border-color .25s,box-shadow .25s; }
+  .fsort-stage.fever-on { background:linear-gradient(180deg,#fef9c3 0%,#fde68a 55%,#fbcfe8 100%); border-color:#ec4899; }
+  .fsort-queue-bar { width:100%; display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,.92); border:2px solid #fbbf24; border-radius:12px; padding:5px 10px; font-size:13.5px; font-weight:900; color:#78350f; z-index:2; }
+  .fsort-next-pills { display:flex; align-items:center; gap:5px; }
+  .fsort-next-mini { background:#fff7ed; border:1.5px solid #fdba74; border-radius:8px; padding:2px 7px; display:inline-flex; align-items:center; gap:3px; font-size:12.5px; font-weight:900; color:#431407; }
+  .fsort-next-mini .fnm-e { font-size:20px; line-height:1; }
+  .fsort-deck-wrap { position:relative; width:100%; flex:1; display:flex; align-items:center; justify-content:center; margin:8px 0; }
+  .fsort-back-card { position:absolute; width:196px; height:196px; border-radius:26px; background:rgba(255,255,255,.65); border:2.5px solid #fed7aa; transform:translateY(11px) scale(.92); z-index:1; pointer-events:none; }
+  .fsort-card { position:relative; width:212px; min-height:206px; border-radius:26px; background:#fff; border:4px solid #f59e0b; box-shadow:0 10px 24px rgba(146,64,14,.22); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 8px; z-index:3; cursor:grab; touch-action:none; will-change:transform; }
+  .fsort-card.special { background:linear-gradient(180deg,#fefce8,#fef08a); border-color:#ea580c; box-shadow:0 0 18px rgba(245,158,11,.5); }
+  .fsort-card.magnet { background:linear-gradient(180deg,#eff6ff,#bfdbfe); border-color:#2563eb; box-shadow:0 0 18px rgba(37,99,235,.45); }
+  .fsort-card.clock { background:linear-gradient(180deg,#ecfdf5,#a7f3d0); border-color:#059669; }
+  .fsort-card .fsc-pic { font-size:94px; line-height:1; pointer-events:none; }
+  .fsort-card .fsc-name { font-size:21px; font-weight:900; color:#1e293b; margin-top:4px; pointer-events:none; text-align:center; }
+  .fsort-card .fsc-tag { font-size:13px; font-weight:900; margin-top:4px; padding:2px 10px; border-radius:99px; background:#fef3c7; color:#92400e; pointer-events:none; }
+  .fsort-swipe-hint { width:100%; display:flex; justify-content:space-between; font-size:13px; font-weight:900; color:#78350f; opacity:.85; padding:0 4px; z-index:2; pointer-events:none; }
+  .fsort-fly-clone { position:absolute; width:190px; height:190px; border-radius:24px; background:#fff; border:3.5px solid #cbd5e1; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:6; pointer-events:none; transition:transform .2s ease-out, opacity .2s ease-out; }
+  .fsort-fly-clone .fsc-pic { font-size:80px; line-height:1; }
+  .fsort-btns { display:grid; grid-template-columns:1fr 1fr; gap:9px; flex-shrink:0; }
+  .fsort-act-btn { border-radius:16px; padding:13px 6px; font-size:19px; font-weight:900; color:#fff; border:3px solid #fff; min-height:62px; display:flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 5px 0 rgba(0,0,0,.2); }
+  .fsort-act-btn:active { transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.2); }
+  .fsort-act-btn.left-trash { background:linear-gradient(180deg,#ef4444,#b91c1c); }
+  .fsort-act-btn.right-basket { background:linear-gradient(180deg,#22c55e,#15803d); }
 
   .arcade-bubble-arena { position:relative; height:320px; flex:1 1 auto; min-height:280px; max-height:390px; border-radius:20px; border:3.5px solid #38bdf8; background:linear-gradient(180deg,#0284c7 0%,#38bdf8 48%,#bae6fd 88%,#ecfeff 100%); overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none; box-shadow:inset 0 6px 18px rgba(12,74,110,.22); transition:border-color .25s,box-shadow .25s; }
   .arcade-bubble { position:absolute; left:0; top:0; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.96),rgba(255,255,255,.55) 56%,rgba(34,197,94,.26) 100%); border:3px solid rgba(255,255,255,.95); box-shadow:inset 0 -7px 12px rgba(22,163,74,.22), 0 6px 14px rgba(15,23,42,.2); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; will-change:transform; z-index:2; }
@@ -316,6 +317,55 @@
   .puzzle-feedback { margin-top:12px; font-size:19.5px; font-weight:900; text-align:center; min-height:26px; line-height:1.5; color:#1e293b; }
   .puzzle-sub-guide { background:#fffbeb; border:2px dashed #f59e0b; border-radius:14px; padding:9px 11px; font-size:17px; font-weight:900; color:#92400e; text-align:center; margin-bottom:11px; line-height:1.42; }
 
+  /* 新增益智題型 CSS：1.天平秤重 2.發票對帳抓錯 3.規律接龍 4.瞬眼記憶 */
+  .scale-rules-box { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin-bottom:10px; }
+  .scale-rule-pill { background:#fffbeb; border:2px solid #f59e0b; border-radius:12px; padding:6px 10px; font-size:16px; font-weight:900; color:#78350f; display:inline-flex; align-items:center; gap:4px; }
+  .scale-rule-pill .sr-e { font-size:28px; line-height:1; }
+  .scale-visual { background:linear-gradient(180deg,#f0f9ff,#e0f2fe); border:2.5px solid #38bdf8; border-radius:18px; padding:16px 10px 12px; margin-bottom:11px; text-align:center; position:relative; }
+  .scale-beam { display:flex; justify-content:space-between; align-items:flex-end; gap:10px; border-bottom:7px solid #92400e; padding:0 8px 6px; transition:transform .38s cubic-bezier(.2,1.3,.4,1); transform-origin:50% 100%; }
+  .scale-pan { flex:1; background:#fff; border:2.5px solid #f59e0b; border-radius:14px; padding:8px 5px; min-height:84px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 3px 6px rgba(0,0,0,.08); }
+  .scale-pan-items { display:flex; flex-wrap:wrap; justify-content:center; gap:3px; font-size:32px; line-height:1; }
+  .scale-pan-lbl { font-size:13.5px; font-weight:900; color:#475569; margin-top:4px; }
+  .scale-pivot { width:0; height:0; border-left:18px solid transparent; border-right:18px solid transparent; border-bottom:24px solid #78350f; margin:0 auto; }
+  .scale-ctrl-row { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:10px; }
+  .scale-adj-btn { background:#fff; border:2.5px solid #0284c7; color:#0369a1; border-radius:14px; padding:11px 8px; font-size:18px; font-weight:900; box-shadow:0 3px 0 #bae6fd; }
+  .scale-adj-btn:active { transform:translateY(2px); box-shadow:none; }
+
+  .receipt-paper { background:#fffdf7; border:2.5px solid #cbd5e1; border-radius:14px; padding:11px 9px; box-shadow:0 5px 14px rgba(0,0,0,.08); position:relative; }
+  .receipt-hdr { text-align:center; font-size:17px; font-weight:900; color:#334155; border-bottom:2px dashed #94a3b8; padding-bottom:7px; margin-bottom:8px; }
+  .receipt-rows { display:flex; flex-direction:column; gap:8px; }
+  .receipt-row-btn { width:100%; background:#fff; border:2.5px solid #e2e8f0; border-radius:13px; padding:10px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; transition:transform .12s; }
+  .receipt-row-btn:active { transform:scale(.98); }
+  .receipt-row-btn .rr-left { display:flex; align-items:center; gap:8px; flex:1; min-width:0; }
+  .receipt-row-btn .rr-e { font-size:42px; line-height:1; flex-shrink:0; }
+  .receipt-row-btn .rr-info b { display:block; font-size:18px; color:#1e293b; }
+  .receipt-row-btn .rr-info small { display:block; font-size:14.5px; font-weight:bold; color:#64748b; margin-top:2px; }
+  .receipt-row-btn .rr-price { font-size:21px; font-weight:900; color:#0f172a; background:#f1f5f9; border-radius:10px; padding:5px 10px; flex-shrink:0; }
+  .receipt-row-btn.caught { background:#dcfce7; border-color:#16a34a; }
+  .receipt-row-btn.caught .rr-price { background:#16a34a; color:#fff; }
+  .receipt-row-btn.wrong { background:#fee2e2; border-color:#dc2626; }
+
+  .pattern-shelf { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px; background:#fffaf0; border:2.5px dashed #f59e0b; border-radius:16px; padding:11px 7px; margin-bottom:11px; }
+  .pattern-slot { background:#fff; border:2px solid #fed7aa; border-radius:12px; padding:6px 7px; min-width:60px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:14px; font-weight:900; color:#7c2d12; }
+  .pattern-slot .ps-e { font-size:40px; line-height:1; }
+  .pattern-slot.missing { background:#fef08a; border:2.5px dashed #dc2626; color:#b91c1c; min-width:64px; min-height:70px; font-size:28px; }
+  .pattern-opts { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .pattern-opt-btn { background:#fff; border:2.5px solid #cbd5e1; border-radius:16px; padding:12px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:18px; font-weight:900; color:#1e293b; min-height:112px; box-shadow:0 3px 0 rgba(0,0,0,.07); }
+  .pattern-opt-btn .po-e { font-size:58px; line-height:1; margin-bottom:4px; }
+  .pattern-opt-btn.correct { background:#dcfce7; border-color:#16a34a; }
+  .pattern-opt-btn.wrong { background:#fee2e2; border-color:#dc2626; }
+
+  .mflash-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:8px; }
+  .mflash-card { background:#fff; border:3px solid #60a5fa; border-radius:16px; padding:11px 6px; min-height:132px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 4px 0 rgba(37,99,235,.12); }
+  .mflash-card.covered { background:linear-gradient(135deg,#fff7ed,#fed7aa); border-color:#ea580c; cursor:pointer; }
+  .mflash-card .mf-stall { font-size:14.5px; font-weight:900; background:#eff6ff; color:#1d4ed8; border-radius:99px; padding:2px 10px; margin-bottom:5px; }
+  .mflash-card.covered .mf-stall { background:#ea580c; color:#fff; }
+  .mflash-card .mf-e { font-size:60px; line-height:1; margin-bottom:3px; }
+  .mflash-card .mf-n { font-size:17.5px; font-weight:900; color:#1e293b; }
+  .mflash-card .mf-p { font-size:15.5px; font-weight:900; color:#d97706; margin-top:2px; }
+  .mflash-card.correct { background:#dcfce7 !important; border-color:#16a34a !important; }
+  .mflash-card.wrong { background:#fee2e2 !important; border-color:#dc2626 !important; }
+
   .fridge-single-card { background:linear-gradient(180deg,#fff,#f8fafc); border:3px solid #60a5fa; border-radius:20px; padding:14px 10px; text-align:center; margin-bottom:12px; box-shadow:0 4px 12px rgba(37,99,235,.1); transition:transform .2s; }
   .fridge-single-card.fly-away { transform:scale(.85) translateY(14px); opacity:.55; }
   .fridge-single-pic { font-size:96px; line-height:1; margin-bottom:6px; display:inline-flex; cursor:pointer; }
@@ -375,29 +425,6 @@
   .dc-pics .dcp-e { font-size:44px; line-height:1; display:inline-flex; }
   .discount-cards.cols-3 .dc-pics { justify-content:flex-start; margin:4px 0; min-height:38px; }
   .discount-cards.cols-3 .dc-pics .dcp-e { font-size:38px; }
-
-  .inspect-v2-grid { display:grid; grid-template-columns:1fr; gap:11px; }
-  .inspect-v2-card { background:#fffaf0; border:3px solid #e2e8f0; border-radius:18px; padding:11px; display:flex; align-items:center; gap:10px; transition:background .2s, border-color .2s; }
-  .inspect-v2-card.step1 { background:#eff6ff; border-color:#60a5fa; }
-  .inspect-v2-card.touched { background:#fefce8; border-color:#f59e0b; }
-  .inspect-v2-card.correct { background:#dcfce7; border-color:#16a34a; }
-  .inspect-v2-card.wrong { background:#fee2e2; border-color:#dc2626; }
-  .inspect-v2-touch { width:114px; flex-shrink:0; background:#fff; border:2.5px dashed #3b82f6; border-radius:16px; padding:7px 4px; display:flex; flex-direction:column; align-items:center; cursor:pointer; position:relative; overflow:hidden; }
-  .inspect-v2-touch.candling { background:radial-gradient(circle,#fef08a 10%,#fb923c 70%,#7c2d12 100%); border-color:#f59e0b; }
-  .inspect-v2-touch .ipic { font-size:74px; line-height:1; z-index:2; position:relative; }
-  .inspect-v2-touch small { font-size:14.5px; font-weight:900; color:#1d4ed8; margin-top:4px; z-index:2; position:relative; }
-  .inspect-ripple { position:absolute; top:50%; left:50%; width:26px; height:26px; border-radius:50%; border:3px solid #3b82f6; transform:translate(-50%,-50%) scale(.4); opacity:0; pointer-events:none; z-index:1; }
-  .inspect-ripple.fire { animation:inspectWave .55s ease-out forwards; }
-  @keyframes inspectWave { 0%{opacity:.9;transform:translate(-50%,-50%) scale(.5);} 100%{opacity:0;transform:translate(-50%,-50%) scale(3.8);} }
-  .inspect-meter { display:flex; gap:4px; margin-top:4px; z-index:2; }
-  .inspect-pip { width:14px; height:6px; border-radius:99px; background:#e2e8f0; }
-  .inspect-pip.on { background:#2563eb; }
-  .inspect-v2-body { flex:1; text-align:left; min-width:0; }
-  .inspect-v2-name { font-size:20px; font-weight:900; color:#1e293b; margin-bottom:4px; display:flex; justify-content:space-between; align-items:center; }
-  .inspect-v2-clue { font-size:16px; font-weight:900; color:#475569; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:11px; padding:7px 9px; margin-bottom:8px; line-height:1.38; }
-  .inspect-v2-clue.revealed { color:#78350f; background:#fff; border-color:#f59e0b; }
-  .inspect-v2-pick { width:100%; background:var(--btn-start); border:none; color:#fff; border-radius:12px; padding:10px 8px; font-size:17.5px; font-weight:900; box-shadow:0 3px 0 rgba(0,0,0,.15); min-height:46px; }
-  .inspect-v2-pick.ready-glow { animation:pulse .55s infinite alternate; }
 
   .pair2-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
   .pair2-card { background:#fff; border:2.5px solid #cbd5e1; border-radius:16px; padding:12px 6px; text-align:center; display:flex; flex-direction:column; align-items:center; font-size:19.5px; font-weight:900; color:#1e293b; min-height:136px; justify-content:center; }
@@ -588,7 +615,6 @@
   .story-pull-btn .spb-e { font-size:74px; line-height:1; }
   .story-pull-btn small { font-size:15px; font-weight:900; color:#b45309; margin-top:4px; }
 
-  /* 新增：繪本連線配對 (in_match) 與閃光記憶咒語 (in_memory_spell) */
   .story-match-wrap { width:100%; display:grid; grid-template-columns:1fr 1fr; gap:10px; z-index:4; }
   .story-match-col { display:flex; flex-direction:column; gap:7px; }
   .story-match-btn { background:rgba(255,255,255,.96); border:2.5px solid #8b5cf6; border-radius:14px; padding:7px 6px; display:flex; align-items:center; gap:7px; font-size:14px; font-weight:900; color:#4c1d95; min-height:54px; box-shadow:0 3px 0 rgba(76,29,149,.16); cursor:pointer; }
@@ -797,7 +823,8 @@
     .mode-tab-btn { font-size:16.5px; min-height:64px; } .mode-tab-btn .ti { font-size:26px; }
     .hero-emoji { font-size:70px; } .hero-card h1 { font-size:25px; } .hero-card p, .gate-desc, .stage-preview { font-size:17.5px; }
     .stage-btn { font-size:15.5px; min-height:68px; }
-    .claw-arena { height:355px; max-height:420px; }
+    .fsort-stage { min-height:320px; max-height:420px; }
+    .fsort-card { width:246px; min-height:232px; } .fsort-card .fsc-pic { font-size:112px; }
     .blast-target-pill { font-size:20px; } .blast-target-pill .btp-e { font-size:58px; }
     .slice-dish-name { font-size:21px; } .cook-slot { font-size:18px; min-height:68px; } .cook-slot .cs-e { font-size:56px; }
     .arcade-bubble-arena { height:365px; max-height:430px; } .arcade-bubble { width:100px; height:100px; } .arcade-bubble .ab-e { font-size:54px; }
@@ -874,7 +901,7 @@
     <div class="hero-card">
       <div id="heroEmoji" class="hero-emoji"></div>
       <h1 id="heroTitle">五大漸進關卡・護眼大圖護腦版</h1>
-      <p id="heroDesc">放大立體圖卡＋音樂節奏訓練專注力＋五感辨鮮挑菜，邊玩邊練腦！</p>
+      <p id="heroDesc">零等待快手分揀＋音樂節奏訓練專注力＋12種益智大挑戰，邊玩邊練腦！</p>
       <button class="hero-theme-btn" onclick="openFestivalModal()">🎨 切換節慶主題裝扮</button>
     </div>
     <div class="quick-launch-grid">
@@ -898,7 +925,7 @@
 
   <section id="screenArcade" class="screen">
     <div id="arcadeStepper" class="stage-stepper"></div>
-    <div class="lvl-banner"><span id="arcadeLevelTitle">第 1 關</span><span id="arcadeTargetGoal">達標：150 元</span></div>
+    <div class="lvl-banner"><span id="arcadeLevelTitle">第 1 關</span><span id="arcadeTargetGoal">達標：160 元</span></div>
     <div id="arcadeEventBadge" class="event-pill">✨ 市場奇遇載入中...</div>
     <div class="hud-row">
       <div class="hud-box"><div class="hud-lbl">⏰ 剩餘時間</div><div id="arcadeTimeDisplay" class="hud-val">25 秒</div></div>
@@ -1239,7 +1266,6 @@ const REAL_DRAWERS = {
   "🦅": function(ec){ return wrapSvg(dShadow(19,58)+'<path d="M8 28 Q20 12 32 24 Q44 12 56 28 Q44 36 32 42 Q20 36 8 28 Z" fill="#334155" stroke="#0f172a" stroke-width="2.2"/><circle cx="32" cy="26" r="10" fill="#1e293b"/><polygon points="28,28 36,28 32,35" fill="#f59e0b"/>'+kawaiiFace("bad",32,24,.72), ec); },
   "😈": function(ec){ return wrapSvg(dShadow(19,58)+'<circle cx="32" cy="35" r="21" fill="#a855f7" stroke="#4c1d95" stroke-width="2.3"/><polygon points="16,18 11,6 24,14" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/><polygon points="48,18 53,6 40,14" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>'+kawaiiFace("bad",32,36,.84), ec); },
 
-  /* 新增非做菜探險繪本專用可愛向量圖示 */
   "🚀": function(ec){ return wrapSvg(dShadow(16,59)+'<path d="M32 5 C45 15,47 36,41 48 L23 48 C17 36,19 15,32 5 Z" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/><path d="M23 36 L11 49 L21 48 Z M41 36 L53 49 L43 48 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2" stroke-linejoin="round"/><path d="M26 48 L32 60 L38 48 Z" fill="#f59e0b"/><circle cx="32" cy="25" r="8" fill="#bae6fd" stroke="#0284c7" stroke-width="2.2"/>'+kawaiiFace("wink",32,26,.54), ec); },
   "🪐": function(ec){ return wrapSvg('<circle cx="32" cy="32" r="18" fill="url(#gOrg)" stroke="#9a3412" stroke-width="2.2"/><ellipse cx="32" cy="34" rx="28" ry="8" transform="rotate(-18 32 34)" fill="none" stroke="#fde047" stroke-width="4.5"/><ellipse cx="32" cy="34" rx="28" ry="8" transform="rotate(-18 32 34)" fill="none" stroke="#b45309" stroke-width="1.5"/>'+kawaiiFace("happy",32,32,.78), ec); },
   "🛸": function(ec){ return wrapSvg(dShadow(19,54)+'<path d="M20 28 C20 14,44 14,44 28 Z" fill="#bae6fd" stroke="#0369a1" stroke-width="2.2"/><ellipse cx="32" cy="32" rx="26" ry="10" fill="#a855f7" stroke="#4c1d95" stroke-width="2.2"/><circle cx="16" cy="32" r="3" fill="#fde047"/><circle cx="32" cy="35" r="3" fill="#fde047"/><circle cx="48" cy="32" r="3" fill="#fde047"/>'+kawaiiFace("wink",32,22,.56), ec); },
@@ -1344,7 +1370,7 @@ function hideCeremonyOverlay() { ceremonyCallback = null; const ov = document.ge
 
 const LUNAR_FESTIVAL_DATES = { cny:["2025-01-29","2026-02-17","2027-02-06","2028-01-26","2029-02-13","2030-02-03","2031-01-23","2032-02-11","2033-01-31","2034-02-19","2035-02-08"], dragonboat:["2025-05-31","2026-06-19","2027-06-09","2028-05-28","2029-06-16","2030-06-05","2031-06-24","2032-06-12","2033-06-01","2034-06-20","2035-06-10"], moon:["2025-10-06","2026-09-25","2027-09-15","2028-10-03","2029-09-22","2030-09-12","2031-10-01","2032-09-19","2033-09-08","2034-09-27","2035-09-16"] };
 const FESTIVAL_THEMES = {
-  normal:{key:"normal",icon:"🥬",name:"一般市集版",short:"一般市集",headerTitle:"🥬 菜市場聰明挑菜王",heroIcons:["🥬","🍅","🦐","🥩","🍎"],heroTitle:"五大漸進關卡・護眼大圖護腦版",heroDesc:"滑籃搶鮮＋音樂節奏訓練專注力＋五感辨鮮挑菜，邊玩邊練腦！",specialItem:{emoji:"🎟️",name:"加碼折價券",pts:50}},
+  normal:{key:"normal",icon:"🥬",name:"一般市集版",short:"一般市集",headerTitle:"🥬 菜市場聰明挑菜王",heroIcons:["🥬","🍅","🦐","🥩","🍎"],heroTitle:"五大漸進關卡・護眼大圖護腦版",heroDesc:"零等待快手分揀＋音樂節奏訓練專注力＋12種益智大挑戰，邊玩邊練腦！",specialItem:{emoji:"🎟️",name:"加碼折價券",pts:50}},
   xmas:{key:"xmas",icon:"🎄",name:"聖誕派對版",short:"聖誕節",headerTitle:"🎄 聖誕生鮮派對採買王",heroIcons:["🎅","🎄","🍗","🍰","🎁"],heroTitle:"聖誕派對大餐・五大三階段關卡",heroDesc:"藍盤烤火雞、雪白蛋糕、厚切沙朗牛與驚喜禮物盒登場！漸進挑戰拿大獎！",specialItem:{emoji:"🎄",name:"聖誕樹好禮",pts:55}},
   cny:{key:"cny",icon:"🧧",name:"春節圍爐版",short:"春節",headerTitle:"🏮 辦年貨聰明挑菜王",heroIcons:["🧧","🏮","🍲","🦞","🍊"],heroTitle:"迎新春・辦年貨・五大喜氣關卡",heroDesc:"佛跳牆、富貴明蝦、長年菜與開運紅包登場！三階段過關過好年！",specialItem:{emoji:"🧧",name:"開運紅包",pts:55}},
   lantern:{key:"lantern",icon:"🏮",name:"元宵燈會版",short:"元宵節",headerTitle:"🏮 元宵賞燈猜謎買菜王",heroIcons:["🏮","🍡","🥣","🌟","🐇"],heroTitle:"鬧元宵・吃湯圓・五大團圓關卡",heroDesc:"芝麻花生湯圓、旺運花燈登場！親子繪本屋同步推出元宵夜燈會！",specialItem:{emoji:"🏮",name:"旺運花燈",pts:55}},
@@ -1379,9 +1405,9 @@ const GOODS_BY_THEME = {
 const ITEMS_BAD = parseGoods("🥀枯黃菜葉:-12|🦴魚頭魚骨:-18|🐛蟲蛀爛果:-15|🥫生鏽膨罐頭:-20|🥐發霉舊麵包:-16|🍳破殼臭雞蛋:-18|🪰臭酸剩菜:-20|🧊退冰變質:-18|🧃過期飲品:-20|🤢發霉食材:-22");
 
 const STAGES = [
-  { level:1, mode:"sort", short:"挑菜王", title:"第 1 關｜⚡ 聰明挑菜王", desc:"三階段熱血玩法：①黃金夾娃娃搶鮮 ②泡泡鮮貨快搶 ③九宮格炸彈王！",
+  { level:1, mode:"sort", short:"挑菜王", title:"第 1 關｜⚡ 聰明挑菜王", desc:"三階段熱血玩法：①快手左右挑菜(零等待) ②泡泡鮮貨快搶 ③九宮格炸彈王！",
     phases:[
-      {name:"黃金夾娃娃", roundSeconds:25, targetScore:150, badRate:.22, feverAt:4, subMode:"claw_grab"},
+      {name:"快手左右挑菜", roundSeconds:25, targetScore:160, badRate:.34, feverAt:5, subMode:"fast_sort"},
       {name:"節奏泡泡鮮貨", roundSeconds:26, targetScore:195, badRate:.33, feverAt:4, subMode:"bubble_pop"},
       {name:"九宮格炸彈王", roundSeconds:28, targetScore:235, badCount:4, feverAt:4, subMode:"memobomb"}
     ]
@@ -1428,7 +1454,7 @@ function updateRhythmUI() {
   const aRule = document.getElementById("arcadeRuleTxt"), wRule = document.getElementById("whackRuleTxt");
   if (aRule && window.__curArcadeRule) aRule.innerText = window.__curArcadeRule;
   if (wRule && window.__curWhackRule) wRule.innerText = window.__curWhackRule;
-  ["clawArena", "bubbleArena", "blastGrid", "sliceArena", "conveyorStack", "stallGrid"].forEach(function(id) {
+  ["fastSortStage", "bubbleArena", "blastGrid", "sliceArena", "conveyorStack", "stallGrid"].forEach(function(id) {
     const box = document.getElementById(id); if (!box) return;
     box.classList.remove("rhythm-tier-1", "rhythm-tier-2", "rhythm-tier-3");
     if (t >= 1) box.classList.add("rhythm-tier-" + t);
@@ -1723,19 +1749,6 @@ function playCelebrationFanfare(isZimo) {
   notes.forEach(function(f,i){ playBell(f, 0.34, i*0.08, 0.35); playMarimba(f*0.5, 0.25, i*0.08, 0.24); });
   if (isZimo) { playSoftKick(0.45); playNoiseClick(3600, 0.26, 0.12, 0.32); }
 }
-function playSensorySfx(sfxType, isOk) {
-  if (!soundEnabled) return; ensureAudioReady();
-  if (sfxType === "watermelon") {
-    if (isOk) { playToneNode(145, 92, 0.16, "sine", 0.55, 0); playToneNode(165, 108, 0.15, "sine", 0.50, 0.14); }
-    else { playToneNode(410, 320, 0.07, "triangle", 0.35, 0); playToneNode(390, 290, 0.07, "triangle", 0.32, 0.11); }
-  } else if (sfxType === "clam") {
-    if (isOk) { playWoodblock(1150, 0.32, 0); playWoodblock(920, 0.28, 0.06); }
-    else { playNoiseClick(1400, 0.25, 0.08, 0); playToneNode(210, 150, 0.12, "triangle", 0.24, 0.04); }
-  } else if (sfxType === "egg") {
-    if (isOk) { playToneNode(180, 140, 0.1, "sine", 0.36, 0); playBell(880, 0.2, 0.05, 0.18); }
-    else { playNoiseClick(1800, 0.22, 0.09, 0); playToneNode(320, 220, 0.1, "sine", 0.22, 0.05); }
-  } else { playTone(isOk ? "target" : "bad"); }
-}
 
 const MARKET_MELODY = [523.25,0,659.25,783.99,659.25,0,587.33,523.25,659.25,0,783.99,880,783.99,0,659.25,587.33];
 const FEST_MELODY = [783.99,783.99,880,783.99,659.25,523.25,659.25,783.99,1046.5,0,880,783.99,659.25,783.99,659.25,523.25];
@@ -1923,6 +1936,7 @@ function clearAllGameTimers() {
   cancelAnimationFrame(window.__storyAnimFrame); clearInterval(window.__storyLoopTimer);
   clearTimeout(window.__storySpellTimer);
   clearInterval(window.__memoBarTimer);
+  clearTimeout(window.__mflashTimer); clearInterval(window.__mflashBarTimer);
   clearTimeout(window.__whackSpawnTimeout);
   clearTimeout(window.__whackNewListTimer);
   clearTimeout(window.__cookFeverTimer);
@@ -1963,180 +1977,166 @@ function updateArcadeHud() {
 }
 function recordComboAchievements(c) { if (c >= 6) { awardMedal("m_combo"); completeDailyMission("combo6"); } }
 
-/* ==================== 第 1 關：聰明挑菜王（階段1全新滑籃接鮮貨＋點爆壞菜） ==================== */
+/* ==================== 第 1 關：聰明挑菜王（階段1：快手左右挑菜・零等待極速分揀） ==================== */
 function startSortLevel() {
   timeLeft = activePhaseCfg.roundSeconds; isPlaying = true; beatStep = 0;
-  const subMode = activePhaseCfg.subMode || "claw_grab";
+  const subMode = activePhaseCfg.subMode || "fast_sort";
   document.getElementById("arcadeLevelTitle").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
   document.getElementById("arcadeTargetGoal").innerText = "達標：" + activePhaseCfg.targetScore + " 元";
-  window.__curArcadeRule = subMode === "claw_grab" ? "瞄準擺動金爪，點下方按鈕下爪夾鮮貨！" : (subMode === "bubble_pop" ? "點空扣10元，壞泡泡扣22元！" : "慢蓋牌好記憶，避開炸彈(-30元)翻鮮貨！");
+  window.__curArcadeRule = subMode === "fast_sort" ? "壞菜丟左🗑️，鮮貨禮物收右🧺！零等待連點／滑動！" : (subMode === "bubble_pop" ? "點空扣10元，壞泡泡扣22元！" : "慢蓋牌好記憶，避開炸彈(-30元)翻鮮貨！");
   updateRhythmUI(); updateArcadeHud(); showScreen("screenArcade"); playTone("target");
   let pauseClock = false;
   startBgBeat();
 
-  if (subMode === "claw_grab") {
-    document.getElementById("arcadeComment").innerText = "階段 1【黃金夾娃娃】：看準準線下爪夾鮮貨，閃開炸彈壞菜！";
-    let items = [], state = "swing", angle = 0, angleDir = 1, ropeLen = 28, grabbed = null, lastTs = performance.now(), idSeq = 1;
-    document.getElementById("arcadeBody").innerHTML =
-      '<div class="catch-hud-bar"><span id="clawBuffTxt">🕹️ 瞄準金爪，點畫面或下方大鈕下爪！</span><span id="clawComboTxt">連抓 0</span></div>' +
-      '<div id="clawArena" class="claw-arena">' +
-        '<div class="claw-rail"></div>' +
-        '<div class="claw-carriage">🪝</div>' +
-        '<div id="clawPivot" class="claw-arm-pivot">' +
-          '<div id="clawAim" class="claw-aim-line"></div>' +
-          '<div id="clawRope" class="claw-rope"></div>' +
-          '<div id="clawHead" class="claw-head"><svg viewBox="0 0 48 36" width="46" height="34"><path d="M24 2 V12" stroke="#78350f" stroke-width="5" stroke-linecap="round"/><path d="M24 11 C13 13,8 22,12 31 L18 28 C16 23,19 17,24 16 C29 17,32 23,30 28 L36 31 C40 22,35 13,24 11 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="12" r="5" fill="#fef08a" stroke="#78350f" stroke-width="2"/></svg></div>' +
-        '</div>' +
-        '<div class="claw-pool-tag">🌊 冰鎮海鮮池（會游動喔！）</div>' +
-        '<div id="clawItemsLayer" style="position:relative;width:100%;height:100%;z-index:2;pointer-events:none;"></div>' +
-      '</div>' +
-      '<button class="claw-fire-btn" id="clawFireBtn" onclick="window.__fireClaw()">🕹️ 下爪搶鮮！（點這或畫面任意處）</button>';
+  if (subMode === "fast_sort") {
+    document.getElementById("arcadeComment").innerText = "階段 1【快手左右挑菜】：直接點左右大鈕或滑動卡片，手腳越快賺越多！";
 
-    const arenaEl = document.getElementById("clawArena"), layerEl = document.getElementById("clawItemsLayer");
-    const pivotEl = document.getElementById("clawPivot"), ropeEl = document.getElementById("clawRope"), headEl = document.getElementById("clawHead"), aimEl = document.getElementById("clawAim");
-
-    const SLOTS = [
-      { xPct:0.18, yPct:0.41, swim:false }, { xPct:0.50, yPct:0.39, swim:false }, { xPct:0.82, yPct:0.41, swim:false },
-      { xPct:0.24, yPct:0.62, swim:false }, { xPct:0.52, yPct:0.60, swim:false }, { xPct:0.78, yPct:0.62, swim:false },
-      { xPct:0.20, yPct:0.83, swim:true  }, { xPct:0.50, yPct:0.84, swim:true  }, { xPct:0.80, yPct:0.83, swim:true  }
-    ];
-    const SWIM_POOL = [{emoji:"🐟",name:"現撈鮮魚",pts:30},{emoji:"🦐",name:"新鮮白蝦",pts:34},{emoji:"🦀",name:"活跳螃蟹",pts:38},{emoji:"🦪",name:"東石鮮蚵",pts:30}];
-
-    const spawnAtSlot = function(slotIdx) {
-      if (!isPlaying || !arenaEl || !layerEl) return;
-      if (items.some(function(x){ return !x.dead && x.slotIdx === slotIdx; })) return;
-      const aw = arenaEl.clientWidth || 350, ah = arenaEl.clientHeight || 305, sl = SLOTS[slotIdx];
-      const activeBads = items.filter(function(x){ return !x.dead && x.kind === "bad"; }).length;
+    const makeSortCard = function() {
       const r = Math.random(), sp = activeEvent.specialBoost;
-      let obj;
-      if (r < 0.09 + sp * 0.4) obj = { kind:"magnet", e:"🧲", lbl:"吸周圍!", pts:25 };
-      else if (r < 0.16 + sp * 0.7) obj = { kind:"star", e:"🌟", lbl:"幸運+40", pts:40 };
-      else if (r < 0.25 + sp) obj = { kind:"gift", e:"🎁", lbl:"大禮+45", pts:45 };
-      else if (activeBads < 2 && r < 0.25 + sp + activePhaseCfg.badRate) {
-        const useBomb = Math.random() < 0.45, b = pickOne(ITEMS_BAD);
-        obj = { kind:"bad", e:useBomb ? "💣" : b.emoji, lbl:useBomb ? "別夾!" : "壞菜!", pts:-20 };
-      } else if (sl.swim) {
-        const sg = pickOne(SWIM_POOL);
-        obj = { kind:"good", e:sg.emoji, lbl:"+" + (sg.pts + activeEvent.goodBonus), realName:sg.name, pts:sg.pts + activeEvent.goodBonus };
-      } else {
-        const g = pickOne(roundGoodPool);
-        obj = { kind:"good", e:g.emoji, lbl:"+" + (g.pts + activeEvent.goodBonus + 6), realName:g.name, pts:g.pts + activeEvent.goodBonus + 6 };
+      if (r < 0.055 + sp * 0.35) return { kind:"magnet", e:"🧲", name:"大磁鐵(全吸+65)", tag:"👉 右收吸連3張!", pts:65, dir:"right" };
+      if (r < 0.11 + sp * 0.65) return { kind:"clock", e:"⏰", name:"黃金鬧鐘(+3秒)", tag:"👉 右收加時!", pts:22, dir:"right" };
+      if (r < 0.18 + sp) return { kind:"special", e:"🎁", name:"驚喜禮物盒", tag:"👉 右收 +45元!", pts:45, dir:"right" };
+      if (r < 0.18 + sp + activePhaseCfg.badRate) {
+        const useBomb = Math.random() < 0.25, b = pickOne(ITEMS_BAD);
+        return { kind:"bad", e:useBomb ? "💣" : b.emoji, name:useBomb ? "壞掉炸彈" : b.name, tag:"👆 看仔細決定左右!", pts:18, dir:"left" };
       }
-      const x = Math.max(40, Math.min(aw - 40, sl.xPct * aw + (sl.swim ? 0 : (Math.random() - 0.5) * 18)));
-      const y = Math.max(105, Math.min(ah - 38, sl.yPct * ah + (sl.swim ? 0 : (Math.random() - 0.5) * 12)));
-      const el = document.createElement("div");
-      el.className = "claw-item " + obj.kind + (sl.swim ? " swim" : "");
-      el.innerHTML = '<span class="ci-pic">' + renderPic(obj.e) + '</span><span class="ci-lbl">' + escHtml(obj.lbl) + '</span>';
-      el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) translate(-50%,-50%)";
-      layerEl.appendChild(el);
-      items.push(Object.assign({ id:idSeq++, slotIdx:slotIdx, x:x, y:y, vx:sl.swim ? ((slotIdx % 2 === 0 ? 1 : -1) * (32 + Math.random()*14)) : 0, el:el, dead:false }, obj));
+      const g = pickOne(roundGoodPool);
+      return { kind:"good", e:g.emoji, name:g.name, tag:"👆 看仔細決定左右!", pts:20 + activeEvent.goodBonus, dir:"right" };
     };
 
-    const syncClawHud = function() {
-      const cb = document.getElementById("clawComboTxt"), bf = document.getElementById("clawBuffTxt");
-      if (cb) cb.innerText = (combo >= 4 ? "🔥 連抓 " : "連抓 ") + combo;
-      if (bf) bf.innerText = combo >= 4 ? "🔥 4 連搶鮮狂熱！每夾多 +5 元！" : "🕹️ 瞄準金爪，點畫面或下方大鈕下爪！";
+    const queue = [makeSortCard(), makeSortCard(), makeSortCard(), makeSortCard()];
+
+    document.getElementById("arcadeBody").innerHTML =
+      '<div class="catch-hud-bar"><span id="fsortBuffTxt">⚡ 壞菜往左丟🗑️｜鮮貨禮物往右收🧺！</span><span id="fsortComboTxt">連對 0</span></div>' +
+      '<div id="fastSortStage" class="fsort-stage">' +
+        '<div class="fsort-queue-bar"><span>👀 預告下兩張：</span><div class="fsort-next-pills" id="fsortNextPills"></div></div>' +
+        '<div class="fsort-deck-wrap" id="fsortDeckWrap">' +
+          '<div class="fsort-back-card"></div>' +
+          '<div class="fsort-card" id="fsortCard"></div>' +
+        '</div>' +
+        '<div class="fsort-swipe-hint"><span>⬅️ 滑左丟掉壞菜</span><span>滑右收進菜籃 ➡️</span></div>' +
+      '</div>' +
+      '<div class="fsort-btns">' +
+        '<button class="fsort-act-btn left-trash" id="fsortBtnLeft">🗑️ 丟掉壞菜</button>' +
+        '<button class="fsort-act-btn right-basket" id="fsortBtnRight">🧺 收進菜籃</button>' +
+      '</div>';
+
+    const stageEl = document.getElementById("fastSortStage");
+    const deckEl = document.getElementById("fsortDeckWrap");
+    const cardEl = document.getElementById("fsortCard");
+    const nextEl = document.getElementById("fsortNextPills");
+    const btnLeft = document.getElementById("fsortBtnLeft");
+    const btnRight = document.getElementById("fsortBtnRight");
+
+    const renderQueueUI = function() {
+      const cur = queue[0];
+      if (cardEl && cur) {
+        cardEl.className = "fsort-card" + (cur.kind==="special"?" special":(cur.kind==="magnet"?" magnet":(cur.kind==="clock"?" clock":"")));
+        cardEl.style.transform = "translate3d(0,0,0) rotate(0deg)";
+        cardEl.innerHTML = '<span class="fsc-pic">' + renderPic(cur.e) + '</span><span class="fsc-name">' + escHtml(cur.name) + '</span><span class="fsc-tag">' + escHtml(cur.tag) + '</span>';
+      }
+      if (nextEl) {
+        nextEl.innerHTML = [queue[1], queue[2]].map(function(nx){
+          return '<span class="fsort-next-mini"><span class="fnm-e">' + renderPic(nx.e) + '</span>' + escHtml(nx.name.slice(0,3)) + '</span>';
+        }).join("");
+      }
+      if (stageEl) stageEl.classList.toggle("fever-on", combo >= (activePhaseCfg.feverAt || 5));
+      const cb = document.getElementById("fsortComboTxt"), bf = document.getElementById("fsortBuffTxt");
+      if (cb) cb.innerText = (combo >= 5 ? "🔥 連對 " : "連對 ") + combo;
+      if (bf) bf.innerText = combo >= 5 ? "🔥 5 連狂熱模式！每張額外 +6 元！" : "⚡ 壞菜往左丟🗑️｜鮮貨禮物往右收🧺！";
     };
 
-    window.__fireClaw = function() {
-      if (!isPlaying || state !== "swing" || Date.now() < stunUntil) return;
-      ensureAudioReady(); state = "shoot"; playWoodblock(560, 0.24);
-      if (aimEl) aimEl.style.display = "none";
+    const spawnFlyClone = function(cardObj, side) {
+      if (!deckEl) return;
+      const cl = document.createElement("div");
+      cl.className = "fsort-fly-clone";
+      cl.style.borderColor = side === "left" ? "#ef4444" : "#22c55e";
+      cl.innerHTML = '<span class="fsc-pic">' + renderPic(cardObj.e) + '</span><span style="font-size:16px;font-weight:900;color:#1e293b;">' + escHtml(cardObj.name) + '</span>';
+      deckEl.appendChild(cl);
+      void cl.offsetWidth;
+      cl.style.transform = "translate3d(" + (side === "left" ? -190 : 190) + "px,-18px,0) rotate(" + (side === "left" ? -18 : 18) + "deg) scale(.75)";
+      cl.style.opacity = "0";
+      setTimeout(function(){ cl.remove(); }, 220);
     };
-    arenaEl.onpointerdown = function(e) { e.preventDefault(); window.__fireClaw(); };
 
-    const finishClawReturn = function() {
-      state = "swing"; ropeLen = 28;
-      if (aimEl) aimEl.style.display = "block";
-      if (!grabbed) return;
-      const g = grabbed; grabbed = null; g.dead = true; if (g.el) g.el.remove();
-      const respawnSlot = g.slotIdx;
-      setTimeout(function() { if (isPlaying) spawnAtSlot(respawnSlot); }, 420);
+    const processSortChoice = function(side) {
+      if (!isPlaying || Date.now() < uiGuardUntil || Date.now() < stunUntil) return;
+      ensureAudioReady();
+      const cur = queue.shift();
+      queue.push(makeSortCard());
+      spawnFlyClone(cur, side);
 
-      if (g.kind === "bad") {
-        combo = 0; stageScore = Math.max(0, stageScore + g.pts); stunUntil = Date.now() + 380;
-        playTone("bad"); triggerFumbleStun(arenaEl);
-        spawnPointBurst(arenaEl, (arenaEl.clientWidth||340)/2, 56, "💥 夾到壞貨 " + g.pts + "元!", true);
-        document.getElementById("arcadeComment").innerText = "💥 哎呀夾到「" + (g.e === "💣" ? "炸彈" : "壞菜") + "」(" + g.pts + "元)！下次避開紅圈！";
-      } else if (g.kind === "magnet") {
-        let total = g.pts, pulled = 0;
-        items.forEach(function(o) {
-          if (!o.dead && o.kind !== "bad" && pulled < 3 && Math.hypot(o.x - g.ox, o.y - g.oy) <= 155) {
-            o.dead = true; if (o.el) o.el.remove(); total += o.pts; pulled++;
-            const sIdx = o.slotIdx; setTimeout(function() { if (isPlaying) spawnAtSlot(sIdx); }, 450);
-          }
-        });
-        combo++; recordComboAchievements(combo); stageScore += total; playTone("fever");
-        spawnPointBurst(arenaEl, (arenaEl.clientWidth||340)/2, 56, "🧲 磁鐵全吸 +" + total + "元!", false);
-        document.getElementById("arcadeComment").innerText = "🧲 大磁鐵神吸！順便吸走周圍 " + pulled + " 樣好貨 +" + total + " 元！";
-      } else {
+      if (cur.dir === side) {
         combo++; recordComboAchievements(combo);
-        const feverAdd = combo >= 4 ? 5 : 0, gain = g.pts + feverAdd;
-        stageScore += gain;
-        playTone(g.kind === "good" ? "good" : "bonus");
-        spawnPointBurst(arenaEl, (arenaEl.clientWidth||340)/2, 56, (g.kind==="gift"?"🎁 +":(g.kind==="star"?"🌟 +":"🪝 +")) + gain + "元!", false);
-        document.getElementById("arcadeComment").innerText = "🪝 夾中「" + (g.realName || (g.kind==="gift"?"驚喜禮物":"好貨")) + "」！+" + gain + " 元！";
+        const feverAdd = combo >= (activePhaseCfg.feverAt || 5) ? 6 : 0;
+        if (cur.kind === "magnet") {
+          for (let k = 0; k < 3; k++) { const sx = queue.shift(); queue.push(makeSortCard()); spawnFlyClone(sx, sx.dir); }
+          const gain = cur.pts + feverAdd; stageScore += gain; playTone("fever");
+          spawnFloatBurst(stageEl, "🧲 連掃3張 +" + gain + "元!", false);
+          document.getElementById("arcadeComment").innerText = "🧲 大磁鐵神掃！自動幫你分揀後面 3 張拿 +" + gain + " 元！";
+        } else if (cur.kind === "clock") {
+          timeLeft += 3; const gain = cur.pts + feverAdd; stageScore += gain; playTone("bonus");
+          spawnFloatBurst(stageEl, "⏰ +3秒! +" + gain + "元!", false);
+          document.getElementById("arcadeComment").innerText = "⏰ 收到黃金鬧鐘！加時 +3 秒再賺 +" + gain + " 元！";
+        } else if (cur.kind === "special") {
+          const gain = cur.pts + feverAdd; stageScore += gain; playTone("bonus");
+          spawnFloatBurst(stageEl, "🎁 +" + gain + "元!", false);
+          document.getElementById("arcadeComment").innerText = "🎁 收到驚喜禮物盒！+" + gain + " 元！";
+        } else {
+          const gain = cur.pts + feverAdd; stageScore += gain; playComboNote(combo);
+          spawnFloatBurst(side === "left" ? btnLeft : btnRight, (side === "left" ? "🗑️ 清掉! +" : "🧺 +" ) + gain + "元", false);
+          document.getElementById("arcadeComment").innerText = (side === "left" ? "🗑️ 眼明手快丟掉「" + cur.name + "」+" : "🧺 鮮貨「" + cur.name + "」入籃 +") + gain + " 元！";
+        }
+      } else {
+        combo = 0;
+        if (side === "right" && cur.kind === "bad") {
+          stageScore = Math.max(0, stageScore - 22); stunUntil = Date.now() + 360;
+          playTone("bad"); triggerFumbleStun(stageEl);
+          spawnFloatBurst(btnRight, "💥 壞菜進籃 -22元!", true);
+          document.getElementById("arcadeComment").innerText = "💥 哎呀！把「" + cur.name + "」放進菜籃了 (-22元)！";
+        } else {
+          stageScore = Math.max(0, stageScore - 12);
+          playTone("bad"); triggerFumbleStun(stageEl);
+          spawnFloatBurst(btnLeft, "😅 好料丟掉了 -12元!", true);
+          document.getElementById("arcadeComment").innerText = "😅 哎呀！把「" + cur.name + "」丟進垃圾桶了 (-12元)！";
+        }
       }
-      updateArcadeHud(); syncClawHud();
+      renderQueueUI();
+      updateArcadeHud();
     };
 
-    const clawLoop = function(now) {
-      if (!isPlaying) return;
-      const dt = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
-      const aw = arenaEl ? arenaEl.clientWidth : 350, ah = arenaEl ? arenaEl.clientHeight : 305;
-      const pivotX = aw / 2, pivotY = 26, spdMult = liveRhythm.spdMult;
+    if (btnLeft) btnLeft.onpointerdown = function(e) { e.preventDefault(); processSortChoice("left"); };
+    if (btnRight) btnRight.onpointerdown = function(e) { e.preventDefault(); processSortChoice("right"); };
 
-      for (let i = 0; i < items.length; i++) {
-        const it = items[i]; if (it.dead || it === grabbed || !it.vx) continue;
-        it.x += it.vx * Math.pow(spdMult, 0.45) * dt;
-        if (it.x < 42) { it.x = 42; it.vx = Math.abs(it.vx); }
-        else if (it.x > aw - 42) { it.x = aw - 42; it.vx = -Math.abs(it.vx); }
-        if (it.el) it.el.style.transform = "translate3d(" + it.x.toFixed(1) + "px," + it.y.toFixed(1) + "px,0) translate(-50%,-50%)";
-      }
-
-      if (state === "swing") {
-        const swingSpd = 94 * Math.pow(spdMult, 0.42);
-        angle += angleDir * swingSpd * dt;
-        if (angle >= 60) { angle = 60; angleDir = -1; }
-        else if (angle <= -60) { angle = -60; angleDir = 1; }
-      } else if (state === "shoot") {
-        ropeLen += 740 * dt;
-        const rad = angle * Math.PI / 180;
-        const tipX = pivotX - Math.sin(rad) * (ropeLen + 14), tipY = pivotY + Math.cos(rad) * (ropeLen + 14);
-        for (let j = 0; j < items.length; j++) {
-          const it = items[j];
-          if (!it.dead && Math.hypot(tipX - it.x, tipY - it.y) <= 36) {
-            grabbed = it; grabbed.ox = it.x; grabbed.oy = it.y; state = "pull";
-            playTone("tick"); break;
-          }
+    if (cardEl) {
+      let dragActive = false, startX = 0, swipedAlready = false;
+      cardEl.onpointerdown = function(e) {
+        if (!isPlaying || Date.now() < uiGuardUntil || Date.now() < stunUntil) return;
+        dragActive = true; swipedAlready = false; startX = e.clientX;
+        try { cardEl.setPointerCapture(e.pointerId); } catch(err) {}
+      };
+      cardEl.onpointermove = function(e) {
+        if (!dragActive || swipedAlready) return;
+        const dx = e.clientX - startX;
+        cardEl.style.transform = "translate3d(" + dx + "px,0,0) rotate(" + (dx * 0.08).toFixed(1) + "deg)";
+        if (Math.abs(dx) >= 54) {
+          swipedAlready = true; dragActive = false;
+          processSortChoice(dx < 0 ? "left" : "right");
         }
-        if (state === "shoot" && (tipX < 18 || tipX > aw - 18 || tipY > ah - 14)) {
-          state = "pull"; playWoodblock(420, 0.14);
-        }
-      } else if (state === "pull") {
-        const pullSpd = grabbed ? 780 : 960;
-        ropeLen -= pullSpd * dt;
-        const rad = angle * Math.PI / 180;
-        const tipX = pivotX - Math.sin(rad) * (ropeLen + 14), tipY = pivotY + Math.cos(rad) * (ropeLen + 14);
-        if (grabbed && grabbed.el) {
-          grabbed.x = tipX; grabbed.y = tipY;
-          grabbed.el.style.transform = "translate3d(" + tipX.toFixed(1) + "px," + tipY.toFixed(1) + "px,0) translate(-50%,-50%)";
-        }
-        if (ropeLen <= 28) finishClawReturn();
-      }
+      };
+      cardEl.onpointerup = cardEl.onpointercancel = function(e) {
+        if (!dragActive || swipedAlready) { dragActive = false; return; }
+        dragActive = false;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) >= 34) processSortChoice(dx < 0 ? "left" : "right");
+        else cardEl.style.transform = "translate3d(0,0,0) rotate(0deg)";
+      };
+    }
 
-      if (pivotEl) pivotEl.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
-      if (ropeEl) ropeEl.style.height = ropeLen.toFixed(1) + "px";
-      if (headEl) headEl.style.top = (ropeLen - 6).toFixed(1) + "px";
-      items = items.filter(function(x){ return !x.dead; });
-      arcadeAnimFrame = requestAnimationFrame(clawLoop);
-    };
-
-    for (let s = 0; s < SLOTS.length; s++) spawnAtSlot(s);
-    arcadeAnimFrame = requestAnimationFrame(clawLoop);
+    renderQueueUI();
     arcadeTickTimer = setInterval(function() {
       timeLeft--; syncStageRhythm(activePhaseCfg.roundSeconds, activeEvent.rushAt);
-      syncClawHud(); updateArcadeHud(); if (timeLeft <= 0) handleStageFinished();
+      renderQueueUI(); updateArcadeHud(); if (timeLeft <= 0) handleStageFinished();
     }, 1000);
     return;
 
@@ -2743,7 +2743,7 @@ function startConveyorLevel() {
   }, 1000);
 }
 
-/* ==================== 第 5 關：終極九宮格記憶王（取消急單，規則清晰直覺） ==================== */
+/* ==================== 第 5 關：終極九宮格記憶王 ==================== */
 function startWhackLevel() {
   memoryTargets = roundGoodPool.slice(0, activePhaseCfg.memoCount);
   document.getElementById("memoLevelPill").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
@@ -2894,7 +2894,7 @@ function handleStageFinished() {
     playTone("fail");
     document.getElementById("stageCheckTitle").innerText = "第 " + activeCfg.level + " 關・第 " + activePhaseIdx + " 階段【" + activePhaseCfg.name + "】未達標";
     document.getElementById("stageCheckScore").innerText = stageScore + " 元";
-    const sortTip = activePhaseIdx === 1 ? "提示：看準金爪虛線準心點「下爪搶鮮」，優先夾禮物盒、大磁鐵與游動海鮮！"
+    const sortTip = activePhaseIdx === 1 ? "提示：零冷卻連點或左右滑動！壞菜炸彈往左丟「🗑️」，鮮貨與禮物往右收「🧺」，搶「🧲 大磁鐵」一次掃3張！"
       : (activePhaseIdx === 2 ? "提示：準確點破好食物泡泡，別亂點空水面(-10元)與紅框壞食材(-22元)！" : "提示：慢速蓋牌時盯緊「💣 炸彈」位置，蓋牌後只翻鮮貨！");
     const tips = { sort:sortTip, blast:"提示：相鄰 2 顆以上才可消，單顆亂點扣 15 元！善用 5 連炸彈與 7 連彩虹！", cook:"提示：對準上方放大食譜切尚缺食材(+35元)，切錯料扣 15 元，炸彈震飛 1 料！", conveyor:"提示：準確點好菜收籃，點空帶扣 10 元！搶點「🧲 大磁鐵」與「🧊 冰封鮮貨」！", whack:"提示：優先搶點黃框「⭐清單必搶」集齊拿 +70 元，別點空攤位(-10元)或壞菜(-20元)！" };
     document.getElementById("stageCheckTip").innerHTML = "本階段需達 <b>" + target + " 元</b> 才能進下一階段！<br>" + tips[activeCfg.mode];
@@ -2925,38 +2925,54 @@ function handleStageFinished() {
   }
 }
 
-/* ==================== 大關結束益智知識連擊 (2~3 題) ==================== */
-const INSPECT_BANK = [
-  {id:"in1",sfx:"default",touchTxt:"👆 摸一摸檢驗",q:"🐟 魚攤 3 尾魚，連點左圖「兩下」看外觀＋按彈性，挑出最鮮 Q彈的魚！",items:[
-    {e:"🐟",n:"A 號海鱸魚",c1:"👀 魚眼清澈亮晶晶、鱗片完整！",c2:"👆 按壓：魚肉超Q彈立刻彈回！",b1:"👀 眼亮!",b2:"💧 超Q彈!",ok:true},
-    {e:"🐟",n:"B 號特價魚",c1:"👀 魚眼白白霧霧的、鱗片脫落…",c2:"🤢 按壓：魚肚軟塌陷下去不回彈！",b1:"👀 眼混濁",b2:"💦 軟塌!",ok:false},
-    {e:"🐟",n:"C 號冷凍魚",c1:"👀 魚鰓暗紅偏黑褐、表面乾乾的…",c2:"💨 聞味：帶有濃濃腥臭味！",b1:"👀 鰓偏黑",b2:"🤢 腥味!",ok:false}
-  ],exp:"鮮魚訣竅：眼晶亮、按壓肉質立刻彈回！"},
-  {id:"in2",sfx:"watermelon",touchTxt:"🔊 拍兩下聽聲",q:"🍉 點西瓜「拍兩下聽回音」，挑出最甜多汁的大西瓜！",items:[
-    {e:"🍉",n:"A 號大西瓜",c1:"👀 蒂頭微捲、瓜紋鮮明有光澤！",c2:"🔊 拍聲：咚咚！低沉飽滿有回音！",b1:"👀 紋路美",b2:"🔊 咚咚!",ok:true},
-    {e:"🍉",n:"B 號特價瓜",c1:"👀 外皮偏青白、紋路擠在一起…",c2:"💨 拍聲：啪啪！聲音尖脆還太生！",b1:"👀 青青的",b2:"💨 啪啪!",ok:false},
-    {e:"🍉",n:"C 號過熟瓜",c1:"👀 瓜皮微皺按起來軟軟的…",c2:"🤢 拍聲：沙沙悶響、裡面過熟綿化！",b1:"👀 皮微皺",b2:"🤢 沙沙響",ok:false}
-  ],exp:"甜西瓜拍起來低沉扎實「咚咚響」！"},
-  {id:"in3",sfx:"clam",touchTxt:"🔊 輕敲外殼",q:"🦪 點蛤蜊「輕敲兩下」，挑出活跳新鮮的蛤蜊！",items:[
-    {e:"🦪",n:"A 號活蛤蜊",c1:"👀 外殼光滑帶微濕海味！",c2:"🔊 輕敲：啪一聲立刻緊閉雙殼！",b1:"👀 殼光滑",b2:"🔊 啪!緊閉",ok:true},
-    {e:"🦪",n:"B 號張嘴貝",c1:"👀 殼微微張開露出一點肉…",c2:"🤢 輕敲：關不起來，已經不新鮮！",b1:"👀 張著嘴",b2:"🤢 關不上",ok:false},
-    {e:"🦪",n:"C 號空殼貝",c1:"👀 殼面破角有裂縫…",c2:"💨 輕敲：喀喀空洞聲，裡面是泥沙！",b1:"👀 有裂紋",b2:"💨 空空的",ok:false}
-  ],exp:"活蛤蜊輕敲會立刻緊閉，張嘴別買！"},
-  {id:"in4",sfx:"egg",touchTxt:"💡 打燈照照蛋",q:"🥚 點雞蛋「照光＋輕搖掂重」，挑出最新鮮的土雞蛋！",items:[
-    {e:"🥚",n:"A 號土雞蛋",c1:"💡 照光：蛋黃圓挺居中、氣室超小！",c2:"✨ 掂重：殼面自然霧面、沉甸甸！",b1:"💡 氣室小",b2:"✨ 沉實!",ok:true},
-    {e:"🥚",n:"B 號水聲蛋",c1:"💡 照光：氣室很大、蛋白水水的…",c2:"💦 輕搖：裡面晃來晃去有水聲！",b1:"💡 氣室大",b2:"💦 有水聲",ok:false},
-    {e:"🥚",n:"C 號裂紋蛋",c1:"💡 照光：蛋殼出現蜘蛛網細裂痕…",c2:"🤢 摸摸：微微滲蛋白容易藏細菌！",b1:"💡 有裂痕",b2:"🤢 滲蛋白",ok:false}
-  ],exp:"鮮蛋氣室小手感沉、殼面自然霧面！"},
-  {id:"in5",sfx:"default",touchTxt:"👆 摸一摸肉質",q:"🥩 肉攤挑梅花豬肉，連點左圖兩下，挑出最新鮮好肉！",items:[
-    {e:"🥩",n:"A 號溫體梅花肉",c1:"👀 肉色粉紅有光澤、油花均勻！",c2:"👆 按壓：乾爽不黏手、立刻回彈！",b1:"👀 粉紅!",b2:"✨ 超Q彈!",ok:true},
-    {e:"🥩",n:"B 號特價五花",c1:"👀 邊緣灰暗發白、滲出許多血水…",c2:"🤢 摸摸：表面黏滑還有點酸味！",b1:"👀 滲血水",b2:"🤢 黏黏的!",ok:false},
-    {e:"🥩",n:"C 號反覆退冰肉",c1:"👀 肉色暗沉發黑、表面乾巴巴…",c2:"💦 按壓：凹陷下去彈不回來！",b1:"👀 暗沉",b2:"💦 沒彈性!",ok:false}
-  ],exp:"鮮豬肉粉紅有光澤、不黏手且按壓即回彈！"},
-  {id:"in6",sfx:"default",touchTxt:"👆 檢查看頭尾",q:"🦐 挑海白蝦連點兩下檢驗，哪一盤才是活跳新鮮白蝦？",items:[
-    {e:"🦐",n:"A 號海白蝦",c1:"👀 蝦頭緊連身體、外殼透明發亮！",c2:"👆 摸摸：蝦肉緊實有彈性沒腥味！",b1:"👀 透明!",b2:"✨ 肉緊實!",ok:true},
-    {e:"🦐",n:"B 號黑頭蝦",c1:"👀 蝦頭明顯發黑、快跟身體斷開…",c2:"🤢 聞味：帶有刺鼻阿摩尼亞臭味！",b1:"👀 頭發黑",b2:"🤢 臭臭的!",ok:false},
-    {e:"🦐",n:"C 號發紅蝦",c1:"👀 生蝦卻已經泛紅軟爛…",c2:"💦 摸摸：蝦殼軟趴趴黏糊糊的！",b1:"👀 泛紅軟",b2:"💦 軟趴趴!",ok:false}
-  ],exp:"好白蝦頭身緊密、殼透亮不發黑！"}
+/* ==================== 大關結束益智知識連擊 (12 種多元題型！) ==================== */
+const SCALE_BANK = [
+  {id:"sc1",q:"⚖️ 天平秤重神算！左盤放 1 顆「🍉 大西瓜」，右盤要放幾顆「🍎 紅蘋果」才會平衡？",rules:[{lE:"🍉",lN:"1顆",rE:"🍍",rN:"2顆"},{lE:"🍍",lN:"1顆",rE:"🍎",rN:"3顆"}],leftE:"🍉",leftLbl:"1 顆大西瓜",unitE:"🍎",unitN:"紅蘋果",ans:6,exp:"1 顆西瓜＝2 顆鳳梨，1 顆鳳梨＝3 顆蘋果，所以 2 × 3 ＝ <b>6 顆蘋果</b>！"},
+  {id:"sc2",q:"⚖️ 海鮮天平秤重！左盤放 1 尾「🐟 大鮮魚」，右盤要放幾顆「🦪 鮮蚵」才會平衡？",rules:[{lE:"🐟",lN:"1尾",rE:"🦐",rN:"2隻"},{lE:"🦐",lN:"1隻",rE:"🦪",rN:"2顆"}],leftE:"🐟",leftLbl:"1 尾大鮮魚",unitE:"🦪",unitN:"鮮蚵",ans:4,exp:"1 尾魚＝2 隻白蝦，1 隻白蝦＝2 顆鮮蚵，所以 2 × 2 ＝ <b>4 顆鮮蚵</b>！"},
+  {id:"sc3",q:"⚖️ 買肉配豆腐！左盤放 1 塊「🥩 牛排」，右盤要放幾塊「🧈 豆腐」才會平衡？",rules:[{lE:"🥩",lN:"1塊",rE:"🍗",rN:"2隻"},{lE:"🍗",lN:"1隻",rE:"🧈",rN:"2塊"}],leftE:"🥩",leftLbl:"1 塊大牛排",unitE:"🧈",unitN:"板豆腐",ans:4,exp:"1 塊牛排＝2 隻雞腿＝2 × 2 ＝ <b>4 塊板豆腐</b>！"},
+  {id:"sc4",q:"⚖️ 雞腿換雞蛋！左盤放 2 隻「🍗 雞腿」，右盤要放幾顆「🥚 土雞蛋」才會平衡？",rules:[{lE:"🍗",lN:"1隻",rE:"🥚",rN:"3顆"}],leftE:"🍗🍗",leftLbl:"2 隻雞腿",unitE:"🥚",unitN:"土雞蛋",ans:6,exp:"1 隻雞腿＝3 顆雞蛋，2 隻雞腿 ＝ 3 × 2 ＝ <b>6 顆土雞蛋</b>！"},
+  {id:"sc5",q:"⚖️ 蔬果天平換算！左盤放 1 顆「🍍 鳳梨」，右盤要放幾根「🍌 香蕉」才會平衡？",rules:[{lE:"🍍",lN:"1顆",rE:"🍊",rN:"2顆"},{lE:"🍊",lN:"1顆",rE:"🍌",rN:"2根"}],leftE:"🍍",leftLbl:"1 顆大鳳梨",unitE:"🍌",unitN:"香蕉",ans:4,exp:"1 鳳梨＝2 橘子，1 橘子＝2 香蕉，所以 2 × 2 ＝ <b>4 根香蕉</b>！"},
+  {id:"sc6",q:"⚖️ 禮盒秤重神算！左盤放 1 份「🎁 綜合禮盒」，右盤要放幾顆「🍊 橘子」才會平衡？",rules:[{lE:"🎁",lN:"1盒",rE:"🍎",rN:"2顆"},{lE:"🍎",lN:"1顆",rE:"🍊",rN:"4顆"}],leftE:"🎁",leftLbl:"1 份禮盒",unitE:"🍊",unitN:"大橘子",ans:8,exp:"1 禮盒＝2 顆蘋果，1 蘋果＝4 橘子，所以 2 × 4 ＝ <b>8 顆大橘子</b>！"}
+];
+const RECEIPT_BANK = [
+  {id:"rc1",q:"🧾 對帳抓錯王！這張市場明細有「1 行算錯錢了」，快點出來抓包！",rows:[
+    {e:"🥬",n:"高麗菜",meta:"2 顆 × 單價 $35",tot:"$70",bad:false},
+    {e:"🥚",n:"土雞蛋",meta:"2 盒 × 單價 $60",tot:"$150",bad:true},
+    {e:"🍅",n:"牛番茄",meta:"3 斤 × 單價 $30",tot:"$90",bad:false},
+    {e:"🥛",n:"鮮乳（買2送1）",meta:"單價 $80（拿 3 瓶）",tot:"$160",bad:false}
+  ],exp:"土雞蛋 2 盒 × $60 應該是 <b>$120</b>，收銀員多算成 $150 啦！"},
+  {id:"rc2",q:"🧾 抓出算錯的那一行！買海鮮明細哪裡被多收錢了？",rows:[
+    {e:"🦐",n:"生鮮白蝦",meta:"1 盒 $120（第2盒半價）拿2盒",tot:"$180",bad:false},
+    {e:"🐟",n:"現撈鱸魚",meta:"2 尾 × 單價 $90",tot:"$180",bad:false},
+    {e:"🦪",n:"東石鮮蚵",meta:"3 包 × 單價 $65",tot:"$215",bad:true},
+    {e:"🌽",n:"甜玉米",meta:"4 根 × 單價 $15",tot:"$60",bad:false}
+  ],exp:"東石鮮蚵 3 包 × $65 ＝ <b>$195</b>，印成 $215 多收了 20 元！"},
+  {id:"rc3",q:"🧾 團購對帳抓錯！下面哪 1 筆金額算錯了？",rows:[
+    {e:"🥟",n:"手工水餃",meta:"2 包 × 單價 $110",tot:"$220",bad:false},
+    {e:"🍎",n:"富士蘋果",meta:"單顆 $30（買 4 顆折 $20）",tot:"$100",bad:false},
+    {e:"🥩",n:"梅花豬肉",meta:"1 斤 $160（只買半斤）",tot:"$95",bad:true},
+    {e:"🥦",n:"青花菜",meta:"3 朵 × 單價 $25",tot:"$75",bad:false}
+  ],exp:"梅花肉 1 斤 $160，買半斤是 160 ÷ 2 ＝ <b>$80</b>，印成 $95 算錯啦！"},
+  {id:"rc4",q:"🧾 水果攤結帳對一對！哪 1 行的金額不對？",rows:[
+    {e:"🍉",n:"甜西瓜",meta:"1 顆 $150（使用折價券折 $30）",tot:"$120",bad:false},
+    {e:"🍓",n:"大湖草莓",meta:"2 盒 × 單價 $140",tot:"$260",bad:true},
+    {e:"🍌",n:"黃香蕉",meta:"2 串 × 單價 $40",tot:"$80",bad:false},
+    {e:"🍊",n:"大吉柑",meta:"5 顆 × 單價 $12",tot:"$60",bad:false}
+  ],exp:"大湖草莓 2 盒 × $140 ＝ <b>$280</b>，明細印成 $260 算錯囉！"},
+  {id:"rc5",q:"🧾 廚房採買明細檢查！點出唯一算錯的一行：",rows:[
+    {e:"🍗",n:"去骨雞腿",meta:"3 支 × 單價 $55",tot:"$165",bad:false},
+    {e:"🍄",n:"新社香菇",meta:"2 包 × 單價 $80",tot:"$160",bad:false},
+    {e:"🧈",n:"傳統板豆腐",meta:"4 塊 × 單價 $20",tot:"$80",bad:false},
+    {e:"🧃",n:"優酪乳（買1送1）",meta:"單瓶 $45（拿 4 瓶）",tot:"$135",bad:true}
+  ],exp:"買 1 送 1 拿 4 瓶只要付 2 瓶的錢：$45 × 2 ＝ <b>$90</b>，明細算成 $135 多算啦！"}
+];
+const PATTERN_BANK = [
+  {id:"pt1",q:"🧩 攤位排排看！依順序規律，❓ 要擺哪一樣？",seq:[{e:"🍎",t:"蘋果"},{e:"🥬",t:"青菜"},{e:"🍌",t:"香蕉"},{e:"🍎",t:"蘋果"},{e:"🥬",t:"青菜"},{e:"❓",t:"缺這格",miss:true}],opts:[{e:"🍌",n:"黃香蕉",ok:true},{e:"🍎",n:"紅蘋果",ok:false},{e:"🥬",n:"高麗菜",ok:false},{e:"🐟",n:"鮮魚",ok:false}],exp:"每 3 樣（蘋果→青菜→香蕉）重複一次，所以缺的是 <b>黃香蕉</b>！"},
+  {id:"pt2",q:"🧩 價格跳跳樂！看標價規律，❓ 的價格應該是多少？",seq:[{e:"🥬",t:"$15"},{e:"🍅",t:"$30"},{e:"🌽",t:"$45"},{e:"🐟",t:"❓",miss:true}],opts:[{e:"🐟",n:"$60 元",ok:true},{e:"🐟",n:"$50 元",ok:false},{e:"🐟",n:"$55 元",ok:false},{e:"🐟",n:"$75 元",ok:false}],exp:"每次多 15 元（15→30→45→<b>60</b>），答案是 $60 元！"},
+  {id:"pt3",q:"🧩 早市節奏排隊！觀察數量變化，❓ 應該放幾個？",seq:[{e:"🍓",t:"1 顆"},{e:"🍓🍓",t:"2 顆"},{e:"🍓🍓🍓",t:"3 顆"},{e:"❓",t:"缺這格",miss:true}],opts:[{e:"🍓",n:"4 顆草莓",ok:true},{e:"🍓",n:"2 顆草莓",ok:false},{e:"🍓",n:"5 顆草莓",ok:false},{e:"🍉",n:"1 顆西瓜",ok:false}],exp:"1→2→3 每次多 1 顆，下一格是 <b>4 顆草莓</b>！"},
+  {id:"pt4",q:"🧩 特價倒數降價！看價格規律，❓ 特價變成幾元？",seq:[{e:"🥩",t:"$100"},{e:"🥩",t:"$85"},{e:"🥩",t:"$70"},{e:"🥩",t:"❓",miss:true}],opts:[{e:"🥩",n:"$55 元",ok:true},{e:"🥩",n:"$60 元",ok:false},{e:"🥩",n:"$50 元",ok:false},{e:"🥩",n:"$45 元",ok:false}],exp:"每次減 15 元（100→85→70→<b>55</b>），超便宜 $55 元！"},
+  {id:"pt5",q:"🧩 海味雙拍檔規律！❓ 應該擺什麼才整齊？",seq:[{e:"🐟",t:"鮮魚"},{e:"🐟",t:"鮮魚"},{e:"🦐",t:"白蝦"},{e:"🐟",t:"鮮魚"},{e:"❓",t:"缺這格",miss:true},{e:"🦐",t:"白蝦"}],opts:[{e:"🐟",n:"現撈鮮魚",ok:true},{e:"🦐",n:"新鮮白蝦",ok:false},{e:"🦀",n:"大螃蟹",ok:false},{e:"🥬",n:"高麗菜",ok:false}],exp:"規律是「魚、魚、蝦」三個一組，中間缺的是 <b>現撈鮮魚</b>！"},
+  {id:"pt6",q:"🧩 五色蔬果輪播！看顏色規律（紅→綠→黃），❓ 要放什麼？",seq:[{e:"🍅",t:"紅番茄"},{e:"🥦",t:"綠花椰"},{e:"🌽",t:"黃玉米"},{e:"🍎",t:"紅蘋果"},{e:"🥬",t:"綠青菜"},{e:"❓",t:"缺這格",miss:true}],opts:[{e:"🍌",n:"黃香蕉",ok:true},{e:"🍓",n:"紅草莓",ok:false},{e:"🍇",n:"紫葡萄",ok:false},{e:"🍆",n:"紫茄子",ok:false}],exp:"順序是「紅→綠→黃」循環，最後缺的是黃色系的 <b>黃香蕉</b>！"}
 ];
 const FRIDGE_QA_SETS = [
   {id:"fr1",cards:[{e:"🍌",n:"黃香蕉",ans:"room",exp:"香蕉冷藏會凍黑，放陰涼室溫！"},{e:"🥩",n:"分裝梅花肉",ans:"freeze",exp:"分裝扁平冷凍，保鮮最久！"},{e:"🥬",n:"紙巾包青菜",ans:"cold",exp:"紙巾吸濕直立放冷藏最脆！"}]},
@@ -3022,7 +3038,7 @@ function generateCashChangeChallenge() {
   return {q:"🪙 菜市場收銀台！請湊出「找回給客人」的錢：",board:mChip("🥬","$35")+'<span class="puzzle-math-op">＋</span>'+mChip("🧈","$25")+'<span class="puzzle-math-op">｜</span>'+mChip("💵","付$100"),target:40,exp:"共花 60 元，100－60＝找回 <b>40 元</b>！"};
 }
 
-const ALL_INTERMISSION_MODES = ["inspect","fridge_sort","sequence","bomb_sweep","pairing2","discount","cash_pay","odd_one","free_ship"];
+const ALL_INTERMISSION_MODES = ["scale_balance","receipt_audit","pattern_next","memory_flash","fridge_sort","sequence","bomb_sweep","pairing2","discount","cash_pay","odd_one","free_ship"];
 let recentIntermissionModes = [];
 try {
   recentIntermissionIds = JSON.parse(localStorage.getItem("cx_mom_recent_inter_ids_v1") || "[]");
@@ -3031,9 +3047,9 @@ try {
 
 function pickIntermissionMode() {
   let pool = ALL_INTERMISSION_MODES.filter(function(m) { return recentIntermissionModes.indexOf(m) < 0; });
-  if (!pool.length) { recentIntermissionModes = recentIntermissionModes.slice(-2); pool = ALL_INTERMISSION_MODES.filter(function(m) { return recentIntermissionModes.indexOf(m) < 0; }); }
+  if (!pool.length) { recentIntermissionModes = recentIntermissionModes.slice(-3); pool = ALL_INTERMISSION_MODES.filter(function(m) { return recentIntermissionModes.indexOf(m) < 0; }); }
   const picked = pickOne(pool); recentIntermissionModes.push(picked);
-  if (recentIntermissionModes.length > 6) recentIntermissionModes.shift();
+  if (recentIntermissionModes.length > 7) recentIntermissionModes.shift();
   try { localStorage.setItem("cx_mom_recent_inter_modes_v1", JSON.stringify(recentIntermissionModes)); } catch(e) {}
   return picked;
 }
@@ -3041,7 +3057,7 @@ function pickUnseenFrom(bank) {
   let pool = bank.filter(function(x) { return recentIntermissionIds.indexOf(x.id) < 0; });
   if (!pool.length) { const ids = bank.map(function(x){return x.id;}); recentIntermissionIds = recentIntermissionIds.filter(function(id){ return ids.indexOf(id) < 0; }); pool = bank; }
   const pick = pickOne(pool); recentIntermissionIds.push(pick.id);
-  if (recentIntermissionIds.length > 45) recentIntermissionIds = recentIntermissionIds.slice(-45);
+  if (recentIntermissionIds.length > 50) recentIntermissionIds = recentIntermissionIds.slice(-50);
   try { localStorage.setItem("cx_mom_recent_inter_ids_v1", JSON.stringify(recentIntermissionIds)); } catch(e) {}
   return pick;
 }
@@ -3053,55 +3069,169 @@ function startIntermissionSuite(totalQ) {
 }
 function enterIntermissionChallenge() {
   mathLocked = false; hidePromoPopupImmediate();
+  clearTimeout(window.__mflashTimer); clearInterval(window.__mflashBarTimer);
   const modeByPhase = pickIntermissionMode();
   const qTag = "（第 " + intermissionIdx + " / " + intermissionTotal + " 題・答對 +50 元）";
   const tagMap = {
-    inspect:"🔍 五感挑菜大挑戰" + qTag, fridge_sort:"❄️ 冰箱保鮮快問答" + qTag,
-    sequence:"👩‍🍳 料理黃金順序" + qTag, bomb_sweep:"💣 食安除雷大掃除" + qTag,
-    pairing2:"🍲 黃金雙拍檔" + qTag, discount:"🏷️ 整數比價王" + qTag,
-    cash_pay:"🪙 收銀找零台" + qTag, odd_one:"🧐 菜市場找不同" + qTag,
-    free_ship:"🛒 團購湊免運神算" + qTag
+    scale_balance:"⚖️ 菜市場天平秤重王" + qTag, receipt_audit:"🧾 超市對帳抓錯王" + qTag,
+    pattern_next:"🧩 攤位排排看找規律" + qTag, memory_flash:"⚡ 買菜瞬眼記憶王" + qTag,
+    fridge_sort:"❄️ 冰箱保鮮快問答" + qTag, sequence:"👩‍🍳 料理黃金順序" + qTag,
+    bomb_sweep:"💣 食安除雷大掃除" + qTag, pairing2:"🍲 黃金雙拍檔" + qTag,
+    discount:"🏷️ 整數比價王" + qTag, cash_pay:"🪙 收銀找零台" + qTag,
+    odd_one:"🧐 菜市場找不同" + qTag, free_ship:"🛒 團購湊免運神算" + qTag
   };
   document.getElementById("mathStepTag").innerText = tagMap[modeByPhase];
   document.getElementById("mathFeedback").innerText = "";
   const nextBtn = document.getElementById("mathNextBtn"); nextBtn.style.display = "none";
   const btnLabel = intermissionIdx < intermissionTotal
     ? ("👉 挑戰第 " + (intermissionIdx + 1) + " / " + intermissionTotal + " 題")
-    : ("🎡 前往第 " + activeCfg.level + " 關結算 & 幸運大轉盤");
+    : ("🎡 前往第 " + activeCfg.level + " 關結算 & 幸運抽獎");
   nextBtn.innerText = btnLabel;
   const headline = document.getElementById("puzzleHeadline"), body = document.getElementById("puzzleBody"); body.innerHTML = "";
 
-  if (modeByPhase === "inspect") {
-    const item = pickUnseenFrom(INSPECT_BANK), shuffled = item.items.slice().sort(function(){return Math.random()-0.5;}), steps = [0,0,0];
+  if (modeByPhase === "scale_balance") {
+    const item = pickUnseenFrom(SCALE_BANK); let curCount = 1, beamDeg = 0;
     headline.innerHTML = item.q;
-    body.innerHTML = '<div class="puzzle-sub-guide">👆 連點左邊圖案兩下：第1下看外觀、第2下聽聲壓彈性，檢驗完再挑進菜籃！</div><div class="inspect-v2-grid" id="inspectGrid"></div>';
-    const grid = document.getElementById("inspectGrid");
-    shuffled.forEach(function(it, idx) {
-      const row = document.createElement("div"); row.className = "inspect-v2-card"; row.dataset.ok = it.ok ? "1" : "0";
-      row.innerHTML = '<div class="inspect-v2-touch" id="inTouch'+idx+'" onclick="window.__inTouch('+idx+',this)"><div class="inspect-ripple" id="inRip'+idx+'"></div><span class="ipic" id="inPic'+idx+'">' + renderPic(it.e) + '</span><div class="inspect-meter"><span class="inspect-pip" id="inP1_'+idx+'"></span><span class="inspect-pip" id="inP2_'+idx+'"></span></div><small id="inLbl'+idx+'">' + escHtml(item.touchTxt) + '</small></div>' +
-        '<div class="inspect-v2-body"><div class="inspect-v2-name"><span>' + escHtml(it.n) + '</span><span id="inStepTxt'+idx+'" style="font-size:13.5px;color:#64748b;">未檢驗 0/2</span></div><div class="inspect-v2-clue" id="inClue'+idx+'">👈 點左圖第 1 下看外觀！</div><button class="inspect-v2-pick" id="inPickBtn'+idx+'" onclick="window.__inPick('+idx+')">🛒 挑這份進菜籃</button></div>';
-      grid.appendChild(row);
-    });
-    window.__inTouch = function(idx, boxEl) {
-      if (mathLocked) return;
-      const it = shuffled[idx], picEl = document.getElementById("inPic"+idx), cl = document.getElementById("inClue"+idx), cardRow = grid.children[idx], rip = document.getElementById("inRip"+idx);
-      steps[idx] = Math.min(2, steps[idx] + 1);
-      if (rip) { rip.classList.remove("fire"); void rip.offsetWidth; rip.classList.add("fire"); }
-      if (item.sfx === "egg" && boxEl) boxEl.classList.add("candling");
-      if (picEl) { picEl.classList.remove("anim-fresh", "anim-rotten", "kawaii-tap-pop"); void picEl.offsetWidth; picEl.classList.add(steps[idx] === 1 ? "kawaii-tap-pop" : (it.ok ? "anim-fresh" : "anim-rotten")); }
-      const p1 = document.getElementById("inP1_"+idx), p2 = document.getElementById("inP2_"+idx), stTxt = document.getElementById("inStepTxt"+idx);
-      if (p1 && steps[idx] >= 1) p1.classList.add("on"); if (p2 && steps[idx] >= 2) p2.classList.add("on");
-      if (stTxt) stTxt.innerText = steps[idx] === 2 ? "✅ 已驗完 2/2" : "🔍 再點1下 1/2";
-      if (steps[idx] === 1) { if (cardRow) cardRow.classList.add("step1"); playTone("tap"); spawnFloatBurst(boxEl, it.b1 || "👀 看外觀!", false); if (cl) { cl.classList.add("revealed"); cl.innerHTML = escHtml(it.c1) + '<br><small style="color:#2563eb;">👉 再點左圖一下測試聲音／彈性！</small>'; } }
-      else { if (cardRow) { cardRow.classList.remove("step1"); cardRow.classList.add("touched"); } playSensorySfx(item.sfx, it.ok); spawnFloatBurst(boxEl, it.b2 || (it.ok ? "✨ 新鮮!" : "🤢 不妙!"), !it.ok); if (cl) { cl.classList.add("revealed"); cl.innerHTML = escHtml(it.c1) + '<br><b>' + escHtml(it.c2) + '</b>'; } const pb = document.getElementById("inPickBtn"+idx); if (pb && it.ok) pb.classList.add("ready-glow"); }
+    const renderScale = function() {
+      let rIcons = ""; for (let i=0; i<curCount; i++) rIcons += '<span>' + renderPic(item.unitE) + '</span>';
+      const lIcons = Array.from(item.leftE).map(function(ch){ return '<span>' + renderPic(ch) + '</span>'; }).join("");
+      body.innerHTML =
+        '<div class="scale-rules-box">' + item.rules.map(function(r){ return '<div class="scale-rule-pill"><span class="sr-e">' + renderPic(r.lE) + '</span>' + escHtml(r.lN) + ' ＝ <span class="sr-e">' + renderPic(r.rE) + '</span>' + escHtml(r.rN) + '</div>'; }).join("") + '</div>' +
+        '<div class="scale-visual">' +
+          '<div class="scale-beam" style="transform:rotate(' + beamDeg + 'deg);">' +
+            '<div class="scale-pan"><div class="scale-pan-items">' + lIcons + '</div><div class="scale-pan-lbl">' + escHtml(item.leftLbl) + '</div></div>' +
+            '<div class="scale-pan"><div class="scale-pan-items">' + (rIcons || "❓") + '</div><div class="scale-pan-lbl">已放 <b>' + curCount + '</b> 個' + escHtml(item.unitN) + '</div></div>' +
+          '</div>' +
+          '<div class="scale-pivot"></div>' +
+        '</div>' +
+        '<div class="scale-ctrl-row">' +
+          '<button class="scale-adj-btn" onclick="window.__scaleAdj(-1)">➖ 拿掉 1 個</button>' +
+          '<button class="scale-adj-btn" onclick="window.__scaleAdj(1)">➕ 多放 1 個</button>' +
+        '</div>' +
+        '<button class="big-btn btn-start" onclick="window.__scaleSubmit()">⚖️ 放上天平秤秤看！</button>';
     };
-    window.__inPick = function(idx) {
+    window.__scaleAdj = function(d) { if (mathLocked) return; playTone("tap"); curCount = Math.max(0, Math.min(12, curCount + d)); beamDeg = 0; renderScale(); };
+    window.__scaleSubmit = function() {
       if (mathLocked) return; mathLocked = true; lockUi(400);
-      const it = shuffled[idx], rows = grid.querySelectorAll(".inspect-v2-card");
-      shuffled.forEach(function(_, i) { const cl=document.getElementById("inClue"+i); if(cl){cl.classList.add("revealed");cl.innerHTML=escHtml(shuffled[i].c1)+'<br><b>'+escHtml(shuffled[i].c2)+'</b>';} });
-      if (it.ok) { rows[idx].classList.add("correct"); intermissionBonusTotal+=50; levelTotalScore+=50; playTone("bonus"); showCenteredPromoPopup({badgeText:"🔍 挑菜神手！+50 元",detailHtml:"📌 "+escHtml(item.exp),btnText:btnLabel,onConfirm:proceedAfterIntermission}); }
-      else { rows[idx].classList.add("wrong"); rows.forEach(function(r){ if(r.dataset.ok==="1") r.classList.add("correct"); }); playTone("bad"); document.getElementById("mathFeedback").innerHTML="📌 "+escHtml(item.exp); nextBtn.style.display="block"; }
+      if (curCount === item.ans) {
+        beamDeg = 0; renderScale(); intermissionBonusTotal += 50; levelTotalScore += 50; playTone("bonus");
+        showCenteredPromoPopup({badgeText:"⚖️ 秤重神算！+50 元",detailHtml:"🎯 天平剛剛好水平平衡！<br>📌 "+item.exp,btnText:btnLabel,onConfirm:proceedAfterIntermission});
+      } else {
+        beamDeg = curCount < item.ans ? -10 : 10; renderScale(); playTone("bad");
+        document.getElementById("mathFeedback").innerHTML = "你放了 " + curCount + " 個，天平" + (curCount<item.ans?"左邊比較重":"右邊太重") + "囉！<br>📌 " + item.exp;
+        nextBtn.style.display = "block";
+      }
     };
+    renderScale();
+  } else if (modeByPhase === "receipt_audit") {
+    const item = pickUnseenFrom(RECEIPT_BANK);
+    const shuffledRows = item.rows.slice().sort(function(){ return Math.random() - 0.5; });
+    headline.innerHTML = item.q;
+    body.innerHTML = '<div class="receipt-paper"><div class="receipt-hdr">🧾 生鮮早市結帳明細單（點擊算錯的那 1 行）</div><div class="receipt-rows" id="rcRows">' +
+      shuffledRows.map(function(r, i){
+        return '<button class="receipt-row-btn" id="rcRow' + i + '" onclick="window.__rcPick(' + i + ',this)"><div class="rr-left"><span class="rr-e">' + renderPic(r.e) + '</span><div class="rr-info"><b>' + escHtml(r.n) + '</b><small>' + escHtml(r.meta) + '</small></div></div><span class="rr-price">' + escHtml(r.tot) + '</span></button>';
+      }).join("") + '</div></div>';
+    window.__rcPick = function(idx, btnEl) {
+      if (mathLocked) return; mathLocked = true; lockUi(400);
+      const picked = shuffledRows[idx];
+      if (picked.bad) {
+        btnEl.classList.add("caught"); intermissionBonusTotal += 50; levelTotalScore += 50; playTone("bonus");
+        showCenteredPromoPopup({badgeText:"🧾 抓包成功！+50 元",detailHtml:"🔍 好眼力沒被多收錢！<br>📌 "+item.exp,btnText:btnLabel,onConfirm:proceedAfterIntermission});
+      } else {
+        btnEl.classList.add("wrong");
+        shuffledRows.forEach(function(r, i){ if (r.bad) document.getElementById("rcRow"+i).classList.add("caught"); });
+        playTone("bad"); document.getElementById("mathFeedback").innerHTML = "這行金額是對的喔！<br>📌 " + item.exp;
+        nextBtn.style.display = "block";
+      }
+    };
+  } else if (modeByPhase === "pattern_next") {
+    const item = pickUnseenFrom(PATTERN_BANK), opts = item.opts.slice().sort(function(){ return Math.random() - 0.5; });
+    headline.innerHTML = item.q;
+    body.innerHTML = '<div class="pattern-shelf">' + item.seq.map(function(s){
+      if (s.miss) return '<div class="pattern-slot missing">❓</div>';
+      const pics = Array.from(s.e).map(function(c){ return renderPic(c); }).join("");
+      return '<div class="pattern-slot"><span class="ps-e">' + pics + '</span><span>' + escHtml(s.t) + '</span></div>';
+    }).join("") + '</div><div class="pattern-opts" id="ptOpts">' +
+      opts.map(function(o, i){ return '<button class="pattern-opt-btn" id="ptOpt' + i + '" onclick="window.__ptPick(' + i + ',this)"><span class="po-e">' + renderPic(o.e) + '</span><span>' + escHtml(o.n) + '</span></button>'; }).join("") +
+    '</div>';
+    window.__ptPick = function(idx, btnEl) {
+      if (mathLocked) return; mathLocked = true; lockUi(400);
+      const chosen = opts[idx];
+      if (chosen.ok) {
+        btnEl.classList.add("correct"); intermissionBonusTotal += 50; levelTotalScore += 50; playTone("bonus");
+        showCenteredPromoPopup({badgeText:"🧩 規律大師！+50 元",detailHtml:"📌 "+item.exp,btnText:btnLabel,onConfirm:proceedAfterIntermission});
+      } else {
+        btnEl.classList.add("wrong");
+        opts.forEach(function(o, i){ if (o.ok) document.getElementById("ptOpt"+i).classList.add("correct"); });
+        playTone("bad"); document.getElementById("mathFeedback").innerHTML = "📌 " + item.exp;
+        nextBtn.style.display = "block";
+      }
+    };
+  } else if (modeByPhase === "memory_flash") {
+    const goods = getActiveGoodsPool().slice().sort(function(){ return Math.random() - 0.5; }).slice(0, 4);
+    const prices = [25, 45, 70, 95].sort(function(){ return Math.random() - 0.5; });
+    const stalls = goods.map(function(g, i){ return { stallNum:i+1, e:g.emoji, n:g.name, p:prices[i] }; });
+    const qType = Math.floor(Math.random() * 3); // 0:find item, 1:cheapest, 2:most expensive
+    let ansIdx = 0, qTitle = "", expStr = "";
+    if (qType === 0) {
+      ansIdx = Math.floor(Math.random() * 4);
+      qTitle = "⚡ 瞬眼記憶！剛剛【" + stalls[ansIdx].n + "】是在哪一號攤位？";
+      expStr = "<b>" + stalls[ansIdx].n + "</b>（$" + stalls[ansIdx].p + "）就在 <b>" + (ansIdx+1) + " 號攤</b>！";
+    } else if (qType === 1) {
+      let minP = 999; stalls.forEach(function(s, i){ if (s.p < minP) { minP = s.p; ansIdx = i; } });
+      qTitle = "⚡ 瞬眼記憶！剛剛哪一個攤位賣得「最便宜」？";
+      expStr = (ansIdx+1) + " 號攤的 <b>" + stalls[ansIdx].n + "</b> 只要 <b>$" + stalls[ansIdx].p + "</b> 最便宜！";
+    } else {
+      let maxP = -1; stalls.forEach(function(s, i){ if (s.p > maxP) { maxP = s.p; ansIdx = i; } });
+      qTitle = "⚡ 瞬眼記憶！剛剛哪一個攤位賣得「最貴」？";
+      expStr = (ansIdx+1) + " 號攤的 <b>" + stalls[ansIdx].n + "</b> 賣 <b>$" + stalls[ansIdx].p + "</b> 最高價！";
+    }
+
+    let phase = "preview", previewLeft = 3200;
+    const renderFlash = function() {
+      if (phase === "preview") {
+        headline.innerHTML = "👀 記住這 4 個攤位的食材與價格！(3 秒後蓋牌)";
+        body.innerHTML =
+          '<div class="sort-memo-bar"><span>🧠 同時記住【食材位置】與【價格】！</span><button class="sort-memo-skip" onclick="window.__mfFlipNow()">⚡ 我記好了</button></div>' +
+          '<div class="memo-preview-track" style="margin-top:6px;"><div id="mfBarFill" class="memo-preview-fill" style="width:' + ((previewLeft/3200)*100) + '%;"></div></div>' +
+          '<div class="mflash-grid">' + stalls.map(function(s){
+            return '<div class="mflash-card"><span class="mf-stall">' + s.stallNum + ' 號攤</span><span class="mf-e">' + renderPic(s.e) + '</span><span class="mf-n">' + escHtml(s.n) + '</span><span class="mf-p">$' + s.p + ' 元</span></div>';
+          }).join("") + '</div>';
+      } else {
+        headline.innerHTML = qTitle;
+        body.innerHTML = '<div class="puzzle-sub-guide">👆 直接點選對應的攤位卡片！</div><div class="mflash-grid" id="mfGrid">' +
+          stalls.map(function(s, i){
+            return '<button class="mflash-card covered" id="mfCard' + i + '" onclick="window.__mfPick(' + i + ',this)"><span class="mf-stall">' + s.stallNum + ' 號攤</span><span class="mf-e">❓</span><span class="mf-n">點我揭曉</span></button>';
+          }).join("") + '</div>';
+      }
+    };
+    window.__mfFlipNow = function() {
+      if (phase !== "preview") return;
+      clearTimeout(window.__mflashTimer); clearInterval(window.__mflashBarTimer);
+      phase = "ask"; playTone("tick"); renderFlash();
+    };
+    window.__mfPick = function(idx, btnEl) {
+      if (mathLocked || phase !== "ask") return; mathLocked = true; lockUi(400);
+      stalls.forEach(function(s, i){
+        const c = document.getElementById("mfCard"+i); if (!c) return;
+        c.classList.remove("covered");
+        c.innerHTML = '<span class="mf-stall">' + s.stallNum + ' 號攤</span><span class="mf-e">' + renderPic(s.e) + '</span><span class="mf-n">' + escHtml(s.n) + '</span><span class="mf-p">$' + s.p + ' 元</span>';
+      });
+      if (idx === ansIdx) {
+        btnEl.classList.add("correct"); intermissionBonusTotal += 50; levelTotalScore += 50; playTone("bonus");
+        showCenteredPromoPopup({badgeText:"⚡ 超強瞬眼王！+50 元",detailHtml:"📌 "+expStr,btnText:btnLabel,onConfirm:proceedAfterIntermission});
+      } else {
+        btnEl.classList.add("wrong"); const rightEl = document.getElementById("mfCard"+ansIdx); if (rightEl) rightEl.classList.add("correct");
+        playTone("bad"); document.getElementById("mathFeedback").innerHTML = "📌 " + expStr; nextBtn.style.display = "block";
+      }
+    };
+    renderFlash();
+    window.__mflashBarTimer = setInterval(function() {
+      previewLeft = Math.max(0, previewLeft - 100);
+      const bf = document.getElementById("mfBarFill"); if (bf) bf.style.width = ((previewLeft/3200)*100) + "%";
+      if (previewLeft <= 0) clearInterval(window.__mflashBarTimer);
+    }, 100);
+    window.__mflashTimer = setTimeout(function() { if (phase === "preview") window.__mfFlipNow(); }, 3200);
   } else if (modeByPhase === "fridge_sort") {
     const qSet = pickUnseenFrom(FRIDGE_QA_SETS); let step = 0, rightCnt = 0, stepLock = false;
     const renderSingleFridge = function() {
@@ -3263,6 +3393,7 @@ function enterIntermissionChallenge() {
 }
 function proceedAfterIntermission() {
   playTone("tap"); hidePromoPopupImmediate();
+  clearTimeout(window.__mflashTimer); clearInterval(window.__mflashBarTimer);
   if (intermissionIdx < intermissionTotal) { intermissionIdx++; enterIntermissionChallenge(); }
   else endRoundResult();
 }
@@ -3295,178 +3426,73 @@ function renderLuckyWheel() {
 
   const renderLuckyBody = function() {
     clearInterval(window.__luckySlotTimer); clearTimeout(window.__luckyDrawTimer); cancelAnimationFrame(wheelAnimFrame);
-    const tabs = [
-      { k:"wheel",   lbl:"🎡<br>黃金轉盤" },
-      { k:"redpack", lbl:"🧧<br>抽紅包" },
-      { k:"egg",     lbl:"🥚<br>敲金蛋" },
-      { k:"slot",    lbl:"🎰<br>拉霸機" }
-    ];
-    let headHtml =
-      '<div style="font-size:17.5px;font-weight:900;color:#92400e;">🎁 破關幸運大抽獎！最高領 <b>👑 +200 元</b>（可自由切換樣式）：</div>' +
-      '<div class="lucky-mode-tabs">' +
-        tabs.map(function(t){ return '<button class="lucky-mode-btn ' + (activeLuckyMode===t.k?"active":"") + '" onclick="window.__switchLuckyMode(\'' + t.k + '\')" ' + ((luckyBonusDrawn||luckyBusy)?'disabled':'') + '>' + t.lbl + '</button>'; }).join("") +
-      '</div>';
+    const tabs = [{k:"wheel",lbl:"🎡<br>黃金轉盤"},{k:"redpack",lbl:"🧧<br>抽紅包"},{k:"egg",lbl:"🥚<br>敲金蛋"},{k:"slot",lbl:"🎰<br>拉霸機"}];
+    let headHtml = '<div style="font-size:17.5px;font-weight:900;color:#92400e;">🎁 破關幸運大抽獎！最高領 <b>👑 +200 元</b>（可自由切換樣式）：</div><div class="lucky-mode-tabs">' +
+      tabs.map(function(t){ return '<button class="lucky-mode-btn ' + (activeLuckyMode===t.k?"active":"") + '" onclick="window.__switchLuckyMode(\'' + t.k + '\')" ' + ((luckyBonusDrawn||luckyBusy)?'disabled':'') + '>' + t.lbl + '</button>'; }).join("") + '</div>';
 
     if (activeLuckyMode === "wheel") {
-      const wedges = [
-        { val:40,  lbl:"+40元",  bg:"#fb923c", fg:"#fff" },
-        { val:120, lbl:"🌟+120", bg:"#ec4899", fg:"#fff" },
-        { val:60,  lbl:"+60元",  bg:"#38bdf8", fg:"#fff" },
-        { val:200, lbl:"👑+200", bg:"#dc2626", fg:"#fde047" },
-        { val:50,  lbl:"+50元",  bg:"#4ade80", fg:"#052e16" },
-        { val:100, lbl:"🎁+100", bg:"#a855f7", fg:"#fff" },
-        { val:150, lbl:"🧧+150", bg:"#f59e0b", fg:"#fff" },
-        { val:80,  lbl:"+80元",  bg:"#2563eb", fg:"#fff" }
-      ];
-      const sliceDeg = 360 / wedges.length, r = 100;
-      let paths = "";
+      const wedges = [{val:40,lbl:"+40元",bg:"#fb923c",fg:"#fff"},{val:120,lbl:"🌟+120",bg:"#ec4899",fg:"#fff"},{val:60,lbl:"+60元",bg:"#38bdf8",fg:"#fff"},{val:200,lbl:"👑+200",bg:"#dc2626",fg:"#fde047"},{val:50,lbl:"+50元",bg:"#4ade80",fg:"#052e16"},{val:100,lbl:"🎁+100",bg:"#a855f7",fg:"#fff"},{val:150,lbl:"🧧+150",bg:"#f59e0b",fg:"#fff"},{val:80,lbl:"+80元",bg:"#2563eb",fg:"#fff"}];
+      const sliceDeg = 360 / wedges.length, r = 100; let paths = "";
       wedges.forEach(function(w, i) {
-        const a1 = (i * sliceDeg - 90) * Math.PI / 180, a2 = ((i + 1) * sliceDeg - 90) * Math.PI / 180;
-        const x1 = 100 + r * Math.cos(a1), y1 = 100 + r * Math.sin(a1), x2 = 100 + r * Math.cos(a2), y2 = 100 + r * Math.sin(a2);
-        const midDeg = i * sliceDeg + sliceDeg / 2;
-        paths += '<path d="M100,100 L' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A100,100 0 0,1 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + ' Z" fill="' + w.bg + '" stroke="#fff" stroke-width="2"/>';
-        paths += '<text x="100" y="34" text-anchor="middle" font-size="13.5" font-weight="900" fill="' + w.fg + '" transform="rotate(' + midDeg + ' 100 100)">' + escHtml(w.lbl) + '</text>';
+        const a1=(i*sliceDeg-90)*Math.PI/180, a2=((i+1)*sliceDeg-90)*Math.PI/180, x1=100+r*Math.cos(a1), y1=100+r*Math.sin(a1), x2=100+r*Math.cos(a2), y2=100+r*Math.sin(a2), midDeg=i*sliceDeg+sliceDeg/2;
+        paths += '<path d="M100,100 L'+x1.toFixed(1)+','+y1.toFixed(1)+' A100,100 0 0,1 '+x2.toFixed(1)+','+y2.toFixed(1)+' Z" fill="'+w.bg+'" stroke="#fff" stroke-width="2"/><text x="100" y="34" text-anchor="middle" font-size="13.5" font-weight="900" fill="'+w.fg+'" transform="rotate('+midDeg+' 100 100)">'+escHtml(w.lbl)+'</text>';
       });
-      box.innerHTML = headHtml +
-        '<div class="wheel-stage"><div id="wheelPointer" class="wheel-pointer"></div><div class="wheel-ring"></div>' +
-        '<div id="wheelSvgWrap" class="wheel-svg-wrap"><svg viewBox="0 0 200 200" width="222" height="222">' + paths + '</svg></div>' +
-        '<button id="wheelCenterBtn" class="wheel-center-btn" onclick="window.__spinLuckyWheel()">點我<br>開轉</button></div>' +
-        '<button id="wheelSpinBtn" class="wheel-spin-btn" onclick="window.__spinLuckyWheel()">🎰 啟動幸運大轉盤！</button>' +
-        '<div id="wheelResBanner" class="wheel-res-banner"></div>';
-
+      box.innerHTML = headHtml + '<div class="wheel-stage"><div id="wheelPointer" class="wheel-pointer"></div><div class="wheel-ring"></div><div id="wheelSvgWrap" class="wheel-svg-wrap"><svg viewBox="0 0 200 200" width="222" height="222">' + paths + '</svg></div><button id="wheelCenterBtn" class="wheel-center-btn" onclick="window.__spinLuckyWheel()">點我<br>開轉</button></div><button id="wheelSpinBtn" class="wheel-spin-btn" onclick="window.__spinLuckyWheel()">🎰 啟動幸運大轉盤！</button><div id="wheelResBanner" class="wheel-res-banner"></div>';
       window.__spinLuckyWheel = function() {
-        if (luckyBonusDrawn || luckyBusy) return;
-        ensureAudioReady(); luckyBusy = true;
+        if (luckyBonusDrawn || luckyBusy) return; ensureAudioReady(); luckyBusy = true;
         box.querySelectorAll(".lucky-mode-btn").forEach(function(b){ b.disabled = true; });
-        const cBtn = document.getElementById("wheelCenterBtn"), sBtn = document.getElementById("wheelSpinBtn");
-        if (cBtn) { cBtn.disabled = true; cBtn.innerHTML = "轉動<br>中…"; }
-        if (sBtn) { sBtn.disabled = true; sBtn.innerText = "🎡 祝您中大獎..."; }
-        const winIdx = Math.floor(Math.random() * wedges.length), prize = wedges[winIdx].val;
-        const targetCenter = winIdx * sliceDeg + sliceDeg / 2 + (Math.random() - 0.5) * 18;
-        const finalAngle = 360 * 6 + (360 - targetCenter), durMs = 3400, startTs = performance.now();
-        const wrapEl = document.getElementById("wheelSvgWrap"), ptrEl = document.getElementById("wheelPointer");
+        const cBtn=document.getElementById("wheelCenterBtn"), sBtn=document.getElementById("wheelSpinBtn");
+        if (cBtn) { cBtn.disabled = true; cBtn.innerHTML = "轉動<br>中…"; } if (sBtn) { sBtn.disabled = true; sBtn.innerText = "🎡 祝您中大獎..."; }
+        const winIdx = Math.floor(Math.random()*wedges.length), prize = wedges[winIdx].val, targetCenter = winIdx*sliceDeg+sliceDeg/2+(Math.random()-0.5)*18;
+        const finalAngle = 360*6+(360-targetCenter), durMs = 3400, startTs = performance.now(), wrapEl = document.getElementById("wheelSvgWrap"), ptrEl = document.getElementById("wheelPointer");
         let lastSliceTick = -1;
         const tickLoop = function(now) {
-          const t = Math.min(1, (now - startTs) / durMs), easeOut = 1 - Math.pow(1 - t, 3.6), curAngle = finalAngle * easeOut;
-          if (wrapEl) wrapEl.style.transform = "rotate(" + curAngle.toFixed(2) + "deg)";
-          const curSlice = Math.floor((curAngle % 360) / sliceDeg);
-          if (curSlice !== lastSliceTick) { lastSliceTick = curSlice; playWoodblock(780 + (curSlice % 4) * 90, 0.16); if (ptrEl) { ptrEl.classList.add("tick"); setTimeout(function(){ if(ptrEl) ptrEl.classList.remove("tick"); }, 65); } }
+          const t = Math.min(1,(now-startTs)/durMs), easeOut = 1-Math.pow(1-t,3.6), curAngle = finalAngle*easeOut;
+          if (wrapEl) wrapEl.style.transform = "rotate("+curAngle.toFixed(2)+"deg)";
+          const curSlice = Math.floor((curAngle%360)/sliceDeg);
+          if (curSlice !== lastSliceTick) { lastSliceTick = curSlice; playWoodblock(780+(curSlice%4)*90,0.16); if(ptrEl){ptrEl.classList.add("tick");setTimeout(function(){if(ptrEl)ptrEl.classList.remove("tick");},65);} }
           if (t < 1) { wheelAnimFrame = requestAnimationFrame(tickLoop); return; }
-          if (cBtn) cBtn.innerHTML = "+" + prize + "<br>元!";
-          if (sBtn) sBtn.style.display = "none";
-          finalizeLuckyPrize(prize, "🎊 轉盤指針停在【<b>" + escHtml(wedges[winIdx].lbl) + "</b>】！加碼 <b>+" + prize + " 元</b>！", prize >= 120);
+          if (cBtn) cBtn.innerHTML = "+"+prize+"<br>元!"; if (sBtn) sBtn.style.display = "none";
+          finalizeLuckyPrize(prize, "🎊 轉盤指針停在【<b>"+escHtml(wedges[winIdx].lbl)+"</b>】！加碼 <b>+"+prize+" 元</b>！", prize >= 120);
         };
         wheelAnimFrame = requestAnimationFrame(tickLoop);
       };
     } else if (activeLuckyMode === "redpack") {
-      const prizes = [50, 60, 80, 100, 150, 200].sort(function(){ return Math.random() - 0.5; });
-      const words = ["大吉", "旺財", "如意", "納福", "平安", "招財"];
-      box.innerHTML = headHtml +
-        '<div style="font-size:15px;font-weight:900;color:#b91c1c;margin-bottom:4px;">👇 6 個喜氣紅包任選 1 包！最大包藏著 <b>+200 元</b>！</div>' +
-        '<div class="redpack-grid" id="rpGrid">' + prizes.map(function(v, i){
-          return '<button class="redpack-card" onclick="window.__pickRedpack(' + i + ')"><span class="rp-seal">' + words[i] + '</span><span class="rp-lbl">👆 拆紅包</span></button>';
-        }).join("") + '</div><div id="wheelResBanner" class="wheel-res-banner"></div>';
-
+      const prizes = [50,60,80,100,150,200].sort(function(){return Math.random()-0.5;}), words = ["大吉","旺財","如意","納福","平安","招財"];
+      box.innerHTML = headHtml + '<div style="font-size:15px;font-weight:900;color:#b91c1c;margin-bottom:4px;">👇 6 個喜氣紅包任選 1 包！最大包藏著 <b>+200 元</b>！</div><div class="redpack-grid" id="rpGrid">' + prizes.map(function(v,i){ return '<button class="redpack-card" onclick="window.__pickRedpack('+i+')"><span class="rp-seal">'+words[i]+'</span><span class="rp-lbl">👆 拆紅包</span></button>'; }).join("") + '</div><div id="wheelResBanner" class="wheel-res-banner"></div>';
       window.__pickRedpack = function(pickIdx) {
-        if (luckyBonusDrawn || luckyBusy) return;
-        ensureAudioReady(); luckyBusy = true;
-        const cards = document.querySelectorAll("#rpGrid .redpack-card");
-        cards.forEach(function(c, i) {
-          c.disabled = true;
-          if (i === pickIdx) {
-            c.classList.add("picked");
-            c.innerHTML = '<span class="rp-seal">中!</span><span class="rp-lbl">+' + prizes[i] + '元</span>';
-          } else {
-            c.classList.add("revealed");
-            c.innerHTML = '<span class="rp-seal">未選</span><span class="rp-lbl">+' + prizes[i] + '元</span>';
-          }
-        });
-        const winVal = prizes[pickIdx];
-        finalizeLuckyPrize(winVal, "🧧 拆開【" + words[pickIdx] + "紅包】！獲得 <b>+" + winVal + " 元</b>加碼獎金！", winVal >= 150);
+        if (luckyBonusDrawn || luckyBusy) return; ensureAudioReady(); luckyBusy = true;
+        document.querySelectorAll("#rpGrid .redpack-card").forEach(function(c,i){ c.disabled=true; if(i===pickIdx){c.classList.add("picked");c.innerHTML='<span class="rp-seal">中!</span><span class="rp-lbl">+'+prizes[i]+'元</span>';} else {c.classList.add("revealed");c.innerHTML='<span class="rp-seal">未選</span><span class="rp-lbl">+'+prizes[i]+'元</span>';} });
+        finalizeLuckyPrize(prizes[pickIdx], "🧧 拆開【"+words[pickIdx]+"紅包】！獲得 <b>+"+prizes[pickIdx]+" 元</b>加碼獎金！", prizes[pickIdx] >= 150);
       };
     } else if (activeLuckyMode === "egg") {
-      const prizes = [60, 120, 200].sort(function(){ return Math.random() - 0.5; });
-      const labels = ["金蛋 A", "金蛋 B", "金蛋 C"];
-      box.innerHTML = headHtml +
-        '<div style="font-size:15px;font-weight:900;color:#b45309;margin-bottom:4px;">🔨 3 顆黃金寶蛋挑 1 顆敲開！裡面有 <b>+60 / +120 / +200 元</b>！</div>' +
-        '<div class="egg-grid" id="eggGrid">' + prizes.map(function(v, i){
-          return '<button class="egg-card" onclick="window.__smashEgg(' + i + ')"><div class="egg-shell kawaii-idle">✨</div><div style="font-size:16px;font-weight:900;color:#92400e;">🔨 敲' + labels[i] + '</div></button>';
-        }).join("") + '</div><div id="wheelResBanner" class="wheel-res-banner"></div>';
-
+      const prizes = [60,120,200].sort(function(){return Math.random()-0.5;}), labels = ["金蛋 A","金蛋 B","金蛋 C"];
+      box.innerHTML = headHtml + '<div style="font-size:15px;font-weight:900;color:#b45309;margin-bottom:4px;">🔨 3 顆黃金寶蛋挑 1 顆敲開！裡面有 <b>+60 / +120 / +200 元</b>！</div><div class="egg-grid" id="eggGrid">' + prizes.map(function(v,i){ return '<button class="egg-card" onclick="window.__smashEgg('+i+')"><div class="egg-shell kawaii-idle">✨</div><div style="font-size:16px;font-weight:900;color:#92400e;">🔨 敲'+labels[i]+'</div></button>'; }).join("") + '</div><div id="wheelResBanner" class="wheel-res-banner"></div>';
       window.__smashEgg = function(pickIdx) {
-        if (luckyBonusDrawn || luckyBusy) return;
-        ensureAudioReady(); luckyBusy = true;
-        playNoiseClick(2600, 0.35, 0.1, 0); playWoodblock(980, 0.3, 0.03);
-        const cards = document.querySelectorAll("#eggGrid .egg-card");
-        cards.forEach(function(c){ c.disabled = true; });
-        const winVal = prizes[pickIdx], winIcon = winVal >= 200 ? "👑" : (winVal >= 120 ? "💎" : "🐣");
-        cards[pickIdx].classList.add("picked");
-        cards[pickIdx].innerHTML = '<div style="font-size:48px;line-height:1;margin-bottom:4px;">' + winIcon + '</div><div style="font-size:18px;font-weight:900;color:#15803d;">+' + winVal + ' 元!</div>';
-        window.__luckyDrawTimer = setTimeout(function() {
-          cards.forEach(function(c, i) {
-            if (i !== pickIdx) {
-              c.classList.add("revealed");
-              c.innerHTML = '<div style="font-size:32px;line-height:1;margin-bottom:4px;">🥚</div><div style="font-size:14.5px;font-weight:900;color:#64748b;">藏 +' + prizes[i] + '元</div>';
-            }
-          });
-          finalizeLuckyPrize(winVal, "🔨 敲破金蛋開出【" + winIcon + " <b>+" + winVal + " 元</b>】驚喜大獎！", winVal >= 120);
-        }, 320);
+        if (luckyBonusDrawn || luckyBusy) return; ensureAudioReady(); luckyBusy = true;
+        playNoiseClick(2600,0.35,0.1,0); playWoodblock(980,0.3,0.03);
+        const cards = document.querySelectorAll("#eggGrid .egg-card"); cards.forEach(function(c){c.disabled=true;});
+        const winVal = prizes[pickIdx], winIcon = winVal>=200?"👑":(winVal>=120?"💎":"🐣");
+        cards[pickIdx].classList.add("picked"); cards[pickIdx].innerHTML = '<div style="font-size:48px;line-height:1;margin-bottom:4px;">'+winIcon+'</div><div style="font-size:18px;font-weight:900;color:#15803d;">+'+winVal+' 元!</div>';
+        window.__luckyDrawTimer = setTimeout(function(){ cards.forEach(function(c,i){if(i!==pickIdx){c.classList.add("revealed");c.innerHTML='<div style="font-size:32px;line-height:1;margin-bottom:4px;">🥚</div><div style="font-size:14.5px;font-weight:900;color:#64748b;">藏 +'+prizes[i]+'元</div>';}}); finalizeLuckyPrize(winVal,"🔨 敲破金蛋開出【"+winIcon+" <b>+"+winVal+" 元</b>】驚喜大獎！",winVal>=120); }, 320);
       };
     } else {
-      const syms = ["🥬", "🐟", "🦐", "🍎", "🧧", "7️⃣"];
-      const combos = [
-        { reels:["7️⃣","7️⃣","7️⃣"], prize:200, desc:"👑 超級大滿貫 777！", big:true },
-        { reels:["🧧","🧧","🧧"], prize:150, desc:"🧧 三連紅包大吉！", big:true },
-        { reels:["🦐","🦐","🦐"], prize:120, desc:"🦐 三連大白蝦開運！", big:true },
-        { reels:["🍎","🍎","🍎"], prize:100, desc:"🍎 三連紅蘋果平安！", big:false },
-        { reels:["🐟","🐟","🥬"], prize:80,  desc:"🐟 雙鮮好運連線！", big:false },
-        { reels:["🥬","🍎","🥬"], prize:60,  desc:"🥬 健康滿籃獎！", big:false }
-      ];
-      box.innerHTML = headHtml +
-        '<div class="slot-machine">' +
-          '<div class="slot-reels"><div class="slot-reel" id="slotR0">7️⃣</div><div class="slot-reel" id="slotR1">🧧</div><div class="slot-reel" id="slotR2">🦐</div></div>' +
-          '<button id="slotPullBtn" class="slot-pull-btn" onclick="window.__pullSlot()">🎰 拉下幸運拉桿！</button>' +
-        '</div><div id="wheelResBanner" class="wheel-res-banner"></div>';
-
+      const syms = ["🥬","🐟","🦐","🍎","🧧","7️⃣"];
+      const combos = [{reels:["7️⃣","7️⃣","7️⃣"],prize:200,desc:"👑 超級大滿貫 777！",big:true},{reels:["🧧","🧧","🧧"],prize:150,desc:"🧧 三連紅包大吉！",big:true},{reels:["🦐","🦐","🦐"],prize:120,desc:"🦐 三連大白蝦開運！",big:true},{reels:["🍎","🍎","🍎"],prize:100,desc:"🍎 三連紅蘋果平安！",big:false},{reels:["🐟","🐟","🥬"],prize:80,desc:"🐟 雙鮮好運連線！",big:false},{reels:["🥬","🍎","🥬"],prize:60,desc:"🥬 健康滿籃獎！",big:false}];
+      box.innerHTML = headHtml + '<div class="slot-machine"><div class="slot-reels"><div class="slot-reel" id="slotR0">7️⃣</div><div class="slot-reel" id="slotR1">🧧</div><div class="slot-reel" id="slotR2">🦐</div></div><button id="slotPullBtn" class="slot-pull-btn" onclick="window.__pullSlot()">🎰 拉下幸運拉桿！</button></div><div id="wheelResBanner" class="wheel-res-banner"></div>';
       window.__pullSlot = function() {
-        if (luckyBonusDrawn || luckyBusy) return;
-        ensureAudioReady(); luckyBusy = true;
-        box.querySelectorAll(".lucky-mode-btn").forEach(function(b){ b.disabled = true; });
-        const btn = document.getElementById("slotPullBtn");
-        if (btn) { btn.disabled = true; btn.innerText = "🎰 滾輪高速轉動中..."; }
-        const pick = combos[Math.floor(Math.random() * combos.length)];
-        const reels = [document.getElementById("slotR0"), document.getElementById("slotR1"), document.getElementById("slotR2")];
-        const locked = [false, false, false];
-        reels.forEach(function(r){ if(r) { r.classList.remove("locked"); r.classList.add("spinning"); } });
-        playTone("tap");
-        let tick = 0;
-        window.__luckySlotTimer = setInterval(function() {
-          tick++;
-          for (let i = 0; i < 3; i++) if (!locked[i] && reels[i]) reels[i].innerText = syms[(tick + i * 2) % syms.length];
-          if (tick % 2 === 0) playWoodblock(720 + (tick % 3) * 80, 0.14);
-        }, 75);
-
-        const stopReel = function(idx, ms) {
-          setTimeout(function() {
-            locked[idx] = true;
-            if (reels[idx]) { reels[idx].classList.remove("spinning"); reels[idx].classList.add("locked"); reels[idx].innerText = pick.reels[idx]; }
-            playBell(idx === 2 ? 1046.5 : 783.99, 0.3, 0, 0.22);
-            if (idx === 2) {
-              clearInterval(window.__luckySlotTimer);
-              if (btn) btn.style.display = "none";
-              finalizeLuckyPrize(pick.prize, "🎰 " + pick.desc + " 贏得 <b>+" + pick.prize + " 元</b>！", pick.big);
-            }
-          }, ms);
-        };
-        stopReel(0, 900); stopReel(1, 1500); stopReel(2, 2150);
+        if (luckyBonusDrawn || luckyBusy) return; ensureAudioReady(); luckyBusy = true;
+        box.querySelectorAll(".lucky-mode-btn").forEach(function(b){b.disabled=true;});
+        const btn = document.getElementById("slotPullBtn"); if(btn){btn.disabled=true;btn.innerText="🎰 滾輪高速轉動中...";}
+        const pick = combos[Math.floor(Math.random()*combos.length)], reels = [0,1,2].map(function(i){return document.getElementById("slotR"+i);}), locked = [false,false,false];
+        reels.forEach(function(r){if(r){r.classList.remove("locked");r.classList.add("spinning");}}); playTone("tap");
+        let tick = 0; window.__luckySlotTimer = setInterval(function(){ tick++; for(let i=0;i<3;i++)if(!locked[i]&&reels[i])reels[i].innerText=syms[(tick+i*2)%syms.length]; if(tick%2===0)playWoodblock(720+(tick%3)*80,0.14); }, 75);
+        const stopReel = function(idx, ms) { setTimeout(function(){ locked[idx]=true; if(reels[idx]){reels[idx].classList.remove("spinning");reels[idx].classList.add("locked");reels[idx].innerText=pick.reels[idx];} playBell(idx===2?1046.5:783.99,0.3,0,0.22); if(idx===2){clearInterval(window.__luckySlotTimer);if(btn)btn.style.display="none";finalizeLuckyPrize(pick.prize,"🎰 "+pick.desc+" 贏得 <b>+"+pick.prize+" 元</b>！",pick.big);} }, ms); };
+        stopReel(0,900); stopReel(1,1500); stopReel(2,2150);
       };
     }
   };
-
-  window.__switchLuckyMode = function(m) {
-    if (luckyBonusDrawn || luckyBusy || activeLuckyMode === m) return;
-    playTone("tap"); activeLuckyMode = m; renderLuckyBody();
-  };
+  window.__switchLuckyMode = function(m) { if (luckyBonusDrawn || luckyBusy || activeLuckyMode === m) return; playTone("tap"); activeLuckyMode = m; renderLuckyBody(); };
   renderLuckyBody();
 }
 
@@ -3491,7 +3517,7 @@ function endRoundResult() {
 function playNextOrRetry() { startLevel(Number(document.getElementById("nextLevelBtn").dataset.targetLevel || selectedLevel)); }
 function shareToSisters() { playTone("tap"); const th = getThemeObj(); copyText("姐妹們來挑戰《" + th.headerTitle + "》！還有超多奇幻親子互動繪本跟大字麻將～我今日最高分拿到 " + getTodayBest() + " 元，加入「" + SITE_CONFIG.oaName + "」好友免費玩 👉 " + window.location.href, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！"); }
 
-/* ==================== 親子同樂：多元奇幻繪本屋（不限於做菜／買菜） ==================== */
+/* ==================== 親子同樂：多元奇幻繪本屋 ==================== */
 let kidsMode = "story", recentKidsQIds = [], activeStoryIdx = 0, activeStoryStep = 0, storySolved = false, storySceneProg = 0;
 
 function getStoryBag() {
@@ -3602,7 +3628,6 @@ function getKidsStoriesList() {
     return {sceneTitle:title, guide:guide, sky:sky, deco:d1, deco2:d2, hero:hero, prop:prop, text:text, task:task};
   };
 
-  /* 全新 4 大非做菜奇幻冒險繪本 */
   const adventures = [
     {
       adv:true, chapId:"a1", relic:"star", relicIcon:"⭐", relicName:"宇宙星光勳章", nextLabel:"🦉 出發下一本：森林音樂會！",
@@ -3919,18 +3944,6 @@ function renderStoryModeStage(card) {
         return '<button class="story-pad-btn ' + (isLit?"lit":"") + '" id="sSpellPad'+idx+'" onclick="window.__tapStorySpell('+idx+',this)"><span class="sp-e">' + renderPic(pd.e) + '</span><small>' + escHtml(pd.n) + '</small></button>';
       }).join("") + '</div>' +
     '</div>';
-  } else if (tk.type === "in_combine") {
-    if (window.__storyFindKey !== decoKey || !window.__storyFindCache) {
-      window.__storyFindKey = decoKey;
-      window.__storyFindCache = tk.items.slice().sort(function(){ return Math.random() - 0.5; });
-    }
-    const pickedArr = window.__storyDecoDone[decoKey] || [];
-    const s1 = pickedArr[0] !== undefined ? window.__storyFindCache[pickedArr[0]] : null;
-    const s2 = pickedArr[1] !== undefined ? window.__storyFindCache[pickedArr[1]] : null;
-    stageCenter = '<div class="story-combine-box"><div class="story-combine-cauldron"><div class="story-combine-slot ' + (s1?"filled":"") + '">' + (s1 ? renderPic(s1.e) : "❓") + '</div><span style="font-size:24px;font-weight:900;color:#c2410c;">＋</span><div class="story-combine-slot ' + (s2?"filled":"") + '">' + (s2 ? renderPic(s2.e) : "❓") + '</div><span style="font-size:22px;font-weight:900;color:#c2410c;">＝</span><div class="story-combine-res">' + (pickedArr.length>=2 ? renderPic(tk.resultE) : "✨") + '<small>' + escHtml(pickedArr.length>=2 ? tk.resultN : "合成中") + '</small></div></div><div class="story-combine-grid">' + window.__storyFindCache.map(function(it, idx){
-      const used = pickedArr.indexOf(idx) >= 0;
-      return '<button class="story-mini-card ' + (used?"used":"") + '" onclick="window.__tapStoryCombine('+idx+',this)"><span class="smc-i">' + renderPic(it.e) + '</span><small>' + escHtml(it.n) + '</small></button>';
-    }).join("") + '</div></div>';
   } else if (tk.type === "in_feed") {
     if (window.__storyFindKey !== decoKey || !window.__storyFindCache) {
       window.__storyFindKey = decoKey;
@@ -4008,7 +4021,6 @@ function renderStoryModeStage(card) {
     }, 2000);
   };
 
-  /* 記憶閃光順序邏輯 (in_memory_spell) */
   const runSpellDemo = function() {
     clearTimeout(window.__storySpellTimer);
     if (kidsMode !== "story" || tk.type !== "in_memory_spell" || isFinishedTask) return;
@@ -4035,10 +4047,7 @@ function renderStoryModeStage(card) {
   };
   if (tk.type === "in_memory_spell" && !isFinishedTask && window.__storySpellPhase === "demo") runSpellDemo();
 
-  window.__replaySpellDemo = function() {
-    if (window.__storyTransitioning) return;
-    ensureAudioReady(); runSpellDemo();
-  };
+  window.__replaySpellDemo = function() { if (!window.__storyTransitioning) { ensureAudioReady(); runSpellDemo(); } };
   window.__tapStorySpell = function(idx, el) {
     if (window.__storyTransitioning || tk.type !== "in_memory_spell" || window.__storySpellPhase !== "play") return;
     ensureAudioReady();
@@ -4054,20 +4063,16 @@ function renderStoryModeStage(card) {
     }
   };
 
-  window.__tapMatchLeft = function(i, el) {
-    if (window.__storyTransitioning || tk.type !== "in_match") return;
-    ensureAudioReady();
+  window.__tapMatchLeft = function(i) {
+    if (window.__storyTransitioning || tk.type !== "in_match") return; ensureAudioReady();
     const p = window.__storyMatchLeft[i], doneArr = window.__storyDecoDone[decoKey] || [];
     if (!p || doneArr.indexOf(p.id) >= 0) return;
-    playTone("tap"); window.__storyMatchSelL = i;
-    renderKidsStage();
+    playTone("tap"); window.__storyMatchSelL = i; renderKidsStage();
   };
   window.__tapMatchRight = function(i, el) {
-    if (window.__storyTransitioning || tk.type !== "in_match") return;
-    ensureAudioReady();
+    if (window.__storyTransitioning || tk.type !== "in_match") return; ensureAudioReady();
     if (window.__storyMatchSelL === null || window.__storyMatchSelL === undefined) {
-      playTone("tap"); const bb = document.getElementById("sBubble"); if (bb) bb.innerText = "👆 請先點左邊的圖片，再點右邊配對的家喔！";
-      return;
+      playTone("tap"); const bb = document.getElementById("sBubble"); if (bb) bb.innerText = "👆 請先點左邊的圖片，再點右邊配對的家喔！"; return;
     }
     const leftP = window.__storyMatchLeft[window.__storyMatchSelL], rightP = window.__storyMatchRight[i];
     if (!window.__storyDecoDone[decoKey]) window.__storyDecoDone[decoKey] = [];
@@ -4182,21 +4187,6 @@ function renderStoryModeStage(card) {
     if (bb) bb.innerText = line;
     if (storySceneProg >= need) completeSceneAndAdvance(tk.doneTxt);
     else if (storySceneProg % 2 === 1) speakKidsText(line, true);
-  };
-
-  window.__tapStoryCombine = function(idx, el) {
-    if (window.__storyTransitioning || tk.type !== "in_combine") return; ensureAudioReady();
-    if (!window.__storyDecoDone[decoKey]) window.__storyDecoDone[decoKey] = [];
-    const arr = window.__storyDecoDone[decoKey], item = window.__storyFindCache[idx], bb = document.getElementById("sBubble");
-    if (!item || arr.indexOf(idx) >= 0) return;
-    if (item.ok) {
-      arr.push(idx); playComboNote(arr.length + 1); triggerKawaiiTap(el, "✅ 入鍋!"); spawnStoryParticles(item.e, 4, "sTheaterFx");
-      if (bb) bb.innerText = item.react;
-      if (arr.length >= 2) { renderKidsStage(); completeSceneAndAdvance(tk.doneTxt); } else { speakKidsText(item.react, true); renderKidsStage(); }
-    } else {
-      playTone("bad"); el.classList.add("bad-shake"); setTimeout(function(){ el.classList.remove("bad-shake"); }, 420);
-      spawnFloatBurst(el, "😅 不搭!", true); if (bb) bb.innerText = item.react; speakKidsText(item.react, true);
-    }
   };
 
   window.__tapStoryFeed = function(idx, el) {
@@ -4526,7 +4516,7 @@ function renderKidsStage() {
         lock = true;
         setTimeout(function(){
           const cover = th.specialItem.emoji==="🎟️"?"🎁":th.specialItem.emoji;
-  btn.classList.remove("open"); btn.innerHTML='<div class="flip-pic">'+renderPic(cover)+'</div><div class="fn">點我</div>';
+          btn.classList.remove("open"); btn.innerHTML='<div class="flip-pic">'+renderPic(cover)+'</div><div class="fn">點我</div>';
           els[pIdx].classList.remove("open"); els[pIdx].innerHTML='<div class="flip-pic">'+renderPic(cover)+'</div><div class="fn">點我</div>';
           lock = false;
         }, 620);
@@ -4871,5 +4861,6 @@ checkLineVoiceBanner();
 </script>
 </body>
 </html>
+
 
 
