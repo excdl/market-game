@@ -64,7 +64,6 @@
   .screen.active { display:flex; animation:screenFadeIn .22s ease-out; }
   @keyframes screenFadeIn { from{opacity:.4;transform:translateY(4px);} to{opacity:1;transform:translateY(0);} }
 
-  /* 主畫面活潑動畫 */
   .market-ticker { background:linear-gradient(90deg,#fff7ed,#fef3c7,#fff7ed); border:2px solid #fbbf24; border-radius:99px; padding:5px 12px; margin-bottom:8px; display:flex; align-items:center; gap:7px; font-size:13.5px; font-weight:900; color:#92400e; overflow:hidden; box-shadow:0 2px 8px rgba(245,158,11,.15); }
   .ticker-badge { background:#ef4444; color:#fff; border-radius:99px; padding:2px 8px; font-size:12px; flex-shrink:0; animation:pulse .75s infinite alternate; }
   .ticker-msg { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:opacity .25s; }
@@ -186,34 +185,44 @@
   .comment-banner { text-align:center; font-size:15px; font-weight:900; color:var(--accent-dark); min-height:22px; margin-bottom:4px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .arcade-stage { flex:1; display:flex; flex-direction:column; min-height:0; } .arcade-stage > * + * { margin-top:6px; }
 
-  /* 過關原因明細盒 */
   .clear-reason-box { background:#f0fdf4; border:2px solid #22c55e; border-radius:13px; padding:9px 11px; margin-top:8px; text-align:left; font-size:14.5px; font-weight:900; color:#14532d; line-height:1.52; }
   .clear-reason-box .cr-title { font-size:15.5px; color:#15803d; margin-bottom:4px; border-bottom:1.5px dashed #86efac; padding-bottom:3px; }
   .clear-reason-row { display:flex; justify-content:space-between; gap:8px; }
 
-  .fsort-stage { position:relative; flex:1 1 auto; min-height:270px; max-height:385px; border-radius:20px; border:3.5px solid #f59e0b; background:linear-gradient(180deg,#fffbeb 0%,#fef3c7 58%,#fed7aa 100%); display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:10px 10px 12px; overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none; transition:border-color .25s,box-shadow .25s; }
-  .fsort-stage.fever-on { background:linear-gradient(180deg,#fef9c3 0%,#fde68a 55%,#fbcfe8 100%); border-color:#ec4899; }
-  .fsort-queue-bar { width:100%; display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,.92); border:2px solid #fbbf24; border-radius:12px; padding:5px 10px; font-size:13.5px; font-weight:900; color:#78350f; z-index:2; }
-  .fsort-next-pills { display:flex; align-items:center; gap:5px; }
-  .fsort-next-mini { background:#fff7ed; border:1.5px solid #fdba74; border-radius:8px; padding:2px 7px; display:inline-flex; align-items:center; gap:3px; font-size:12.5px; font-weight:900; color:#431407; }
-  .fsort-next-mini .fnm-e { font-size:20px; line-height:1; }
-  .fsort-deck-wrap { position:relative; width:100%; flex:1; display:flex; align-items:center; justify-content:center; margin:8px 0; }
-  .fsort-back-card { position:absolute; width:196px; height:196px; border-radius:26px; background:rgba(255,255,255,.65); border:2.5px solid #fed7aa; transform:translateY(11px) scale(.92); z-index:1; pointer-events:none; }
-  .fsort-card { position:relative; width:212px; min-height:206px; border-radius:26px; background:#fff; border:4px solid #f59e0b; box-shadow:0 10px 24px rgba(146,64,14,.22); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:10px 8px; z-index:3; cursor:grab; touch-action:none; will-change:transform; }
-  .fsort-card.special { background:linear-gradient(180deg,#fefce8,#fef08a); border-color:#ea580c; box-shadow:0 0 18px rgba(245,158,11,.5); }
-  .fsort-card.magnet { background:linear-gradient(180deg,#eff6ff,#bfdbfe); border-color:#2563eb; box-shadow:0 0 18px rgba(37,99,235,.45); }
-  .fsort-card.clock { background:linear-gradient(180deg,#ecfdf5,#a7f3d0); border-color:#059669; }
-  .fsort-card .fsc-pic { font-size:94px; line-height:1; pointer-events:none; }
-  .fsort-card .fsc-name { font-size:21px; font-weight:900; color:#1e293b; margin-top:4px; pointer-events:none; text-align:center; }
-  .fsort-card .fsc-tag { font-size:13px; font-weight:900; margin-top:4px; padding:2px 10px; border-radius:99px; background:#fef3c7; color:#92400e; pointer-events:none; }
-  .fsort-swipe-hint { width:100%; display:flex; justify-content:space-between; font-size:13px; font-weight:900; color:#78350f; opacity:.85; padding:0 4px; z-index:2; pointer-events:none; }
-  .fsort-fly-clone { position:absolute; width:190px; height:190px; border-radius:24px; background:#fff; border:3.5px solid #cbd5e1; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:6; pointer-events:none; transition:transform .2s ease-out, opacity .2s ease-out; }
-  .fsort-fly-clone .fsc-pic { font-size:80px; line-height:1; }
-  .fsort-btns { display:grid; grid-template-columns:1fr 1fr; gap:9px; flex-shrink:0; }
-  .fsort-act-btn { border-radius:16px; padding:13px 6px; font-size:19px; font-weight:900; color:#fff; border:3px solid #fff; min-height:62px; display:flex; align-items:center; justify-content:center; gap:5px; box-shadow:0 5px 0 rgba(0,0,0,.2); }
-  .fsort-act-btn:active { transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.2); }
-  .fsort-act-btn.left-trash { background:linear-gradient(180deg,#ef4444,#b91c1c); }
-  .fsort-act-btn.right-basket { background:linear-gradient(180deg,#22c55e,#15803d); }
+  /* 夜市套圈圈舞台 CSS */
+  .rt-stage { position:relative; flex:1 1 auto; min-height:325px; max-height:430px; border-radius:20px; border:3.5px solid #f59e0b; background:linear-gradient(180deg,#431407 0%,#7c2d12 24%,#9a3412 56%,#78350f 84%,#451a03 100%); overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; box-shadow:inset 0 6px 18px rgba(0,0,0,.42); transition:border-color .25s,box-shadow .25s; }
+  .rt-stage.fever-on { border-color:#ec4899; background:linear-gradient(180deg,#500724 0%,#831843 26%,#9a3412 60%,#78350f 86%,#451a03 100%); }
+  .rt-lights { position:absolute; top:0; left:0; right:0; height:22px; background:linear-gradient(180deg,rgba(0,0,0,.45),transparent); display:flex; align-items:center; justify-content:space-around; padding:0 8px; z-index:2; pointer-events:none; }
+  .rt-bulb { width:10px; height:10px; border-radius:50%; background:#fde047; box-shadow:0 0 8px #fde047; animation:rtBulbBlink 1.1s infinite alternate; }
+  .rt-bulb:nth-child(2n) { background:#fb7185; box-shadow:0 0 8px #fb7185; animation-delay:.4s; }
+  .rt-bulb:nth-child(3n) { background:#4ade80; box-shadow:0 0 8px #4ade80; animation-delay:.7s; }
+  @keyframes rtBulbBlink { from{opacity:.65;transform:scale(.9);} to{opacity:1;transform:scale(1.15);} }
+  .rt-shelf-ledge { position:absolute; left:0; right:0; height:14px; background:linear-gradient(180deg,#fbbf24 0%,#b45309 42%,#78350f 100%); border-top:1.5px solid #fef08a; border-bottom:2px solid #451a03; box-shadow:0 4px 8px rgba(0,0,0,.38); pointer-events:none; z-index:1; }
+  .rt-tier-badge { position:absolute; left:6px; transform:translateY(-100%); font-size:11.5px; font-weight:900; padding:1px 7px; border-radius:8px 8px 0 0; pointer-events:none; z-index:2; box-shadow:0 -1px 4px rgba(0,0,0,.22); }
+  .rt-tier-badge.t0 { background:#dc2626; color:#fef08a; border:1.5px solid #fde047; border-bottom:none; }
+  .rt-tier-badge.t1 { background:#ea580c; color:#fff; border:1.5px solid #fdba74; border-bottom:none; }
+  .rt-tier-badge.t2 { background:#16a34a; color:#fff; border:1.5px solid #86efac; border-bottom:none; }
+  .rt-item { position:absolute; left:0; top:0; width:68px; height:68px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; pointer-events:none; will-change:transform; z-index:3; }
+  .rt-item-card { width:64px; height:58px; border-radius:14px; background:rgba(255,255,255,.97); border:2.5px solid #86efac; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,.32); position:relative; }
+  .rt-item.special .rt-item-card { background:linear-gradient(180deg,#fefce8,#fef08a); border-color:#f59e0b; box-shadow:0 0 12px rgba(250,204,21,.6); }
+  .rt-item.clock .rt-item-card { background:linear-gradient(180deg,#ecfdf5,#a7f3d0); border-color:#059669; }
+  .rt-item.bad .rt-item-card { background:#fee2e2; border-color:#ef4444; }
+  .rt-item-pic { font-size:38px; line-height:1; }
+  .rt-item-tag { font-size:10.5px; font-weight:900; padding:0.5px 5px; border-radius:99px; background:#dcfce7; color:#15803d; margin-top:1px; white-space:nowrap; }
+  .rt-item.special .rt-item-tag { background:#ea580c; color:#fff; }
+  .rt-item.clock .rt-item-tag { background:#047857; color:#fff; }
+  .rt-item.bad .rt-item-tag { background:#b91c1c; color:#fff; }
+  .rt-pedestal { width:36px; height:8px; border-radius:4px; background:linear-gradient(180deg,#fde68a,#b45309); border:1px solid #78350f; margin-top:-2px; }
+  .rt-item.caught { animation:freshBounce .36s ease-out forwards; }
+  .rt-caught-ring { position:absolute; width:74px; height:44px; pointer-events:none; z-index:4; animation:rtRingSnap .48s ease-out forwards; }
+  @keyframes rtRingSnap { 0%{transform:translate(-50%,-50%) scale(1.25);opacity:1;} 45%{transform:translate(-50%,-50%) scale(.94);opacity:1;} 100%{transform:translate(-50%,-50%) scale(1.06);opacity:0;} }
+  .rt-miss-ring { position:absolute; width:64px; height:38px; pointer-events:none; z-index:4; opacity:.85; animation:rtMissFade .42s ease-out forwards; }
+  @keyframes rtMissFade { 0%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:.9;} 100%{transform:translate(-50%,-44%) scale(.88) rotate(12deg);opacity:0;} }
+  .rt-fly-ring { position:absolute; left:0; top:0; width:82px; height:50px; pointer-events:none; z-index:7; will-change:transform; filter:drop-shadow(0 6px 8px rgba(0,0,0,.42)); }
+  .rt-dock { position:absolute; left:0; right:0; bottom:0; height:18%; min-height:54px; background:linear-gradient(180deg,rgba(69,26,3,.2),rgba(28,12,2,.82)); border-top:2px dashed rgba(253,224,71,.48); display:flex; align-items:center; justify-content:center; gap:10px; padding:0 12px; pointer-events:none; z-index:5; }
+  .rt-dock-ring { width:62px; height:38px; animation:kawaiiBreathe 1.8s ease-in-out infinite; flex-shrink:0; }
+  .rt-dock-txt { font-size:13.5px; font-weight:900; color:#fef08a; text-shadow:0 1px 3px rgba(0,0,0,.7); line-height:1.25; }
+  .rt-aim-dot { position:absolute; width:56px; height:34px; border:3px dashed #fde047; border-radius:50%; background:rgba(253,224,71,.2); pointer-events:none; z-index:6; display:none; transform:translate(-50%,-50%); box-shadow:0 0 10px rgba(253,224,71,.65); }
 
   .arcade-bubble-arena { position:relative; height:320px; flex:1 1 auto; min-height:280px; max-height:390px; border-radius:20px; border:3.5px solid #38bdf8; background:linear-gradient(180deg,#0284c7 0%,#38bdf8 48%,#bae6fd 88%,#ecfeff 100%); overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none; box-shadow:inset 0 6px 18px rgba(12,74,110,.22); transition:border-color .25s,box-shadow .25s; }
   .arcade-bubble { position:absolute; left:0; top:0; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.96),rgba(255,255,255,.55) 56%,rgba(34,197,94,.26) 100%); border:3px solid rgba(255,255,255,.95); box-shadow:inset 0 -7px 12px rgba(22,163,74,.22), 0 6px 14px rgba(15,23,42,.2); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; will-change:transform; z-index:2; }
@@ -360,7 +369,6 @@
   .puzzle-feedback { margin-top:12px; font-size:19.5px; font-weight:900; text-align:center; min-height:26px; line-height:1.5; color:#1e293b; }
   .puzzle-sub-guide { background:#fffbeb; border:2px dashed #f59e0b; border-radius:14px; padding:9px 11px; font-size:17px; font-weight:900; color:#92400e; text-align:center; margin-bottom:11px; line-height:1.42; }
 
-  /* 新增 4 大趣味益智題型 CSS */
   .pguess-box { background:linear-gradient(180deg,#fffbeb,#fef3c7); border:2.5px solid #f59e0b; border-radius:16px; padding:12px 10px; text-align:center; margin-bottom:10px; }
   .pguess-items { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
   .pguess-radar { background:#fff; border:2px solid #cbd5e1; border-radius:12px; padding:8px; font-size:17px; font-weight:900; color:#1e293b; min-height:44px; display:flex; align-items:center; justify-content:center; }
@@ -516,7 +524,6 @@
   .ship-item-btn.selected { background:#fefce8; border-color:#f59e0b; box-shadow:0 0 0 3px rgba(245,158,11,.28); }
   .ship-item-btn.correct { background:#dcfce7; border-color:#16a34a; } .ship-item-btn.wrong { background:#fee2e2; border-color:#dc2626; }
 
-  /* 過關抽獎：4 種樣式（皆含「銘謝惠顧 / 沒中」刺激機制） */
   .lucky-box { background:linear-gradient(135deg,#fff7ed,#fef3c7); border:3px solid #f59e0b; border-radius:18px; padding:12px 10px; margin-bottom:11px; text-align:center; box-shadow:0 5px 14px rgba(217,119,6,.16); }
   .lucky-mode-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin:8px 0 10px; }
   .lucky-mode-btn { background:#fff; border:2px solid #fed7aa; border-radius:11px; padding:6px 2px; font-size:13px; font-weight:900; color:#78350f; line-height:1.25; }
@@ -889,8 +896,8 @@
     .mode-tab-btn { font-size:16.5px; min-height:64px; } .mode-tab-btn .ti { font-size:26px; }
     .hero-emoji { font-size:70px; } .hero-card h1 { font-size:25px; } .hero-card p, .gate-desc, .stage-preview { font-size:17.5px; }
     .stage-btn { font-size:15.5px; min-height:68px; }
-    .fsort-stage { min-height:320px; max-height:420px; }
-    .fsort-card { width:246px; min-height:232px; } .fsort-card .fsc-pic { font-size:112px; }
+    .rt-stage { min-height:370px; max-height:460px; }
+    .rt-item { width:78px; height:76px; } .rt-item-card { width:74px; height:66px; } .rt-item-pic { font-size:44px; }
     .blast-target-pill { font-size:20px; } .blast-target-pill .btp-e { font-size:58px; }
     .slice-dish-name { font-size:21px; } .cook-slot { font-size:18px; min-height:68px; } .cook-slot .cs-e { font-size:56px; }
     .arcade-bubble-arena { height:365px; max-height:430px; } .arcade-bubble { width:100px; height:100px; } .arcade-bubble .ab-e { font-size:54px; }
@@ -961,7 +968,7 @@
   <section id="screenStart" class="screen active">
     <div class="market-ticker">
       <span class="ticker-badge">📢 早市快報</span>
-      <span id="marketTickerMsg" class="ticker-msg">歡迎來到聰明挑菜王！5大節奏關卡＋16種益智題型等你破關！</span>
+      <span id="marketTickerMsg" class="ticker-msg">歡迎來到聰明挑菜王！夜市套圈圈＋5大節奏關卡等你破關！</span>
     </div>
     <div class="record-strip">
       <div class="rec-chip">📅 今日最高分<b id="todayBestTxt">0 元</b></div>
@@ -974,7 +981,7 @@
       <span class="hero-sparkle s3">💫</span>
       <div id="heroEmoji" class="hero-emoji"></div>
       <h1 id="heroTitle">五大漸進關卡・護眼大圖護腦版</h1>
-      <p id="heroDesc">零等待快手分揀＋音樂節奏連擊倍率＋16種趣味益智大挑戰，邊玩邊練腦！</p>
+      <p id="heroDesc">夜市套圈圈＋音樂節奏連擊倍率＋16種趣味益智大挑戰，邊玩邊練腦！</p>
       <button class="hero-theme-btn" onclick="openFestivalModal()">🎨 切換節慶主題裝扮</button>
     </div>
     <div class="quick-launch-grid">
@@ -1001,7 +1008,7 @@
     <div class="lvl-banner"><span id="arcadeLevelTitle">第 1 關</span><span id="arcadeTargetGoal">達標：160 元</span></div>
     <div id="arcadeEventBadge" class="event-pill">✨ 市場奇遇載入中...</div>
     <div class="hud-row">
-      <div class="hud-box"><div class="hud-lbl">⏰ 剩餘時間</div><div id="arcadeTimeDisplay" class="hud-val">25 秒</div></div>
+      <div class="hud-box"><div class="hud-lbl">⏰ 剩餘時間</div><div id="arcadeTimeDisplay" class="hud-val">27 秒</div></div>
       <div class="hud-box"><div class="hud-lbl">💰 本階段得分</div><div id="arcadeScoreDisplay" class="hud-val">0 元</div></div>
     </div>
     <div id="arcadeRhythmBar" class="rhythm-rule-bar">
@@ -1427,6 +1434,21 @@ const REAL_DRAWERS = {
 };
 function renderPic(key, ec) { const raw=String(key||""), k=normIconKey(raw), d=REAL_DRAWERS[raw]||REAL_DRAWERS[k]; return d ? d(ec) : wrapSvg('<text x="32" y="45" text-anchor="middle" font-size="38">'+escHtml(raw)+'</text>', ec); }
 function renderPicInline(key) { return '<span class="pic-inline">'+renderPic(key)+'</span>'; }
+function renderBambooRingSvg(isGold) {
+  const strokeMain = isGold ? "#fde047" : "#eab308";
+  const strokeHi = isGold ? "#ffffff" : "#fef08a";
+  const nodeColor = isGold ? "#b45309" : "#78350f";
+  return '<svg viewBox="0 0 100 60" width="100%" height="100%" aria-hidden="true">' +
+    '<ellipse cx="50" cy="34" rx="41" ry="18" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="11"/>' +
+    '<ellipse cx="50" cy="30" rx="41" ry="18" fill="none" stroke="' + nodeColor + '" stroke-width="11.5"/>' +
+    '<ellipse cx="50" cy="30" rx="41" ry="18" fill="none" stroke="' + strokeMain + '" stroke-width="8"/>' +
+    '<ellipse cx="50" cy="28" rx="40" ry="16.5" fill="none" stroke="' + strokeHi + '" stroke-width="2.2" stroke-dasharray="18 12" opacity="0.88"/>' +
+    '<circle cx="11" cy="30" r="3" fill="' + nodeColor + '"/>' +
+    '<circle cx="89" cy="30" r="3" fill="' + nodeColor + '"/>' +
+    '<circle cx="50" cy="12" r="2.8" fill="' + nodeColor + '"/>' +
+    '<circle cx="50" cy="48" r="2.8" fill="' + nodeColor + '"/>' +
+  '</svg>';
+}
 function spawnFloatBurst(targetEl, txt, isBad) { try { const r=targetEl?targetEl.getBoundingClientRect():{left:window.innerWidth/2,top:window.innerHeight/2,width:0}; const d=document.createElement("div"); d.className="float-burst"; d.style.left=(r.left+r.width/2)+"px"; d.style.top=Math.max(40,r.top+8)+"px"; d.style.color=isBad?"#dc2626":"#15803d"; d.innerText=txt; document.body.appendChild(d); setTimeout(function(){d.remove();},780); } catch(e){} }
 function spawnPointBurst(arenaEl, x, y, txt, isBad) { try { const r = arenaEl.getBoundingClientRect(); const d = document.createElement("div"); d.className = "float-burst"; d.style.left = (r.left + x) + "px"; d.style.top = Math.max(40, r.top + y - 12) + "px"; d.style.color = isBad ? "#dc2626" : "#fde047"; d.style.textShadow = "0 2px 6px rgba(0,0,0,.75)"; d.innerText = txt; document.body.appendChild(d); setTimeout(function(){d.remove();},780); } catch(e){} }
 function triggerKawaiiTap(el, burstTxt) { if(!el) return; const svg=el.querySelector?(el.querySelector(".pic-svg")||el):el; svg.classList.remove("kawaii-tap-pop"); void svg.offsetWidth; svg.classList.add("kawaii-tap-pop"); if(burstTxt) spawnFloatBurst(el,burstTxt,false); }
@@ -1463,7 +1485,7 @@ function hideCeremonyOverlay() { ceremonyCallback = null; const ov = document.ge
 
 const LUNAR_FESTIVAL_DATES = { cny:["2025-01-29","2026-02-17","2027-02-06","2028-01-26","2029-02-13","2030-02-03","2031-01-23","2032-02-11","2033-01-31","2034-02-19","2035-02-08"], dragonboat:["2025-05-31","2026-06-19","2027-06-09","2028-05-28","2029-06-16","2030-06-05","2031-06-24","2032-06-12","2033-06-01","2034-06-20","2035-06-10"], moon:["2025-10-06","2026-09-25","2027-09-15","2028-10-03","2029-09-22","2030-09-12","2031-10-01","2032-09-19","2033-09-08","2034-09-27","2035-09-16"] };
 const FESTIVAL_THEMES = {
-  normal:{key:"normal",icon:"🥬",name:"一般市集版",short:"一般市集",headerTitle:"🥬 菜市場聰明挑菜王",heroIcons:["🥬","🍅","🦐","🥩","🍎"],heroTitle:"五大漸進關卡・護眼大圖護腦版",heroDesc:"零等待快手分揀＋節奏連擊倍率＋16種益智大挑戰，邊玩邊練腦！",specialItem:{emoji:"🎟️",name:"加碼折價券",pts:50}},
+  normal:{key:"normal",icon:"🥬",name:"一般市集版",short:"一般市集",headerTitle:"🥬 菜市場聰明挑菜王",heroIcons:["🥬","🍅","🦐","🥩","🍎"],heroTitle:"五大漸進關卡・護眼大圖護腦版",heroDesc:"夜市套圈圈＋音樂節奏連擊倍率＋16種趣味益智大挑戰，邊玩邊練腦！",specialItem:{emoji:"🎟️",name:"加碼折價券",pts:50}},
   xmas:{key:"xmas",icon:"🎄",name:"聖誕派對版",short:"聖誕節",headerTitle:"🎄 聖誕生鮮派對採買王",heroIcons:["🎅","🎄","🍗","🍰","🎁"],heroTitle:"聖誕派對大餐・五大三階段關卡",heroDesc:"藍盤烤火雞、雪白蛋糕、厚切沙朗牛與驚喜禮物盒登場！漸進挑戰拿大獎！",specialItem:{emoji:"🎄",name:"聖誕樹好禮",pts:55}},
   cny:{key:"cny",icon:"🧧",name:"春節圍爐版",short:"春節",headerTitle:"🏮 辦年貨聰明挑菜王",heroIcons:["🧧","🏮","🍲","🦞","🍊"],heroTitle:"迎新春・辦年貨・五大喜氣關卡",heroDesc:"佛跳牆、富貴明蝦、長年菜與開運紅包登場！三階段過關過好年！",specialItem:{emoji:"🧧",name:"開運紅包",pts:55}},
   lantern:{key:"lantern",icon:"🏮",name:"元宵燈會版",short:"元宵節",headerTitle:"🏮 元宵賞燈猜謎買菜王",heroIcons:["🏮","🍡","🥣","🌟","🐇"],heroTitle:"鬧元宵・吃湯圓・五大團圓關卡",heroDesc:"芝麻花生湯圓、旺運花燈登場！親子繪本屋同步推出元宵夜燈會！",specialItem:{emoji:"🏮",name:"旺運花燈",pts:55}},
@@ -1498,9 +1520,9 @@ const GOODS_BY_THEME = {
 const ITEMS_BAD = parseGoods("🥀枯黃菜葉:-12|🦴魚頭魚骨:-18|🐛蟲蛀爛果:-15|🥫生鏽膨罐頭:-20|🥐發霉舊麵包:-16|🍳破殼臭雞蛋:-18|🪰臭酸剩菜:-20|🧊退冰變質:-18|🧃過期飲品:-20|🤢發霉食材:-22");
 
 const STAGES = [
-  { level:1, mode:"sort", short:"挑菜王", title:"第 1 關｜⚡ 聰明挑菜王", desc:"三階段熱血玩法：①快手左右挑菜(連擊倍率) ②泡泡鮮貨快搶 ③九宮格炸彈王！",
+  { level:1, mode:"sort", short:"套圈挑菜", title:"第 1 關｜⭕ 夜市套圈挑菜王", desc:"三階段熱血玩法：①夜市套圈圈(前中後3層展台) ②泡泡鮮貨快搶 ③九宮格炸彈王！",
     phases:[
-      {name:"快手左右挑菜", roundSeconds:25, targetScore:160, badRate:.34, feverAt:5, subMode:"fast_sort"},
+      {name:"夜市套圈圈", roundSeconds:27, targetScore:160, badRate:.24, feverAt:4, subMode:"ring_toss"},
       {name:"節奏泡泡鮮貨", roundSeconds:26, targetScore:195, badRate:.33, feverAt:4, subMode:"bubble_pop"},
       {name:"九宮格炸彈王", roundSeconds:28, targetScore:235, badCount:4, feverAt:4, subMode:"memobomb"}
     ]
@@ -1557,7 +1579,7 @@ function updateRhythmUI() {
   const aRule = document.getElementById("arcadeRuleTxt"), wRule = document.getElementById("whackRuleTxt");
   if (aRule && window.__curArcadeRule) aRule.innerText = window.__curArcadeRule;
   if (wRule && window.__curWhackRule) wRule.innerText = window.__curWhackRule;
-  ["fastSortStage", "bubbleArena", "blastGrid", "sliceArena", "conveyorStack", "stallGrid"].forEach(function(id) {
+  ["ringTossStage", "bubbleArena", "blastGrid", "sliceArena", "conveyorStack", "stallGrid"].forEach(function(id) {
     const box = document.getElementById(id); if (!box) return;
     box.classList.remove("rhythm-tier-1", "rhythm-tier-2", "rhythm-tier-3");
     if (t >= 1) box.classList.add("rhythm-tier-" + t);
@@ -1623,8 +1645,8 @@ let wheelAnimFrame = null, stunUntil = 0, uiGuardUntil = 0;
 function lockUi(ms) { uiGuardUntil = Date.now() + (ms || 480); }
 document.addEventListener("click", function(e) { if (Date.now() < uiGuardUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
 
-/* 主畫面早市快報動態輪播 */
 const MARKET_TICKER_LIST = [
+  "⭕ 第 1 關第 1 小關全新改版【夜市套圈圈】！前中後 3 層展台等你拋竹圈拿高分！",
   "🔥 連擊 4 次以上觸發「×1.2 節奏加速分」，8 連擊直衝「×1.5 倍」！",
   "🎁 破關幸運抽獎有機會抽中 👑 +200 元，也可能抽到「銘謝惠顧」喔！",
   "📖 親子繪本屋新增《魔法甜點屋》＆《偵探社失蹤的金蘋果》快來探險！",
@@ -2084,149 +2106,306 @@ function applyComboGain(base) {
   return Math.round(base * mult);
 }
 
-/* ==================== 第 1 關：聰明挑菜王 ==================== */
+/* ==================== 第 1 關：夜市套圈圈 / 泡泡 / 九宮格 ==================== */
 function startSortLevel() {
   timeLeft = activePhaseCfg.roundSeconds; isPlaying = true; beatStep = 0;
-  const subMode = activePhaseCfg.subMode || "fast_sort";
+  const subMode = activePhaseCfg.subMode || "ring_toss";
   document.getElementById("arcadeLevelTitle").innerText = activeCfg.title + "（階段" + activePhaseIdx + "/3）";
   document.getElementById("arcadeTargetGoal").innerText = "達標：" + activePhaseCfg.targetScore + " 元";
-  window.__curArcadeRule = subMode === "fast_sort" ? "壞菜丟左🗑️，鮮貨收右🧺！連擊倍率最高×1.5！" : (subMode === "bubble_pop" ? "點空扣10元，壞泡泡扣22元！" : "慢蓋牌好記憶，避開炸彈(-30元)翻鮮貨！");
+  window.__curArcadeRule = subMode === "ring_toss"
+    ? "瞄準前中後3層拋竹圈！後排×2倍，套到壞菜扣20！"
+    : (subMode === "bubble_pop" ? "點空扣10元，壞泡泡扣22元！" : "慢蓋牌好記憶，避開炸彈(-30元)翻鮮貨！");
   updateRhythmUI(); updateArcadeHud(); showScreen("screenArcade"); playTone("target");
   let pauseClock = false;
   startBgBeat();
 
-  if (subMode === "fast_sort") {
-    document.getElementById("arcadeComment").innerText = "階段 1【快手左右挑菜】：直接點左右大鈕或滑動卡片，連對享倍率加成！";
+  if (subMode === "ring_toss") {
+    document.getElementById("arcadeComment").innerText = "階段 1【夜市套圈圈】：點擊展台或向上滑拋出竹圈！後排×2倍超高分！";
 
-    const makeSortCard = function() {
-      const r = Math.random(), sp = activeEvent.specialBoost;
-      if (r < 0.055 + sp * 0.35) return { kind:"magnet", e:"🧲", name:"大磁鐵(全吸+65)", tag:"👉 右收吸連3張!", pts:65, dir:"right" };
-      if (r < 0.11 + sp * 0.65) return { kind:"clock", e:"⏰", name:"黃金鬧鐘(+3秒)", tag:"👉 右收加時!", pts:22, dir:"right" };
-      if (r < 0.18 + sp) return { kind:"special", e:"🎁", name:"驚喜禮物盒", tag:"👉 右收 +45元!", pts:45, dir:"right" };
-      if (r < 0.18 + sp + activePhaseCfg.badRate) {
-        const useBomb = Math.random() < 0.25, b = pickOne(ITEMS_BAD);
-        return { kind:"bad", e:useBomb ? "💣" : b.emoji, name:useBomb ? "壞掉炸彈" : b.name, tag:"👆 看仔細決定左右!", pts:18, dir:"left" };
-      }
-      const g = pickOne(roundGoodPool);
-      return { kind:"good", e:g.emoji, name:g.name, tag:"👆 看仔細決定左右!", pts:20 + activeEvent.goodBonus, dir:"right" };
-    };
+    const TIERS = [
+      { idx:0, name:"後排", mult:2.0, yPct:0.20, shelfPct:0.285, scale:0.84, flightSec:0.32, hitR:42, speed:42, dir:1,  count:4, badge:"後排 ×2倍",  badgeCls:"t0" },
+      { idx:1, name:"中排", mult:1.5, yPct:0.44, shelfPct:0.530, scale:0.94, flightSec:0.25, hitR:46, speed:28, dir:-1, count:4, badge:"中排 ×1.5倍", badgeCls:"t1" },
+      { idx:2, name:"前排", mult:1.0, yPct:0.68, shelfPct:0.775, scale:1.04, flightSec:0.18, hitR:50, speed:16, dir:1,  count:3, badge:"前排 ×1倍",  badgeCls:"t2" }
+    ];
 
-    const queue = [makeSortCard(), makeSortCard(), makeSortCard(), makeSortCard()];
+    let lightsHtml = "";
+    for (let li = 0; li < 11; li++) lightsHtml += '<span class="rt-bulb"></span>';
 
     document.getElementById("arcadeBody").innerHTML =
-      '<div class="catch-hud-bar"><span id="fsortBuffTxt">⚡ 壞菜往左丟🗑️｜鮮貨禮物往右收🧺！</span><span id="fsortComboTxt">連對 0</span></div>' +
-      '<div id="fastSortStage" class="fsort-stage">' +
-        '<div class="fsort-queue-bar"><span>👀 預告下兩張：</span><div class="fsort-next-pills" id="fsortNextPills"></div></div>' +
-        '<div class="fsort-deck-wrap" id="fsortDeckWrap"><div class="fsort-back-card"></div><div class="fsort-card" id="fsortCard"></div></div>' +
-        '<div class="fsort-swipe-hint"><span>⬅️ 滑左丟掉壞菜</span><span>滑右收進菜籃 ➡️</span></div>' +
-      '</div>' +
-      '<div class="fsort-btns"><button class="fsort-act-btn left-trash" id="fsortBtnLeft">🗑️ 丟掉壞菜</button><button class="fsort-act-btn right-basket" id="fsortBtnRight">🧺 收進菜籃</button></div>';
+      '<div class="catch-hud-bar"><span id="rtBuffTxt">⭕ 點擊展台或上滑拋圈！套中即得分！</span><span id="rtComboTxt">連中 0</span></div>' +
+      '<div id="ringTossStage" class="rt-stage">' +
+        '<div class="rt-lights">' + lightsHtml + '</div>' +
+        TIERS.map(function(t){
+          return '<div class="rt-shelf-ledge" style="top:' + (t.shelfPct * 100).toFixed(1) + '%;"><span class="rt-tier-badge ' + t.badgeCls + '">' + t.badge + '</span></div>';
+        }).join("") +
+        '<div id="rtItemLayer" style="position:absolute;inset:0;pointer-events:none;"></div>' +
+        '<div id="rtRingLayer" style="position:absolute;inset:0;pointer-events:none;z-index:7;"></div>' +
+        '<div id="rtAimDot" class="rt-aim-dot"></div>' +
+        '<div class="rt-dock"><div class="rt-dock-ring" id="rtDockRing">' + renderBambooRingSvg(false) + '</div><div class="rt-dock-txt">👆 點擊展台目標 或 往上滑拋竹圈<br><small style="color:#fde68a;">後排 ×2 倍｜中排 ×1.5 倍｜前排 ×1 倍</small></div></div>' +
+      '</div>';
 
-    const stageEl = document.getElementById("fastSortStage"), deckEl = document.getElementById("fsortDeckWrap"), cardEl = document.getElementById("fsortCard"), nextEl = document.getElementById("fsortNextPills");
-    const btnLeft = document.getElementById("fsortBtnLeft"), btnRight = document.getElementById("fsortBtnRight");
+    const stageEl = document.getElementById("ringTossStage");
+    const itemLayer = document.getElementById("rtItemLayer");
+    const ringLayer = document.getElementById("rtRingLayer");
+    const aimDot = document.getElementById("rtAimDot");
+    const dockRingEl = document.getElementById("rtDockRing");
 
-    const renderQueueUI = function() {
-      const cur = queue[0];
-      if (cardEl && cur) {
-        cardEl.className = "fsort-card" + (cur.kind==="special"?" special":(cur.kind==="magnet"?" magnet":(cur.kind==="clock"?" clock":"")));
-        cardEl.style.transform = "translate3d(0,0,0) rotate(0deg)";
-        cardEl.innerHTML = '<span class="fsc-pic">' + renderPic(cur.e) + '</span><span class="fsc-name">' + escHtml(cur.name) + '</span><span class="fsc-tag">' + escHtml(cur.tag) + '</span>';
-      }
-      if (nextEl) {
-        nextEl.innerHTML = [queue[1], queue[2]].map(function(nx){
-          return '<span class="fsort-next-mini"><span class="fnm-e">' + renderPic(nx.e) + '</span>' + escHtml(nx.name.slice(0,3)) + '</span>';
-        }).join("");
-      }
-      if (stageEl) stageEl.classList.toggle("fever-on", combo >= (activePhaseCfg.feverAt || 5));
-      const cb = document.getElementById("fsortComboTxt"), bf = document.getElementById("fsortBuffTxt");
-      if (cb) cb.innerText = (combo >= 5 ? "🔥 連對 " : "連對 ") + combo;
-      if (bf) bf.innerText = combo >= 5 ? "🔥 狂熱模式！每張節奏倍率加成中！" : "⚡ 壞菜往左丟🗑️｜鮮貨禮物往右收🧺！";
+    const syncRingHud = function() {
+      const feverOn = combo >= (activePhaseCfg.feverAt || 4);
+      if (stageEl) stageEl.classList.toggle("fever-on", feverOn);
+      if (dockRingEl) dockRingEl.innerHTML = renderBambooRingSvg(feverOn);
+      const cb = document.getElementById("rtComboTxt"), bf = document.getElementById("rtBuffTxt");
+      if (cb) cb.innerText = (feverOn ? "🔥 連中 " : "連中 ") + combo;
+      if (bf) bf.innerText = feverOn ? "🔥 黃金竹圈模式！連中再加倍！" : "⭕ 點擊展台或上滑拋圈！套中即得分！";
     };
 
-    const spawnFlyClone = function(cardObj, side) {
-      if (!deckEl) return;
-      const cl = document.createElement("div"); cl.className = "fsort-fly-clone";
-      cl.style.borderColor = side === "left" ? "#ef4444" : "#22c55e";
-      cl.innerHTML = '<span class="fsc-pic">' + renderPic(cardObj.e) + '</span><span style="font-size:16px;font-weight:900;color:#1e293b;">' + escHtml(cardObj.name) + '</span>';
-      deckEl.appendChild(cl); void cl.offsetWidth;
-      cl.style.transform = "translate3d(" + (side === "left" ? -190 : 190) + "px,-18px,0) rotate(" + (side === "left" ? -18 : 18) + "deg) scale(.75)";
-      cl.style.opacity = "0"; setTimeout(function(){ cl.remove(); }, 220);
+    const getTrackW = function(tier) {
+      const aw = (stageEl && stageEl.clientWidth) ? stageEl.clientWidth : 350;
+      return Math.max(aw + 86, tier.count * 96);
     };
 
-    const processSortChoice = function(side) {
-      if (!isPlaying || Date.now() < uiGuardUntil || Date.now() < stunUntil) return;
-      ensureAudioReady();
-      const cur = queue.shift(); queue.push(makeSortCard()); spawnFlyClone(cur, side);
-
-      if (cur.dir === side) {
-        combo++; recordComboAchievements(combo);
-        const feverAdd = combo >= (activePhaseCfg.feverAt || 5) ? 6 : 0;
-        if (cur.kind === "magnet") {
-          for (let k = 0; k < 3; k++) { const sx = queue.shift(); queue.push(makeSortCard()); spawnFlyClone(sx, sx.dir); }
-          const gain = applyComboGain(cur.pts + feverAdd); stageScore += gain;
-          stageStats.specialHits++; stageStats.specialPts += gain; playTone("fever");
-          spawnFloatBurst(stageEl, "🧲 連掃3張 +" + gain + "元!", false);
-          document.getElementById("arcadeComment").innerText = "🧲 大磁鐵神掃！自動幫你分揀後面 3 張拿 +" + gain + " 元！";
-        } else if (cur.kind === "clock") {
-          timeLeft += 3; const gain = applyComboGain(cur.pts + feverAdd); stageScore += gain;
-          stageStats.specialHits++; stageStats.specialPts += gain; playTone("bonus");
-          spawnFloatBurst(stageEl, "⏰ +3秒! +" + gain + "元!", false);
-          document.getElementById("arcadeComment").innerText = "⏰ 收到黃金鬧鐘！加時 +3 秒再賺 +" + gain + " 元！";
-        } else if (cur.kind === "special") {
-          const gain = applyComboGain(cur.pts + feverAdd); stageScore += gain;
-          stageStats.specialHits++; stageStats.specialPts += gain; playTone("bonus");
-          spawnFloatBurst(stageEl, "🎁 +" + gain + "元!", false);
-          document.getElementById("arcadeComment").innerText = "🎁 收到驚喜禮物盒！+" + gain + " 元！";
-        } else {
-          const gain = applyComboGain(cur.pts + feverAdd); stageScore += gain;
-          stageStats.goodHits++; stageStats.goodPts += gain; playComboNote(combo);
-          spawnFloatBurst(side === "left" ? btnLeft : btnRight, (side === "left" ? "🗑️ 清掉! +" : "🧺 +" ) + gain + "元", false);
-          document.getElementById("arcadeComment").innerText = (side === "left" ? "🗑️ 眼明手快丟掉「" + cur.name + "」+" : "🧺 鮮貨「" + cur.name + "」入籃 +") + gain + " 元！";
-        }
+    const shelfItems = [];
+    const makeTierGoods = function(tier, forceGood) {
+      const badCount = shelfItems.filter(function(x){ return x.tierIdx === tier.idx && !x.caught && x.kind === "bad"; }).length;
+      const allowBad = !forceGood && badCount < 1;
+      const r = Math.random(), sp = activeEvent.specialBoost;
+      let spec;
+      if (r < (tier.idx === 0 ? 0.14 : 0.06) + sp * 0.4) {
+        spec = { kind:"clock", e:"⏰", name:"黃金鬧鐘", basePts:22 };
+      } else if (r < (tier.idx === 0 ? 0.28 : 0.14) + sp * 0.85) {
+        spec = { kind:"special", e:"🎁", name:"驚喜禮物", basePts:42 };
+      } else if (allowBad && r < (tier.idx === 0 ? 0.28 : 0.14) + sp * 0.85 + activePhaseCfg.badRate) {
+        const useBomb = Math.random() < 0.45, b = pickOne(ITEMS_BAD);
+        spec = { kind:"bad", e:useBomb ? "💣" : b.emoji, name:useBomb ? "壞掉炸彈" : b.name, basePts:-20 };
       } else {
-        combo = 0;
-        if (side === "right" && cur.kind === "bad") {
-          stageScore = Math.max(0, stageScore - 22); stunUntil = Date.now() + 360;
-          stageStats.badHits++; stageStats.badPts += 22;
-          playTone("bad"); triggerFumbleStun(stageEl); spawnFloatBurst(btnRight, "💥 壞菜進籃 -22元!", true);
-          document.getElementById("arcadeComment").innerText = "💥 哎呀！把「" + cur.name + "」放進菜籃了 (-22元)！";
-        } else {
-          stageScore = Math.max(0, stageScore - 12); stageStats.badHits++; stageStats.badPts += 12;
-          playTone("bad"); triggerFumbleStun(stageEl); spawnFloatBurst(btnLeft, "😅 好料丟掉了 -12元!", true);
-          document.getElementById("arcadeComment").innerText = "😅 哎呀！把「" + cur.name + "」丟進垃圾桶了 (-12元)！";
-        }
+        const g = pickOne(roundGoodPool);
+        spec = { kind:"good", e:g.emoji, name:g.name, basePts:g.pts + activeEvent.goodBonus + (tier.idx === 0 ? 8 : 4) };
       }
-      renderQueueUI(); updateRhythmUI(); updateArcadeHud();
+      const dispPts = spec.kind === "bad" ? -20 : Math.round(spec.basePts * tier.mult);
+      return Object.assign({ dispPts:dispPts }, spec);
     };
 
-    if (btnLeft) btnLeft.onpointerdown = function(e) { e.preventDefault(); processSortChoice("left"); };
-    if (btnRight) btnRight.onpointerdown = function(e) { e.preventDefault(); processSortChoice("right"); };
+    const createSlotItem = function(tier, slotIdx, forceGood) {
+      const trackW = getTrackW(tier);
+      const spec = makeTierGoods(tier, forceGood);
+      const el = document.createElement("div");
+      el.className = "rt-item " + spec.kind;
+      const tagTxt = spec.kind === "bad" ? escHtml(spec.name.slice(0,4)) : (spec.kind === "clock" ? "+3秒" : ("+" + spec.dispPts));
+      el.innerHTML = '<div class="rt-item-card"><span class="rt-item-pic">' + renderPic(spec.e) + '</span><span class="rt-item-tag">' + tagTxt + '</span></div><div class="rt-pedestal"></div>';
+      itemLayer.appendChild(el);
+      const obj = Object.assign({
+        tierIdx:tier.idx, slotIdx:slotIdx, pos:(slotIdx + 0.35) * (trackW / tier.count),
+        x:0, y:0, caught:false, respawning:false, el:el
+      }, spec);
+      return obj;
+    };
 
-    if (cardEl) {
-      let dragActive = false, startX = 0, swipedAlready = false;
-      cardEl.onpointerdown = function(e) {
-        if (!isPlaying || Date.now() < uiGuardUntil || Date.now() < stunUntil) return;
-        dragActive = true; swipedAlready = false; startX = e.clientX;
-        try { cardEl.setPointerCapture(e.pointerId); } catch(err) {}
-      };
-      cardEl.onpointermove = function(e) {
-        if (!dragActive || swipedAlready) return;
-        const dx = e.clientX - startX;
-        cardEl.style.transform = "translate3d(" + dx + "px,0,0) rotate(" + (dx * 0.08).toFixed(1) + "deg)";
-        if (Math.abs(dx) >= 54) { swipedAlready = true; dragActive = false; processSortChoice(dx < 0 ? "left" : "right"); }
-      };
-      cardEl.onpointerup = cardEl.onpointercancel = function(e) {
-        if (!dragActive || swipedAlready) { dragActive = false; return; }
-        dragActive = false; const dx = e.clientX - startX;
-        if (Math.abs(dx) >= 34) processSortChoice(dx < 0 ? "left" : "right");
-        else cardEl.style.transform = "translate3d(0,0,0) rotate(0deg)";
-      };
-    }
+    TIERS.forEach(function(tier) {
+      for (let i = 0; i < tier.count; i++) {
+        shelfItems.push(createSlotItem(tier, i, i === 0));
+      }
+    });
 
-    renderQueueUI();
+    const respawnSlot = function(oldItem) {
+      if (!isPlaying || !itemLayer) return;
+      const tier = TIERS[oldItem.tierIdx];
+      const spec = makeTierGoods(tier, false);
+      oldItem.kind = spec.kind; oldItem.e = spec.e; oldItem.name = spec.name;
+      oldItem.basePts = spec.basePts; oldItem.dispPts = spec.dispPts;
+      oldItem.caught = false; oldItem.respawning = false;
+      if (oldItem.el) {
+        oldItem.el.className = "rt-item " + spec.kind;
+        oldItem.el.style.opacity = "1";
+        const tagTxt = spec.kind === "bad" ? escHtml(spec.name.slice(0,4)) : (spec.kind === "clock" ? "+3秒" : ("+" + spec.dispPts));
+        oldItem.el.innerHTML = '<div class="rt-item-card" style="animation:popUp .2s ease-out;"><span class="rt-item-pic">' + renderPic(spec.e) + '</span><span class="rt-item-tag">' + tagTxt + '</span></div><div class="rt-pedestal"></div>';
+      }
+    };
+
+    const rings = [];
+    let lastThrowTs = 0, lastTs = performance.now();
+
+    const spawnLandedRingEffect = function(x, y, isHit, isGold) {
+      if (!ringLayer) return;
+      const ef = document.createElement("div");
+      ef.className = isHit ? "rt-caught-ring" : "rt-miss-ring";
+      ef.style.left = x + "px"; ef.style.top = y + "px";
+      ef.innerHTML = renderBambooRingSvg(isGold);
+      ringLayer.appendChild(ef);
+      setTimeout(function(){ ef.remove(); }, 500);
+    };
+
+    const launchRing = function(targetX, targetY) {
+      if (!isPlaying || !stageEl || !ringLayer || Date.now() < uiGuardUntil || Date.now() < stunUntil) return;
+      const now = performance.now();
+      if (now - lastThrowTs < 165 || rings.length >= 3) return;
+      lastThrowTs = now; ensureAudioReady();
+
+      const aw = stageEl.clientWidth || 350, ah = stageEl.clientHeight || 330;
+      const yRatio = targetY / ah;
+      const tierIdx = yRatio < 0.355 ? 0 : (yRatio < 0.625 ? 1 : 2);
+      const tier = TIERS[tierIdx];
+      const tx = Math.max(28, Math.min(aw - 28, targetX));
+      const landY = ah * tier.shelfPct - 8;
+      const startX = aw * 0.5, startY = ah * 0.90;
+      const dur = Math.max(0.14, tier.flightSec / Math.pow(liveRhythm.spdMult, 0.35));
+      const isGold = combo >= (activePhaseCfg.feverAt || 4);
+
+      playNoiseClick(1850, 0.16, 0.05, 0);
+      playToneNode(340, 620, 0.08, "sine", 0.14, 0);
+
+      const el = document.createElement("div");
+      el.className = "rt-fly-ring";
+      el.innerHTML = renderBambooRingSvg(isGold);
+      ringLayer.appendChild(el);
+
+      rings.push({
+        startX:startX, startY:startY, tx:tx, landY:landY, tierIdx:tierIdx,
+        arcH:tierIdx === 0 ? 74 : (tierIdx === 1 ? 54 : 36),
+        endScale:tier.scale, elapsed:0, dur:dur, isGold:isGold, el:el, done:false
+      });
+    };
+
+    const resolveRingHit = function(r) {
+      const tier = TIERS[r.tierIdx];
+      let hitItem = null, bestDist = 999;
+      for (let i = 0; i < shelfItems.length; i++) {
+        const it = shelfItems[i];
+        if (it.tierIdx !== r.tierIdx || it.caught || it.respawning) continue;
+        const d = Math.abs(it.x - r.tx);
+        if (d <= tier.hitR && d < bestDist) { bestDist = d; hitItem = it; }
+      }
+
+      if (!hitItem) {
+        combo = 0;
+        spawnLandedRingEffect(r.tx, r.landY, false, false);
+        playWoodblock(330, 0.16, 0);
+        spawnPointBurst(stageEl, r.tx, r.landY - 14, "差一點!", true);
+        document.getElementById("arcadeComment").innerText = "🪵 竹圈落空！預判移動方向再拋一次！";
+        updateRhythmUI(); updateArcadeHud(); syncRingHud();
+        return;
+      }
+
+      hitItem.caught = true;
+      if (hitItem.el) hitItem.el.classList.add("caught");
+      spawnLandedRingEffect(hitItem.x, r.landY, true, r.isGold);
+
+      if (hitItem.kind === "bad") {
+        combo = 0; stageScore = Math.max(0, stageScore - 20); stunUntil = Date.now() + 360;
+        stageStats.badHits++; stageStats.badPts += 20;
+        playTone("bad"); triggerFumbleStun(stageEl);
+        spawnPointBurst(stageEl, hitItem.x, r.landY - 22, "💥 壞菜 -20元!", true);
+        document.getElementById("arcadeComment").innerText = "💥 哎呀！套中「" + hitItem.name + "」(-20元)！";
+      } else {
+        combo++; recordComboAchievements(combo);
+        const feverAdd = combo >= (activePhaseCfg.feverAt || 4) ? 6 : 0;
+        if (hitItem.kind === "clock") {
+          timeLeft += 3;
+          const gain = applyComboGain(Math.round((hitItem.basePts + feverAdd) * tier.mult));
+          stageScore += gain; stageStats.specialHits++; stageStats.specialPts += gain;
+          playTone("bonus");
+          spawnPointBurst(stageEl, hitItem.x, r.landY - 24, "⏰ +3秒! +" + gain + "元", false);
+          document.getElementById("arcadeComment").innerText = "⏰ 套中【" + tier.name + "】黃金鬧鐘！+3 秒再賺 +" + gain + " 元！";
+        } else if (hitItem.kind === "special") {
+          const gain = applyComboGain(Math.round((hitItem.basePts + feverAdd) * tier.mult));
+          stageScore += gain; stageStats.specialHits++; stageStats.specialPts += gain;
+          playTone("bonus");
+          spawnPointBurst(stageEl, hitItem.x, r.landY - 24, "🎁 大獎 +" + gain + "元!", false);
+          document.getElementById("arcadeComment").innerText = "🎁 套中【" + tier.name + "】驚喜禮物盒！+" + gain + " 元！";
+        } else {
+          const gain = applyComboGain(Math.round((hitItem.basePts + feverAdd) * tier.mult));
+          stageScore += gain; stageStats.goodHits++; stageStats.goodPts += gain;
+          playComboNote(combo);
+          spawnPointBurst(stageEl, hitItem.x, r.landY - 22, "⭕ +" + gain + "元", false);
+          document.getElementById("arcadeComment").innerText = "⭕ 漂亮套中【" + tier.name + " ×" + tier.mult + "】" + hitItem.name + "！+" + gain + " 元！";
+        }
+      }
+
+      setTimeout(function(){ if (hitItem.el && hitItem.caught) hitItem.el.style.opacity = "0"; }, 280);
+      setTimeout(function(){ if (isPlaying) respawnSlot(hitItem); }, 760);
+      updateRhythmUI(); updateArcadeHud(); syncRingHud();
+    };
+
+    let dragAim = false, startX = 0, startY = 0, aimX = 0, aimY = 0, aimReady = false;
+    const updateAimPos = function(lx, ly) {
+      const aw = stageEl.clientWidth || 350, ah = stageEl.clientHeight || 330, dockTop = ah * 0.82;
+      if (startY >= dockTop) {
+        if (ly < dockTop) { aimX = lx; aimY = ly; aimReady = true; }
+        else if (startY - ly > 10) { aimX = aw * 0.5 + (lx - startX) * 2.1; aimY = dockTop - (startY - ly) * 3.4; aimReady = true; }
+        else { aimReady = false; }
+      } else {
+        aimX = lx; aimY = Math.min(dockTop - 8, ly); aimReady = true;
+      }
+      if (aimReady && aimDot) {
+        aimX = Math.max(28, Math.min(aw - 28, aimX));
+        aimY = Math.max(ah * 0.10, Math.min(dockTop - 8, aimY));
+        aimDot.style.display = "block"; aimDot.style.left = aimX + "px"; aimDot.style.top = aimY + "px";
+      } else if (aimDot) { aimDot.style.display = "none"; }
+    };
+
+    stageEl.onpointerdown = function(e) {
+      if (!isPlaying || Date.now() < uiGuardUntil || Date.now() < stunUntil) return;
+      e.preventDefault();
+      const sr = stageEl.getBoundingClientRect();
+      startX = e.clientX - sr.left; startY = e.clientY - sr.top; dragAim = true;
+      try { stageEl.setPointerCapture(e.pointerId); } catch(err) {}
+      updateAimPos(startX, startY);
+    };
+    stageEl.onpointermove = function(e) {
+      if (!dragAim) return;
+      const sr = stageEl.getBoundingClientRect();
+      updateAimPos(e.clientX - sr.left, e.clientY - sr.top);
+    };
+    stageEl.onpointerup = function(e) {
+      if (!dragAim) return;
+      dragAim = false; if (aimDot) aimDot.style.display = "none";
+      const sr = stageEl.getBoundingClientRect();
+      updateAimPos(e.clientX - sr.left, e.clientY - sr.top);
+      if (aimDot) aimDot.style.display = "none";
+      if (aimReady) launchRing(aimX, aimY);
+      aimReady = false;
+    };
+    stageEl.onpointercancel = function() { dragAim = false; aimReady = false; if (aimDot) aimDot.style.display = "none"; };
+
+    const ringLoop = function(now) {
+      if (!isPlaying) return;
+      const dt = Math.min(0.05, (now - lastTs) / 1000); lastTs = now;
+      const aw = stageEl ? stageEl.clientWidth : 350, ah = stageEl ? stageEl.clientHeight : 330;
+      const spdMult = liveRhythm.spdMult;
+
+      for (let i = 0; i < shelfItems.length; i++) {
+        const it = shelfItems[i], tier = TIERS[it.tierIdx], trackW = getTrackW(tier);
+        it.pos = (it.pos + tier.dir * tier.speed * spdMult * dt + trackW) % trackW;
+        it.x = it.pos - 43;
+        it.y = ah * tier.shelfPct - 3;
+        if (it.el) {
+          it.el.style.transform = "translate3d(" + it.x.toFixed(1) + "px," + it.y.toFixed(1) + "px,0) translate(-50%,-100%) scale(" + tier.scale + ")";
+        }
+      }
+
+      for (let j = rings.length - 1; j >= 0; j--) {
+        const r = rings[j];
+        r.elapsed += dt;
+        const p = Math.min(1, r.elapsed / r.dur);
+        const rx = r.startX + (r.tx - r.startX) * p;
+        const ry = r.startY + (r.landY - r.startY) * p - Math.sin(p * Math.PI) * r.arcH;
+        const sc = 1.24 + (r.endScale - 1.24) * p;
+        const rot = (r.tx - r.startX) * 0.04 * (1 - p);
+        if (r.el) r.el.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0) translate(-50%,-50%) scale(" + sc.toFixed(2) + ") rotate(" + rot.toFixed(1) + "deg)";
+        if (p >= 1) {
+          if (r.el) r.el.remove();
+          rings.splice(j, 1);
+          resolveRingHit(r);
+        }
+      }
+
+      arcadeAnimFrame = requestAnimationFrame(ringLoop);
+    };
+
+    syncRingHud();
+    arcadeAnimFrame = requestAnimationFrame(ringLoop);
     arcadeTickTimer = setInterval(function() {
       timeLeft--; syncStageRhythm(activePhaseCfg.roundSeconds, activeEvent.rushAt);
-      renderQueueUI(); updateArcadeHud(); if (timeLeft <= 0) handleStageFinished();
+      syncRingHud(); updateArcadeHud(); if (timeLeft <= 0) handleStageFinished();
     }, 1000);
     return;
 
@@ -3012,7 +3191,7 @@ function handleStageFinished() {
     playTone("fail");
     document.getElementById("stageCheckTitle").innerText = "第 " + activeCfg.level + " 關・第 " + activePhaseIdx + " 階段【" + activePhaseCfg.name + "】未達標";
     document.getElementById("stageCheckScore").innerText = stageScore + " 元";
-    const sortTip = activePhaseIdx === 1 ? "提示：零冷卻連點或左右滑動！壞菜炸彈往左丟「🗑️」，鮮貨與禮物往右收「🧺」，搶「🧲 大磁鐵」一次掃3張！"
+    const sortTip = activePhaseIdx === 1 ? "提示：點擊展台或向上滑拋出竹圈！前排穩拿(×1)、中排(×1.5)、後排高分(×2)，小心別套到壞菜炸彈喔！"
       : (activePhaseIdx === 2 ? "提示：準確點破好食物泡泡，別亂點空水面(-10元)與紅框壞食材(-22元)！" : "提示：慢速蓋牌時盯緊「💣 炸彈」位置，蓋牌後只翻鮮貨！");
     const tips = { sort:sortTip, blast:"提示：相鄰 2 顆以上才可消，單顆亂點扣 15 元！善用 5 連炸彈與 7 連彩虹！", cook:"提示：對準上方放大食譜切尚缺食材(+35元)，切錯料扣 15 元，炸彈震飛 1 料！", conveyor:"提示：準確點好菜收籃，點空帶扣 10 元！善用最後 8 秒雙倍分搶高分！", whack:"提示：優先搶點黃框「⭐清單必搶」集齊拿 +70 元，最後 8 秒全場分數雙倍！" };
     document.getElementById("stageCheckTip").innerHTML = "還差 <b>" + (target - stageScore) + " 元</b> 才能達標（門檻 " + target + " 元）！<br>" + tips[activeCfg.mode];
@@ -3042,7 +3221,6 @@ function handleStageFinished() {
     });
   }
 }
-
 /* ==================== 大關結束益智知識連擊 (升級至 16 種多元趣味題型！) ==================== */
 const SCALE_BANK = [
   {id:"sc1",q:"⚖️ 天平秤重神算！左盤放 1 顆「🍉 大西瓜」，右盤要放幾顆「🍎 紅蘋果」才會平衡？",rules:[{lE:"🍉",lN:"1顆",rE:"🍍",rN:"2顆"},{lE:"🍍",lN:"1顆",rE:"🍎",rN:"3顆"}],leftE:"🍉",leftLbl:"1 顆大西瓜",unitE:"🍎",unitN:"紅蘋果",ans:6,exp:"1 顆西瓜＝2 顆鳳梨，1 顆鳳梨＝3 顆蘋果，所以 2 × 3 ＝ <b>6 顆蘋果</b>！"},
@@ -3096,7 +3274,6 @@ const FREE_SHIP_BANK = [
   {id:"fs3",cart:150,free:250,need:100,items:[{e:"🐟",n:"現撈魚",p:70},{e:"🧈",n:"板豆腐",p:30},{e:"🥕",n:"紅蘿蔔",p:25},{e:"🌽",n:"甜玉米",p:45}],ans:[0,1],exp:"70 ＋ 30 ＝ 100 元！150＋100 剛好滿 250 元免運！"}
 ];
 
-/* 新增 4 大全新題型題庫 */
 const PRICE_GUESS_BANK = [
   {id:"pg1",q:"🎯 物價雷達猜猜樂！這組菜市場組合合理總價大約是多少？（共 3 次機會）",items:[{e:"🥚",n:"土雞蛋1盒"},{e:"🥬",n:"高麗菜1顆"},{e:"🧈",n:"板豆腐2塊"}],opts:[60,90,130,170,220,280],ans:130,exp:"土雞蛋約$60 ＋ 高麗菜約$40 ＋ 板豆腐2塊約$30 ＝ <b>$130 元</b>最合理！"},
   {id:"pg2",q:"🎯 海鮮菜籃估價王！這籃海鮮菜盤大概多少錢？（3 次雷達提示）",items:[{e:"🦐",n:"大白蝦1盒"},{e:"🐟",n:"鮮鱸魚1尾"},{e:"🌽",n:"甜玉米2根"}],opts:[120,180,250,320,400,480],ans:250,exp:"白蝦約$130 ＋ 鱸魚約$90 ＋ 甜玉米約$30 ＝ <b>$250 元</b>！"},
@@ -3662,7 +3839,6 @@ function endRoundResult() {
 }
 function playNextOrRetry() { startLevel(Number(document.getElementById("nextLevelBtn").dataset.targetLevel || selectedLevel)); }
 function shareToSisters() { playTone("tap"); const th = getThemeObj(); copyText("姐妹們來挑戰《" + th.headerTitle + "》！還有9本爆笑親子繪本跟大字麻將～我今日最高分拿到 " + getTodayBest() + " 元，加入「" + SITE_CONFIG.oaName + "」好友免費玩 👉 " + window.location.href, "✅ 已複製分享訊息，快貼到 LINE 群組揪姐妹比高分！"); }
-
 /* ==================== 親子同樂：奇幻繪本屋（更爆笑對白 + 2本全新繪本） ==================== */
 let kidsMode = "story", recentKidsQIds = [], activeStoryIdx = 0, activeStoryStep = 0, storySolved = false, storySceneProg = 0;
 
@@ -4431,7 +4607,6 @@ function renderKidsStage() {
     els.push(btn); grid.appendChild(btn);
   });
 }
-
 /* ==================== 生鮮麻將 ==================== */
 function buildDeckTiles(s1, s2, s3, honors, tileStyle) {
   tileStyle = tileStyle || "fresh"; const list = [], cnNums = ["","一","二","三","四","五"];
