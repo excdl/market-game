@@ -916,6 +916,165 @@
     .mj-tile.hand .pips-1 span { font-size:44px; } .mj-tile.hand .pips-2 span { font-size:26px; } .mj-tile.hand .pips-3 span { font-size:21px; } .mj-tile.hand .pips-4 span { font-size:19px; } .mj-tile.hand .pips-5 span { font-size:17px; } .mj-tile.hand .mj-honor-emo { font-size:42px; }
     .mj-tile.mini { width:58px; height:76px; } .mj-tile.dex { height:auto; } .mj-sea { min-height:175px; }
   }
+/* ===== 1. 闖關 & 麻將：單屏固定免滑動模式 ===== */
+  body.play-locked,
+  body.play-locked .app-wrap {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+  body.play-locked .awning { height: 7px; }
+  body.play-locked .header-bar { padding: 5px 10px; }
+  body.play-locked .header-title { font-size: 16.5px; }
+  body.play-locked .pill-btn { padding: 4px 8px; font-size: 13px; min-height: 30px; }
+  body.play-locked #lineExtBanner { display: none !important; }
+
+  body.play-arcade-lock #modeTabs { display: none !important; }
+  body.play-arcade-lock #exitPlayBtn { display: inline-block !important; }
+  body.play-arcade-lock #screenArcade.active,
+  body.play-arcade-lock #screenGame.active,
+  body.play-arcade-lock #screenMemo.active {
+    flex: 1 1 0; min-height: 0; overflow: hidden; padding: 5px 8px 6px;
+  }
+  body.play-arcade-lock .stage-stepper { padding: 3px 6px; margin-bottom: 3px; }
+  body.play-arcade-lock .step-pill { padding: 2px; font-size: 12px; }
+  body.play-arcade-lock .lvl-banner { font-size: 14px; margin-bottom: 2px; }
+  body.play-arcade-lock .event-pill { font-size: 12px; padding: 2px 8px; margin-bottom: 3px; }
+  body.play-arcade-lock .hud-row { gap: 6px; margin-bottom: 3px; }
+  body.play-arcade-lock .hud-box { padding: 2px 6px; }
+  body.play-arcade-lock .hud-lbl { font-size: 12px; }
+  body.play-arcade-lock .hud-val { font-size: 18px; }
+  body.play-arcade-lock .rhythm-rule-bar { padding: 3px 8px; margin-bottom: 3px; gap: 2px; font-size: 12px; }
+  body.play-arcade-lock .comment-banner { font-size: 13.5px; min-height: 19px; margin-bottom: 3px; }
+  body.play-arcade-lock .arcade-stage { flex: 1 1 0; min-height: 0; }
+  body.play-arcade-lock .arcade-stage > * + * { margin-top: 4px; }
+  body.play-arcade-lock .catch-hud-bar { padding: 4px 8px; font-size: 13px; }
+  body.play-arcade-lock .rt-stage,
+  body.play-arcade-lock .arcade-bubble-arena,
+  body.play-arcade-lock .slice-arena {
+    flex: 1 1 0; min-height: 0 !important; max-height: none !important; height: auto !important;
+  }
+  body.play-arcade-lock .blast-meta { padding: 5px 8px; font-size: 14px; }
+  body.play-arcade-lock .blast-target-pill { padding: 3px 8px; font-size: 15px; }
+  body.play-arcade-lock .blast-target-pill .btp-e { font-size: 34px; }
+  body.play-arcade-lock .blast-grid {
+    flex: 1 1 0; min-height: 0; grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px;
+  }
+  body.play-arcade-lock .blast-cell { min-height: 0 !important; aspect-ratio: auto !important; height: 100%; padding: 1px; }
+  body.play-arcade-lock .blast-cell > span { font-size: clamp(24px, 7vw, 46px); }
+  body.play-arcade-lock .blast-cell small { font-size: 10.5px; margin-top: 0; }
+  body.play-arcade-lock .sort-memo-grid {
+    flex: 1 1 0; min-height: 0; grid-template-rows: repeat(3, minmax(0, 1fr)); align-content: stretch; gap: 5px;
+  }
+  body.play-arcade-lock .sort-memo-card { min-height: 0 !important; height: 100%; padding: 3px 2px; }
+  body.play-arcade-lock .sort-memo-card .smc-e { font-size: clamp(30px, 8.5vw, 52px); }
+  body.play-arcade-lock .slice-pot-hud { padding: 5px 8px; gap: 4px; }
+  body.play-arcade-lock .slice-dish-name { font-size: 15.5px; }
+  body.play-arcade-lock .cook-slot { min-height: 40px; padding: 3px 5px; font-size: 14px; }
+  body.play-arcade-lock .cook-slot .cs-e { font-size: clamp(26px, 7.5vw, 42px); }
+  body.play-arcade-lock .cook-tip-pill { padding: 3px 6px; font-size: 12px; }
+  body.play-arcade-lock .conveyor-stack { flex: 1 1 0; min-height: 0; gap: 5px; justify-content: stretch; }
+  body.play-arcade-lock .conveyor-lane { flex: 1 1 0; min-height: 54px; max-height: 115px; height: auto; }
+  body.play-arcade-lock .conveyor-item { width: 80px; height: 74px; }
+  body.play-arcade-lock .conveyor-item .ci-e { font-size: 38px; }
+  body.play-arcade-lock .conveyor-tip-bar { padding: 4px; font-size: 12px; }
+  body.play-arcade-lock .memory-bar { padding: 4px 7px; margin-bottom: 3px; }
+  body.play-arcade-lock .memory-bar-top { font-size: 13px; margin-bottom: 3px; }
+  body.play-arcade-lock .memory-slot { padding: 3px 5px; font-size: 14px; }
+  body.play-arcade-lock .whack-guide-strip { min-height: 28px; padding: 3px 6px; font-size: 12.5px; margin-bottom: 3px; }
+  body.play-arcade-lock .stall-grid {
+    flex: 1 1 0; min-height: 0; grid-template-rows: repeat(3, minmax(0, 1fr)); align-content: stretch; gap: 5px;
+  }
+  body.play-arcade-lock .stall-cell { min-height: 0 !important; aspect-ratio: auto !important; height: 100%; }
+  body.play-arcade-lock .item-emoji { font-size: clamp(34px, 10vw, 72px); }
+  body.play-arcade-lock .item-name { font-size: 13px; margin-top: 1px; }
+  body.play-arcade-lock .item-pts { font-size: 10.5px; padding: 1px 5px; margin-top: 1px; }
+
+  /* 麻將對局中固定單屏樣式 */
+  body.play-mj-lock .mode-tabs { padding: 3px; }
+  body.play-mj-lock .mode-tab-btn { min-height: 38px; padding: 3px 2px; font-size: 12.5px; flex-direction: row; gap: 4px; }
+  body.play-mj-lock .mode-tab-btn .ti { font-size: 16px; margin-bottom: 0; }
+  body.play-mj-lock #screenMahjong.active { flex: 1 1 0; min-height: 0; overflow: hidden; padding: 5px 7px 6px; }
+  body.play-mj-lock .mj-top-bar { margin-bottom: 4px; }
+  body.play-mj-lock .mj-pill { padding: 3px 8px; font-size: 12.5px; }
+  body.play-mj-lock .mj-dex-btn { padding: 4px 8px; font-size: 12.5px; }
+  body.play-mj-lock .mj-dex-box.open { max-height: 38vh; overflow-y: auto; flex-shrink: 0; margin-bottom: 5px; }
+  body.play-mj-lock .mj-table { flex: 1 1 0; min-height: 0; padding: 6px 4px 7px; justify-content: space-between; }
+  body.play-mj-lock .mj-table > * + * { margin-top: 4px; }
+  body.play-mj-lock .mj-mall-banner { padding: 3px 8px; font-size: 12.5px; }
+  body.play-mj-lock .mj-opp-card { padding: 4px 3px; font-size: 12px; }
+  body.play-mj-lock .mj-opp-name { font-size: 12.5px; margin-bottom: 1px; }
+  body.play-mj-lock .mj-opp-melds { font-size: 11px; min-height: 13px; }
+  body.play-mj-lock .mj-center-meta { padding: 3px 8px; font-size: 13px; }
+  body.play-mj-lock .mj-sea { flex: 1 1 0; min-height: 62px; max-height: 155px; overflow: hidden; padding: 4px; }
+  body.play-mj-lock .mj-sea .mj-tile.mini { width: 38px; height: 50px; margin: 1.5px; }
+  body.play-mj-lock .mj-status-bar { padding: 5px 6px; font-size: 14px; }
+  body.play-mj-lock .mj-wait-hint { padding: 3px 6px; font-size: 13px; }
+  body.play-mj-lock .mj-act-btn { padding: 7px 12px; font-size: 15px; min-height: 38px; }
+  body.play-mj-lock .mj-hand-wrap { padding: 6px 3px 5px; }
+  body.play-mj-lock .mj-hand-tip { display: none; }
+  body.play-mj-lock .mj-tile.hand { height: clamp(56px, 14.5vw, 76px); }
+  body.play-mj-lock #mjStartBtn { margin-top: 5px !important; padding: 8px 10px; font-size: 16px; min-height: 40px; flex-shrink: 0; }
+
+  /* ===== 2. 親子同樂：一鍵全螢幕閱讀模式 ===== */
+  .kids-fs-btn {
+    margin-top: 7px; width: 100%; border: 2px solid #db2777; border-radius: 12px;
+    padding: 9px 10px; font-size: 16px; font-weight: 900; color: #fff;
+    background: linear-gradient(180deg, #ec4899, #be185d);
+    box-shadow: 0 3px 0 #9d174d;
+  }
+  .kids-fs-btn:active { transform: translateY(2px); box-shadow: none; }
+  .kids-fs-topbar {
+    display: none; align-items: center; justify-content: space-between; gap: 8px;
+    background: linear-gradient(135deg, #fdf2f8, #fef9c3); border: 2.5px solid #ec4899;
+    border-radius: 14px; padding: 6px 10px; margin-bottom: 6px; flex-shrink: 0;
+  }
+  .kids-fs-title { font-size: 15.5px; font-weight: 900; color: #9d174d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kids-fs-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .kids-fs-star-pill { background: #fff; border: 1.5px solid #f472b6; border-radius: 99px; padding: 3px 9px; font-size: 13.5px; font-weight: 900; color: #db2777; }
+  .kids-fs-exit-btn {
+    background: #be185d; color: #fff; border: none; border-radius: 99px;
+    padding: 6px 12px; font-size: 14px; font-weight: 900; box-shadow: 0 2px 0 #831843;
+  }
+  body.kids-fullscreen .awning,
+  body.kids-fullscreen .header-bar,
+  body.kids-fullscreen #modeTabs,
+  body.kids-fullscreen #lineExtBanner,
+  body.kids-fullscreen .kids-header-card,
+  body.kids-fullscreen .kids-mode-tabs,
+  body.kids-fullscreen #screenKids .line-mini-banner { display: none !important; }
+  body.kids-fullscreen,
+  body.kids-fullscreen .app-wrap {
+    max-width: 100% !important; width: 100% !important; height: 100vh; height: 100dvh;
+    min-height: 0 !important; border-radius: 0 !important; border: none !important; overflow: hidden !important;
+  }
+  body.kids-fullscreen #screenKids.active {
+    flex: 1 1 0; min-height: 0; height: 100%; overflow: hidden; padding: 6px 8px 8px;
+  }
+  body.kids-fullscreen .kids-fs-topbar { display: flex; }
+  body.kids-fullscreen #kidsStageCard {
+    flex: 1 1 0; min-height: 0; margin-bottom: 0; padding: 8px;
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  body.kids-fullscreen #kidsStageCard .story-bag-bar { padding: 4px 8px; margin-bottom: 5px; font-size: 12.5px; flex-shrink: 0; }
+  body.kids-fullscreen #kidsStageCard .story-picker { padding-bottom: 4px; margin-bottom: 5px; flex-shrink: 0; }
+  body.kids-fullscreen #kidsStageCard .story-chip { padding: 5px 10px; font-size: 13.5px; }
+  body.kids-fullscreen #kidsStageCard .story-chapter-bar { padding: 4px 8px; margin-bottom: 5px; flex-shrink: 0; }
+  body.kids-fullscreen #kidsStageCard .story-theater {
+    flex: 1 1 0; min-height: 0 !important; height: auto !important; margin-bottom: 6px;
+  }
+  body.kids-fullscreen #kidsStageCard .story-text-box {
+    font-size: clamp(18px, 4.4vw, 23px); line-height: 1.55; padding: 9px 12px;
+    margin-bottom: 6px; max-height: 24vh; overflow-y: auto; flex-shrink: 0;
+  }
+  body.kids-fullscreen #kidsStageCard .story-ctrl-row { flex-shrink: 0; margin-bottom: 5px; }
+  body.kids-fullscreen #kidsStageCard .story-ctrl-row button { padding: 8px 6px; min-height: 40px; font-size: 15px; }
+  body.kids-fullscreen #kidsStageCard .story-parent-tip { flex-shrink: 0; margin-top: 4px; padding: 7px 10px; font-size: 14px; }
+  body.kids-fullscreen #kidsStageCard .bubble-field { flex: 1 1 0; min-height: 180px; height: auto; }
+
+
 </style>
 </head>
 <body>
@@ -947,6 +1106,7 @@
   <header class="header-bar">
     <div id="headerTitle" class="header-title">🥬 菜市場聰明挑菜王</div>
     <div class="header-actions">
+      <button id="exitPlayBtn" class="pill-btn" style="display:none;background:#dc2626;" onclick="backToGameHome()">🏠 離開</button>
       <button id="voiceModalBtn" class="pill-btn" onclick="openVoiceModal()">🎙️ 語音</button>
       <button id="soundToggleBtn" class="pill-btn" onclick="toggleSound()">🔊 開</button>
     </div>
@@ -1113,6 +1273,13 @@
   </section>
 
   <section id="screenKids" class="screen">
+    <div id="kidsFsTopBar" class="kids-fs-topbar">
+      <span id="kidsFsModeTitle" class="kids-fs-title">🎈 親子全螢幕閱讀模式</span>
+      <div class="kids-fs-right">
+        <span id="kidsFsStarBadge" class="kids-fs-star-pill">🌟 0 顆</span>
+        <button class="kids-fs-exit-btn" onclick="toggleKidsFullscreen(false)">✖ 退出全螢幕</button>
+      </div>
+    </div>
     <div class="kids-header-card">
       <div id="kidsHeaderTitle" style="font-size:21px;font-weight:900;color:#9d174d;">🎈 親子同樂奇幻樂園</div>
       <div id="kidsRankTitle" style="font-size:15.5px;font-weight:900;color:#be185d;margin-top:3px;">🌟 親子稱號：小小冒險實習生</div>
@@ -1121,6 +1288,7 @@
         <div class="kids-star-chip">🌟 今日星星<b id="kidsTodayStars">0 顆</b></div>
         <div class="kids-star-chip">🏆 總集星罐<b id="kidsTotalStars">0 顆</b></div>
       </div>
+      <button id="kidsFsEnterBtn" class="kids-fs-btn" onclick="toggleKidsFullscreen(true)">⛶ 切換全螢幕閱讀・放大繪本字體與畫面</button>
     </div>
     <div class="kids-mode-tabs">
       <button class="kids-mode-btn active" id="kidsTabStory" onclick="selectKidsMode('story')">📖 探險<br>繪本屋</button>
@@ -1169,11 +1337,12 @@
         <div class="mj-pill">🧧 累計 <span id="mjTotalScoreTxt">0</span> 元</div>
       </div>
       <div class="mj-top-btns">
-        <button id="mjVoiceModeBtn" class="mj-dex-btn" onclick="toggleMjVoiceMode()">🗣️ 台灣女聲</button>
-        <button class="mj-dex-btn" onclick="toggleMahjongDex()">📖 牌組</button>
+        <button id="mjDeckToggleBtn" class="mj-dex-btn" onclick="toggleMjDeckSelector()">🎨 換牌</button>
+        <button id="mjVoiceModeBtn" class="mj-dex-btn" onclick="toggleMjVoiceMode()">🗣️ 語音</button>
+        <button class="mj-dex-btn" onclick="toggleMahjongDex()">📖 圖鑑</button>
       </div>
     </div>
-    <div class="mj-deck-selector">
+    <div id="mjDeckSelector" class="mj-deck-selector">
       <div class="mj-deck-label">🎨 挑選麻將牌組（含傳統萬條筒＋生鮮高對比放大組）：</div>
       <div id="mjDeckBtns" class="mj-deck-btns"></div>
     </div>
@@ -1681,7 +1850,8 @@ const KIDS_THEME_HEADERS = {
 
 function applyThemeUI() {
   const th = getThemeObj();
-  document.body.className = currentTheme === "normal" ? "" : ("theme-" + currentTheme);
+  Array.from(document.body.classList).forEach(function(cls){ if (cls.indexOf("theme-") === 0) document.body.classList.remove(cls); });
+  if (currentTheme !== "normal") document.body.classList.add("theme-" + currentTheme);
   document.getElementById("headerTitle").innerHTML = renderPicInline(th.icon) + escHtml(th.headerTitle.replace(/^[^\u4e00-\u9fa5]+/,""));
   document.getElementById("heroEmoji").innerHTML = th.heroIcons.map(function(ic){ return '<span class="kawaii-idle" onclick="playTone(\'tap\');triggerKawaiiTap(this,\'✨ 加油!\')">' + renderPic(ic) + '</span>'; }).join("");
   document.getElementById("heroTitle").innerText = th.heroTitle;
@@ -2039,7 +2209,25 @@ window.addEventListener("pageshow", function() { if (isLiffReady && !isFriendVer
 window.addEventListener("focus", function() { if (isLiffReady && !isFriendVerified) verifyLiffUserAndFriendship(false); });
 document.addEventListener("visibilitychange", function() { if (document.hidden) stopBgBeat(); else { if (isPlaying) startBgBeat(); if (isLiffReady && !isFriendVerified && document.getElementById("screenStart").classList.contains("active")) verifyLiffUserAndFriendship(false); } });
 
-function showScreen(id) { lockUi(450); document.querySelectorAll(".screen").forEach(function(s) { s.classList.remove("active"); }); document.getElementById(id).classList.add("active"); window.scrollTo(0, 0); }
+function syncViewportLockMode(screenId) {
+  const b = document.body;
+  b.classList.remove("play-locked", "play-arcade-lock", "play-mj-lock");
+  if (screenId === "screenArcade" || screenId === "screenGame" || screenId === "screenMemo") {
+    b.classList.add("play-locked", "play-arcade-lock");
+  } else if (screenId === "screenMahjong" && mjState && mjState.active && !mjState.finished) {
+    b.classList.add("play-locked", "play-mj-lock");
+  }
+  if (screenId !== "screenKids" && b.classList.contains("kids-fullscreen")) {
+    toggleKidsFullscreen(false);
+  }
+}
+function showScreen(id) {
+  lockUi(450);
+  document.querySelectorAll(".screen").forEach(function(s) { s.classList.remove("active"); });
+  document.getElementById(id).classList.add("active");
+  syncViewportLockMode(id);
+  window.scrollTo(0, 0);
+}
 function setActiveTab(mode) { ["Game","Kids","Mahjong","Ledger"].forEach(function(k) { document.getElementById("tab"+k+"Btn").classList.toggle("active", mode === k.toLowerCase()); }); }
 function backToGameHome() { playTone("tap"); clearAllGameTimers(); isPlaying = false; setActiveTab("game"); refreshStartScreenUI(isLiffReady && typeof liff !== "undefined" && !liff.isLoggedIn()); showScreen("screenStart"); }
 function switchMode(mode) {
@@ -3855,7 +4043,42 @@ function addStoryRelic(relicKey, chapId) {
 }
 function getKidsStarsData() { const t=getTodayStr(); try { const d=JSON.parse(localStorage.getItem(STORAGE_KEYS.kidsStars)||"{}"); return {total:Number(d.total)||0,today:d.date===t?(Number(d.today)||0):0,date:t}; } catch(e) { return {total:0,today:0,date:t}; } }
 function addKidsStar(n) { const st=getKidsStarsData(); st.total+=(n||1); st.today+=(n||1); localStorage.setItem(STORAGE_KEYS.kidsStars, JSON.stringify(st)); if (st.total >= 5) awardMedal("m_kids"); renderKidsStarsUI(); }
-function renderKidsStarsUI() { const st = getKidsStarsData(); document.getElementById("kidsTodayStars").innerText = st.today + " 顆"; document.getElementById("kidsTotalStars").innerText = st.total + " 顆"; document.getElementById("kidsRankTitle").innerText = st.total>=30?"👑 親子稱號：超級宇宙探險博士":(st.total>=15?"🏆 親子稱號：聰明森林小隊長":(st.total>=5?"🎈 親子稱號：快樂奇幻小幫手":"🌟 親子稱號：小小冒險實習生")); }
+function renderKidsStarsUI() {
+  const st = getKidsStarsData();
+  document.getElementById("kidsTodayStars").innerText = st.today + " 顆";
+  document.getElementById("kidsTotalStars").innerText = st.total + " 顆";
+  const fsBadge = document.getElementById("kidsFsStarBadge");
+  if (fsBadge) fsBadge.innerText = "🌟 " + st.today + " 顆";
+  document.getElementById("kidsRankTitle").innerText = st.total>=30?"👑 親子稱號：超級宇宙探險博士":(st.total>=15?"🏆 親子稱號：聰明森林小隊長":(st.total>=5?"🎈 親子稱號：快樂奇幻小幫手":"🌟 親子稱號：小小冒險實習生"));
+}
+function toggleKidsFullscreen(turnOn) {
+  playTone("tap");
+  const b = document.body;
+  const labels = { story:"📖 探險繪本屋・全螢幕", quiz:"🔍 趣味小百科・全螢幕", count:"🔢 快樂學算數・全螢幕", color:"🎨 彩虹分類趣・全螢幕", catch:"🫧 泡泡點點樂・全螢幕", flip:"🃏 記憶翻牌・全螢幕" };
+  const titleEl = document.getElementById("kidsFsModeTitle");
+  if (titleEl) titleEl.innerText = labels[kidsMode] || "🎈 親子全螢幕模式";
+  if (turnOn) {
+    b.classList.add("kids-fullscreen");
+    const docEl = document.documentElement;
+    if (docEl.requestFullscreen) {
+      window.__usedNativeKidsFs = true;
+      docEl.requestFullscreen().catch(function(){ window.__usedNativeKidsFs = false; });
+    }
+    window.scrollTo(0, 0);
+  } else {
+    b.classList.remove("kids-fullscreen");
+    if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(function(){});
+    }
+    window.__usedNativeKidsFs = false;
+  }
+}
+document.addEventListener("fullscreenchange", function() {
+  if (!document.fullscreenElement && window.__usedNativeKidsFs) {
+    window.__usedNativeKidsFs = false;
+    document.body.classList.remove("kids-fullscreen");
+  }
+});
 function initKidsZone() { if (!enforceFriendLock("親子同樂")) return; renderKidsStarsUI(); applyThemeUI(); selectKidsMode(kidsMode); }
 function selectKidsMode(m) {
   if (!enforceFriendLock("親子同樂")) return;
@@ -3865,6 +4088,9 @@ function selectKidsMode(m) {
   stopAllZhSpeech(); kidsMode = m; lockUi(250);
   ["Story","Quiz","Count","Color","Catch","Flip"].forEach(function(k) { document.getElementById("kidsTab"+k).classList.toggle("active", m === k.toLowerCase()); });
   if (m === "story") { activeStoryStep = 0; storySolved = false; storySceneProg = 0; window.__storyDecoDone = {}; }
+  const fsLabels = { story:"📖 探險繪本屋・全螢幕", quiz:"🔍 趣味小百科・全螢幕", count:"🔢 快樂學算數・全螢幕", color:"🎨 彩虹分類趣・全螢幕", catch:"🫧 泡泡點點樂・全螢幕", flip:"🃏 記憶翻牌・全螢幕" };
+  const fsTitleEl = document.getElementById("kidsFsModeTitle");
+  if (fsTitleEl) fsTitleEl.innerText = fsLabels[m] || "🎈 親子全螢幕模式";
   renderKidsStage();
   if (m === "story") { const stories = getKidsStoriesList(); const curSc = (stories[activeStoryIdx] || stories[0]).scenes[0]; if (curSc) speakKidsText(curSc.text); }
 }
@@ -4655,6 +4881,11 @@ function speakMjCall(type) { showMjCallPop(MJ_CALL_LABELS[type] || "🀄"); if (
 function getMjStats() { try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.mjStats)||'{"wins":0,"score":0}'); } catch(e) { return {wins:0,"score":0}; } }
 function saveMjStats(s) { localStorage.setItem(STORAGE_KEYS.mjStats, JSON.stringify(s)); }
 function updateMjStatsUI() { const s = getMjStats(); document.getElementById("mjWinCountTxt").innerText = s.wins||0; document.getElementById("mjTotalScoreTxt").innerText = (s.score||0).toLocaleString("zh-TW"); }
+function toggleMjDeckSelector() {
+  playTone("tap");
+  const el = document.getElementById("mjDeckSelector");
+  if (el) el.style.display = (el.style.display === "none") ? "block" : "none";
+}
 function toggleMahjongDex() { playTone("tap"); document.getElementById("mjDexBox").classList.toggle("open"); }
 function renderMahjongDex() { const deck = getActiveMjDeck(), t = document.getElementById("mjDexTitle"), g = document.getElementById("mjDexGrid"); if (!g||!t) return; t.innerText = "🀄 【" + deck.name + "】（72張）：" + deck.desc; g.innerHTML = deck.tiles.map(function(d){ return renderMjTileHtml(d,"dex"); }).join("") + '<div class="mj-dex-legend">8張即胡牌！<br>2組順/刻＋1對眼</div>'; }
 function initMahjongScreen() { if (!enforceFriendLock("生鮮麻將")) return; ensureVoicesLoadedPoll(); checkLineVoiceBanner(); updateMjVoiceBtnUI(); renderMjDeckSelector(); renderMahjongDex(); updateMjStatsUI(); applyThemeUI(); if (!mjState.active && !mjState.finished) renderMahjongBoard(); }
@@ -4667,6 +4898,9 @@ function startMahjongGame() {
   const deck = createMahjongDeck();
   mjState = { active:true, finished:false, wall:deck, players:["我（玩家）","陳媽(下家)","王姐(對家)","林嬸(上家)"].map(function(name){return {name:name,hand:sortMjHand(deck.splice(0,7)),melds:[]};}), discards:[], turn:0, phase:"discard", selectedUid:null, lastDrawnUid:null, pendingDiscard:null, chiChoosing:false };
   document.getElementById("mjResultBox").classList.remove("open"); document.getElementById("mjStartBtn").innerText = "🔄 重新開一桌生鮮麻將";
+  const deckSel = document.getElementById("mjDeckSelector");
+  if (deckSel) deckSel.style.display = "none";
+  syncViewportLockMode("screenMahjong");
   drawTileForPlayer(0);
 }
 
@@ -4787,7 +5021,11 @@ function onMjAction(act, chiIdx) {
 }
 
 function finishMahjongPlayerWin(winHand, melds, isSelf, winTile) {
-  mjState.active=false; mjState.finished=true; mjState.players[0].hand=sortMjHand(winHand); clearTimeout(mjTimer);
+  mjState.active=false; mjState.finished=true;
+  const deckSel = document.getElementById("mjDeckSelector");
+  if (deckSel) deckSel.style.display = "block";
+  syncViewportLockMode("screenMahjong");
+  mjState.players[0].hand=sortMjHand(winHand); clearTimeout(mjTimer);
   showMjCallPop(isSelf ? "🎊 自摸！！" : "🀄 胡牌！"); playMjTileClack(isSelf ? "zimo" : "hu");
   playCelebrationFanfare(isSelf); launchConfettiBurst(isSelf ? "zimo" : "party");
   if (isSelf) speakTwDirect("太神啦！自摸" + winTile.fullName + "！手氣旺到擋不住，大吉大利！", "zimo");
@@ -4814,12 +5052,27 @@ function finishMahjongPlayerWin(winHand, melds, isSelf, winTile) {
   });
 }
 function finishMahjongAiWin(idx, winTile, isSelf) {
-  mjState.active=false; mjState.finished=true; clearTimeout(mjTimer); speakMjCall(isSelf?"zimo":"hu"); const w = mjState.players[idx];
+  mjState.active=false; mjState.finished=true;
+  const deckSel = document.getElementById("mjDeckSelector");
+  if (deckSel) deckSel.style.display = "block";
+  syncViewportLockMode("screenMahjong");
+  clearTimeout(mjTimer); speakMjCall(isSelf?"zimo":"hu"); const w = mjState.players[idx];
   document.getElementById("mjResTitle").innerText = isSelf ? "😅 " + w.name + " 自摸胡牌了！" : "😅 " + w.name + " 胡牌了（" + winTile.fullName + "）";
   document.getElementById("mjResultBox").classList.add("open"); document.getElementById("mjResDetail").innerHTML = "沒關係！打牌講究好手氣，再開一桌把分數贏回來！";
   setMjStatus("📢 " + w.name + "搶先胡牌啦！點下方按鈕再開一局～"); renderMahjongBoard();
 }
-function finishMahjongDraw() { mjState.active=false; mjState.finished=true; clearTimeout(mjTimer); playTone("tap"); document.getElementById("mjResTitle").innerText = "🤝 本局流局啦！"; document.getElementById("mjResDetail").innerHTML = "牌山摸完囉，大家手氣旗鼓相當，再來開一桌！"; document.getElementById("mjResultBox").classList.add("open"); setMjStatus("🤝 牌山摸完流局！再點下方再開一局吧～"); renderMahjongBoard(); }
+function finishMahjongDraw() {
+  mjState.active=false; mjState.finished=true;
+  const deckSel = document.getElementById("mjDeckSelector");
+  if (deckSel) deckSel.style.display = "block";
+  syncViewportLockMode("screenMahjong");
+  clearTimeout(mjTimer); playTone("tap");
+  document.getElementById("mjResTitle").innerText = "🤝 本局流局啦！";
+  document.getElementById("mjResDetail").innerHTML = "牌山摸完囉，大家手氣旗鼓相當，再來開一桌！";
+  document.getElementById("mjResultBox").classList.add("open");
+  setMjStatus("🤝 牌山摸完流局！再點下方再開一局吧～");
+  renderMahjongBoard();
+}
 function setMjStatus(m) { document.getElementById("mjStatusBar").innerText = m; }
 
 function buildWanSvg(cnNum) {
@@ -4942,6 +5195,3 @@ checkLineVoiceBanner();
 </script>
 </body>
 </html>
-
-
-
